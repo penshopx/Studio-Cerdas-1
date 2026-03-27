@@ -334,34 +334,120 @@ export function StudioProfesional() {
   const finalTask = selectedSuggestedTask || task.trim();
 
   const buildPrompt = () => {
-    const taskTypeLabel = TASK_TYPES.find(t => t.id === taskType)?.label || taskType;
-    return `Bertindaklah sebagai ${role?.label} yang berpengalaman dan profesional di bidang ${dept?.label}.
+    // Build context block
+    const ctxLines: string[] = [];
+    if (perusahaan) ctxLines.push(`Perusahaan/Organisasi: ${perusahaan}`);
+    if (industri) ctxLines.push(`Industri/Sektor: ${industri}`);
+    if (konteks) ctxLines.push(`Detail tambahan: ${konteks}`);
+    const ctxBlock = ctxLines.length > 0
+      ? `\n\nKonteks:\n${ctxLines.map(l => `• ${l}`).join('\n')}`
+      : '';
 
-TIPE PERMINTAAN: ${taskTypeLabel}
-TUGAS: ${finalTask}
+    // Language instruction (English is the prompt default; add note only when needed)
+    const langNote = bahasa === 'Bahasa Indonesia'
+      ? '\n\nIMPORTANT: Please respond entirely in formal Bahasa Indonesia.'
+      : bahasa === 'Bilingual (ID + EN)'
+      ? '\n\nPlease respond in both languages: provide the full response in Bahasa Indonesia first, then the full English version below it.'
+      : '';
 
-PROFIL KLIEN / KONTEKS ORGANISASI:
-- Perusahaan/Organisasi: ${perusahaan || "tidak disebutkan"}
-- Industri/Sektor: ${industri || "tidak disebutkan"}
-- Informasi Tambahan: ${konteks || "tidak disebutkan"}
+    const opener = `I want you to act as an expert ${role?.label} with extensive experience in ${dept?.label}.`;
 
-INSTRUKSI RESPONS:
-Berikan respons yang:
-1. Ditulis dalam ${bahasa} dengan gaya bahasa profesional
-2. Komprehensif dan langsung dapat digunakan (bukan hanya saran umum)
-3. Disesuaikan sepenuhnya dengan konteks yang diberikan
-4. Mengikuti standar industri dan best practice ${dept?.label}
-5. Terstruktur dengan jelas (gunakan heading, bullet points, atau tabel sesuai kebutuhan)
-6. Mencakup semua aspek yang relevan dari perspektif ${role?.label}
+    // ── Task-type specific prompts (aiforwork.co style) ──────────────────────
 
-${taskType === "konsultasi" ? `Bertanyalah kepada saya jika ada informasi tambahan yang diperlukan untuk memberikan saran terbaik. Awali dengan analisis situasi, identifikasi tantangan utama, kemudian berikan rekomendasi yang actionable.` : ""}
-${taskType === "dokumen" ? `Buat dokumen yang lengkap, profesional, dan siap digunakan. Sertakan semua bagian yang relevan dengan format yang sesuai.` : ""}
-${taskType === "analisis" ? `Berikan analisis mendalam dengan data-driven insights. Sertakan kesimpulan dan rekomendasi yang actionable.` : ""}
-${taskType === "strategi" ? `Buat rencana/strategi yang spesifik, terukur, dan dapat diimplementasikan. Sertakan langkah-langkah konkret dengan timeline yang realistis.` : ""}
-${taskType === "konten" ? `Tulis konten yang menarik, relevan, dan sesuai dengan tone & voice yang profesional. Pastikan konten siap untuk dipublikasikan.` : ""}
-${taskType === "review" ? `Evaluasi secara objektif dan berikan feedback yang konstruktif. Identifikasi kekuatan, kelemahan, dan rekomendasi perbaikan yang spesifik.` : ""}
+    if (taskType === 'konsultasi') {
+      return `${opener}
 
-Mulai sekarang.`;
+I will describe my situation and you will provide me with expert professional advice, clear recommendations, and actionable next steps based on your experience.
+
+My question / situation:
+${finalTask}${ctxBlock}
+
+Please provide:
+1. Your professional assessment of the situation
+2. Key recommendations and advice (specific, not generic)
+3. Risks or important considerations to be aware of
+4. Concrete next steps I should take immediately
+
+Feel free to ask clarifying questions if you need more information to give the best possible advice.${langNote}`;
+    }
+
+    if (taskType === 'dokumen') {
+      return `${opener}
+
+Create a comprehensive and professional ${finalTask} that is complete, well-structured, and ready to use.${ctxBlock}
+
+The document must:
+• Include all relevant sections, clauses, and components standard for this type of document
+• Be professionally formatted and immediately usable without major revisions
+• Follow industry best practices and standards for ${dept?.label}
+• Be specific to the context provided — not a generic boilerplate
+
+Please begin creating the document now.${langNote}`;
+    }
+
+    if (taskType === 'analisis') {
+      return `${opener}
+
+Conduct a thorough professional analysis and produce a detailed report on the following:
+
+${finalTask}${ctxBlock}
+
+Structure your report as follows:
+1. **Executive Summary** — key findings in 3–5 bullet points
+2. **Current Situation Analysis** — what is happening and why it matters
+3. **Key Findings & Insights** — data-driven, specific observations
+4. **Implications & Impact** — what this means for the organization
+5. **Recommendations** — prioritized, specific, and actionable
+6. **Next Steps** — clear action items with suggested owners/timeline${langNote}`;
+    }
+
+    if (taskType === 'strategi') {
+      return `${opener}
+
+Develop a comprehensive strategy and actionable plan for the following objective:
+
+${finalTask}${ctxBlock}
+
+Your strategy should include:
+1. **Situation Assessment** — current state, challenges, and opportunities
+2. **Strategic Objectives** — clear, measurable goals (SMART)
+3. **Key Strategic Initiatives** — the main moves to achieve the objectives
+4. **Implementation Roadmap** — phased action plan with timeline
+5. **Resource Requirements** — people, budget, tools needed
+6. **KPIs & Success Metrics** — how to measure progress and success
+7. **Risk Management** — key risks and mitigation strategies${langNote}`;
+    }
+
+    if (taskType === 'konten') {
+      return `${opener}
+
+Write the following professional content, ready to be published or used without significant editing:
+
+${finalTask}${ctxBlock}
+
+Requirements:
+• Tone: professional and appropriate for ${dept?.label}
+• Well-structured with clear sections and headings where needed
+• Engaging, clear, and free of jargon unless technically necessary
+• Tailored specifically to the audience and context described
+• Complete and polished — not a rough draft${langNote}`;
+    }
+
+    // review / evaluasi
+    return `${opener}
+
+Conduct a thorough professional review and evaluation of the following:
+
+${finalTask}${ctxBlock}
+
+Your review must include:
+1. **Overall Assessment** — summary judgment with clear rationale
+2. **Strengths** — what is working well and why (be specific)
+3. **Areas for Improvement** — weaknesses with concrete examples
+4. **Priority Recommendations** — ranked by impact, with specific guidance on how to fix each issue
+5. **Next Steps** — what should be done immediately, short-term, and long-term
+
+Avoid generic feedback — be direct, specific, and constructive.${langNote}`;
   };
 
   const handleGenerate = () => {
