@@ -340,8 +340,27 @@ export function ChatbotWidget() {
       let buffer = "";
       let orchestratorData: { agent: AgentType; agentLabel: string; suggestedOptions: string[]; targetPath: string | null; targetTool: string | null } | null = null;
       let streamingAdded = false;
+      let shouldStop = false;
 
-      while (true) {
+      const cleanupStuckMessages = (errorText?: string) => {
+        setMessages((prev) => {
+          const cleaned = prev
+            .filter((m) => !m.isOrchestrating)
+            .map((m) =>
+              m.isStreaming
+                ? {
+                    ...m,
+                    isStreaming: false,
+                    content: m.content || errorText || "Maaf, respons terputus. Coba lagi.",
+                  }
+                : m
+            );
+          // If nothing was streaming, don't add duplicate error
+          return cleaned;
+        });
+      };
+
+      while (!shouldStop) {
         const { done, value } = await reader.read();
         if (done) break;
 
@@ -350,12 +369,13 @@ export function ChatbotWidget() {
         buffer = lines.pop() ?? "";
 
         for (const line of lines) {
+          if (shouldStop) break;
           if (!line.startsWith("data:")) continue;
           try {
             const event = JSON.parse(line.slice(5).trim()) as Record<string, unknown>;
 
             if (event.type === "status") {
-              // orchestrating phase
+              // still orchestrating — keep spinner
             } else if (event.type === "orchestrator") {
               orchestratorData = {
                 agent: (event.agent as AgentType) ?? 'help',
@@ -405,31 +425,59 @@ export function ChatbotWidget() {
                 )
               );
               setPhase('idle');
+              shouldStop = true;
+              break;
             } else if (event.type === "error") {
-              throw new Error(event.message as string);
+              const errMsg = (event.message as string) || "Terjadi kesalahan pada model AI.";
+              cleanupStuckMessages();
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: `err-${Date.now()}`,
+                  role: 'assistant' as const,
+                  content: `❌ ${errMsg}`,
+                  agentType: 'help' as AgentType,
+                  timestamp: Date.now(),
+                },
+              ]);
+              setPhase('idle');
+              shouldStop = true;
+              break;
             }
-          } catch (parseErr) {
-            if ((parseErr as Error).message?.includes("message")) throw parseErr;
+          } catch {
+            // skip malformed SSE line
           }
         }
       }
+
+      // Final safety cleanup: stop any spinner that wasn't resolved
+      cleanupStuckMessages();
       setPhase('idle');
     } catch (err) {
       if ((err as Error).name === 'AbortError') {
+        setMessages((prev) =>
+          prev
+            .filter((m) => !m.isOrchestrating)
+            .map((m) => (m.isStreaming ? { ...m, isStreaming: false } : m))
+        );
         setPhase('idle');
         return;
       }
-      setMessages((prev) =>
-        prev
+      setMessages((prev) => {
+        const withoutSpinners = prev
           .filter((m) => !m.isOrchestrating)
-          .concat({
+          .map((m) => (m.isStreaming ? { ...m, isStreaming: false } : m));
+        return [
+          ...withoutSpinners,
+          {
             id: `err-${Date.now()}`,
-            role: 'assistant',
-            content: "Maaf, terjadi kesalahan. Silakan coba lagi.",
-            agentType: 'help',
+            role: 'assistant' as const,
+            content: "Maaf, terjadi kesalahan koneksi. Silakan coba lagi.",
+            agentType: 'help' as AgentType,
             timestamp: Date.now(),
-          })
-      );
+          },
+        ];
+      });
       setPhase('idle');
     }
   };

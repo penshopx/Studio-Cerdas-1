@@ -173,6 +173,8 @@ async function handleAnthropic(
   res.end();
 }
 
+const ORCHESTRATOR_STUB = { type: "orchestrator", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null, targetTool: null } as const;
+
 async function handleGemini(
   model: string,
   chatHistory: { role: "user" | "assistant"; content: string }[],
@@ -181,8 +183,6 @@ async function handleGemini(
   sendEvent: (data: object) => void,
   res: import("express").Response
 ) {
-  sendEvent({ type: "orchestrator", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null, targetTool: null });
-
   const geminiMessages = [
     ...chatHistory.map((m) => ({
       role: m.role === "assistant" ? ("model" as const) : ("user" as const),
@@ -192,25 +192,29 @@ async function handleGemini(
   ];
 
   let fullResponse = "";
+  let orchestratorSent = false;
+
   const stream = await geminiAi.models.generateContentStream({
     model,
     contents: geminiMessages,
-    config: {
-      systemInstruction: CHAESA_DIRECT_SYSTEM,
-      maxOutputTokens: 8192,
-    },
+    config: { systemInstruction: CHAESA_DIRECT_SYSTEM, maxOutputTokens: 8192 },
   });
 
   for await (const chunk of stream) {
     const text = chunk.text;
     if (text) {
+      if (!orchestratorSent) {
+        orchestratorSent = true;
+        sendEvent(ORCHESTRATOR_STUB);
+      }
       fullResponse += text;
       sendEvent({ type: "content", content: text });
     }
   }
 
-  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+  if (!orchestratorSent) sendEvent(ORCHESTRATOR_STUB);
 
+  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
   sendEvent({ type: "done", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null });
   res.end();
 }
@@ -223,8 +227,6 @@ async function handleOpenRouter(
   sendEvent: (data: object) => void,
   res: import("express").Response
 ) {
-  sendEvent({ type: "orchestrator", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null, targetTool: null });
-
   const orMessages: { role: "system" | "user" | "assistant"; content: string }[] = [
     { role: "system", content: CHAESA_DIRECT_SYSTEM },
     ...chatHistory,
@@ -232,6 +234,8 @@ async function handleOpenRouter(
   ];
 
   let fullResponse = "";
+  let orchestratorSent = false;
+
   const stream = await openrouter.chat.completions.create({
     model,
     max_tokens: 8192,
@@ -242,13 +246,18 @@ async function handleOpenRouter(
   for await (const chunk of stream) {
     const text = chunk.choices[0]?.delta?.content;
     if (text) {
+      if (!orchestratorSent) {
+        orchestratorSent = true;
+        sendEvent(ORCHESTRATOR_STUB);
+      }
       fullResponse += text;
       sendEvent({ type: "content", content: text });
     }
   }
 
-  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+  if (!orchestratorSent) sendEvent(ORCHESTRATOR_STUB);
 
+  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
   sendEvent({ type: "done", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null });
   res.end();
 }
