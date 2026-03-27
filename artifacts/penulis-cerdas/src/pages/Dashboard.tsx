@@ -4,20 +4,26 @@ import { useStudioStore } from "@/lib/store";
 import { getToolDetails, getModesForTrack } from "@/lib/navigation";
 import { renderTool } from "@/components/tools/ToolRegistry";
 import { WawasanAhli } from "@/components/WawasanAhli";
+import { KonsultasiKilat } from "@/components/KonsultasiKilat";
 import { expertContent } from "@/lib/expert-content";
-import { ChevronRight, ArrowRight } from "lucide-react";
+import { faqContent } from "@/lib/faq-content";
+import { ChevronRight, ArrowRight, PartyPopper } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export function Dashboard() {
   const [match, params] = useRoute("/studio/:track/:preset/:toolId");
   const setStudioTrack = useStudioStore((s) => s.setStudioTrack);
   const setPresetAkademik = useStudioStore((s) => s.setPresetAkademik);
+  const completedTools = useStudioStore((s) => s.completedTools);
+  const { toast } = useToast();
 
   const urlTrack = params?.track ?? "";
   const urlPreset = params?.preset ?? "";
   const toolId = params?.toolId ?? "";
 
   const syncedRef = useRef(false);
+  const prevCompletedRef = useRef<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!match || syncedRef.current) return;
@@ -29,6 +35,27 @@ export function Dashboard() {
       setPresetAkademik(urlPreset as any);
     }
   }, [match, urlTrack, urlPreset, setStudioTrack, setPresetAkademik]);
+
+  // Detect mode completion celebration
+  useEffect(() => {
+    if (!match) return;
+    const modes = getModesForTrack(urlTrack, urlPreset);
+    const prev = prevCompletedRef.current;
+    const curr = completedTools;
+
+    for (const mode of modes) {
+      const allDone = mode.tools.every(t => curr[t.id]);
+      const wasDone = mode.tools.every(t => prev[t.id]);
+      if (allDone && !wasDone && mode.tools.some(t => curr[t.id] && !prev[t.id])) {
+        toast({
+          title: `🎉 Modul "${mode.title}" Selesai!`,
+          description: "Kerja bagus! Lanjut ke modul berikutnya untuk terus maju.",
+        });
+        break;
+      }
+    }
+    prevCompletedRef.current = { ...curr };
+  }, [completedTools, match, urlTrack, urlPreset, toast]);
 
   if (!match) {
     return (
@@ -73,8 +100,9 @@ export function Dashboard() {
     }
   }
 
-  // Expert content for the current mode
+  // Expert & FAQ content for the current mode
   const expert = modeId ? expertContent[modeId] : undefined;
+  const faqs = modeId ? (faqContent[modeId] || []) : [];
 
   if (!toolInfo) {
     return (
@@ -88,7 +116,7 @@ export function Dashboard() {
     <AppLayout>
       <div className="space-y-0">
         {/* Breadcrumb */}
-        <div className="flex items-center text-xs text-muted-foreground mb-5 font-medium gap-1">
+        <div className="flex items-center text-xs text-muted-foreground mb-5 font-medium gap-1 flex-wrap">
           <span className="uppercase tracking-wider text-muted-foreground/60">{urlTrack}</span>
           <ChevronRight className="w-3 h-3 opacity-40" />
           <span className="capitalize">{urlPreset !== urlTrack ? urlPreset : 'Fiksi'}</span>
@@ -102,7 +130,7 @@ export function Dashboard() {
           )}
         </div>
 
-        {/* Wawasan Ahli (collapsed by default, open it if it's the first tool in mode) */}
+        {/* Wawasan Ahli (auto-open on first tool in mode) */}
         {expert && (
           <WawasanAhli
             content={expert}
@@ -112,6 +140,13 @@ export function Dashboard() {
 
         {/* The actual tool */}
         {renderTool(toolId, nextStep)}
+
+        {/* FAQ section — shown below the tool output */}
+        {faqs.length > 0 && (
+          <div className="mt-6">
+            <KonsultasiKilat items={faqs} modeTitle={modeTitle} />
+          </div>
+        )}
       </div>
     </AppLayout>
   );
@@ -127,9 +162,9 @@ function WelcomeScreen() {
       <p className="text-muted-foreground max-w-md mb-6">
         Pilih modul dari menu di sebelah kiri untuk mulai menghasilkan prompt berkualitas tinggi.
       </p>
-      <Link href="/studio/akademik/skripsi/wizard-ide">
+      <Link href="/">
         <button className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
-          Mulai dengan Wizard Ide <ArrowRight className="w-4 h-4" />
+          Ke Dashboard <ArrowRight className="w-4 h-4" />
         </button>
       </Link>
     </div>

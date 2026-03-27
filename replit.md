@@ -79,13 +79,18 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - `src/components/layout/` — Sidebar, Header, AppLayout
 - `src/components/tools/` — WizardIde, GenericGenerator, EvaluasiRubrik, ToolRegistry
 - `src/components/WawasanAhli.tsx` — collapsible expert insight panel
+- `src/components/KonsultasiKilat.tsx` — collapsible amber FAQ panel per mode
 - `src/components/SettingsModal.tsx`, `PromptOutput.tsx` (with history + next-step)
-- `src/pages/Dashboard.tsx` — main page with breadcrumb, expert content, next-step wiring
+- `src/pages/Dashboard.tsx` — main page with breadcrumb, expert content, next-step wiring, mode completion toast
+- `src/pages/HomePage.tsx` — dashboard homepage with 4-stage journey map + all-module progress list
+- `src/lib/faq-content.ts` — Q&As for all 16 modes (4 per mode average)
 
 **Architecture notes:**
 - `renderTool(toolId, nextStep?)` in ToolRegistry.tsx uses `React.cloneElement` to inject `nextStep` into any returned component without touching individual tool cases
 - Wawasan Ahli panel auto-opens on the first tool of each mode (`defaultOpen={toolIndex === 0}`)
+- KonsultasiKilat FAQ panel renders below the tool for each mode, collapsed by default
 - Next-step logic in Dashboard: if current tool has a sibling, suggest it; else suggest first tool of next mode
+- Mode completion toast fires in Dashboard when all tools in a mode transition from incomplete to complete
 
 ## Packages
 

@@ -1,8 +1,9 @@
-import { Switch, Route, Router as WouterRouter, Redirect } from "wouter";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Dashboard } from "@/pages/Dashboard";
+import { HomePage } from "@/pages/HomePage";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -10,9 +11,7 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      <Route path="/">
-        <Redirect to="/studio/akademik/skripsi/wizard-ide" />
-      </Route>
+      <Route path="/" component={HomePage} />
       <Route path="/studio/:track/:preset/:toolId" component={Dashboard} />
       <Route component={NotFound} />
     </Switch>
