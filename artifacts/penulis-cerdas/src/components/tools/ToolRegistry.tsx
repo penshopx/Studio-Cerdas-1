@@ -3,6 +3,7 @@ import { GenericGenerator } from "./GenericGenerator";
 import { WizardIde } from "./WizardIde";
 import { EvaluasiRubrik } from "./EvaluasiRubrik";
 import { ArketipKarakter } from "./ArketipKarakter";
+import { JulyciaOrkestrasi } from "./JulyciaOrkestrasi";
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 function t(s: string) { return s.trim(); }
@@ -1809,6 +1810,9 @@ Berikan analisis:
 5. BREATHING ROOM: apakah ada cukup momen tenang di antara momen intens?
 6. REKOMENDASI STRUKTURAL: saran konkret untuk meningkatkan pacing secara keseluruhan`)}
       />;
+
+    case 'julycia-orkestrasi':
+      return <JulyciaOrkestrasi />;
 
     // ── FALLBACK ─────────────────────────────────────────────────────────────
     default:

@@ -79,6 +79,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Editor & Reviewer",
     icon: CheckSquare,
     tools: [
+      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "20 persona akademik spesialis × 11 industri. Reviewer, editor, metodolog, dan lebih.", type: "custom", badge: "Baru" },
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
       { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
@@ -126,6 +127,7 @@ export const akademikJurnalModes: ModeDef[] = [
     title: "Review & Revisi",
     icon: Edit3,
     tools: [
+      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Reviewer nasional, internasional, metodolog, dan editor jurnal dalam satu sistem.", type: "custom", badge: "Baru" },
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
       { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
     ]
