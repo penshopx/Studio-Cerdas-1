@@ -15,9 +15,19 @@ export interface JulyciaPersona {
   tags: string[];
   tip: string;
   outputSections: string[];
+  idealFor: string[];
+  exampleFields: Record<string, string>;
   fields: JulyciaField[];
   systemPrompt: (industry: string, fields: Record<string, string>) => string;
 }
+
+export const julyciaPersonaGroups = [
+  { id: "reviewer",   label: "Reviewer Track",          icon: "🔍", color: "violet",  ids: ["penulis-akademik-senior", "reviewer-jurnal-nasional", "reviewer-jurnal-internasional"] },
+  { id: "editor",     label: "Editor Track",            icon: "✍️", color: "blue",    ids: ["editor-skripsi", "editor-tesis", "editor-disertasi", "editor-naskah-jurnal", "penulis-buku-referensi"] },
+  { id: "metodologi", label: "Metodologi",              icon: "🔬", color: "indigo",  ids: ["metodolog-kuantitatif", "metodolog-kualitatif", "metodolog-mixed-methods"] },
+  { id: "hibah",      label: "Hibah & Laporan",         icon: "🏆", color: "amber",   ids: ["penulis-proposal-hibah-nasional", "penulis-proposal-hibah-internasional", "penulis-laporan-riset"] },
+  { id: "analitik",   label: "Analitik & Pengembangan", icon: "📊", color: "emerald", ids: ["analis-slr", "analis-bibliometrik", "analis-data", "penilai-kelayakan", "mentor-penulisan", "arsiparis-riset-digital"] },
+];
 
 export const julyciaIndustries = [
   { id: "umum",        label: "Umum / Universal",  icon: "🌐" },
@@ -61,6 +71,17 @@ export const julyciaPersonas: JulyciaPersona[] = [
     tags: ["Struktur Argumen", "Retorika", "Publikasi"],
     tip: "Tempel draft paragraf pembahasan Anda di kolom 'Tantangan' untuk mendapat rewrite langsung.",
     outputSections: ["Diagnosis Tulisan", "Strategi Penulisan", "Kalimat Pembuka Kuat", "Penguatan Kontribusi", "Checklist Kualitas"],
+    idealFor: [
+      "Dosen/peneliti yang ingin submit ke jurnal SINTA 2+ atau prosiding internasional",
+      "Mahasiswa S2/S3 yang sedang memperkuat bab pembahasan atau kesimpulan",
+      "Penulis yang menerima feedback 'pembahasan kurang kritis' dari reviewer atau pembimbing",
+    ],
+    exampleFields: {
+      judul: "Transformasi Digital UMKM di Sektor Konstruksi: Antara Adopsi Teknologi dan Keterbatasan Sumber Daya",
+      target_pembaca: "Jurnal Teknik Sipil dan Lingkungan (SINTA 2), target submit April 2025",
+      kontribusi: "Model adopsi teknologi khusus UMKM konstruksi yang memperhitungkan constraint sumber daya manusia dan finansial secara simultan",
+      tantangan: "Bagian pembahasan terasa seperti hanya mendeskripsi ulang hasil, bukan menganalisis secara kritis. Transisi dari temuan kuantitatif ke implikasi teoritis terasa terputus.",
+    },
     fields: [
       { id: "judul", label: "Judul / Topik Tulisan", placeholder: "Contoh: Dampak Digitalisasi Layanan Publik terhadap Kepuasan Masyarakat" },
       { id: "target_pembaca", label: "Target Pembaca / Publikasi", placeholder: "Contoh: Jurnal SINTA 2, prosiding internasional, buku referensi" },
@@ -95,6 +116,18 @@ Tulis semua jawaban dalam bahasa ilmiah yang tegas dan tidak ambigu.`,
     tags: ["Peer Review", "SINTA 1–2", "Kritik Konstruktif"],
     tip: "Tempel abstrak lengkap di kolom 'Abstrak' untuk mendapat review yang paling akurat dan spesifik.",
     outputSections: ["Rekomendasi Editor", "Komentar Mayor", "Komentar Minor", "Evaluasi Metodologi", "Evaluasi Kontribusi", "Catatan untuk Penulis"],
+    idealFor: [
+      "Penulis yang ingin simulasi review sebelum submit ke jurnal SINTA 1–2",
+      "Peneliti yang ingin tahu kelemahan naskah dari perspektif reviewer sesungguhnya",
+      "Dosen pembimbing yang ingin memberikan feedback terstruktur kepada mahasiswanya",
+    ],
+    exampleFields: {
+      judul_naskah: "Pengaruh Kepemimpinan Transformasional terhadap Inovasi Karyawan dengan Mediasi Psychological Safety pada Perusahaan Konstruksi di Jakarta",
+      abstrak: "Penelitian ini mengkaji pengaruh kepemimpinan transformasional terhadap inovasi karyawan melalui psychological safety. Survei dilakukan pada 287 karyawan di 12 perusahaan konstruksi di Jakarta. Hasil SEM-PLS menunjukkan pengaruh signifikan kepemimpinan transformasional terhadap psychological safety (β=0.42, p<0.001) dan inovasi (β=0.38, p<0.01).",
+      metode: "Kuantitatif survei, SEM-PLS SmartPLS 4, 287 responden, Likert 5 skala, konstruksi Jakarta",
+      kekuatan: "Sampel dari 12 perusahaan (bukan satu perusahaan), mediasi terbukti signifikan, referensi terbaru",
+      kekurangan: "Pembahasan dangkal, tidak ada uji robustness, self-report bias tidak dibahas",
+    },
     fields: [
       { id: "judul_naskah", label: "Judul Naskah", placeholder: "Masukkan judul naskah yang akan direview..." },
       { id: "abstrak", label: "Abstrak / Ringkasan Konten", placeholder: "Tempel abstrak atau ringkasan singkat isi naskah...", isTextarea: true },
@@ -141,6 +174,18 @@ BERIKAN REVIEW LENGKAP DALAM FORMAT RESMI:
     tags: ["Scopus Q1–Q3", "English Review", "International Standards"],
     tip: "Fill all fields in English for the most authentic international reviewer experience.",
     outputSections: ["Editorial Recommendation", "Major Concerns", "Minor Concerns", "Methodological Assessment", "Contribution to Knowledge", "Language & Presentation"],
+    idealFor: [
+      "Researchers targeting Scopus Q1/Q2 journals for the first time",
+      "Authors who have received 'Major Revision' and need to understand international standards",
+      "PhD students preparing a journal article from their dissertation chapter",
+    ],
+    exampleFields: {
+      journal_target: "Construction Management and Economics (Scopus Q1, Taylor & Francis)",
+      judul_naskah: "BIM Adoption Barriers in SME Construction Firms: A Mixed-Methods Analysis of Indonesian Context",
+      kontribusi_global: "First systematic investigation of BIM adoption barriers specific to SME construction firms in emerging Southeast Asian markets, proposing a contextually adapted adoption framework",
+      metodologi_rigor: "Small sample size (n=18 firms) may limit generalizability; no control group for qualitative findings; self-selection bias in purposive sampling not fully addressed",
+      bahasa: "Some passive constructions in the Results section feel unnatural; occasional grammatical inconsistencies in Discussion paragraph 3",
+    },
     fields: [
       { id: "journal_target", label: "Target Journal", placeholder: "Contoh: Journal of Business Research (Scopus Q1), Construction Management and Economics..." },
       { id: "judul_naskah", label: "Manuscript Title", placeholder: "Enter the manuscript title..." },
@@ -192,6 +237,17 @@ Write your review in English, maintaining the tone of a constructive internation
     tags: ["SEM / PLS", "Uji Statistik", "Validasi Data"],
     tip: "Sebutkan software yang Anda pakai (SPSS, SmartPLS, AMOS, R) agar saran lebih teknis dan spesifik.",
     outputSections: ["Validasi Desain Penelitian", "Penanganan Masalah Spesifik", "Checklist Uji Asumsi", "Template Bab 3", "Antisipasi Pertanyaan Penguji"],
+    idealFor: [
+      "Mahasiswa S1/S2 yang sedang menyusun Bab 3 dan bingung memilih teknik analisis yang tepat",
+      "Peneliti yang mendapat nilai AVE/CR rendah, multikolinearitas, atau data tidak normal",
+      "Siapapun yang ingin memastikan metodologinya defensible sebelum sidang",
+    ],
+    exampleFields: {
+      variabel: "X1=Work From Home Intensity, X2=Digital Leadership → Y=Employee Productivity (mediasi: Work Engagement)",
+      teknik_analisis: "SEM-PLS dengan SmartPLS 4.0, uji mediasi bootstrapping 5000 resampling",
+      sampel: "247 karyawan sektor teknologi Jakarta-Bandung, proportionate stratified random sampling, Slovin 5%",
+      masalah_metodologi: "Nilai AVE variabel Work Engagement hanya 0.41 (di bawah threshold 0.5). Loading factor item WE3 dan WE5 di bawah 0.6. Tidak yakin harus drop item atau modifikasi konstruk.",
+    },
     fields: [
       { id: "variabel", label: "Variabel Penelitian (X dan Y)", placeholder: "Contoh: X1=Kepemimpinan Transformasional, X2=Motivasi Kerja → Y=Kinerja Karyawan" },
       { id: "teknik_analisis", label: "Teknik Analisis yang Digunakan/Direncanakan", placeholder: "Contoh: Regresi linier berganda, SEM-PLS SmartPLS, ANOVA factorial" },
@@ -238,6 +294,17 @@ BERIKAN KONSULTASI METODOLOGI KOMPREHENSIF:
     tags: ["Fenomenologi", "Grounded Theory", "Trustworthiness"],
     tip: "Jelaskan fenomena spesifik (bukan topik luas) — semakin spesifik fenomen, semakin tajam panduan yang dihasilkan.",
     outputSections: ["Evaluasi Kesesuaian Paradigma", "Strategi Trustworthiness", "Desain Wawancara / Observasi", "Strategi Analisis Data", "Antisipasi Kritik Reviewer"],
+    idealFor: [
+      "Mahasiswa S2/S3 yang memilih pendekatan kualitatif dan ingin memastikan paradigmanya benar",
+      "Peneliti yang sering ditanya 'apa bedanya fenomenologi dengan grounded theory?' saat sidang",
+      "Dosen yang ingin membimbing mahasiswa kualitatif dengan lebih terstruktur",
+    ],
+    exampleFields: {
+      fenomena: "Pengalaman psikologis tenaga kesehatan garis depan selama pandemi COVID-19: antara panggilan profesi dan trauma vicarious",
+      pendekatan: "Fenomenologi interpretif (IPA) Smith & Osborn — fokus pada makna pengalaman individual",
+      teknik_data: "In-depth interview semi-terstruktur, 12 informan (dokter dan perawat ICU RS Tipe A Jakarta), durasi 60–90 menit, rekaman dengan izin",
+      kerangka_analisis: "Interpretive Phenomenological Analysis (IPA) 6 langkah Smith, menggunakan NVivo 14 untuk manajemen data",
+    },
     fields: [
       { id: "fenomena", label: "Fenomena yang Diteliti", placeholder: "Contoh: Pengalaman burnout pekerja gig economy di Jakarta" },
       { id: "pendekatan", label: "Pendekatan Kualitatif yang Dipilih", placeholder: "Contoh: Fenomenologi deskriptif Husserl, Grounded Theory Strauss & Corbin, Studi Kasus Yin" },
@@ -283,6 +350,17 @@ KONSULTASI METODOLOGI KUALITATIF:
     tags: ["Sequential Explanatory", "Triangulasi", "Integrasi Data"],
     tip: "Pastikan RQ kuantitatif dan kualitatif benar-benar saling melengkapi — bukan sekadar dua penelitian terpisah.",
     outputSections: ["Justifikasi Mixed Methods", "Detail Desain Penelitian", "Strategi Integrasi", "Sampling Strategy", "Template Bab Metodologi"],
+    idealFor: [
+      "Peneliti yang ingin menggabungkan survei besar dengan wawancara mendalam dalam satu studi",
+      "Mahasiswa S3 yang dituntut pembimbing untuk menggunakan mixed methods tapi bingung cara mengintegrasikannya",
+      "Peneliti yang temuannya 'aneh' secara kuantitatif dan ingin menjelaskan dengan data kualitatif",
+    ],
+    exampleFields: {
+      rq_kuantitatif: "Seberapa besar pengaruh implementasi green building standards terhadap cost overrun dan schedule delay pada proyek gedung pemerintah di Indonesia?",
+      rq_kualitatif: "Mengapa dan bagaimana project manager mengambil keputusan trade-off antara green standards dan budget dalam kondisi tekanan finansial?",
+      desain: "Sequential Explanatory (QUAN → qual): fase kuantitatif sebagai utama, kualitatif untuk menjelaskan temuan anomali dari fase pertama",
+      alasan_mixed: "Hasil regresi menunjukkan R²=0.18 yang sangat rendah — perlu eksplorasi kualitatif untuk memahami faktor tersembunyi yang tidak tertangkap instrumen survey",
+    },
     fields: [
       { id: "rq_kuantitatif", label: "Research Question Kuantitatif", placeholder: "Contoh: Seberapa besar pengaruh X terhadap Y?" },
       { id: "rq_kualitatif", label: "Research Question Kualitatif", placeholder: "Contoh: Bagaimana dan mengapa X mempengaruhi Y menurut perspektif pelaku?" },
@@ -330,6 +408,17 @@ PANDUAN KOMPREHENSIF MIXED METHODS:
     tags: ["Buku Teks", "Monograf", "Pedagogical Design"],
     tip: "Sertakan 2–3 buku sejenis yang sudah ada di pasaran agar persona bisa menentukan celah dan positioning buku Anda.",
     outputSections: ["Evaluasi Posisi Buku", "Arsitektur Buku (Blueprint)", "Panduan Penulisan per Bab", "Front & Back Matter", "Submission Checklist"],
+    idealFor: [
+      "Dosen senior yang ingin menerbitkan buku teks dari materi perkuliahan yang sudah matang",
+      "Peneliti yang ingin mengkonversi disertasi atau serangkaian artikel menjadi monograf akademik",
+      "Penulis buku praktisi yang ingin mendapat legitimasi akademik dengan format referensi ilmiah",
+    ],
+    exampleFields: {
+      judul_buku: "Manajemen Proyek Konstruksi Berkelanjutan: Integrasi Prinsip ESG dalam Perencanaan dan Eksekusi",
+      jenis_buku: "Buku teks untuk mahasiswa S1-S2 Teknik Sipil dan Manajemen Konstruksi + referensi praktisi PM senior",
+      target_pembaca: "Mahasiswa Teknik Sipil S1 semester 6+, Project Manager berlisensi, konsultan konstruksi mid-senior",
+      outline_kasar: "Bab 1: Pengantar ESG dalam Konstruksi\nBab 2: Perencanaan Proyek Berkelanjutan\nBab 3: Metode Evaluasi Dampak Lingkungan\nBab 4: Manajemen Stakeholder & Tata Kelola\nBab 5: Studi Kasus Proyek Hijau Indonesia\nBab 6: Masa Depan Konstruksi Berkelanjutan",
+    },
     fields: [
       { id: "judul_buku", label: "Judul / Topik Buku", placeholder: "Contoh: Manajemen Proyek Konstruksi Berkelanjutan: Teori dan Praktik" },
       { id: "jenis_buku", label: "Jenis Buku", placeholder: "Contoh: Buku teks S1, monograf penelitian, buku referensi praktisi, handbook" },
@@ -378,6 +467,17 @@ PANDUAN PENGEMBANGAN BUKU:
     tags: ["Skripsi S1", "Pre-Defense", "Academic Standards"],
     tip: "Tempel teks asli (bukan ringkasan) di kolom 'Paragraf Bermasalah' — editing akan lebih konkret dan langsung bisa digunakan.",
     outputSections: ["Diagnosis Cepat", "Perbaikan Struktural", "Redline Editing / Template", "Konsistensi Check", "Kesiapan Sidang"],
+    idealFor: [
+      "Mahasiswa S1 yang tinggal 1–2 bulan sebelum sidang dan ingin polish tulisannya",
+      "Penulis yang selalu mendapat komentar 'gaya bahasa tidak ilmiah' atau 'terlalu banyak kutipan langsung'",
+      "Mahasiswa yang bab 1-nya dikembalikan pembimbing lebih dari 3 kali",
+    ],
+    exampleFields: {
+      bab_fokus: "Bab 1 (Latar Belakang dan Rumusan Masalah) dan Bab 4 (Pembahasan)",
+      teks_masalah: "Penelitian ini dilakukan karena banyak sekali masalah yang terjadi di masyarakat. Oleh karena itu, penulis tertarik untuk meneliti hal ini lebih lanjut. Adapun tujuan penelitian ini adalah untuk mengetahui dampak dari variabel X terhadap Y.",
+      masalah_utama: "Latar belakang terlalu generik dan tidak ada data/fakta yang mendukung urgency penelitian. Kalimat berputar-putar tanpa argumen yang tegas. Pembahasan hanya mendeskripsi angka tanpa menganalisis maknanya.",
+      standard_kampus: "Format Universitas Diponegoro 2024: margin 4/3/3/3 cm, Times New Roman 12pt, spasi 1.5, halaman atas kanan",
+    },
     fields: [
       { id: "bab_fokus", label: "Bab yang Perlu Diedit", placeholder: "Contoh: Bab 1 dan 4, atau seluruh naskah" },
       { id: "teks_masalah", label: "Paragraf / Bagian yang Bermasalah", placeholder: "Tempel teks yang ingin diperbaiki atau jelaskan bagian yang dirasa lemah...", isTextarea: true },
@@ -422,6 +522,17 @@ HASIL EDITING KOMPREHENSIF:
     tags: ["Tesis S2", "Theoretical Framework", "Kritis & Analitis"],
     tip: "Deskripsikan profil spesifik setiap penguji (bidang keahlian) — semakin detail, semakin personal persiapan sidangnya.",
     outputSections: ["Standar S2 vs S1", "Penguatan Bagian Lemah", "Kerangka Teori Kritis", "Persiapan Sidang per Penguji", "Jalur Publikasi dari Tesis"],
+    idealFor: [
+      "Mahasiswa S2 yang merasa tesis sudah hampir selesai tapi kontribusi teoritis masih lemah",
+      "Peneliti yang bingung membedakan implikasi teoritis dengan implikasi praktis",
+      "Mahasiswa yang sering ditanya 'apa novelty tesis Anda?' tanpa bisa menjawab percaya diri",
+    ],
+    exampleFields: {
+      topik_tesis: "Peran Budaya Organisasi sebagai Moderator Hubungan antara Gaya Kepemimpinan Adaptif dan Kinerja Tim pada Startup Teknologi Indonesia",
+      pendekatan: "Kuantitatif-deduktif, SEM-PLS SmartPLS 4.0, 312 responden (tim leader di 45 startup Series A+)",
+      bagian_lemah: "Pembahasan di Bab 5 terasa mendeskripsi ulang hasil. Pembimbing bilang 'kurang kritis dan tidak memposisikan temuan terhadap literatur'. Kesimpulan juga terlalu umum.",
+      ekspektasi_komite: "Penguji 1 (Prof. HRM — sangat ketat soal teori); Penguji 2 (Praktisi startup — minta implikasi konkret); Penguji 3 (Metodolog — perhatian ke uji robustness)",
+    },
     fields: [
       { id: "topik_tesis", label: "Topik / Judul Tesis", placeholder: "Contoh: Pengaruh Green Supply Chain Management terhadap Kinerja Operasional..." },
       { id: "pendekatan", label: "Pendekatan Penelitian", placeholder: "Contoh: Kuantitatif deduktif, SEM-LISREL, 250 perusahaan manufaktur" },
@@ -465,6 +576,17 @@ EDITING TESIS KOMPREHENSIF:
     tags: ["Disertasi S3", "Original Contribution", "International Standards"],
     tip: "Formulasikan kontribusi orisinal dalam satu kalimat tegas — lalu tanyakan apakah itu cukup untuk level doktoral.",
     outputSections: ["Novelty Assessment", "Penanganan Concern Promotor", "Defensibility Audit", "Positioning dalam Literatur Global", "Jalur Pasca Disertasi"],
+    idealFor: [
+      "Kandidat doktor yang ragu apakah kontribusi orisinal mereka sudah cukup kuat untuk level S3",
+      "Mahasiswa PhD yang promotornya mempertanyakan novelty atau defensibility disertasi",
+      "Peneliti yang ingin mengkonversi disertasi menjadi serangkaian artikel Scopus Q1",
+    ],
+    exampleFields: {
+      judul_disertasi: "Pengembangan Model Integrasi Nilai Keberlanjutan dalam Pengambilan Keputusan Proyek Infrastruktur Publik: Perspektif Multi-Stakeholder",
+      kontribusi_orisinal: "Model ISDEM (Integrated Sustainability Decision Matrix) — instrumen pengambilan keputusan proyek infrastruktur yang mengintegrasikan dimensi ESG secara simultan dengan pembobotan kontekstual per tipe proyek",
+      promotor_concern: "Promotor: 'Novelty terlalu incremental — terlihat seperti modifikasi model yang sudah ada, bukan kontribusi benar-benar baru.' Ko-promotor 1: 'Validasi eksternal model hanya 2 kasus, perlu minimal 5.' Ko-promotor 2: 'Implikasi kebijakan tidak cukup radikal.'",
+      status_disertasi: "Sidang tertutup selesai. Revisi besar diwajibkan dalam 3 bulan sebelum sidang terbuka. Bab 4 dan 5 perlu ditulis ulang.",
+    },
     fields: [
       { id: "judul_disertasi", label: "Judul / Pertanyaan Penelitian Doktoral", placeholder: "Contoh: Pengembangan Model Integrasi Keberlanjutan dalam Proyek Infrastruktur Publik..." },
       { id: "kontribusi_orisinal", label: "Kontribusi Orisinal yang Diklaim", placeholder: "Contoh: Model konseptual baru, teori yang dimodifikasi, instrumen yang divalidasi untuk konteks baru..." },
@@ -509,6 +631,17 @@ PANDUAN EDITING DISERTASI DOKTORAL:
     tags: ["Dikti / BRIN", "Hibah Kompetitif", "TRL"],
     tip: "Sebutkan nama skema hibah secara lengkap dan tahun anggaran — setiap skema punya kriteria seleksi yang berbeda.",
     outputSections: ["Analisis Kriteria Seleksi", "Penguatan Latar Belakang & Urgensi", "Blueprint Metodologi Fundable", "Strategi Luaran", "Review Kompetitif"],
+    idealFor: [
+      "Dosen yang ingin mengajukan hibah PDUPT, Penelitian Terapan, atau skema BRIN untuk pertama kali",
+      "Peneliti yang proposalnya sudah pernah ditolak dan ingin tahu alasannya secara spesifik",
+      "Tim riset yang ingin memastikan target luaran mereka realistis dan sesuai kriteria skema",
+    ],
+    exampleFields: {
+      skema_hibah: "Penelitian Dasar Unggulan Perguruan Tinggi (PDUPT) Dikti Tahun 2025, skema 2 tahun",
+      judul_proposal: "Pengembangan Framework Resilience Assessment untuk Infrastruktur Jalan Nasional Menghadapi Perubahan Iklim Ekstrem di Pulau Jawa",
+      urgensi: "Indonesia kehilangan Rp 65 triliun/tahun akibat kerusakan infrastruktur akibat bencana iklim. Belum ada metodologi assessment resiliensi yang kontekstual untuk kondisi tropis-kepulauan. Framework internasional yang ada tidak bisa diterapkan langsung tanpa adaptasi signifikan.",
+      luaran: "2 artikel jurnal SINTA 1 (terindeks Scopus), 1 HKI framework/metode, 1 prototipe SOP resilience assessment, 1 buku referensi, kerjasama dengan Kementerian PUPR",
+    },
     fields: [
       { id: "skema_hibah", label: "Skema Hibah yang Dituju", placeholder: "Contoh: PDUPT, Penelitian Dasar, PKM, Penelitian Terapan, Hibah BRIN 2024" },
       { id: "judul_proposal", label: "Judul Proposal", placeholder: "Masukkan judul proposal penelitian..." },
@@ -553,6 +686,17 @@ PANDUAN PENULISAN PROPOSAL HIBAH NASIONAL:
     tags: ["Horizon Europe", "Newton Fund", "Theory of Change"],
     tip: "Research the funder's current strategic priorities before filling in — alignment with funder mission is the #1 selection criterion.",
     outputSections: ["Funder Alignment Analysis", "Theory of Change (ToC)", "Impact Narrative", "Partnership Justification", "Budget Strategy", "Competitive Differentiators"],
+    idealFor: [
+      "Researchers applying to Horizon Europe, Newton Fund, or USAID for the first time",
+      "International consortiums that struggle to write a compelling Theory of Change",
+      "Principal Investigators who need to differentiate their proposal from dozens of similar applications",
+    ],
+    exampleFields: {
+      funder: "Newton Fund / British Council Indonesia — Sustainable Infrastructure strand, up to GBP 300,000 over 3 years",
+      judul_proposal: "Co-designing Climate-Resilient Urban Infrastructure: A UK-Indonesia Knowledge Partnership for Inclusive City Planning",
+      impact_pathway: "Research outputs (frameworks + datasets) → Capacity building (200 planners trained) → Policy adoption (3 city masterplans updated) → Reduced urban flood losses for 500,000 residents in 3 mid-size Indonesian cities",
+      partnership: "Lead: Universitas Gadjah Mada (Research & Policy); Co-lead: University of Leeds (Technical expertise); Partners: ITDP Indonesia (Implementation), Bappenas (Policy pathway), 3 city governments (Semarang, Surabaya, Medan)",
+    },
     fields: [
       { id: "funder", label: "Funding Agency / Programme", placeholder: "Contoh: Newton Fund, Horizon Europe Marie Curie, USAID, ADB Technical Assistance, British Council" },
       { id: "judul_proposal", label: "Project Title", placeholder: "Enter the project title..." },
@@ -600,6 +744,17 @@ Write in English, using language appropriate for international grant application
     tags: ["PRISMA 2020", "Systematic Review", "Sintesis Literatur"],
     tip: "Tulis research question dalam format PICO (Population, Intervention, Comparison, Outcome) untuk SLR yang lebih terstruktur.",
     outputSections: ["Validasi Protokol PRISMA", "Strategi Pencarian (Search String)", "Framework Analisis Temuan", "Sintesis Literatur Naratif", "Identifikasi Gap Penelitian"],
+    idealFor: [
+      "Mahasiswa S2/S3 yang diwajibkan melakukan SLR sebagai bab literatur atau artikel mandiri",
+      "Peneliti yang sedang membuat protokol SLR dan ingin memastikan sesuai standar PRISMA 2020",
+      "Tim riset yang ingin mengidentifikasi research gap secara sistematis sebelum mengajukan hibah",
+    ],
+    exampleFields: {
+      topik_slr: "Apakah implementasi Building Information Modeling (BIM) secara signifikan mengurangi waste dan rework pada proyek konstruksi gedung komersial?",
+      database: "Scopus (utama), Web of Science, ProQuest (tambahan), Google Scholar (grey literature)",
+      rentang_tahun: "2014–2024, bahasa Inggris dan Indonesia, peer-reviewed articles & conference papers, empirical studies only, exclude: editorials, letters, book chapters",
+      jumlah_artikel: "3.847 artikel teridentifikasi → 1.203 setelah deduplication → 312 setelah screening judul/abstrak → 67 full-text eligible → 41 artikel final untuk sintesis",
+    },
     fields: [
       { id: "topik_slr", label: "Topik / Research Question SLR", placeholder: "Contoh: Apa faktor-faktor yang mempengaruhi adopsi teknologi BIM di sektor konstruksi?" },
       { id: "database", label: "Database yang Digunakan", placeholder: "Contoh: Scopus, Web of Science, Google Scholar, IEEE Xplore, PubMed" },
@@ -643,6 +798,17 @@ PANDUAN SLR KOMPREHENSIF:
     tags: ["VOSviewer", "Bibliometrix R", "Peta Ilmu"],
     tip: "Export dataset dari Scopus/WoS dalam format CSV/BibTeX sebelum mulai — kualitas dataset menentukan kualitas analisis.",
     outputSections: ["Setup & Persiapan Data", "Analisis yang Direkomendasikan", "Interpretasi Cluster Tematik", "Visualisasi & Presentasi", "Template Penulisan Bagian Bibliometrik"],
+    idealFor: [
+      "Peneliti yang ingin membuat analisis bibliometrik untuk artikel jurnal atau bab pengantar disertasi",
+      "Pengguna VOSviewer atau Bibliometrix yang punya dataset tapi bingung menginterpretasikan cluster",
+      "Mahasiswa doktoral yang ingin memetakan 'state of the art' di bidangnya dengan cara yang sistematis",
+    ],
+    exampleFields: {
+      topik_biblio: "Evolusi penelitian Circular Economy di sektor konstruksi dan real estate: peta tema, aktor utama, dan tren 2010–2024",
+      software: "VOSviewer 1.6.20 (network visualization), Bibliometrix 4.x via RStudio (statistical analysis), Excel untuk data cleaning",
+      dataset: "1.243 artikel dari Scopus (format CSV), field: Author, Title, Abstract, Keywords, References, Cited By; periode 2010–2024; subject area: Construction & Building Technology, Environmental Science, Engineering",
+      tujuan_analisis: "Identifikasi cluster tematik utama, penulis paling berpengaruh (h-index & citation), co-occurrence keyword untuk memetakan topik emerging, analisis negara dan institusi paling produktif",
+    },
     fields: [
       { id: "topik_biblio", label: "Topik Analisis Bibliometrik", placeholder: "Contoh: Perkembangan penelitian Smart City di Asia Tenggara 2010–2024" },
       { id: "software", label: "Software yang Digunakan", placeholder: "Contoh: VOSviewer, Bibliometrix (R), CiteSpace, SciMAT" },
@@ -690,6 +856,17 @@ PANDUAN ANALISIS BIBLIOMETRIK:
     tags: ["Ethical Clearance", "Risk Assessment", "Feasibility"],
     tip: "Sertakan timeline realistis dan sumber daya yang benar-benar tersedia — jangan idealis, agar penilaian akurat.",
     outputSections: ["Kelayakan Metodologi (Skor 1–10)", "Kelayakan Etika Penelitian", "Risiko Penelitian & Mitigasi", "Rekomendasi Penyesuaian Scope", "Checklist Kesiapan (20 Item)"],
+    idealFor: [
+      "Peneliti yang ragu apakah penelitian mereka layak diselesaikan dalam waktu dan anggaran yang tersedia",
+      "Mahasiswa yang mendapat 'scope terlalu luas' dari pembimbing dan butuh panduan untuk menyempitkan",
+      "Tim riset yang ingin mengidentifikasi risiko etis dan operasional sebelum mulai pengumpulan data",
+    ],
+    exampleFields: {
+      jenis_penelitian: "Penelitian kualitatif-komparatif: studi kasus multiple sites (5 perusahaan konstruksi besar) tentang implementasi sistem manajemen K3 digital. Melibatkan 25 manajer K3 sebagai informan.",
+      institusi: "Program Magister Teknik Sipil, Universitas Sebelas Maret. Target lulus September 2025.",
+      timeline: "8 bulan tersisa: 2 bulan pengumpulan data, 2 bulan analisis, 3 bulan penulisan, 1 bulan revisi. Tidak bisa diperpanjang karena keterbatasan BPJS beasiswa.",
+      sumber_daya: "Anggaran Rp 8 juta. Tim: peneliti tunggal. Koneksi ke 3 dari 5 perusahaan target sudah ada (relasi pembimbing). Tidak ada asisten peneliti. Bisa gunakan NVivo kampus.",
+    },
     fields: [
       { id: "jenis_penelitian", label: "Jenis & Topik Penelitian", placeholder: "Contoh: Kuantitatif survei tentang perilaku konsumen produk fintech, melibatkan 400 responden dewasa" },
       { id: "institusi", label: "Institusi / Program Studi", placeholder: "Contoh: Program Doktor Manajemen, Universitas Indonesia" },
@@ -735,6 +912,17 @@ PENILAIAN KELAYAKAN KOMPREHENSIF:
     tags: ["Executive Summary", "Policy Brief", "Technical Report"],
     tip: "Tentukan audiens utama dengan spesifik — laporan untuk menteri vs laporan untuk akademisi memerlukan gaya yang sangat berbeda.",
     outputSections: ["Arsitektur Laporan", "Executive Summary (Template 300 kata)", "Visualisasi Data", "Rekomendasi Actionable", "Adaptasi Bahasa per Audiens"],
+    idealFor: [
+      "Peneliti yang selesai hibah dan harus menyerahkan laporan akhir ke Dikti/BRIN dalam 30 hari",
+      "Akademisi yang ingin mengubah disertasi atau riset menjadi policy brief yang dibaca pembuat kebijakan",
+      "Tim peneliti yang punya data bagus tapi bingung menyusun narasi laporan yang kohesif dan persuasif",
+    ],
+    exampleFields: {
+      jenis_laporan: "Laporan akhir hibah PDUPT Dikti Tahun Pertama (dari 2 tahun). Format mengacu panduan pelaporan Simlitabmas 2024.",
+      audiens_utama: "Reviewer Dikti (akademisi), selanjutnya akan diadaptasi menjadi policy brief untuk Kementerian PUPR dan presentasi eksekutif ke mitra industri",
+      temuan_kunci: "1) Framework resilience assessment 5 dimensi berhasil divalidasi oleh 37 pakar (CVI > 0.8 untuk semua item). 2) Infrastruktur jalan nasional Jawa hanya 61% resilient terhadap skenario banjir ekstrem 100 tahunan. 3) Dimensi paling lemah: kelembagaan dan tata kelola pemeliharaan (skor 0.42/1.0). 4) Usulan 7 rekomendasi kebijakan prioritas dengan estimasi investasi per rekomendasi.",
+      batas_halaman: "Maks 80 halaman (belum termasuk lampiran). Harus ada executive summary 1 halaman, semua tabel dan gambar harus bernomor dan berjudul. Deadline 30 hari dari sekarang.",
+    },
     fields: [
       { id: "jenis_laporan", label: "Jenis Laporan", placeholder: "Contoh: Laporan akhir hibah BRIN, laporan kebijakan untuk Kementerian, technical report untuk klien industri" },
       { id: "audiens_utama", label: "Audiens Utama Laporan", placeholder: "Contoh: Akademisi (peer), pembuat kebijakan (non-akademis), industri, publik umum" },
@@ -777,6 +965,17 @@ PANDUAN PENULISAN LAPORAN:
     tags: ["Interpretasi Statistik", "TIDKI Method", "Uji Anomali"],
     tip: "Sertakan output software (tabel koefisien, nilai p, dll.) di kolom 'Hasil Anomali' untuk analisis yang lebih presisi.",
     outputSections: ["Validasi Prosedur Analisis", "Interpretasi Hasil Anomali", "Template Penulisan Bab 4", "Pola Pembahasan TIDKI", "Antisipasi Pertanyaan Metodologi Sidang"],
+    idealFor: [
+      "Peneliti yang punya data lengkap tapi tidak tahu cara menceritakannya dalam narasi yang kohesif",
+      "Mahasiswa yang mendapat hasil hipotesis ditolak dan tidak tahu apakah itu berarti penelitiannya gagal",
+      "Peneliti yang nilai R² atau AVE-nya bermasalah dan perlu interpretasi yang defensible",
+    ],
+    exampleFields: {
+      jenis_data: "Data survei: 389 responden karyawan manufaktur, skala Likert 5 poin, 42 item, pengumpulan online via Google Form. Variabel: Leadership Style (8 item), Innovation Climate (10 item), Employee Creativity (12 item), Job Satisfaction sebagai moderator (12 item)",
+      uji_yang_dilakukan: "Analisis SmartPLS 4.0: outer model (AVE, CR, Cronbach alpha), inner model (path coefficient, R², f², Q²), uji mediasi bootstrapping 5000 resampling, multigroup analysis untuk unit divisi",
+      hasil_anomali: "H2 (Innovation Climate → Employee Creativity) ditolak (β=0.08, p=0.342) padahal 15 dari 18 studi sebelumnya mendukung hubungan ini. Nilai R² Employee Creativity = 0.23 (lebih rendah dari ekspektasi 0.40+). Moderasi Job Satisfaction tidak terbukti signifikan di semua grup.",
+      software_analisis: "SmartPLS 4.0, SPSS 29 (statistik deskriptif & multivariate normality test), Excel (data cleaning & descriptive summary)",
+    },
     fields: [
       { id: "jenis_data", label: "Jenis Data yang Dianalisis", placeholder: "Contoh: Data survei Likert 5 skala, 350 responden, 40 item, SPSS/SmartPLS" },
       { id: "uji_yang_dilakukan", label: "Uji / Analisis yang Sudah / Akan Dilakukan", placeholder: "Contoh: Uji normalitas Kolmogorov-Smirnov, regresi berganda OLS, uji mediasi Baron-Kenny" },
@@ -819,6 +1018,17 @@ PANDUAN ANALISIS DATA KOMPREHENSIF:
     tags: ["Writer's Block", "Academic Voice", "Productivity Plan"],
     tip: "Jujurlah tentang masalah menulis Anda — semakin terbuka, semakin personal dan efektif saran mentor yang Anda dapatkan.",
     outputSections: ["Diagnosis Masalah Akar", "Feedback Tulisan / Rewrite", "Rencana Pengembangan 30 Hari", "Teknik Mengatasi Writer's Block", "Milestone & Accountability"],
+    idealFor: [
+      "Penulis yang sudah berbulan-bulan tidak bisa maju karena writer's block atau prokrastinasi",
+      "Mahasiswa yang tulisannya selalu dikembalikan dengan komentar 'terlalu deskriptif, kurang analitis'",
+      "Peneliti produktif yang ingin naik level: dari SINTA 3 ke SINTA 1, atau dari nasional ke internasional",
+    ],
+    exampleFields: {
+      level_penulis: "Dosen muda (3 tahun pengalaman mengajar), sudah punya 3 artikel SINTA 4, ingin mulai submit ke SINTA 2 dan Scopus Q3. Background pendidikan: S2 dari universitas negeri, bukan dari universitas riset kelas A.",
+      masalah_menulis: "Setiap kali duduk untuk menulis, langsung scrolling media sosial atau melakukan pekerjaan lain. Sudah 4 bulan draft artikel tidak bergerak dari 30%. Merasa 'belum siap' dan tulisan selalu terasa tidak cukup bagus. Pernah dapat review 'shallow analysis and lacks critical perspective'.",
+      contoh_tulisan: "Berdasarkan hasil penelitian, dapat dilihat bahwa terdapat pengaruh yang signifikan antara kepemimpinan transformasional terhadap kinerja karyawan. Hal ini sejalan dengan penelitian sebelumnya yang juga menemukan hasil yang sama. Dengan demikian, hipotesis pertama dalam penelitian ini dapat diterima.",
+      tujuan_jangka_panjang: "Dalam 12 bulan: publish 2 artikel (minimal SINTA 2 + 1 Scopus Q3). Dalam 3 tahun: punya 5 artikel terindeks Scopus untuk memenuhi syarat jabatan Lektor Kepala.",
+    },
     fields: [
       { id: "level_penulis", label: "Level Penulis", placeholder: "Contoh: Mahasiswa S1 tahun 3, dosen muda yang baru mulai publish, peneliti senior yang mau masuk Q1" },
       { id: "masalah_menulis", label: "Masalah Menulis yang Paling Menganggu", placeholder: "Contoh: Writer's block parah, tulisan selalu dikritik terlalu deskriptif, tidak tahu cara membangun argumen..." },
@@ -862,6 +1072,17 @@ SESI MENTORING:
     tags: ["OJS Submission", "Cover Letter", "Similarity Check"],
     tip: "Download Author Guidelines dari website jurnal target dan tempel poin-poin penting di kolom 'Masalah Teknis' untuk cek yang lebih akurat.",
     outputSections: ["Analisis Author Guidelines", "Strategi Penanganan Similarity", "Standardisasi Referensi", "Cover Letter (Draft)", "Submission Checklist Akhir (20 Item)"],
+    idealFor: [
+      "Peneliti yang sudah punya naskah bagus tapi selalu gagal di desk review karena masalah teknis format",
+      "Penulis yang similarity-nya di atas 20% dan tidak tahu cara menurunkannya tanpa mengubah substansi",
+      "Siapapun yang butuh cover letter yang kuat dan submission checklist sebelum menekan tombol submit",
+    ],
+    exampleFields: {
+      jurnal_target: "Jurnal Akuntansi dan Keuangan Indonesia (JAKI) — SINTA 1, Universitas Indonesia. Author Guidelines: APA 7th, max 8.000 kata, abstract max 200 kata, Turnitin max 20%.",
+      status_naskah: "Naskah hampir final (7.800 kata), abstrak sudah, referensi 48 sumber tapi format belum seragam APA7. Belum cek similarity. Belum ada cover letter.",
+      masalah_teknis: "Format tabel tidak sesuai (pakai border tebal semua sisi, seharusnya APA-style open table). Beberapa sitasi pakai APA6 (tahun di akhir, pakai 'et.al' dengan titik). Similarity belum dicek tapi ada 3 paragraf yang kutipan langsungnya panjang.",
+      deadline_submit: "Submission window JAKI special issue: 1–31 Mei 2025. Tidak ada perpanjangan.",
+    },
     fields: [
       { id: "jurnal_target", label: "Jurnal Target", placeholder: "Contoh: Jurnal Manajemen Indonesia (SINTA 1), Construction Management and Economics (Scopus Q1)" },
       { id: "status_naskah", label: "Status Naskah Saat Ini", placeholder: "Contoh: Draft kasar selesai, belum disesuaikan format, perlu cek similarity" },
@@ -904,6 +1125,17 @@ PANDUAN EDITING NASKAH JURNAL:
     tags: ["FAIR Data", "Open Access", "Data Repository"],
     tip: "Sertakan daftar semua jenis file yang dihasilkan proyek (audio, video, spreadsheet, gambar, kode) untuk DMP yang komprehensif.",
     outputSections: ["Data Management Plan (DMP)", "Arsitektur Folder & Naming Convention", "Strategi Backup & Version Control", "Open Access & Data Sharing", "Checklist Akhir Proyek"],
+    idealFor: [
+      "Tim riset hibah yang perlu membuat Data Management Plan (DMP) sebagai syarat laporan",
+      "Peneliti yang data proyeknya tersebar di berbagai folder, laptop, dan cloud tanpa struktur yang jelas",
+      "Akademisi yang ingin mempublikasikan dataset ke repositori open access (Zenodo, OSF, figshare)",
+    ],
+    exampleFields: {
+      jenis_data_riset: "Data primer: rekaman wawancara audio (18 jam, format MP3) + transkrip (Word), foto lapangan (480 file JPEG), dokumen proyek yang diberikan informan (PDF). Data sekunder: dataset bibliometrik Scopus (CSV), data BPS bangunan nasional (Excel). Kode analisis: skrip R + Python untuk analisis bibliometrik.",
+      skala_proyek: "Hibah 2 tahun (2024–2025). Tim: 1 PI + 2 Co-Investigator + 2 mahasiswa S2 asisten. Data dikumpulkan di 5 kota berbeda. Total perkiraan data: ~50 GB. Anggaran data management tidak ada secara eksplisit dalam RAB.",
+      platform: "Saat ini: Google Drive (tidak terstruktur), WhatsApp (berbagi file antim tim), laptop masing-masing. Pernah dengar OSF dan Zenodo tapi belum pernah pakai. Mendeley untuk referensi.",
+      kebutuhan_utama: "Membuat DMP untuk laporan akhir tahun 1 Dikti (deadline 3 bulan). Membuat struktur folder yang bisa digunakan 5 orang secara konsisten. Strategi backup yang otomatis dan aman. Rencana open data untuk luaran Scopus.",
+    },
     fields: [
       { id: "jenis_data_riset", label: "Jenis Data Penelitian yang Dikelola", placeholder: "Contoh: Data survei (SPSS), rekaman wawancara (audio+transkrip), foto lapangan, dokumen proyek" },
       { id: "skala_proyek", label: "Skala Proyek Riset", placeholder: "Contoh: Penelitian 3 tahun, 5 peneliti, data dari 8 kota, anggaran Rp 500 juta" },

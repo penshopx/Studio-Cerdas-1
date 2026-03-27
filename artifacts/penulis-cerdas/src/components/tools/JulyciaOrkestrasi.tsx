@@ -2,10 +2,10 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles, Copy, Check, ExternalLink, ChevronDown, ChevronUp,
-  RotateCcw, Lightbulb, ListChecks, BookOpen, Info,
+  RotateCcw, Lightbulb, ListChecks, BookOpen, Info, Users, Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { julyciaPersonas, julyciaIndustries } from "@/lib/julycia-personas";
+import { julyciaPersonas, julyciaIndustries, julyciaPersonaGroups } from "@/lib/julycia-personas";
 import { useStudioStore } from "@/lib/store";
 
 // ─── Tag colors cycling ───────────────────────────────────────────────────────
@@ -132,7 +132,7 @@ function PersonaProfile({
         </div>
       </div>
 
-      {/* Tags + Output Sections + Tip */}
+      {/* Tags + Output Sections */}
       <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Expertise tags */}
         <div>
@@ -163,6 +163,22 @@ function PersonaProfile({
             ))}
           </ol>
         </div>
+      </div>
+
+      {/* Ideal Untuk section */}
+      <div className="mx-5 mb-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200/60 dark:border-emerald-700/30 px-4 py-3">
+        <div className="flex items-center gap-1.5 mb-2">
+          <Users className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Ideal Untuk</p>
+        </div>
+        <ul className="space-y-1.5">
+          {persona.idealFor.map((item, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <span className="text-emerald-500 font-bold text-xs mt-0.5 shrink-0">✓</span>
+              <span className="text-xs text-emerald-900 dark:text-emerald-100 leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Tip callout */}
@@ -423,15 +439,30 @@ export function JulyciaOrkestrasi({ nextStep }: { nextStep?: { title: string; hr
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
-                {julyciaPersonas.map(p => (
-                  <PersonaCard
-                    key={p.id}
-                    persona={p}
-                    selected={selectedPersonaId === p.id}
-                    onSelect={() => handleSelectPersona(p.id)}
-                  />
-                ))}
+              <div className="p-4 space-y-5">
+                {julyciaPersonaGroups.map(group => {
+                  const groupPersonas = group.ids.map(id => julyciaPersonas.find(p => p.id === id)).filter(Boolean) as typeof julyciaPersonas;
+                  return (
+                    <div key={group.id}>
+                      <div className="flex items-center gap-2 mb-2 px-1">
+                        <span className="text-sm">{group.icon}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{group.label}</span>
+                        <div className="flex-1 h-px bg-border/60" />
+                        <span className="text-[9px] text-muted-foreground/60 font-medium">{groupPersonas.length} persona</span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
+                        {groupPersonas.map(p => (
+                          <PersonaCard
+                            key={p.id}
+                            persona={p}
+                            selected={selectedPersonaId === p.id}
+                            onSelect={() => handleSelectPersona(p.id)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </motion.div>
           )}
@@ -523,6 +554,17 @@ export function JulyciaOrkestrasi({ nextStep }: { nextStep?: { title: string; hr
                 </p>
               </div>
               <div className="ml-auto flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => {
+                    setFields(persona.exampleFields);
+                    setPrompt(null);
+                  }}
+                  className="flex items-center gap-1.5 text-[10px] px-3 py-1.5 rounded-lg bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-900/60 font-bold transition-colors border border-violet-200/60 dark:border-violet-700/40"
+                  title="Isi otomatis dengan skenario contoh"
+                >
+                  <Zap className="w-3 h-3" />
+                  Coba Contoh
+                </button>
                 <div className="flex flex-wrap justify-end gap-1 max-w-[200px] hidden lg:flex">
                   {persona.tags.map((tag, i) => (
                     <span key={tag} className={cn("text-[9px] font-semibold px-1.5 py-0.5 rounded-full", TAG_COLORS[i % TAG_COLORS.length])}>
