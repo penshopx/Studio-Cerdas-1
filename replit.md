@@ -56,23 +56,36 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 
 **Key features:**
 - Studio Akademik (Skripsi, Jurnal, Proposal presets) + Studio Fiksi
-- Mode 1–6 navigation: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
+- Mode 1–6 navigation per track: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
 - `buildPrompt()` engine — global prompt header with bilingual support (ID/EN), citation styles (APA/IEEE/Chicago/Vancouver), and structured output rules
-- Wizard Ide (5-step), tool modules for each bab/section
+- Wizard Ide (5-step), tool modules for each bab/section (55+ tools total)
+- **Wawasan Ahli** expert curriculum cards per mode (insight, key points, action items, tools)
+- **Stage map**: 4-stage journey labels (Inkubator Ide → Laboratorium → Studio → Arena) shown in breadcrumb
+- **Expert content** per mode in `src/lib/expert-content.ts` (12 modes × full curriculum)
+- **Prompt output history** — save up to 3 outputs per tool, review/copy from sidebar history panel
+- **"Langkah Selanjutnya"** next-step banner after copying a prompt (suggests the next logical tool)
+- **EvaluasiRubrik** upgraded: 6 evaluation aspects + rubric scale (1 Buruk / 4 Dasar / 7 Mahir / 9 Teladan / 10 Luar Biasa) with structured IMRaD output format
 - Progress tracking with checklist per preset
 - Project Settings modal (saved to localStorage via Zustand)
-- Copy-to-clipboard prompt export
+- Copy-to-clipboard prompt export with one-click links to ChatGPT, Gemini, Claude
 
 **Stack:** React + Vite, Zustand (zustand + persist), framer-motion, lucide-react, Tailwind CSS
 
 **Files:**
-- `src/lib/store.ts` — global state (settings, project context, progress)
-- `src/lib/navigation.ts` — mode/tool structure definitions
+- `src/lib/store.ts` — global state (settings, project context, progress, savedOutputs history)
+- `src/lib/navigation.ts` — mode/tool structure definitions, `getModesForTrack()`
 - `src/lib/prompt-engine.ts` — `buildPrompt()` function
+- `src/lib/expert-content.ts` — expert curriculum per mode + stageMap
 - `src/components/layout/` — Sidebar, Header, AppLayout
 - `src/components/tools/` — WizardIde, GenericGenerator, EvaluasiRubrik, ToolRegistry
-- `src/components/SettingsModal.tsx`, `PromptOutput.tsx`
-- `src/pages/Dashboard.tsx` — main page
+- `src/components/WawasanAhli.tsx` — collapsible expert insight panel
+- `src/components/SettingsModal.tsx`, `PromptOutput.tsx` (with history + next-step)
+- `src/pages/Dashboard.tsx` — main page with breadcrumb, expert content, next-step wiring
+
+**Architecture notes:**
+- `renderTool(toolId, nextStep?)` in ToolRegistry.tsx uses `React.cloneElement` to inject `nextStep` into any returned component without touching individual tool cases
+- Wawasan Ahli panel auto-opens on the first tool of each mode (`defaultOpen={toolIndex === 0}`)
+- Next-step logic in Dashboard: if current tool has a sibling, suggest it; else suggest first tool of next mode
 
 ## Packages
 

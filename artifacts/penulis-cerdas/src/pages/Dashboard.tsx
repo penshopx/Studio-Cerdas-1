@@ -1,9 +1,11 @@
-import { useRoute } from "wouter";
+import { useRoute, Link } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useStudioStore } from "@/lib/store";
-import { getToolDetails, akademikSkripsiModes } from "@/lib/navigation";
+import { getToolDetails, getModesForTrack } from "@/lib/navigation";
 import { renderTool } from "@/components/tools/ToolRegistry";
-import { ChevronRight } from "lucide-react";
+import { WawasanAhli } from "@/components/WawasanAhli";
+import { expertContent } from "@/lib/expert-content";
+import { ChevronRight, ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 export function Dashboard() {
@@ -13,6 +15,7 @@ export function Dashboard() {
 
   const urlTrack = params?.track ?? "";
   const urlPreset = params?.preset ?? "";
+  const toolId = params?.toolId ?? "";
 
   const syncedRef = useRef(false);
 
@@ -22,7 +25,7 @@ export function Dashboard() {
     if (urlTrack === "akademik" || urlTrack === "fiksi") {
       setStudioTrack(urlTrack as any);
     }
-    if (urlPreset) {
+    if (urlPreset && urlPreset !== "fiksi") {
       setPresetAkademik(urlPreset as any);
     }
   }, [match, urlTrack, urlPreset, setStudioTrack, setPresetAkademik]);
@@ -30,30 +33,48 @@ export function Dashboard() {
   if (!match) {
     return (
       <AppLayout>
-        <div className="flex flex-col items-center justify-center h-[60vh] text-center">
-          <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
-            <span className="text-4xl text-muted-foreground/50">✍️</span>
-          </div>
-          <h2 className="text-2xl font-bold text-foreground mb-2">Selamat Datang di Studio</h2>
-          <p className="text-muted-foreground max-w-md">
-            Pilih modul dari menu di sebelah kiri untuk mulai menghasilkan prompt berkualitas tinggi untuk penelitian atau cerita Anda.
-          </p>
-        </div>
+        <WelcomeScreen />
       </AppLayout>
     );
   }
 
-  const toolId = params?.toolId ?? "";
   const toolInfo = getToolDetails(urlTrack, urlPreset, toolId);
+  const modes = getModesForTrack(urlTrack, urlPreset);
 
+  // Find mode for this tool
   let modeTitle = "";
-  const modes = urlTrack === "fiksi" ? [] : akademikSkripsiModes;
-  for (const m of modes) {
-    if (m.tools.find((t) => t.id === toolId)) {
+  let modeId = "";
+  let modeIndex = -1;
+  let toolIndex = -1;
+  for (let mi = 0; mi < modes.length; mi++) {
+    const m = modes[mi];
+    const ti = m.tools.findIndex((t) => t.id === toolId);
+    if (ti !== -1) {
       modeTitle = m.title;
+      modeId = m.id;
+      modeIndex = mi;
+      toolIndex = ti;
       break;
     }
   }
+
+  // Compute next tool suggestion
+  const currentMode = modes[modeIndex];
+  let nextStep: { title: string; href: string } | undefined;
+  if (currentMode) {
+    const basePath = urlTrack === 'fiksi' ? `/studio/fiksi/fiksi` : `/studio/akademik/${urlPreset}`;
+    if (toolIndex < currentMode.tools.length - 1) {
+      const nt = currentMode.tools[toolIndex + 1];
+      nextStep = { title: nt.title, href: `${basePath}/${nt.id}` };
+    } else if (modeIndex < modes.length - 1) {
+      const nm = modes[modeIndex + 1];
+      const nt = nm.tools[0];
+      if (nt) nextStep = { title: `${nm.title} → ${nt.title}`, href: `${basePath}/${nt.id}` };
+    }
+  }
+
+  // Expert content for the current mode
+  const expert = modeId ? expertContent[modeId] : undefined;
 
   if (!toolInfo) {
     return (
@@ -65,18 +86,52 @@ export function Dashboard() {
 
   return (
     <AppLayout>
-      <div className="mb-8">
-        <div className="flex items-center text-sm text-muted-foreground mb-3 font-medium">
-          <span className="uppercase tracking-wider">{urlTrack}</span>
-          <ChevronRight className="w-4 h-4 mx-1 opacity-50" />
-          <span className="capitalize">{urlPreset}</span>
-          <ChevronRight className="w-4 h-4 mx-1 opacity-50" />
-          <span className="text-primary">{modeTitle}</span>
+      <div className="space-y-0">
+        {/* Breadcrumb */}
+        <div className="flex items-center text-xs text-muted-foreground mb-5 font-medium gap-1">
+          <span className="uppercase tracking-wider text-muted-foreground/60">{urlTrack}</span>
+          <ChevronRight className="w-3 h-3 opacity-40" />
+          <span className="capitalize">{urlPreset !== urlTrack ? urlPreset : 'Fiksi'}</span>
+          <ChevronRight className="w-3 h-3 opacity-40" />
+          <span className="text-primary font-semibold">{modeTitle}</span>
+          {expert?.stageLabel && (
+            <>
+              <ChevronRight className="w-3 h-3 opacity-40" />
+              <span className="text-muted-foreground/60 italic">{expert.stageLabel}</span>
+            </>
+          )}
         </div>
-        <div className="mt-4">
-          {renderTool(toolId)}
-        </div>
+
+        {/* Wawasan Ahli (collapsed by default, open it if it's the first tool in mode) */}
+        {expert && (
+          <WawasanAhli
+            content={expert}
+            defaultOpen={toolIndex === 0}
+          />
+        )}
+
+        {/* The actual tool */}
+        {renderTool(toolId, nextStep)}
       </div>
     </AppLayout>
+  );
+}
+
+function WelcomeScreen() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+      <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+        <span className="text-4xl">✍️</span>
+      </div>
+      <h2 className="text-2xl font-bold text-foreground mb-2">Selamat Datang di Penulis Cerdas</h2>
+      <p className="text-muted-foreground max-w-md mb-6">
+        Pilih modul dari menu di sebelah kiri untuk mulai menghasilkan prompt berkualitas tinggi.
+      </p>
+      <Link href="/studio/akademik/skripsi/wizard-ide">
+        <button className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+          Mulai dengan Wizard Ide <ArrowRight className="w-4 h-4" />
+        </button>
+      </Link>
+    </div>
   );
 }

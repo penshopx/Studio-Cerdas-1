@@ -17,7 +17,12 @@ const steps = [
   { id: 5, title: "Variabel Y", desc: "Apa dampak atau hal yang dipengaruhi?" }
 ];
 
-export function WizardIde({ toolId }: { toolId: string }) {
+interface WizardIdeProps {
+  toolId: string;
+  nextStep?: { title: string; href: string };
+}
+
+export function WizardIde({ toolId, nextStep }: WizardIdeProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     minat: "",
@@ -168,7 +173,13 @@ Tolong berikan 5 alternatif JUDUL PENELITIAN yang kuat, inovatif, namun realisti
         </div>
       </div>
 
-      <PromptOutput prompt={generatedPrompt} onComplete={() => toggleToolCompletion(toolId, true)} />
+      <PromptOutput
+        prompt={generatedPrompt}
+        toolId={toolId}
+        toolTitle="Wizard Ide Penelitian"
+        nextStep={nextStep}
+        onComplete={() => toggleToolCompletion(toolId, true)}
+      />
     </div>
   );
 }

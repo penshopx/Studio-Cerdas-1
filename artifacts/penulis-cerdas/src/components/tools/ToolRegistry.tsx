@@ -1,3 +1,4 @@
+import React from "react";
 import { GenericGenerator } from "./GenericGenerator";
 import { WizardIde } from "./WizardIde";
 import { EvaluasiRubrik } from "./EvaluasiRubrik";
@@ -6,7 +7,13 @@ import { EvaluasiRubrik } from "./EvaluasiRubrik";
 function t(s: string) { return s.trim(); }
 
 // ─── Main Registry ────────────────────────────────────────────────────────────
-export function renderTool(toolId: string) {
+export function renderTool(toolId: string, nextStep?: { title: string; href: string }) {
+  const el = renderToolInner(toolId);
+  if (!el || !nextStep) return el;
+  return React.cloneElement(el as React.ReactElement<any>, { nextStep });
+}
+
+function renderToolInner(toolId: string) {
   switch (toolId) {
 
     // ── WIZARD (custom step component) ──────────────────────────────────────
