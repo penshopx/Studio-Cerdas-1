@@ -80,6 +80,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     icon: CheckSquare,
     tools: [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "20 persona akademik spesialis × 11 industri. Reviewer, editor, metodolog, dan lebih.", type: "custom", badge: "Baru" },
+      { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
       { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
@@ -128,6 +129,7 @@ export const akademikJurnalModes: ModeDef[] = [
     icon: Edit3,
     tools: [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Reviewer nasional, internasional, metodolog, dan editor jurnal dalam satu sistem.", type: "custom", badge: "Baru" },
+      { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
       { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
     ]
@@ -179,6 +181,7 @@ export const akademikProposalModes: ModeDef[] = [
     title: "Finalisasi",
     icon: ScrollText,
     tools: [
+      { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Review Proposal", description: "Evaluasi kekuatan dan kelemahan proposal.", type: "rubric" }
     ]
@@ -244,6 +247,14 @@ export const fiksiModes: ModeDef[] = [
     tools: [
       { id: "consistency-check", title: "Consistency Check", description: "Cek konsistensi plot, karakter, dan dunia cerita.", type: "standard" },
       { id: "pacing-check", title: "Pacing & Tempo", description: "Evaluasi ritme cerita—terlalu lambat atau terlalu cepat.", type: "standard" }
+    ]
+  },
+  {
+    id: "f7-audit",
+    title: "Audit Production House",
+    icon: Star,
+    tools: [
+      { id: "audit-naskah-fiksi", title: "Audit Naskah Fiksi", description: "Audit 10 dimensi standar Production House: skor, critical blockers, verdict GREENLIGHT / PASS, dan revision roadmap.", type: "standard", badge: "Canggih" }
     ]
   }
 ];
