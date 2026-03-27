@@ -12,6 +12,9 @@ export interface JulyciaPersona {
   icon: string;
   description: string;
   expertise: string;
+  tags: string[];
+  tip: string;
+  outputSections: string[];
   fields: JulyciaField[];
   systemPrompt: (industry: string, fields: Record<string, string>) => string;
 }
@@ -55,6 +58,9 @@ export const julyciaPersonas: JulyciaPersona[] = [
     icon: "✍️",
     description: "Ahli menyusun naskah akademik yang kohesif, berargumen kuat, dan sesuai standar publikasi.",
     expertise: "Penulisan ilmiah, retorika akademik, struktur argumen",
+    tags: ["Struktur Argumen", "Retorika", "Publikasi"],
+    tip: "Tempel draft paragraf pembahasan Anda di kolom 'Tantangan' untuk mendapat rewrite langsung.",
+    outputSections: ["Diagnosis Tulisan", "Strategi Penulisan", "Kalimat Pembuka Kuat", "Penguatan Kontribusi", "Checklist Kualitas"],
     fields: [
       { id: "judul", label: "Judul / Topik Tulisan", placeholder: "Contoh: Dampak Digitalisasi Layanan Publik terhadap Kepuasan Masyarakat" },
       { id: "target_pembaca", label: "Target Pembaca / Publikasi", placeholder: "Contoh: Jurnal SINTA 2, prosiding internasional, buku referensi" },
@@ -86,6 +92,9 @@ Tulis semua jawaban dalam bahasa ilmiah yang tegas dan tidak ambigu.`,
     icon: "🔍",
     description: "Evaluasi naskah secara kritis seperti reviewer jurnal SINTA 1–3 yang sesungguhnya.",
     expertise: "Peer review, penilaian metodologi, evaluasi kontribusi ilmiah",
+    tags: ["Peer Review", "SINTA 1–2", "Kritik Konstruktif"],
+    tip: "Tempel abstrak lengkap di kolom 'Abstrak' untuk mendapat review yang paling akurat dan spesifik.",
+    outputSections: ["Rekomendasi Editor", "Komentar Mayor", "Komentar Minor", "Evaluasi Metodologi", "Evaluasi Kontribusi", "Catatan untuk Penulis"],
     fields: [
       { id: "judul_naskah", label: "Judul Naskah", placeholder: "Masukkan judul naskah yang akan direview..." },
       { id: "abstrak", label: "Abstrak / Ringkasan Konten", placeholder: "Tempel abstrak atau ringkasan singkat isi naskah...", isTextarea: true },
@@ -129,6 +138,9 @@ BERIKAN REVIEW LENGKAP DALAM FORMAT RESMI:
     icon: "🌍",
     description: "Evaluasi naskah sesuai standar Scopus Q1–Q3 dengan perspektif global.",
     expertise: "International peer review, global research standards, Q1-Q3 journal criteria",
+    tags: ["Scopus Q1–Q3", "English Review", "International Standards"],
+    tip: "Fill all fields in English for the most authentic international reviewer experience.",
+    outputSections: ["Editorial Recommendation", "Major Concerns", "Minor Concerns", "Methodological Assessment", "Contribution to Knowledge", "Language & Presentation"],
     fields: [
       { id: "journal_target", label: "Target Journal", placeholder: "Contoh: Journal of Business Research (Scopus Q1), Construction Management and Economics..." },
       { id: "judul_naskah", label: "Manuscript Title", placeholder: "Enter the manuscript title..." },
@@ -177,6 +189,9 @@ Write your review in English, maintaining the tone of a constructive internation
     icon: "📊",
     description: "Ahli desain penelitian berbasis angka: survei, eksperimen, regresi, dan SEM.",
     expertise: "Survey design, regression, SEM, hypothesis testing, statistical validity",
+    tags: ["SEM / PLS", "Uji Statistik", "Validasi Data"],
+    tip: "Sebutkan software yang Anda pakai (SPSS, SmartPLS, AMOS, R) agar saran lebih teknis dan spesifik.",
+    outputSections: ["Validasi Desain Penelitian", "Penanganan Masalah Spesifik", "Checklist Uji Asumsi", "Template Bab 3", "Antisipasi Pertanyaan Penguji"],
     fields: [
       { id: "variabel", label: "Variabel Penelitian (X dan Y)", placeholder: "Contoh: X1=Kepemimpinan Transformasional, X2=Motivasi Kerja → Y=Kinerja Karyawan" },
       { id: "teknik_analisis", label: "Teknik Analisis yang Digunakan/Direncanakan", placeholder: "Contoh: Regresi linier berganda, SEM-PLS SmartPLS, ANOVA factorial" },
@@ -220,6 +235,9 @@ BERIKAN KONSULTASI METODOLOGI KOMPREHENSIF:
     icon: "🎤",
     description: "Ahli penelitian interpretif: fenomenologi, grounded theory, studi kasus, dan etnografi.",
     expertise: "Qualitative research design, thematic analysis, trustworthiness criteria",
+    tags: ["Fenomenologi", "Grounded Theory", "Trustworthiness"],
+    tip: "Jelaskan fenomena spesifik (bukan topik luas) — semakin spesifik fenomen, semakin tajam panduan yang dihasilkan.",
+    outputSections: ["Evaluasi Kesesuaian Paradigma", "Strategi Trustworthiness", "Desain Wawancara / Observasi", "Strategi Analisis Data", "Antisipasi Kritik Reviewer"],
     fields: [
       { id: "fenomena", label: "Fenomena yang Diteliti", placeholder: "Contoh: Pengalaman burnout pekerja gig economy di Jakarta" },
       { id: "pendekatan", label: "Pendekatan Kualitatif yang Dipilih", placeholder: "Contoh: Fenomenologi deskriptif Husserl, Grounded Theory Strauss & Corbin, Studi Kasus Yin" },
@@ -262,6 +280,9 @@ KONSULTASI METODOLOGI KUALITATIF:
     icon: "🔀",
     description: "Ahli desain penelitian yang menggabungkan kekuatan kuantitatif dan kualitatif.",
     expertise: "Sequential/concurrent design, triangulation, integration strategy",
+    tags: ["Sequential Explanatory", "Triangulasi", "Integrasi Data"],
+    tip: "Pastikan RQ kuantitatif dan kualitatif benar-benar saling melengkapi — bukan sekadar dua penelitian terpisah.",
+    outputSections: ["Justifikasi Mixed Methods", "Detail Desain Penelitian", "Strategi Integrasi", "Sampling Strategy", "Template Bab Metodologi"],
     fields: [
       { id: "rq_kuantitatif", label: "Research Question Kuantitatif", placeholder: "Contoh: Seberapa besar pengaruh X terhadap Y?" },
       { id: "rq_kualitatif", label: "Research Question Kualitatif", placeholder: "Contoh: Bagaimana dan mengapa X mempengaruhi Y menurut perspektif pelaku?" },
@@ -306,6 +327,9 @@ PANDUAN KOMPREHENSIF MIXED METHODS:
     icon: "📖",
     description: "Ahli menyusun buku teks, monograf, dan buku referensi ilmiah yang komprehensif.",
     expertise: "Academic book structure, pedagogical design, chapter architecture",
+    tags: ["Buku Teks", "Monograf", "Pedagogical Design"],
+    tip: "Sertakan 2–3 buku sejenis yang sudah ada di pasaran agar persona bisa menentukan celah dan positioning buku Anda.",
+    outputSections: ["Evaluasi Posisi Buku", "Arsitektur Buku (Blueprint)", "Panduan Penulisan per Bab", "Front & Back Matter", "Submission Checklist"],
     fields: [
       { id: "judul_buku", label: "Judul / Topik Buku", placeholder: "Contoh: Manajemen Proyek Konstruksi Berkelanjutan: Teori dan Praktik" },
       { id: "jenis_buku", label: "Jenis Buku", placeholder: "Contoh: Buku teks S1, monograf penelitian, buku referensi praktisi, handbook" },
@@ -351,6 +375,9 @@ PANDUAN PENGEMBANGAN BUKU:
     icon: "📝",
     description: "Editor khusus skripsi S1 yang memastikan standar akademik, konsistensi, dan kelayakan sidang.",
     expertise: "Skripsi structure, academic writing standards, pre-defense review",
+    tags: ["Skripsi S1", "Pre-Defense", "Academic Standards"],
+    tip: "Tempel teks asli (bukan ringkasan) di kolom 'Paragraf Bermasalah' — editing akan lebih konkret dan langsung bisa digunakan.",
+    outputSections: ["Diagnosis Cepat", "Perbaikan Struktural", "Redline Editing / Template", "Konsistensi Check", "Kesiapan Sidang"],
     fields: [
       { id: "bab_fokus", label: "Bab yang Perlu Diedit", placeholder: "Contoh: Bab 1 dan 4, atau seluruh naskah" },
       { id: "teks_masalah", label: "Paragraf / Bagian yang Bermasalah", placeholder: "Tempel teks yang ingin diperbaiki atau jelaskan bagian yang dirasa lemah...", isTextarea: true },
@@ -392,6 +419,9 @@ HASIL EDITING KOMPREHENSIF:
     icon: "🎓",
     description: "Editor tesis S2 dengan standar metodologi lebih ketat dan kontribusi teoritis yang jelas.",
     expertise: "Thesis editing, literature synthesis, theoretical framework, S2 standards",
+    tags: ["Tesis S2", "Theoretical Framework", "Kritis & Analitis"],
+    tip: "Deskripsikan profil spesifik setiap penguji (bidang keahlian) — semakin detail, semakin personal persiapan sidangnya.",
+    outputSections: ["Standar S2 vs S1", "Penguatan Bagian Lemah", "Kerangka Teori Kritis", "Persiapan Sidang per Penguji", "Jalur Publikasi dari Tesis"],
     fields: [
       { id: "topik_tesis", label: "Topik / Judul Tesis", placeholder: "Contoh: Pengaruh Green Supply Chain Management terhadap Kinerja Operasional..." },
       { id: "pendekatan", label: "Pendekatan Penelitian", placeholder: "Contoh: Kuantitatif deduktif, SEM-LISREL, 250 perusahaan manufaktur" },
@@ -432,6 +462,9 @@ EDITING TESIS KOMPREHENSIF:
     icon: "🏛️",
     description: "Editor disertasi doktoral: kontribusi orisinal, novelty ilmiah, dan standar internasional.",
     expertise: "Doctoral research, original contribution, dissertation defense preparation",
+    tags: ["Disertasi S3", "Original Contribution", "International Standards"],
+    tip: "Formulasikan kontribusi orisinal dalam satu kalimat tegas — lalu tanyakan apakah itu cukup untuk level doktoral.",
+    outputSections: ["Novelty Assessment", "Penanganan Concern Promotor", "Defensibility Audit", "Positioning dalam Literatur Global", "Jalur Pasca Disertasi"],
     fields: [
       { id: "judul_disertasi", label: "Judul / Pertanyaan Penelitian Doktoral", placeholder: "Contoh: Pengembangan Model Integrasi Keberlanjutan dalam Proyek Infrastruktur Publik..." },
       { id: "kontribusi_orisinal", label: "Kontribusi Orisinal yang Diklaim", placeholder: "Contoh: Model konseptual baru, teori yang dimodifikasi, instrumen yang divalidasi untuk konteks baru..." },
@@ -473,6 +506,9 @@ PANDUAN EDITING DISERTASI DOKTORAL:
     icon: "🏆",
     description: "Ahli menulis proposal hibah Kemendikbud-Ristek, BRIN, dan lembaga nasional lainnya.",
     expertise: "National grant writing, Dikti/BRIN criteria, TRL assessment",
+    tags: ["Dikti / BRIN", "Hibah Kompetitif", "TRL"],
+    tip: "Sebutkan nama skema hibah secara lengkap dan tahun anggaran — setiap skema punya kriteria seleksi yang berbeda.",
+    outputSections: ["Analisis Kriteria Seleksi", "Penguatan Latar Belakang & Urgensi", "Blueprint Metodologi Fundable", "Strategi Luaran", "Review Kompetitif"],
     fields: [
       { id: "skema_hibah", label: "Skema Hibah yang Dituju", placeholder: "Contoh: PDUPT, Penelitian Dasar, PKM, Penelitian Terapan, Hibah BRIN 2024" },
       { id: "judul_proposal", label: "Judul Proposal", placeholder: "Masukkan judul proposal penelitian..." },
@@ -514,6 +550,9 @@ PANDUAN PENULISAN PROPOSAL HIBAH NASIONAL:
     icon: "🌐",
     description: "Ahli proposal hibah internasional: Newton Fund, Horizon Europe, USAID, ADB, dan lainnya.",
     expertise: "International grant writing, impact pathway, theory of change, global funders",
+    tags: ["Horizon Europe", "Newton Fund", "Theory of Change"],
+    tip: "Research the funder's current strategic priorities before filling in — alignment with funder mission is the #1 selection criterion.",
+    outputSections: ["Funder Alignment Analysis", "Theory of Change (ToC)", "Impact Narrative", "Partnership Justification", "Budget Strategy", "Competitive Differentiators"],
     fields: [
       { id: "funder", label: "Funding Agency / Programme", placeholder: "Contoh: Newton Fund, Horizon Europe Marie Curie, USAID, ADB Technical Assistance, British Council" },
       { id: "judul_proposal", label: "Project Title", placeholder: "Enter the project title..." },
@@ -558,6 +597,9 @@ Write in English, using language appropriate for international grant application
     icon: "🔬",
     description: "Ahli Systematic Literature Review dengan protokol PRISMA dan sintesis literatur yang kuat.",
     expertise: "PRISMA protocol, systematic review, meta-analysis, literature synthesis",
+    tags: ["PRISMA 2020", "Systematic Review", "Sintesis Literatur"],
+    tip: "Tulis research question dalam format PICO (Population, Intervention, Comparison, Outcome) untuk SLR yang lebih terstruktur.",
+    outputSections: ["Validasi Protokol PRISMA", "Strategi Pencarian (Search String)", "Framework Analisis Temuan", "Sintesis Literatur Naratif", "Identifikasi Gap Penelitian"],
     fields: [
       { id: "topik_slr", label: "Topik / Research Question SLR", placeholder: "Contoh: Apa faktor-faktor yang mempengaruhi adopsi teknologi BIM di sektor konstruksi?" },
       { id: "database", label: "Database yang Digunakan", placeholder: "Contoh: Scopus, Web of Science, Google Scholar, IEEE Xplore, PubMed" },
@@ -598,6 +640,9 @@ PANDUAN SLR KOMPREHENSIF:
     icon: "📈",
     description: "Ahli analisis peta ilmu pengetahuan menggunakan VOSviewer, Bibliometrix, dan Citespace.",
     expertise: "Bibliometric analysis, co-citation, keyword mapping, research trend analysis",
+    tags: ["VOSviewer", "Bibliometrix R", "Peta Ilmu"],
+    tip: "Export dataset dari Scopus/WoS dalam format CSV/BibTeX sebelum mulai — kualitas dataset menentukan kualitas analisis.",
+    outputSections: ["Setup & Persiapan Data", "Analisis yang Direkomendasikan", "Interpretasi Cluster Tematik", "Visualisasi & Presentasi", "Template Penulisan Bagian Bibliometrik"],
     fields: [
       { id: "topik_biblio", label: "Topik Analisis Bibliometrik", placeholder: "Contoh: Perkembangan penelitian Smart City di Asia Tenggara 2010–2024" },
       { id: "software", label: "Software yang Digunakan", placeholder: "Contoh: VOSviewer, Bibliometrix (R), CiteSpace, SciMAT" },
@@ -642,6 +687,9 @@ PANDUAN ANALISIS BIBLIOMETRIK:
     icon: "✅",
     description: "Evaluasi kelayakan komprehensif sebelum submit—dari metodologi hingga etika penelitian.",
     expertise: "Research feasibility, ethical review, academic integrity, institutional requirements",
+    tags: ["Ethical Clearance", "Risk Assessment", "Feasibility"],
+    tip: "Sertakan timeline realistis dan sumber daya yang benar-benar tersedia — jangan idealis, agar penilaian akurat.",
+    outputSections: ["Kelayakan Metodologi (Skor 1–10)", "Kelayakan Etika Penelitian", "Risiko Penelitian & Mitigasi", "Rekomendasi Penyesuaian Scope", "Checklist Kesiapan (20 Item)"],
     fields: [
       { id: "jenis_penelitian", label: "Jenis & Topik Penelitian", placeholder: "Contoh: Kuantitatif survei tentang perilaku konsumen produk fintech, melibatkan 400 responden dewasa" },
       { id: "institusi", label: "Institusi / Program Studi", placeholder: "Contoh: Program Doktor Manajemen, Universitas Indonesia" },
@@ -684,6 +732,9 @@ PENILAIAN KELAYAKAN KOMPREHENSIF:
     icon: "📋",
     description: "Ahli menyusun laporan riset akhir yang komprehensif untuk berbagai stakeholder.",
     expertise: "Research report writing, executive summary, policy brief, technical report",
+    tags: ["Executive Summary", "Policy Brief", "Technical Report"],
+    tip: "Tentukan audiens utama dengan spesifik — laporan untuk menteri vs laporan untuk akademisi memerlukan gaya yang sangat berbeda.",
+    outputSections: ["Arsitektur Laporan", "Executive Summary (Template 300 kata)", "Visualisasi Data", "Rekomendasi Actionable", "Adaptasi Bahasa per Audiens"],
     fields: [
       { id: "jenis_laporan", label: "Jenis Laporan", placeholder: "Contoh: Laporan akhir hibah BRIN, laporan kebijakan untuk Kementerian, technical report untuk klien industri" },
       { id: "audiens_utama", label: "Audiens Utama Laporan", placeholder: "Contoh: Akademisi (peer), pembuat kebijakan (non-akademis), industri, publik umum" },
@@ -723,6 +774,9 @@ PANDUAN PENULISAN LAPORAN:
     icon: "🧮",
     description: "Ahli interpretasi data penelitian: statistik deskriptif, inferensial, dan analisis kualitatif.",
     expertise: "Statistical analysis, data interpretation, result presentation, analytical tools",
+    tags: ["Interpretasi Statistik", "TIDKI Method", "Uji Anomali"],
+    tip: "Sertakan output software (tabel koefisien, nilai p, dll.) di kolom 'Hasil Anomali' untuk analisis yang lebih presisi.",
+    outputSections: ["Validasi Prosedur Analisis", "Interpretasi Hasil Anomali", "Template Penulisan Bab 4", "Pola Pembahasan TIDKI", "Antisipasi Pertanyaan Metodologi Sidang"],
     fields: [
       { id: "jenis_data", label: "Jenis Data yang Dianalisis", placeholder: "Contoh: Data survei Likert 5 skala, 350 responden, 40 item, SPSS/SmartPLS" },
       { id: "uji_yang_dilakukan", label: "Uji / Analisis yang Sudah / Akan Dilakukan", placeholder: "Contoh: Uji normalitas Kolmogorov-Smirnov, regresi berganda OLS, uji mediasi Baron-Kenny" },
@@ -762,6 +816,9 @@ PANDUAN ANALISIS DATA KOMPREHENSIF:
     icon: "🧑‍🏫",
     description: "Pembimbing penulisan akademik yang membantu mengembangkan gaya dan kemampuan penulis.",
     expertise: "Writing mentorship, academic voice development, writing blocks, productivity",
+    tags: ["Writer's Block", "Academic Voice", "Productivity Plan"],
+    tip: "Jujurlah tentang masalah menulis Anda — semakin terbuka, semakin personal dan efektif saran mentor yang Anda dapatkan.",
+    outputSections: ["Diagnosis Masalah Akar", "Feedback Tulisan / Rewrite", "Rencana Pengembangan 30 Hari", "Teknik Mengatasi Writer's Block", "Milestone & Accountability"],
     fields: [
       { id: "level_penulis", label: "Level Penulis", placeholder: "Contoh: Mahasiswa S1 tahun 3, dosen muda yang baru mulai publish, peneliti senior yang mau masuk Q1" },
       { id: "masalah_menulis", label: "Masalah Menulis yang Paling Menganggu", placeholder: "Contoh: Writer's block parah, tulisan selalu dikritik terlalu deskriptif, tidak tahu cara membangun argumen..." },
@@ -802,6 +859,9 @@ SESI MENTORING:
     icon: "✂️",
     description: "Editor yang menyiapkan naskah agar memenuhi standar teknis dan gaya jurnal target.",
     expertise: "Manuscript formatting, journal style compliance, submission preparation",
+    tags: ["OJS Submission", "Cover Letter", "Similarity Check"],
+    tip: "Download Author Guidelines dari website jurnal target dan tempel poin-poin penting di kolom 'Masalah Teknis' untuk cek yang lebih akurat.",
+    outputSections: ["Analisis Author Guidelines", "Strategi Penanganan Similarity", "Standardisasi Referensi", "Cover Letter (Draft)", "Submission Checklist Akhir (20 Item)"],
     fields: [
       { id: "jurnal_target", label: "Jurnal Target", placeholder: "Contoh: Jurnal Manajemen Indonesia (SINTA 1), Construction Management and Economics (Scopus Q1)" },
       { id: "status_naskah", label: "Status Naskah Saat Ini", placeholder: "Contoh: Draft kasar selesai, belum disesuaikan format, perlu cek similarity" },
@@ -841,6 +901,9 @@ PANDUAN EDITING NASKAH JURNAL:
     icon: "🗂️",
     description: "Ahli manajemen data penelitian, dokumentasi riset, dan infrastruktur pengetahuan digital.",
     expertise: "Research data management, digital archiving, open science, data repository",
+    tags: ["FAIR Data", "Open Access", "Data Repository"],
+    tip: "Sertakan daftar semua jenis file yang dihasilkan proyek (audio, video, spreadsheet, gambar, kode) untuk DMP yang komprehensif.",
+    outputSections: ["Data Management Plan (DMP)", "Arsitektur Folder & Naming Convention", "Strategi Backup & Version Control", "Open Access & Data Sharing", "Checklist Akhir Proyek"],
     fields: [
       { id: "jenis_data_riset", label: "Jenis Data Penelitian yang Dikelola", placeholder: "Contoh: Data survei (SPSS), rekaman wawancara (audio+transkrip), foto lapangan, dokumen proyek" },
       { id: "skala_proyek", label: "Skala Proyek Riset", placeholder: "Contoh: Penelitian 3 tahun, 5 peneliti, data dari 8 kota, anggaran Rp 500 juta" },
