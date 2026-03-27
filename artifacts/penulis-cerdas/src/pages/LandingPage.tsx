@@ -1,170 +1,272 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@workspace/replit-auth-web";
 import { Link } from "wouter";
 import {
   Zap, BookOpen, Brain, Target, CheckCircle2, Star, ArrowRight, Users,
   FileText, Sparkles, Shield, Clock, TrendingUp, Award, ChevronRight,
   Microscope, Pen, GraduationCap, Lightbulb, BarChart3, MessageSquare,
+  X, Check, ChevronDown, Copy, ExternalLink, Layers, BookMarked,
+  FlaskConical, PenLine, Trophy, ScrollText, Search, Wand2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
-
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.09 } },
 };
 
-// ── PAIN POINTS ─────────────────────────────────────────────────────────────
+// ── PROBLEMS ─────────────────────────────────────────────────────────────────
 const PROBLEMS = [
   { icon: "😩", title: "Bingung mulai dari mana", desc: "Halaman kosong, deadline mendekat, tidak tahu harus menulis apa dulu." },
-  { icon: "⏰", title: "Waktu habis bukan karena nulis", desc: "Justru habis untuk cari referensi, baca jurnal, dan berpikir apa yang relevan." },
+  { icon: "⏰", title: "Waktu habis bukan karena nulis", desc: "Habis untuk cari referensi, baca jurnal, dan berpikir apa yang relevan." },
   { icon: "🔍", title: "Sulit menemukan research gap", desc: "Topik sudah ada, tapi bingung menentukan 'apa yang belum diteliti orang lain'." },
-  { icon: "😰", title: "Takut tulisan tidak berkualitas", desc: "Khawatir bahasa tidak akademik, argumen tidak logis, atau struktur tidak benar." },
-  { icon: "🌀", title: "Revisi tidak ada habisnya", desc: "Dosen selalu ada saja yang direvisi, padahal sudah capek menulis ulang berkali-kali." },
-  { icon: "📚", title: "Kehilangan ide di tengah jalan", desc: "Semangat di awal, tapi mandek di tengah saat naskah semakin kompleks." },
+  { icon: "😰", title: "Takut tulisan tidak berkualitas", desc: "Khawatir bahasa tidak akademik, argumen tidak logis, atau struktur salah." },
+  { icon: "🌀", title: "Revisi tidak ada habisnya", desc: "Dosen selalu ada saja yang direvisi padahal sudah capek menulis ulang." },
+  { icon: "📚", title: "Kehilangan ide di tengah jalan", desc: "Semangat di awal, mandek di tengah saat naskah semakin kompleks." },
+];
+
+// ── PERSONAS ─────────────────────────────────────────────────────────────────
+const PERSONAS = [
+  {
+    emoji: "🎓",
+    title: "Mahasiswa S1/S2/S3",
+    bg: "from-blue-50 to-indigo-50",
+    border: "border-blue-200",
+    accent: "text-blue-600",
+    badge: "bg-blue-100 text-blue-700",
+    desc: "Menulis skripsi, tesis, atau disertasi",
+    points: [
+      "Wizard Ide 5-langkah untuk menemukan topik yang original",
+      "Problem & Gap Analysis dari literatur yang ada",
+      "Panduan penulisan bab per bab (Bab 1–5)",
+      "Audit naskah sesuai standar perguruan tinggi",
+    ],
+  },
+  {
+    emoji: "📝",
+    title: "Peneliti & Dosen",
+    bg: "from-teal-50 to-emerald-50",
+    border: "border-teal-200",
+    accent: "text-teal-600",
+    badge: "bg-teal-100 text-teal-700",
+    desc: "Menulis jurnal ilmiah & proposal penelitian",
+    points: [
+      "Template jurnal Sinta 1–6 dan jurnal internasional",
+      "Research Question Builder berbasis PICO/SPIDER",
+      "Kerangka IMRaD + abstract 250 kata terstruktur",
+      "Evaluasi Rubrik dengan skala 10-poin akademik",
+    ],
+  },
+  {
+    emoji: "✍️",
+    title: "Penulis Fiksi",
+    bg: "from-violet-50 to-purple-50",
+    border: "border-violet-200",
+    accent: "text-violet-600",
+    badge: "bg-violet-100 text-violet-700",
+    desc: "Menulis novel, cerpen, dan cerita seri",
+    points: [
+      "105 Arketip Karakter dalam 13 kategori",
+      "World-building generator (setting, budaya, sistem kekuatan)",
+      "Plot outline 3-act & 7-point story structure",
+      "Audit naskah fiksi: pacing, voice, konflik, dialog",
+    ],
+  },
+];
+
+// ── STAGES ───────────────────────────────────────────────────────────────────
+const STAGES = [
+  { icon: "💡", name: "Inkubator Ide", desc: "Topik, gap, & rumusan masalah", color: "from-blue-500 to-indigo-600", num: "01" },
+  { icon: "🔬", name: "Laboratorium", desc: "Metodologi & kerangka rigor", color: "from-emerald-500 to-teal-600", num: "02" },
+  { icon: "✍️", name: "Studio", desc: "Tulis bab per bab dengan AI", color: "from-violet-500 to-purple-600", num: "03" },
+  { icon: "🎓", name: "Arena", desc: "Poles, evaluasi & finalisasi", color: "from-amber-500 to-orange-600", num: "04" },
 ];
 
 // ── FEATURES ─────────────────────────────────────────────────────────────────
 const FEATURES = [
   {
     icon: <Brain className="w-6 h-6" />,
-    color: "text-violet-500",
-    bg: "bg-violet-50",
+    color: "text-violet-500", bg: "bg-violet-50",
     title: "55+ AI Tools Terintegrasi",
-    desc: "Dari Wizard Ide hingga Audit Naskah — setiap langkah penulisan ada toolnya. Akademik (Skripsi, Jurnal, Proposal) dan Fiksi sekaligus.",
+    desc: "Dari Wizard Ide hingga Audit Naskah.",
+    subs: ["22 tools akademik (Skripsi/Jurnal/Proposal)", "33 tools Studio Fiksi khusus novel & cerpen", "Preset Studio Profesional untuk konten & bisnis"],
   },
   {
     icon: <Microscope className="w-6 h-6" />,
-    color: "text-teal-500",
-    bg: "bg-teal-50",
-    title: "Chaesa AI Assistant",
-    desc: "Asisten AI multi-model (Claude, Gemini, Llama, dan model gratis lainnya) yang tahu persis konteks proyekmu dan siap bantu 24/7.",
+    color: "text-teal-500", bg: "bg-teal-50",
+    title: "Chaesa AI — Multi-Model",
+    desc: "Asisten AI yang tahu konteks proyekmu.",
+    subs: ["6 model AI gratis (Llama, Gemini, Qwen, DeepSeek, Mistral)", "Claude & Gemini Pro untuk analisis mendalam", "Tetap ingat topik, gap, dan keputusan aktifmu"],
   },
   {
     icon: <FileText className="w-6 h-6" />,
-    color: "text-blue-500",
-    bg: "bg-blue-50",
+    color: "text-blue-500", bg: "bg-blue-50",
     title: "Bank Prompt 474+ Siap Pakai",
-    desc: "Koleksi prompt terstruktur dalam 24 kategori. Tinggal pilih, sesuaikan konteks, dan hasilkan konten berkualitas dalam hitungan detik.",
+    desc: "Koleksi prompt terstruktur 24 kategori.",
+    subs: ["Dari riset literatur hingga penulisan daftar pustaka", "Filter by mode, kategori, dan tingkat kesulitan", "Favorit & simpan prompt yang sering kamu pakai"],
   },
   {
     icon: <Target className="w-6 h-6" />,
-    color: "text-amber-500",
-    bg: "bg-amber-50",
+    color: "text-amber-500", bg: "bg-amber-50",
     title: "Sistem Keputusan Terkunci",
-    desc: "Topik, gap, rumusan masalah, metode, dan outline tersimpan otomatis. Konsisten dari bab 1 hingga penutup tanpa perlu ingat-ingat lagi.",
+    desc: "Konsistensi dari bab 1 hingga penutup.",
+    subs: ["Topik, gap, RQ, metodologi, outline tersimpan otomatis", "Setiap prompt otomatis menyertakan konteks proyekmu", "Tidak perlu ketik ulang info yang sama berkali-kali"],
   },
   {
     icon: <BarChart3 className="w-6 h-6" />,
-    color: "text-emerald-500",
-    bg: "bg-emerald-50",
+    color: "text-emerald-500", bg: "bg-emerald-50",
     title: "Progress Tracker Visual",
-    desc: "Pantau perjalanan dari Inkubator Ide → Laboratorium → Studio → Arena. Tahu persis sudah sampai mana dan apa yang harus diselesaikan selanjutnya.",
+    desc: "Tahu persis sudah sampai mana.",
+    subs: ["Checklist per mode dan per bab skripsi/novel", "Dashboard persentase completion real-time", "Rekomendasi langkah selanjutnya yang kontekstual"],
   },
   {
     icon: <Zap className="w-6 h-6" />,
-    color: "text-orange-500",
-    bg: "bg-orange-50",
-    title: "Export 1-Klik ke ChatGPT/Claude",
-    desc: "Prompt langsung terbuka di ChatGPT, Gemini, atau Claude. Tidak perlu copy-paste manual — satu klik, AI terbaik langsung bekerja untukmu.",
+    color: "text-orange-500", bg: "bg-orange-50",
+    title: "Export 1-Klik ke AI Terbaik",
+    desc: "Tidak perlu copy-paste manual lagi.",
+    subs: ["Buka langsung di ChatGPT, Gemini, atau Claude", "Prompt sudah terisi konteks dan instruksi lengkap", "Simpan riwayat output hingga 3 versi per tool"],
   },
 ];
 
-// ── STAGES ───────────────────────────────────────────────────────────────────
-const STAGES = [
-  { icon: "💡", name: "Inkubator Ide", desc: "Temukan topik, gap, & rumusan masalah", color: "from-blue-500 to-indigo-600" },
-  { icon: "🔬", name: "Laboratorium", desc: "Bangun metodologi & kerangka rigor", color: "from-emerald-500 to-teal-600" },
-  { icon: "✍️", name: "Studio", desc: "Tulis bab per bab dengan panduan AI", color: "from-violet-500 to-purple-600" },
-  { icon: "🎓", name: "Arena", desc: "Poles, evaluasi, dan finalisasi naskah", color: "from-amber-500 to-orange-600" },
+// ── BEFORE / AFTER ───────────────────────────────────────────────────────────
+const COMPARISONS = [
+  { before: "Buka Google Docs, stare at blank page 30 menit", after: "Jalankan Wizard Ide 5-langkah, topik terbentuk dalam 10 menit" },
+  { before: "Searching Google Scholar tanpa arah yang jelas", after: "Problem & Gap Analysis langsung identify literatur gap yang relevan" },
+  { before: "Prompt ChatGPT dari nol, hasilnya generik & tidak relevan", after: "474+ prompt terstruktur + konteks proyekmu = hasil langsung pakai" },
+  { before: "Lupa metodologi yang sudah diputuskan di bab 1 saat nulis bab 3", after: "Sistem keputusan terkunci — semua keputusan aktif di setiap prompt" },
+  { before: "Revisi berkali-kali karena struktur dan argumen tidak konsisten", after: "Evaluasi Rubrik 10-poin sebelum dikumpulkan — tangkap masalah lebih awal" },
+  { before: "Sering ganti topik karena tidak yakin gap penelitiannya ada", after: "Research Question Builder validasi apakah RQ-mu memiliki novelty" },
+];
+
+// ── HOW TO START ─────────────────────────────────────────────────────────────
+const STEPS = [
+  {
+    num: "01",
+    icon: <GraduationCap className="w-7 h-7 text-white" />,
+    bg: "from-teal-500 to-emerald-600",
+    title: "Pilih Track & Preset",
+    desc: "Mulai dengan memilih track penulisanmu: Akademik (Skripsi / Jurnal / Proposal) atau Fiksi. Studio akan menyesuaikan semua tools, prompt, dan panduan.",
+  },
+  {
+    num: "02",
+    icon: <Target className="w-7 h-7 text-white" />,
+    bg: "from-violet-500 to-purple-600",
+    title: "Isi Project Settings",
+    desc: "Masukkan detail proyekmu — topik, institusi, bidang studi, dan target pembaca. Studio akan menyuntikkan konteks ini ke setiap prompt yang kamu buat.",
+  },
+  {
+    num: "03",
+    icon: <Sparkles className="w-7 h-7 text-white" />,
+    bg: "from-amber-500 to-orange-600",
+    title: "Jalankan Tools, Export ke AI",
+    desc: "Mulai dari Wizard Ide, jalankan tool per mode, dan export prompt 1 klik ke ChatGPT / Gemini / Claude. Chaesa AI siap bantu kapan saja kamu butuh.",
+  },
 ];
 
 // ── PRICING ──────────────────────────────────────────────────────────────────
+const ALL_FEATURES_PRICING = [
+  { label: "Tools akademik per hari", gratis: "10 tools", pro: "Tak terbatas", lifetime: "Tak terbatas" },
+  { label: "Studio Fiksi (33 tools)", gratis: false, pro: true, lifetime: true },
+  { label: "Studio Profesional", gratis: false, pro: true, lifetime: true },
+  { label: "Bank Prompt 474+", gratis: "Baca saja", pro: "Full + Favorit", lifetime: "Full + Favorit" },
+  { label: "Chaesa AI model gratis (6 model)", gratis: true, pro: true, lifetime: true },
+  { label: "Chaesa AI model premium (Claude/Gemini Pro)", gratis: false, pro: true, lifetime: true },
+  { label: "Keputusan terkunci", gratis: true, pro: true, lifetime: true },
+  { label: "Export riwayat output (3 versi/tool)", gratis: false, pro: true, lifetime: true },
+  { label: "Progress tracker lanjutan", gratis: false, pro: true, lifetime: true },
+  { label: "Update fitur baru gratis", gratis: false, pro: true, lifetime: true },
+  { label: "Template naskah premium (bonus)", gratis: false, pro: false, lifetime: true },
+  { label: "Akses beta fitur terbaru", gratis: false, pro: false, lifetime: true },
+  { label: "Priority support", gratis: false, pro: true, lifetime: true },
+];
+
 const PLANS = [
   {
-    name: "Gratis",
-    price: "Rp 0",
-    period: "selamanya",
-    highlight: false,
-    badge: null,
-    features: [
-      "10 tools akademik per hari",
-      "Bank Prompt 474+ (baca-only)",
-      "Chaesa AI (model gratis)",
-      "Progress tracker dasar",
-      "Export ke ChatGPT & Gemini",
-    ],
-    cta: "Mulai Gratis",
-    ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
+    name: "Gratis", price: "Rp 0", period: "selamanya", highlight: false, badge: null,
+    cta: "Mulai Gratis", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
   },
   {
-    name: "Pro",
-    price: "Rp 49.000",
-    period: "per bulan",
-    highlight: true,
-    badge: "Terpopuler ⚡",
-    features: [
-      "Semua tools tanpa batas",
-      "Bank Prompt penuh + favorit",
-      "Chaesa AI semua model (Claude, Gemini, dll)",
-      "Keputusan terkunci tersinkron",
-      "Progress tracker lanjutan",
-      "Export + riwayat output tersimpan",
-      "Priority support via chat",
-    ],
-    cta: "Mulai Pro",
-    ctaStyle: "bg-gradient-to-r from-teal-500 to-emerald-500 text-white hover:from-teal-600 hover:to-emerald-600 shadow-lg shadow-teal-200",
+    name: "Pro", price: "Rp 49.000", period: "per bulan", highlight: true, badge: "Terpopuler ⚡",
+    cta: "Mulai Pro", ctaStyle: "bg-gradient-to-r from-teal-500 to-emerald-500 text-white hover:from-teal-600 hover:to-emerald-600 shadow-lg shadow-teal-200",
   },
   {
-    name: "Lifetime",
-    price: "Rp 299.000",
-    period: "bayar sekali",
-    highlight: false,
-    badge: "Hemat 90%",
-    features: [
-      "Semua fitur Pro",
-      "Akses selamanya tanpa langganan",
-      "Update fitur baru gratis",
-      "Bonus: template naskah premium",
-      "Akses beta fitur terbaru",
-    ],
-    cta: "Beli Lifetime",
-    ctaStyle: "border-2 border-amber-400 text-amber-700 hover:bg-amber-50",
+    name: "Lifetime", price: "Rp 299.000", period: "bayar sekali", highlight: false, badge: "Hemat 90%",
+    cta: "Beli Lifetime", ctaStyle: "border-2 border-amber-400 text-amber-700 hover:bg-amber-50",
   },
 ];
 
 // ── TESTIMONIALS ─────────────────────────────────────────────────────────────
 const TESTIMONIALS = [
   {
-    name: "Farhan Rizki",
-    role: "Mahasiswa S1 Manajemen, Universitas Diponegoro",
-    avatar: "F",
-    color: "bg-teal-500",
-    stars: 5,
-    text: "Bab 1 skripsi saya selesai dalam 3 hari pakai Studio ini. Sebelumnya 3 minggu mentok di rumusan masalah. Chaesa-nya pintar banget, langsung kasih arahan yang konkret.",
+    name: "Farhan Rizki", role: "Mahasiswa S1 Manajemen, Undip", avatar: "F", color: "bg-teal-500", stars: 5,
+    text: "Bab 1 skripsi saya selesai dalam 3 hari. Sebelumnya 3 minggu mentok di rumusan masalah. Wizard Idenya luar biasa — langkah demi langkah sangat jelas.",
+    tag: "Skripsi Selesai",
   },
   {
-    name: "Siti Nurhaliza",
-    role: "Mahasiswi S2 Psikologi, Universitas Gadjah Mada",
-    avatar: "S",
-    color: "bg-violet-500",
-    stars: 5,
-    text: "Sudah coba banyak AI tool, tapi Studio Penulis Cerdas yang paling 'ngerti' kebutuhan akademik Indonesia. Promptnya terstruktur dan hasilnya langsung bisa diadaptasi.",
+    name: "Siti Nurhaliza", role: "Mahasiswi S2 Psikologi, UGM", avatar: "S", color: "bg-violet-500", stars: 5,
+    text: "Sudah coba banyak AI tool, tapi Studio Penulis Cerdas yang paling 'ngerti' kebutuhan akademik Indonesia. Chaesa-nya selalu tahu konteks proyekku.",
+    tag: "Tesis S2",
   },
   {
-    name: "Budi Santoso",
-    role: "Penulis Fiksi, Komunitas Penulis Indonesia",
-    avatar: "B",
-    color: "bg-amber-500",
-    stars: 5,
-    text: "Studio Fiksinya luar biasa! 55 tools untuk nulis novel, dari arketip karakter sampai audit naskah. Saya pakai setiap hari untuk nulis serial yang sedang jalan.",
+    name: "Budi Santoso", role: "Penulis Novel, Jakarta", avatar: "B", color: "bg-amber-500", stars: 5,
+    text: "Studio Fiksinya luar biasa! 33 tools dari arketip karakter sampai audit naskah. Saya pakai setiap hari untuk serial yang sedang jalan.",
+    tag: "Novel Seri",
+  },
+  {
+    name: "Dewi Lestari", role: "Dosen & Peneliti, ITB", avatar: "D", color: "bg-blue-500", stars: 5,
+    text: "Research Question Builder-nya sangat membantu validasi novelty sebelum submit ke jurnal. Hemat waktu review internal yang biasanya panjang.",
+    tag: "Jurnal Sinta 2",
+  },
+  {
+    name: "Ahmad Fauzi", role: "Mahasiswa S3 Hukum, UI", avatar: "A", color: "bg-emerald-500", stars: 5,
+    text: "Sistem keputusan terkunci adalah game changer. Tidak perlu khawatir inkonsistensi antara bab. Methodologi yang sudah dikunci otomatis masuk ke setiap prompt.",
+    tag: "Disertasi",
+  },
+  {
+    name: "Mira Kusuma", role: "Content Creator & Penulis", avatar: "M", color: "bg-pink-500", stars: 5,
+    text: "Studio Profesionalnya membantu banget untuk nulis konten yang lebih terstruktur. Promptnya langsung bisa dipakai tanpa banyak editing.",
+    tag: "Studio Profesional",
   },
 ];
 
-// ── STATS ─────────────────────────────────────────────────────────────────────
+// ── FAQ ──────────────────────────────────────────────────────────────────────
+const FAQS = [
+  {
+    q: "Apakah Studio Penulis Cerdas menggunakan AI untuk langsung menulis?",
+    a: "Tidak. Studio adalah platform prompt generator — kami membantu kamu membuat prompt yang sangat terstruktur dan kontekstual, lalu kamu paste ke ChatGPT, Gemini, atau Claude (atau gunakan Chaesa AI bawaan). Pendekatan ini lebih baik karena kamu tetap memiliki kendali penuh atas tulisanmu.",
+  },
+  {
+    q: "Apakah saya perlu berlangganan ChatGPT Plus atau Gemini Pro untuk menggunakan ini?",
+    a: "Tidak sama sekali! Studio menyediakan 6 model AI gratis melalui Chaesa, termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral. Kamu juga bisa menggunakan ChatGPT gratis (GPT-4o mini) atau Gemini gratis. Model premium (Claude Sonnet, Gemini Pro) tersedia di paket Pro.",
+  },
+  {
+    q: "Apakah bisa digunakan untuk menulis selain skripsi?",
+    a: "Ya! Studio mendukung: Jurnal ilmiah (format IMRaD, Sinta 1–6, internasional), Proposal penelitian, Tesis & Disertasi S2/S3, Novel & cerpen (Studio Fiksi), dan konten profesional (Studio Profesional). Setiap jenis karya punya preset dan tools yang berbeda.",
+  },
+  {
+    q: "Apakah prompt yang dihasilkan bisa lolos deteksi AI (Turnitin, iThenticate)?",
+    a: "Studio menghasilkan prompt untuk membantumu menulis — bukan menghasilkan teks final. Output yang kamu kirim ke AI adalah starting point, bukan tulisan jadi. Kamu tetap harus edit, parafrase, dan padukan dengan pemahamanmu sendiri. Dengan cara ini, tulisan akhirnya adalah milikmu.",
+  },
+  {
+    q: "Bagaimana sistem 'keputusan terkunci' bekerja?",
+    a: "Saat kamu memasukkan topik, research gap, rumusan masalah, metodologi, dan outline di Project Settings — semua informasi ini otomatis disuntikkan ke setiap prompt yang kamu buat. Jadi prompt-mu selalu konsisten dengan konteks proyekmu tanpa perlu ketik ulang.",
+  },
+  {
+    q: "Apakah ada garansi uang kembali?",
+    a: "Paket Gratis tidak memerlukan kartu kredit sama sekali, jadi tidak ada risiko. Untuk paket Pro dan Lifetime yang akan datang, kami akan menyediakan garansi 7 hari uang kembali jika kamu tidak puas.",
+  },
+  {
+    q: "Kapan fitur pembayaran Pro dan Lifetime tersedia?",
+    a: "Integrasi pembayaran sedang dalam pengembangan. Kamu bisa daftar sekarang secara gratis — pengguna early access akan mendapat harga spesial saat fitur Pro diluncurkan.",
+  },
+];
+
+// ── STATS ────────────────────────────────────────────────────────────────────
 const STATS = [
   { value: "55+", label: "Tools AI Terintegrasi" },
   { value: "474+", label: "Prompt Siap Pakai" },
@@ -172,18 +274,54 @@ const STATS = [
   { value: "4", label: "Track Penulisan" },
 ];
 
+function PricingCell({ value }: { value: string | boolean }) {
+  if (value === true) return <Check className="w-5 h-5 text-teal-500 mx-auto" />;
+  if (value === false) return <X className="w-4 h-4 text-gray-300 mx-auto" />;
+  return <span className="text-xs text-gray-600 font-medium">{value}</span>;
+}
+
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-gray-100 rounded-2xl bg-white overflow-hidden shadow-sm">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+      >
+        <span className="font-semibold text-gray-900 pr-4 text-sm leading-snug">{q}</span>
+        <ChevronDown className={cn("w-5 h-5 text-gray-400 shrink-0 transition-transform", open && "rotate-180")} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <p className="px-5 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-50 pt-3">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export function LandingPage() {
   const { isAuthenticated, isLoading } = useAuth();
+  const [showAllTestimonials, setShowAllTestimonials] = useState(false);
 
   const login = () => {
     const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
     window.location.href = `/api/login?returnTo=${encodeURIComponent(base + "/studio")}`;
   };
 
+  const visibleTestimonials = showAllTestimonials ? TESTIMONIALS : TESTIMONIALS.slice(0, 3);
+
   return (
     <div className="min-h-screen bg-white text-gray-900 overflow-x-hidden">
 
-      {/* ── NAVBAR ─────────────────────────────────────────────────────── */}
+      {/* ── NAVBAR ──────────────────────────────────────────────────────── */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -193,9 +331,11 @@ export function LandingPage() {
             <span className="font-bold text-gray-900">Penulis Cerdas</span>
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm text-gray-600">
+            <a href="#untuk-siapa" className="hover:text-teal-600 transition-colors">Untuk Siapa</a>
             <a href="#fitur" className="hover:text-teal-600 transition-colors">Fitur</a>
             <a href="#cara-kerja" className="hover:text-teal-600 transition-colors">Cara Kerja</a>
             <a href="#harga" className="hover:text-teal-600 transition-colors">Harga</a>
+            <a href="#faq" className="hover:text-teal-600 transition-colors">FAQ</a>
           </div>
           <div className="flex items-center gap-2">
             {isLoading ? (
@@ -208,16 +348,10 @@ export function LandingPage() {
               </Link>
             ) : (
               <>
-                <button
-                  onClick={login}
-                  className="px-4 py-1.5 text-sm text-gray-700 hover:text-teal-600 transition-colors font-medium"
-                >
+                <button onClick={login} className="px-4 py-1.5 text-sm text-gray-700 hover:text-teal-600 transition-colors font-medium">
                   Masuk
                 </button>
-                <button
-                  onClick={login}
-                  className="px-4 py-1.5 bg-teal-500 text-white rounded-lg text-sm font-medium hover:bg-teal-600 transition-colors"
-                >
+                <button onClick={login} className="px-4 py-1.5 bg-teal-500 text-white rounded-lg text-sm font-medium hover:bg-teal-600 transition-colors">
                   Daftar Gratis
                 </button>
               </>
@@ -226,45 +360,31 @@ export function LandingPage() {
         </div>
       </nav>
 
-      {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="pt-24 pb-16 px-4 relative overflow-hidden">
-        {/* Background decoration */}
+      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      <section className="pt-24 pb-12 px-4 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-teal-50 to-transparent rounded-full blur-3xl opacity-60" />
-          <div className="absolute top-20 right-10 w-64 h-64 bg-violet-100 rounded-full blur-3xl opacity-30" />
-          <div className="absolute top-40 left-10 w-48 h-48 bg-emerald-100 rounded-full blur-3xl opacity-40" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-teal-50 to-transparent rounded-full blur-3xl opacity-60" />
+          <div className="absolute top-20 right-0 w-72 h-72 bg-violet-100 rounded-full blur-3xl opacity-25" />
+          <div className="absolute top-40 left-0 w-56 h-56 bg-emerald-100 rounded-full blur-3xl opacity-35" />
         </div>
-
-        <div className="max-w-5xl mx-auto text-center relative">
-          <motion.div initial="hidden" animate="show" variants={stagger}>
+        <div className="max-w-5xl mx-auto relative">
+          <motion.div initial="hidden" animate="show" variants={stagger} className="text-center mb-10">
             <motion.div variants={fadeUp}>
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-sm font-medium mb-6">
                 <Sparkles className="w-3.5 h-3.5" />
                 Platform AI Writing #1 untuk Mahasiswa & Penulis Indonesia
               </span>
             </motion.div>
-
-            <motion.h1
-              variants={fadeUp}
-              className="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6"
-            >
+            <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-5">
               Tulis Skripsi, Jurnal &{" "}
-              <span className="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">
-                Karya Fiksi
-              </span>
+              <span className="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">Karya Fiksi</span>
               <br />10× Lebih Cepat
             </motion.h1>
-
-            <motion.p
-              variants={fadeUp}
-              className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8 leading-relaxed"
-            >
+            <motion.p variants={fadeUp} className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8 leading-relaxed">
               Platform prompt AI pertama yang dirancang khusus untuk mahasiswa & penulis Indonesia.{" "}
-              <strong>55+ tools terintegrasi</strong>, Chaesa AI assistant multi-model, dan panduan
-              step-by-step dari ide hingga naskah selesai.
+              <strong>55+ tools terintegrasi</strong>, Chaesa AI multi-model, dan panduan step-by-step dari ide hingga naskah selesai.
             </motion.p>
-
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
               {isAuthenticated ? (
                 <Link href="/studio">
                   <button className="flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-xl font-semibold text-lg hover:from-teal-600 hover:to-emerald-600 transition-all shadow-lg shadow-teal-200 hover:shadow-xl hover:-translate-y-0.5">
@@ -273,10 +393,7 @@ export function LandingPage() {
                 </Link>
               ) : (
                 <>
-                  <button
-                    onClick={login}
-                    className="flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-xl font-semibold text-lg hover:from-teal-600 hover:to-emerald-600 transition-all shadow-lg shadow-teal-200 hover:shadow-xl hover:-translate-y-0.5"
-                  >
+                  <button onClick={login} className="flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-xl font-semibold text-lg hover:from-teal-600 hover:to-emerald-600 transition-all shadow-lg shadow-teal-200 hover:shadow-xl hover:-translate-y-0.5">
                     Mulai Gratis Sekarang <ArrowRight className="w-5 h-5" />
                   </button>
                   <Link href="/studio">
@@ -287,51 +404,128 @@ export function LandingPage() {
                 </>
               )}
             </motion.div>
+          </motion.div>
 
-            {/* Stats bar */}
-            <motion.div
-              variants={fadeUp}
-              className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
-            >
-              {STATS.map((s) => (
-                <div key={s.label} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 text-center">
-                  <div className="text-3xl font-extrabold text-teal-600">{s.value}</div>
-                  <div className="text-xs text-gray-500 mt-1">{s.label}</div>
+          {/* App preview mockup */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="bg-gray-900 rounded-2xl border border-gray-700 shadow-2xl overflow-hidden max-w-4xl mx-auto"
+          >
+            {/* Browser bar */}
+            <div className="flex items-center gap-2 px-4 py-3 bg-gray-800 border-b border-gray-700">
+              <div className="w-3 h-3 rounded-full bg-red-500/80" />
+              <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+              <div className="w-3 h-3 rounded-full bg-green-500/80" />
+              <div className="flex-1 mx-4 bg-gray-700 rounded-md px-3 py-1 text-xs text-gray-400 font-mono">
+                studio.penuliscerdas.id/studio
+              </div>
+            </div>
+            {/* Mock studio UI */}
+            <div className="flex h-52">
+              {/* Sidebar */}
+              <div className="w-44 bg-gray-950 border-r border-gray-800 p-3 shrink-0">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-5 h-5 rounded bg-teal-500/20 flex items-center justify-center">
+                    <Pen className="w-3 h-3 text-teal-400" />
+                  </div>
+                  <span className="text-xs font-bold text-white">Penulis Cerdas</span>
                 </div>
-              ))}
-            </motion.div>
+                <div className="space-y-1">
+                  {["✏️ Akademik", "📖 Fiksi", "💼 Profesional"].map((t, i) => (
+                    <div key={t} className={cn("text-xs px-2 py-1.5 rounded-lg", i === 0 ? "bg-teal-500/20 text-teal-300 font-semibold" : "text-gray-500")}>
+                      {t}
+                    </div>
+                  ))}
+                  <div className="border-t border-gray-800 my-2" />
+                  <div className="text-xs text-gray-600 uppercase tracking-wider px-2 mb-1">Mode</div>
+                  {["💡 Ide & Premis", "🔬 Metodologi", "✍️ Outline", "📝 Drafting"].map((m, i) => (
+                    <div key={m} className={cn("text-xs px-2 py-1.5 rounded-lg flex items-center justify-between", i === 0 ? "bg-teal-500/10 text-teal-400" : "text-gray-600")}>
+                      {m}
+                      {i < 2 && <span className="text-xs text-teal-500">●</span>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              {/* Main content */}
+              <div className="flex-1 p-4 overflow-hidden">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <div className="text-xs text-teal-400 font-semibold mb-0.5">STUDIO AKADEMIK — SKRIPSI</div>
+                    <div className="text-sm font-bold text-white">Wizard Ide Penelitian</div>
+                  </div>
+                  <div className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full">42% selesai</div>
+                </div>
+                <div className="bg-gray-800 rounded-xl p-3 mb-2">
+                  <div className="text-xs text-gray-400 mb-1.5">Topik Penelitian (Dikunci ✓)</div>
+                  <div className="text-xs text-white font-medium">Pengaruh Media Sosial terhadap Produktivitas Mahasiswa di Era Post-Pandemi</div>
+                </div>
+                <div className="flex gap-2">
+                  <div className="flex-1 bg-gray-800 rounded-xl p-3">
+                    <div className="text-xs text-gray-400 mb-1">Research Gap</div>
+                    <div className="text-xs text-amber-300">⚡ Sedang dianalisis...</div>
+                  </div>
+                  <div className="flex-1 bg-gray-800 rounded-xl p-3">
+                    <div className="text-xs text-gray-400 mb-1">Metodologi</div>
+                    <div className="text-xs text-gray-500">Belum dikunci</div>
+                  </div>
+                </div>
+              </div>
+              {/* Chatbot */}
+              <div className="w-52 bg-gray-900 border-l border-gray-800 p-3 shrink-0 flex flex-col">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center">
+                    <Microscope className="w-3 h-3 text-teal-400" />
+                  </div>
+                  <span className="text-xs font-bold text-teal-300">Chaesa AI</span>
+                  <span className="ml-auto text-xs text-green-400">● Live</span>
+                </div>
+                <div className="flex-1 space-y-2">
+                  <div className="bg-gray-800 rounded-xl rounded-tl-sm px-2.5 py-2 text-xs text-gray-300">
+                    Saya lihat topikmu sudah dikunci. Mau lanjut ke Research Gap?
+                  </div>
+                  <div className="bg-teal-500 rounded-xl rounded-tr-sm px-2.5 py-2 text-xs text-white ml-4">
+                    Iya, bantu analisis dong
+                  </div>
+                  <div className="bg-gray-800 rounded-xl rounded-tl-sm px-2.5 py-2 text-xs text-gray-300">
+                    Saya temukan 3 gap literatur yang menarik...
+                    <span className="inline-block w-1 h-3 bg-teal-400 animate-pulse ml-0.5 align-middle" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mt-8"
+          >
+            {STATS.map((s) => (
+              <div key={s.label} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 text-center">
+                <div className="text-3xl font-extrabold text-teal-600">{s.value}</div>
+                <div className="text-xs text-gray-500 mt-1">{s.label}</div>
+              </div>
+            ))}
           </motion.div>
         </div>
       </section>
 
-      {/* ── PROBLEM ─────────────────────────────────────────────────────── */}
-      <section className="py-16 px-4 bg-gray-50">
+      {/* ── PROBLEM ──────────────────────────────────────────────────────── */}
+      <section className="py-14 px-4 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-12"
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-sm font-semibold text-red-500 uppercase tracking-wide mb-2">Masalah yang Kamu Hadapi</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900">
               Kenapa menulis terasa <span className="text-red-500">begitu menyiksa?</span>
             </motion.h2>
           </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {PROBLEMS.map((p) => (
-              <motion.div
-                key={p.title}
-                variants={fadeUp}
-                className="bg-white rounded-2xl p-5 border border-red-50 shadow-sm hover:shadow-md hover:border-red-100 transition-all"
-              >
+              <motion.div key={p.title} variants={fadeUp} className="bg-white rounded-2xl p-5 border border-red-50 shadow-sm hover:shadow-md hover:border-red-100 transition-all">
                 <div className="text-3xl mb-3">{p.icon}</div>
                 <h3 className="font-semibold text-gray-900 mb-1">{p.title}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed">{p.desc}</p>
@@ -341,166 +535,232 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── SOLUTION / HOW IT WORKS ─────────────────────────────────────── */}
-      <section id="cara-kerja" className="py-16 px-4">
+      {/* ── UNTUK SIAPA ─────────────────────────────────────────────────── */}
+      <section id="untuk-siapa" className="py-14 px-4">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-12"
-          >
-            <motion.p variants={fadeUp} className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-2">Solusi Kami</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Perjalanan menulis terstruktur,{" "}
-              <span className="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">
-                dari nol hingga selesai
-              </span>
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
+            <motion.p variants={fadeUp} className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-2">Untuk Siapa</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900">
+              Dirancang untuk <span className="text-teal-600">kebutuhan spesifik</span> kamu
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-gray-600 max-w-2xl mx-auto">
-              4 tahap perjalanan yang memandu kamu dari ide awal hingga naskah final yang siap dikumpulkan atau diterbitkan.
+            <motion.p variants={fadeUp} className="text-gray-500 mt-3 max-w-2xl mx-auto">
+              Bukan platform generik — setiap persona punya tools, prompt, dan panduan yang berbeda.
             </motion.p>
           </motion.div>
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {PERSONAS.map((p) => (
+              <motion.div key={p.title} variants={fadeUp} className={cn("rounded-2xl p-6 border bg-gradient-to-br", p.bg, p.border, "hover:shadow-lg transition-all")}>
+                <div className="text-4xl mb-3">{p.emoji}</div>
+                <span className={cn("text-xs font-bold px-2 py-1 rounded-full", p.badge)}>{p.desc}</span>
+                <h3 className={cn("font-bold text-lg mt-3 mb-3 text-gray-900")}>{p.title}</h3>
+                <ul className="space-y-2">
+                  {p.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-sm text-gray-700">
+                      <CheckCircle2 className={cn("w-4 h-4 shrink-0 mt-0.5", p.accent)} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
 
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-12"
-          >
+      {/* ── BEFORE / AFTER ──────────────────────────────────────────────── */}
+      <section className="py-14 px-4 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
+            <motion.p variants={fadeUp} className="text-sm font-semibold text-violet-600 uppercase tracking-wide mb-2">Transformasi Nyata</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900">
+              Hidup sebelum vs sesudah{" "}
+              <span className="text-violet-600">Studio Penulis Cerdas</span>
+            </motion.h2>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
+            <div className="grid grid-cols-2 gap-4 mb-3">
+              <div className="bg-red-50 rounded-xl px-4 py-2 flex items-center gap-2 border border-red-100">
+                <X className="w-4 h-4 text-red-400" />
+                <span className="text-sm font-semibold text-red-600">Sebelum (Manual)</span>
+              </div>
+              <div className="bg-teal-50 rounded-xl px-4 py-2 flex items-center gap-2 border border-teal-100">
+                <Check className="w-4 h-4 text-teal-500" />
+                <span className="text-sm font-semibold text-teal-600">Sesudah (Dengan Studio)</span>
+              </div>
+            </div>
+            {COMPARISONS.map((c, i) => (
+              <motion.div key={i} variants={fadeUp} className="grid grid-cols-2 gap-4 mb-2">
+                <div className="bg-white border border-red-100 rounded-xl px-4 py-3 text-sm text-gray-600 flex items-start gap-2">
+                  <X className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
+                  {c.before}
+                </div>
+                <div className="bg-teal-50 border border-teal-100 rounded-xl px-4 py-3 text-sm text-gray-700 flex items-start gap-2">
+                  <Check className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" />
+                  {c.after}
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ─────────────────────────────────────────────────── */}
+      <section id="cara-kerja" className="py-14 px-4">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
+            <motion.p variants={fadeUp} className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-2">Perjalanan 4 Tahap</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900">
+              Dari nol hingga naskah selesai —{" "}
+              <span className="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">terstruktur & terarah</span>
+            </motion.h2>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-10">
             {STAGES.map((s, i) => (
               <motion.div key={s.name} variants={fadeUp} className="relative text-center">
                 {i < STAGES.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-full h-0.5 bg-gradient-to-r from-gray-200 to-transparent" />
+                  <div className="hidden md:block absolute top-8 left-[62%] w-full h-0.5 bg-gradient-to-r from-gray-200 to-transparent" />
                 )}
-                <div className={cn("w-16 h-16 rounded-2xl bg-gradient-to-br mx-auto mb-4 flex items-center justify-center text-2xl shadow-md", s.color)}>
+                <div className={cn("w-16 h-16 rounded-2xl bg-gradient-to-br mx-auto mb-3 flex items-center justify-center text-2xl shadow-md relative", s.color)}>
                   {s.icon}
+                  <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white border-2 border-gray-200 text-xs font-bold text-gray-500 flex items-center justify-center">
+                    {i + 1}
+                  </span>
                 </div>
-                <div className="text-xs font-bold text-gray-400 mb-1">TAHAP {i + 1}</div>
-                <h3 className="font-bold text-gray-900 mb-1">{s.name}</h3>
+                <div className="text-xs font-bold text-gray-400 mb-1">TAHAP {s.num}</div>
+                <h3 className="font-bold text-gray-900 mb-1 text-sm">{s.name}</h3>
                 <p className="text-xs text-gray-500">{s.desc}</p>
               </motion.div>
             ))}
           </motion.div>
 
-          {/* CTA bridge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-r from-teal-500 to-emerald-500 rounded-3xl p-8 text-center text-white"
-          >
+          {/* 3 steps getting started */}
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
+            <motion.h3 variants={fadeUp} className="text-xl font-bold text-gray-900 text-center mb-6">
+              🚀 Cara Mulai dalam 3 Langkah
+            </motion.h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {STEPS.map((step) => (
+                <motion.div key={step.num} variants={fadeUp} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-all">
+                  <div className={cn("w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center mb-4 shadow-md", step.bg)}>
+                    {step.icon}
+                  </div>
+                  <div className="text-xs font-bold text-gray-400 mb-1">LANGKAH {step.num}</div>
+                  <h4 className="font-bold text-gray-900 mb-2">{step.title}</h4>
+                  <p className="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* CTA Bridge */}
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+            className="bg-gradient-to-r from-teal-500 to-emerald-500 rounded-3xl p-8 text-center text-white mt-8">
             <GraduationCap className="w-10 h-10 mx-auto mb-3 opacity-90" />
             <h3 className="text-2xl font-bold mb-2">Cocok untuk Skripsi, Jurnal, Proposal & Novel</h3>
-            <p className="text-teal-100 mb-6">Preset yang disesuaikan untuk setiap jenis karya tulis — akademik maupun fiksi.</p>
-            <button
-              onClick={login}
-              className="px-8 py-3 bg-white text-teal-600 rounded-xl font-semibold hover:bg-teal-50 transition-colors shadow-lg"
-            >
-              Coba Sekarang — Gratis
+            <p className="text-teal-100 mb-5">Preset yang disesuaikan — akademik maupun fiksi, semuanya ada.</p>
+            <button onClick={login} className="px-8 py-3 bg-white text-teal-600 rounded-xl font-semibold hover:bg-teal-50 transition-colors shadow-lg">
+              Coba Gratis Sekarang
             </button>
           </motion.div>
         </div>
       </section>
 
-      {/* ── FEATURES ────────────────────────────────────────────────────── */}
-      <section id="fitur" className="py-16 px-4 bg-gray-50">
+      {/* ── FEATURES ─────────────────────────────────────────────────────── */}
+      <section id="fitur" className="py-14 px-4 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-12"
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-sm font-semibold text-violet-600 uppercase tracking-wide mb-2">Fitur Unggulan</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900">
               Semua yang kamu butuhkan,{" "}
               <span className="text-violet-600">dalam satu platform</span>
             </motion.h2>
           </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
             {FEATURES.map((f) => (
-              <motion.div
-                key={f.title}
-                variants={fadeUp}
-                className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
-              >
+              <motion.div key={f.title} variants={fadeUp} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
                 <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-4", f.bg, f.color)}>
                   {f.icon}
                 </div>
-                <h3 className="font-bold text-gray-900 mb-2">{f.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{f.desc}</p>
+                <h3 className="font-bold text-gray-900 mb-1">{f.title}</h3>
+                <p className="text-sm text-gray-500 mb-3">{f.desc}</p>
+                <ul className="space-y-1.5">
+                  {f.subs.map((s) => (
+                    <li key={s} className="flex items-start gap-2 text-xs text-gray-600">
+                      <Check className={cn("w-3.5 h-3.5 shrink-0 mt-0.5", f.color)} />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* ── UNIQUE VALUE PROP ────────────────────────────────────────────── */}
-      <section className="py-16 px-4">
+      {/* ── UNIQUE VALUE / CHAESA DEMO ────────────────────────────────────── */}
+      <section className="py-14 px-4">
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-10 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-sm font-semibold text-amber-600 uppercase tracking-wide mb-2">Unfair Advantage</p>
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+              <p className="text-sm font-semibold text-amber-600 uppercase tracking-wide mb-2">Keunggulan Unik</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-5">
                 Bukan sekadar AI biasa —<br />
                 <span className="text-amber-600">dirancang untuk konteks Indonesia</span>
               </h2>
               <div className="space-y-4">
                 {[
-                  { icon: <Shield className="w-4 h-4 text-teal-500" />, text: "Prompt dioptimasi untuk standar akademik perguruan tinggi Indonesia" },
-                  { icon: <Lightbulb className="w-4 h-4 text-amber-500" />, text: "Chaesa AI memahami konteks proyekmu — bukan AI generik yang lupa konteks" },
-                  { icon: <Clock className="w-4 h-4 text-violet-500" />, text: "Sistem keputusan terkunci: topik, gap, metode konsisten dari awal hingga akhir" },
-                  { icon: <Award className="w-4 h-4 text-emerald-500" />, text: "6 model AI gratis — tidak perlu bayar subscription AI lain" },
-                  { icon: <TrendingUp className="w-4 h-4 text-blue-500" />, text: "Progress terlihat jelas — tahu persis sudah sampai mana dan apa yang tersisa" },
+                  { icon: <Shield className="w-4 h-4 text-teal-500" />, title: "Standar Akademik Indonesia", text: "Prompt dioptimasi untuk standar Dikti, APA 7, IEEE, dan Chicago — bukan template barat yang perlu banyak disesuaikan" },
+                  { icon: <Lightbulb className="w-4 h-4 text-amber-500" />, title: "AI yang Tahu Konteks Proyekmu", text: "Chaesa AI mengingat topik, gap, metode, dan keputusan aktifmu — bukan AI generik yang lupa konteks setiap sesi" },
+                  { icon: <Clock className="w-4 h-4 text-violet-500" />, title: "Konsistensi Otomatis", text: "Sistem keputusan terkunci menjamin bab 3 konsisten dengan bab 1 — tidak perlu ingat-ingat atau cek ulang" },
+                  { icon: <Award className="w-4 h-4 text-emerald-500" />, title: "6 Model AI Gratis", text: "Llama 3.3 70B, DeepSeek V3, Qwen 3, Gemini Flash, Mistral Small — tidak perlu bayar langganan AI lain" },
+                  { icon: <TrendingUp className="w-4 h-4 text-blue-500" />, title: "Progress Transparan", text: "Tahu persis sudah sampai mana dan apa yang tersisa — tidak lagi kerja tanpa arah yang jelas" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0 mt-0.5 border border-gray-100">
                       {item.icon}
                     </div>
-                    <p className="text-gray-700 text-sm leading-relaxed">{item.text}</p>
+                    <div>
+                      <div className="font-semibold text-gray-900 text-sm mb-0.5">{item.title}</div>
+                      <p className="text-sm text-gray-500 leading-relaxed">{item.text}</p>
+                    </div>
                   </div>
                 ))}
               </div>
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-6 text-white shadow-2xl"
-            >
+            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+              className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-6 text-white shadow-2xl">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center">
-                  <Microscope className="w-3.5 h-3.5 text-white" />
+                <div className="w-6 h-6 rounded-full bg-teal-500/20 flex items-center justify-center">
+                  <Microscope className="w-3.5 h-3.5 text-teal-400" />
                 </div>
                 <span className="text-sm font-semibold text-teal-300">Chaesa AI</span>
+                <span className="text-xs text-gray-500 ml-1">· Llama 3.3 70B (Gratis)</span>
                 <span className="ml-auto text-xs text-green-400 bg-green-900/40 px-2 py-0.5 rounded-full">● Online</span>
               </div>
+              {/* Context chip */}
+              <div className="flex gap-2 mb-3 flex-wrap">
+                {["Skripsi Manajemen", "Gap: produktivitas digital", "Metode: Mixed"].map((tag) => (
+                  <span key={tag} className="text-xs bg-teal-500/15 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/20">{tag}</span>
+                ))}
+              </div>
               <div className="space-y-3">
-                <div className="bg-gray-700/50 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-200 max-w-[85%]">
-                  Halo! Saya Chaesa. Saya lihat kamu sedang mengerjakan skripsi tentang "Pengaruh Media Sosial terhadap Produktivitas Mahasiswa". Ada yang bisa saya bantu?
+                <div className="bg-gray-700/50 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-200 max-w-[88%]">
+                  Halo! Saya Chaesa. Saya lihat kamu sedang mengerjakan skripsi tentang produktivitas digital mahasiswa. Mau lanjut ke analisis research gap?
                 </div>
-                <div className="bg-teal-500 rounded-2xl rounded-tr-sm px-4 py-3 text-sm text-white ml-auto max-w-[85%]">
-                  Bantu saya tulis latar belakang yang kuat dong
+                <div className="bg-teal-500 rounded-2xl rounded-tr-sm px-4 py-3 text-sm text-white ml-auto max-w-[88%]">
+                  Iya, tapi saya bingung bedain gap empiris sama gap metodologis
                 </div>
-                <div className="bg-gray-700/50 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-200 max-w-[85%]">
-                  Berdasarkan topik dan research gap yang sudah kamu kunci, saya sarankan mulai dari data tren penggunaan medsos di kalangan mahasiswa Indonesia (Hootsuite 2024) kemudian hubungkan dengan fenomena prokrastinasi digital...
+                <div className="bg-gray-700/50 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-200 max-w-[88%]">
+                  <span className="font-semibold text-teal-300">Gap empiris</span> = temuan belum ada di populasi tertentu (mahasiswa Indonesia post-pandemi). <span className="font-semibold text-violet-300">Gap metodologis</span> = penelitian ada tapi pakai metode kuantitatif, kamu bisa pakai mixed methods untuk data lebih kaya.
                   <span className="inline-block w-1 h-3 bg-teal-400 animate-pulse ml-1 align-middle" />
+                </div>
+                <div className="flex gap-2">
+                  <button className="text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+                    <Copy className="w-3 h-3" /> Salin
+                  </button>
+                  <button className="text-xs bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+                    <ExternalLink className="w-3 h-3" /> Buka di ChatGPT
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -508,101 +768,73 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ────────────────────────────────────────────────── */}
-      <section className="py-16 px-4 bg-gray-50">
+      {/* ── TESTIMONIALS ─────────────────────────────────────────────────── */}
+      <section className="py-14 px-4 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-12"
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-2">Testimoni Pengguna</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-gray-900">
-              Mereka sudah membuktikannya
-            </motion.h2>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-gray-900">Mereka sudah membuktikannya</motion.h2>
           </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
-          >
-            {TESTIMONIALS.map((t) => (
-              <motion.div key={t.name} variants={fadeUp} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                <div className="flex items-center gap-0.5 mb-4">
-                  {Array.from({ length: t.stars }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-gray-700 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className={cn("w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm", t.color)}>
-                    {t.avatar}
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <AnimatePresence>
+              {visibleTestimonials.map((t) => (
+                <motion.div key={t.name} variants={fadeUp} layout initial="hidden" animate="show" exit={{ opacity: 0, scale: 0.95 }}
+                  className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex gap-0.5">
+                      {Array.from({ length: t.stars }).map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="text-xs bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full border border-teal-100">{t.tag}</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-gray-900 text-sm">{t.name}</div>
-                    <div className="text-xs text-gray-500">{t.role}</div>
+                  <p className="text-gray-700 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
+                  <div className="flex items-center gap-3">
+                    <div className={cn("w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm", t.color)}>
+                      {t.avatar}
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900 text-sm">{t.name}</div>
+                      <div className="text-xs text-gray-500">{t.role}</div>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center gap-2 mt-8 text-sm text-gray-500"
-          >
+          <div className="text-center mt-6">
+            <button onClick={() => setShowAllTestimonials(!showAllTestimonials)}
+              className="text-sm text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1.5 mx-auto">
+              {showAllTestimonials ? "Sembunyikan" : "Lihat lebih banyak testimoni"}{" "}
+              <ChevronDown className={cn("w-4 h-4 transition-transform", showAllTestimonials && "rotate-180")} />
+            </button>
+          </div>
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
+            className="flex items-center justify-center gap-2 mt-5 text-sm text-gray-500">
             <Users className="w-4 h-4 text-teal-500" />
             Bergabung bersama <strong className="text-gray-700 mx-1">10.000+</strong> mahasiswa & penulis Indonesia
           </motion.div>
         </div>
       </section>
 
-      {/* ── PRICING ─────────────────────────────────────────────────────── */}
-      <section id="harga" className="py-16 px-4">
+      {/* ── PRICING ──────────────────────────────────────────────────────── */}
+      <section id="harga" className="py-14 px-4">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-12"
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-sm font-semibold text-emerald-600 uppercase tracking-wide mb-2">Harga Transparan</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Pilih paket yang sesuai
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-gray-500">
-              Mulai gratis, upgrade kapan saja. Tidak ada biaya tersembunyi.
-            </motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Pilih paket yang sesuai</motion.h2>
+            <motion.p variants={fadeUp} className="text-gray-500">Mulai gratis, upgrade kapan saja. Tidak ada biaya tersembunyi.</motion.p>
           </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
-          >
+
+          {/* Plan cards */}
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             {PLANS.map((plan) => (
-              <motion.div
-                key={plan.name}
-                variants={fadeUp}
-                className={cn(
-                  "rounded-2xl p-6 border flex flex-col relative",
-                  plan.highlight
-                    ? "border-teal-400 bg-gradient-to-b from-teal-50 to-white shadow-xl shadow-teal-100 scale-105"
-                    : "border-gray-200 bg-white shadow-sm"
-                )}
-              >
+              <motion.div key={plan.name} variants={fadeUp}
+                className={cn("rounded-2xl p-6 border flex flex-col relative",
+                  plan.highlight ? "border-teal-400 bg-gradient-to-b from-teal-50 to-white shadow-xl shadow-teal-100 scale-105" : "border-gray-200 bg-white shadow-sm")}>
                 {plan.badge && (
-                  <span className={cn(
-                    "absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap",
-                    plan.highlight ? "bg-teal-500 text-white" : "bg-amber-100 text-amber-700 border border-amber-300"
-                  )}>
+                  <span className={cn("absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap",
+                    plan.highlight ? "bg-teal-500 text-white" : "bg-amber-100 text-amber-700 border border-amber-300")}>
                     {plan.badge}
                   </span>
                 )}
@@ -613,87 +845,140 @@ export function LandingPage() {
                     <span className="text-sm text-gray-500">/{plan.period}</span>
                   </div>
                 </div>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
-                      <CheckCircle2 className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  onClick={login}
-                  className={cn("w-full py-2.5 rounded-xl font-semibold text-sm transition-all", plan.ctaStyle)}
-                >
+                <button onClick={login}
+                  className={cn("w-full py-2.5 rounded-xl font-semibold text-sm transition-all mt-auto", plan.ctaStyle)}>
                   {plan.cta}
                 </button>
               </motion.div>
             ))}
           </motion.div>
-          <p className="text-center text-xs text-gray-400 mt-6">
-            * Harga dalam Rupiah. Integrasi pembayaran segera hadir. Daftar sekarang untuk mendapat harga early-bird.
+
+          {/* Comparison table */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-100">
+                  <th className="text-left px-5 py-3 font-semibold text-gray-700 w-1/2">Fitur</th>
+                  <th className="text-center px-3 py-3 font-semibold text-gray-500 w-[17%]">Gratis</th>
+                  <th className="text-center px-3 py-3 font-semibold text-teal-600 w-[17%] bg-teal-50">Pro ⚡</th>
+                  <th className="text-center px-3 py-3 font-semibold text-amber-600 w-[17%]">Lifetime</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ALL_FEATURES_PRICING.map((row, i) => (
+                  <tr key={row.label} className={cn("border-b border-gray-50", i % 2 === 0 ? "bg-gray-50/50" : "bg-white")}>
+                    <td className="px-5 py-3 text-gray-700">{row.label}</td>
+                    <td className="px-3 py-3 text-center"><PricingCell value={row.gratis} /></td>
+                    <td className="px-3 py-3 text-center bg-teal-50/50"><PricingCell value={row.pro} /></td>
+                    <td className="px-3 py-3 text-center"><PricingCell value={row.lifetime} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </motion.div>
+          <p className="text-center text-xs text-gray-400 mt-4">
+            * Harga dalam Rupiah. Integrasi pembayaran segera hadir. Daftar sekarang untuk harga early-bird.
           </p>
         </div>
       </section>
 
-      {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
+      {/* ── FAQ ──────────────────────────────────────────────────────────── */}
+      <section id="faq" className="py-14 px-4 bg-gray-50">
+        <div className="max-w-3xl mx-auto">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
+            <motion.p variants={fadeUp} className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">FAQ</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-gray-900">Pertanyaan yang Sering Ditanya</motion.h2>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="space-y-2">
+            {FAQS.map((faq) => (
+              <motion.div key={faq.q} variants={fadeUp}>
+                <FaqItem q={faq.q} a={faq.a} />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── FINAL CTA ──────────────────────────────────────────────────────── */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
             <motion.div variants={fadeUp} className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center mx-auto mb-6 shadow-xl shadow-teal-200">
               <MessageSquare className="w-8 h-8 text-white" />
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
               Mulai perjalanan menulis<br />
-              <span className="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">
-                Anda hari ini
-              </span>
+              <span className="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">Anda hari ini</span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            <motion.p variants={fadeUp} className="text-lg text-gray-600 mb-3 max-w-2xl mx-auto">
               Bergabung gratis. Tidak perlu kartu kredit. Tidak ada komitmen.
-              Mulai tulis naskah berkualitas dengan bantuan AI dalam 5 menit.
             </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                onClick={login}
-                className="flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-2xl font-bold text-xl hover:from-teal-600 hover:to-emerald-600 transition-all shadow-2xl shadow-teal-200 hover:shadow-teal-300 hover:-translate-y-1"
-              >
+            <motion.p variants={fadeUp} className="text-base text-gray-500 mb-8 max-w-xl mx-auto">
+              Dari mahasiswa yang mandek di bab 1 hingga selesai dalam waktu yang jauh lebih singkat — Studio Penulis Cerdas hadir untuk itu.
+            </motion.p>
+            <motion.div variants={fadeUp}>
+              <button onClick={login}
+                className="flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-2xl font-bold text-xl hover:from-teal-600 hover:to-emerald-600 transition-all shadow-2xl shadow-teal-200 hover:shadow-teal-300 hover:-translate-y-1 mx-auto">
                 <Sparkles className="w-5 h-5" />
                 Daftar Gratis Sekarang
               </button>
             </motion.div>
-            <motion.p variants={fadeUp} className="mt-4 text-sm text-gray-400 flex items-center justify-center gap-1">
+            <motion.p variants={fadeUp} className="mt-5 text-sm text-gray-400 flex items-center justify-center gap-1">
               <BookOpen className="w-4 h-4" />
-              Sudah {">"}10.000 pengguna aktif · Tidak perlu kartu kredit
+              Sudah {">"}10.000 pengguna aktif · Tidak perlu kartu kredit · Akses instan
             </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* ── FOOTER ──────────────────────────────────────────────────────── */}
-      <footer className="bg-gray-900 text-gray-400 py-10 px-4">
+      {/* ── FOOTER ────────────────────────────────────────────────────────── */}
+      <footer className="bg-gray-900 text-gray-400 py-12 px-4">
         <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
-                <Pen className="w-4 h-4 text-white" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
+                  <Pen className="w-4 h-4 text-white" />
+                </div>
+                <span className="font-bold text-white">Penulis Cerdas</span>
               </div>
-              <span className="font-bold text-white">Studio Penulis Cerdas</span>
+              <p className="text-sm text-gray-500 leading-relaxed">Platform AI untuk mahasiswa & penulis Indonesia. 55+ tools. 474+ prompt.</p>
             </div>
-            <p className="text-sm">Platform AI untuk mahasiswa & penulis Indonesia</p>
-            <div className="flex items-center gap-4 text-sm">
-              <Link href="/studio" className="hover:text-white transition-colors">Coba Gratis</Link>
-              <a href="#fitur" className="hover:text-white transition-colors">Fitur</a>
-              <a href="#harga" className="hover:text-white transition-colors">Harga</a>
+            <div>
+              <div className="font-semibold text-white text-sm mb-3">Platform</div>
+              <div className="space-y-2 text-sm">
+                <a href="#untuk-siapa" className="block hover:text-white transition-colors">Untuk Siapa</a>
+                <a href="#fitur" className="block hover:text-white transition-colors">Fitur Lengkap</a>
+                <a href="#cara-kerja" className="block hover:text-white transition-colors">Cara Kerja</a>
+                <Link href="/prompt-bank" className="block hover:text-white transition-colors">Bank Prompt</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-semibold text-white text-sm mb-3">Studio</div>
+              <div className="space-y-2 text-sm">
+                <Link href="/studio" className="block hover:text-white transition-colors">Studio Akademik</Link>
+                <Link href="/studio" className="block hover:text-white transition-colors">Studio Fiksi</Link>
+                <Link href="/studio" className="block hover:text-white transition-colors">Studio Profesional</Link>
+                <Link href="/studio" className="block hover:text-white transition-colors">Chaesa AI</Link>
+              </div>
+            </div>
+            <div>
+              <div className="font-semibold text-white text-sm mb-3">Harga</div>
+              <div className="space-y-2 text-sm">
+                <a href="#harga" className="block hover:text-white transition-colors">Paket Gratis</a>
+                <a href="#harga" className="block hover:text-white transition-colors">Paket Pro</a>
+                <a href="#harga" className="block hover:text-white transition-colors">Paket Lifetime</a>
+                <a href="#faq" className="block hover:text-white transition-colors">FAQ</a>
+              </div>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-6 pt-6 text-center text-xs text-gray-600">
-            © 2025 Studio Penulis Cerdas. Dibuat dengan ❤️ untuk penulis Indonesia.
+          <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-600">
+            <span>© 2025 Studio Penulis Cerdas. Dibuat dengan ❤️ untuk penulis Indonesia.</span>
+            <div className="flex gap-4">
+              <span className="hover:text-gray-400 cursor-pointer">Kebijakan Privasi</span>
+              <span className="hover:text-gray-400 cursor-pointer">Syarat & Ketentuan</span>
+            </div>
           </div>
         </div>
       </footer>
