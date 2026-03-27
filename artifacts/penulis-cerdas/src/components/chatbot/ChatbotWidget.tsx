@@ -106,17 +106,131 @@ function AgentBadge({ agentType }: { agentType: AgentType }) {
   );
 }
 
-function renderMarkdown(text: string): string {
-  return text
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/^### (.+)$/gm, '<h4 class="font-semibold text-gray-800 mt-3 mb-1 text-sm">$1</h4>')
-    .replace(/^## (.+)$/gm, '<h3 class="font-bold text-gray-900 mt-3 mb-1">$1</h3>')
-    .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc text-gray-700">$1</li>')
-    .replace(/^\d+\. (.+)$/gm, '<li class="ml-4 list-decimal text-gray-700">$1</li>')
-    .replace(/`(.+?)`/g, '<code class="bg-teal-50 px-1 rounded text-teal-700 text-xs border border-teal-100">$1</code>')
-    .replace(/\n\n/g, '</p><p class="mt-2">')
-    .replace(/\n/g, '<br/>');
+function renderMarkdown(raw: string): string {
+  const lines = raw.split("\n");
+  const out: string[] = [];
+  let i = 0;
+  let inUl = false;
+  let inOl = false;
+
+  const closeList = () => {
+    if (inUl) { out.push("</ul>"); inUl = false; }
+    if (inOl) { out.push("</ol>"); inOl = false; }
+  };
+
+  const inlineStyle = (s: string): string =>
+    s
+      .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/`([^`]+)`/g, '<code class="bg-teal-50 px-1 rounded text-teal-700 text-xs border border-teal-100 font-mono">$1</code>')
+      .replace(/~~(.+?)~~/g, "<del>$1</del>");
+
+  const isTableRow = (line: string) => line.trim().startsWith("|") && line.trim().endsWith("|");
+  const isSeparatorRow = (line: string) => /^\|[\s\-:|]+\|$/.test(line.trim());
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // Fenced code block
+    if (trimmed.startsWith("```")) {
+      closeList();
+      const lang = trimmed.slice(3).trim();
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      out.push(
+        `<div class="my-2 rounded-lg overflow-hidden border border-gray-200">` +
+        (lang ? `<div class="bg-gray-100 px-3 py-1 text-xs text-gray-500 font-mono border-b border-gray-200">${lang}</div>` : "") +
+        `<pre class="bg-gray-50 p-3 overflow-x-auto text-xs font-mono text-gray-800 whitespace-pre">${codeLines.map(l => l.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")).join("\n")}</pre></div>`
+      );
+      i++;
+      continue;
+    }
+
+    // Table
+    if (isTableRow(trimmed)) {
+      closeList();
+      const headerCells = trimmed.slice(1, -1).split("|").map(c => c.trim());
+      i++;
+      // skip separator row
+      if (i < lines.length && isSeparatorRow(lines[i].trim())) i++;
+      const rows: string[][] = [];
+      while (i < lines.length && isTableRow(lines[i].trim())) {
+        rows.push(lines[i].trim().slice(1, -1).split("|").map(c => c.trim()));
+        i++;
+      }
+      const th = headerCells.map(c =>
+        `<th class="px-3 py-2 text-left text-xs font-semibold text-gray-700 bg-teal-50 border border-gray-200 whitespace-nowrap">${inlineStyle(c)}</th>`
+      ).join("");
+      const trs = rows.map(cells => {
+        const tds = cells.map((c, ci) =>
+          `<td class="px-3 py-1.5 text-xs text-gray-700 border border-gray-200">${inlineStyle(cells[ci] ?? "")}</td>`
+        ).join("");
+        return `<tr class="even:bg-gray-50 hover:bg-teal-50 transition-colors">${tds}</tr>`;
+      }).join("");
+      out.push(
+        `<div class="my-2 overflow-x-auto rounded-lg border border-gray-200 shadow-sm">` +
+        `<table class="w-full border-collapse text-xs">` +
+        `<thead><tr>${th}</tr></thead>` +
+        `<tbody>${trs}</tbody>` +
+        `</table></div>`
+      );
+      continue;
+    }
+
+    // Headings
+    const h4 = trimmed.match(/^#{3,}\s+(.+)$/);
+    const h3 = trimmed.match(/^#{2}\s+(.+)$/);
+    const h2 = trimmed.match(/^#{1}\s+(.+)$/);
+    if (h4) { closeList(); out.push(`<p class="font-semibold text-gray-800 mt-3 mb-0.5 text-sm">${inlineStyle(h4[1])}</p>`); i++; continue; }
+    if (h3) { closeList(); out.push(`<p class="font-bold text-gray-900 mt-3 mb-1 text-sm">${inlineStyle(h3[1])}</p>`); i++; continue; }
+    if (h2) { closeList(); out.push(`<p class="font-bold text-gray-900 mt-2 mb-1">${inlineStyle(h2[1])}</p>`); i++; continue; }
+
+    // Unordered list
+    const ulMatch = trimmed.match(/^[-*+]\s+(.+)$/);
+    if (ulMatch) {
+      if (inOl) { out.push("</ol>"); inOl = false; }
+      if (!inUl) { out.push('<ul class="mt-1 mb-1 space-y-0.5 pl-1">'); inUl = true; }
+      out.push(`<li class="flex gap-1.5 text-gray-700"><span class="text-teal-500 mt-0.5 shrink-0">•</span><span>${inlineStyle(ulMatch[1])}</span></li>`);
+      i++; continue;
+    }
+
+    // Ordered list
+    const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
+    if (olMatch) {
+      if (inUl) { out.push("</ul>"); inUl = false; }
+      if (!inOl) { out.push('<ol class="mt-1 mb-1 space-y-0.5 pl-1 list-decimal list-inside">'); inOl = true; }
+      out.push(`<li class="text-gray-700 pl-1">${inlineStyle(olMatch[1])}</li>`);
+      i++; continue;
+    }
+
+    // Horizontal rule
+    if (/^[-*_]{3,}$/.test(trimmed)) {
+      closeList();
+      out.push('<hr class="my-2 border-gray-200" />');
+      i++; continue;
+    }
+
+    // Blank line
+    if (trimmed === "") {
+      closeList();
+      out.push('<div class="h-1.5"></div>');
+      i++; continue;
+    }
+
+    // Normal paragraph
+    closeList();
+    out.push(`<p class="text-gray-700 leading-relaxed">${inlineStyle(trimmed)}</p>`);
+    i++;
+  }
+
+  closeList();
+  return out.join("");
 }
 
 interface MessageBubbleProps {
@@ -155,7 +269,7 @@ function MessageBubble({ msg, onOptionClick, onNavigate }: MessageBubbleProps) {
               <TypingDots />
             ) : (
               <div
-                className="leading-relaxed space-y-1"
+                className="leading-relaxed text-sm"
                 dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }}
               />
             )}
