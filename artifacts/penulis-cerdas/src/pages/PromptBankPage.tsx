@@ -35,6 +35,7 @@ const CATEGORY_TOOL_PATH: Record<string, string> = {
   'rl-analisis-kualitatif':  '/studio/akademik/skripsi/draft-bab4',
   'rl-statistik-lanjut':     '/studio/akademik/skripsi/rancang-metode',
   'rl-ai-research':          '/studio/akademik/skripsi/draft-bab2',
+  'professor-ai-system':     '/studio/akademik/skripsi/simulasi-sidang',
   'elemen-cerita':         '/studio/fiksi/generator-premis',
   'pengembangan-karakter': '/studio/fiksi/profil-tokoh',
   'struktur-plot':         '/studio/fiksi/struktur-3babak',

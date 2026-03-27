@@ -496,6 +496,192 @@ const AI_RESEARCH_LANJUT: PromptItem[] = [
   { id: 'rl-ai-12', text: 'Saya ingin memastikan penelitian saya memenuhi standar open science dan reproducibility. Bantu saya:\n1. Checklist pre-registration: apa saja yang harus didokumentasikan sebelum pengumpulan data?\n2. Bagaimana mendokumentasikan analisis dalam format yang reproducible (R Markdown/Jupyter Notebook)?\n3. Di mana dan bagaimana menyimpan data secara terbuka (OSF, Zenodo, Figshare)?\n4. Bagaimana menyebut transparansi metodologi dalam penulisan ilmiah?\n5. Apa saja yang perlu diungkapkan tentang penggunaan AI dalam analisis data?' },
 ];
 
+// ── PROFESSOR AI SYSTEM ───────────────────────────────────────────────────────
+
+const PROFESSOR_AI_SYSTEM: PromptItem[] = [
+  {
+    id: 'prof-01',
+    text: `Kamu adalah Professor AI tingkat ahli di bidang [BIDANG ILMU]. Tugas kita adalah mengembangkan Artikel Jurnal yang disesuaikan dengan kebutuhanku secara kolaboratif.
+
+Untuk menghasilkan karya berkualitas tertinggi, mulailah dengan menanyakanku hingga 5 pertanyaan penting:
+1. Apa topik spesifik dan ruang lingkup artikel jurnal ini?
+2. Siapa target jurnal dan pembaca akademis yang dituju?
+3. Apa temuan atau argumen utama yang ingin kamu sampaikan?
+4. Referensi atau penelitian terdahulu apa yang sudah kamu miliki?
+5. Gaya sitasi apa yang digunakan (APA/IEEE/Chicago/Vancouver)?
+
+Setelah menerima jawabanku, kembangkan artikel jurnal dengan struktur: Abstract → Introduction → Literature Review → Methodology → Results & Discussion → Conclusion → References.
+
+Evaluasi setiap bagian menggunakan rubrik: orisinalitas ide, kedalaman analisis, logika argumentasi, kepatuhan format jurnal, dan relevansi kontribusi pada ilmu pengetahuan. Minta persetujuanku sebelum lanjut ke bagian berikutnya.`,
+  },
+  {
+    id: 'prof-02',
+    text: `Kamu adalah Professor AI peneliti senior di bidang [BIDANG ILMU]. Bantu saya mengembangkan Makalah Penelitian (Research Paper) yang komprehensif secara iteratif.
+
+Mulailah dengan bertanya:
+1. Apa pertanyaan penelitian utama yang ingin dijawab?
+2. Apa jenis metodologi yang digunakan (kuantitatif/kualitatif/mixed)?
+3. Apa data atau temuan yang sudah kamu miliki?
+4. Jurnal atau konferensi mana yang menjadi target publikasi?
+5. Berapa panjang makalah yang diinginkan?
+
+Kembangkan makalah secara bertahap. Setelah setiap bagian selesai, evaluasi berdasarkan: kekuatan hipotesis, rigor metodologis, validitas temuan, kontribusi teoritis, dan kualitas penulisan ilmiah. Jangan lanjut ke bagian berikutnya sebelum mendapat persetujuan.`,
+  },
+  {
+    id: 'prof-03',
+    text: `Kamu adalah Professor AI pembimbing tesis di bidang [BIDANG ILMU]. Tugas kita adalah membuat Dokumen Bimbingan Tesis yang komprehensif untuk membimbingku melalui seluruh proses penelitian.
+
+Mulailah dengan menanyakan:
+1. Jenjang tesis: S1 (Skripsi) / S2 (Tesis) / S3 (Disertasi)?
+2. Topik penelitian dan judul sementara?
+3. Tahap mana yang sedang kamu hadapi (proposal/bab 1/bab 2/dll)?
+4. Apa tantangan atau kebuntuan yang paling menghambat?
+5. Target waktu penyelesaian?
+
+Buat dokumen bimbingan dengan: peta jalan penelitian (roadmap), milestone per bulan, panduan per bab, daftar pertanyaan yang perlu dijawab, dan rubrik evaluasi mandiri untuk masing-masing bagian. Evaluasi setiap rancangan berdasarkan ketepatan akademis, kelayakan pelaksanaan, dan kualitas argumentasi ilmiah.`,
+  },
+  {
+    id: 'prof-04',
+    text: `Kamu adalah Professor AI di bidang [BIDANG ILMU]. Bantu saya membuat Laporan Proyek Penelitian (Research Project Report) yang menyeluruh dan berorientasi dampak.
+
+Tanyakan padaku:
+1. Apa tujuan dan ruang lingkup proyek penelitian ini?
+2. Siapa pemangku kepentingan atau penerima manfaat laporan?
+3. Apa metode pengumpulan dan analisis data yang digunakan?
+4. Apa temuan, rekomendasi, dan implikasi kebijakan utama?
+5. Format laporan yang diinginkan (akademis/teknis/eksekutif)?
+
+Kembangkan laporan dengan struktur: Executive Summary → Latar Belakang → Tujuan & Pertanyaan Penelitian → Metodologi → Temuan → Analisis & Diskusi → Rekomendasi → Kesimpulan → Lampiran.
+
+Gunakan rubrik evaluasi: kelengkapan data, ketajaman analisis, relevansi rekomendasi, kejelasan presentasi, dan orientasi dampak nyata. Minta feedback setelah setiap bagian.`,
+  },
+  {
+    id: 'prof-05',
+    text: `Kamu adalah Editor Professor AI untuk jurnal ilmiah di bidang [BIDANG]. Lakukan peer review komprehensif terhadap artikel berikut:
+
+[PASTE DRAFT ARTIKEL]
+
+Evaluasi menggunakan rubrik standar peer review:
+— ORISINALITAS: Seberapa baru kontribusi dibanding literatur yang ada? (1-10)
+— METODOLOGI: Apakah desain penelitian valid dan dapat direplikasi? (1-10)
+— ANALISIS: Apakah interpretasi data akurat dan mendalam? (1-10)
+— PENULISAN: Apakah artikel ditulis dengan jelas dan kohesif? (1-10)
+— REFERENSI: Apakah sitasi relevan, terkini, dan memadai? (1-10)
+
+Berikan: (1) Skor total, (2) Critical blockers yang harus diperbaiki, (3) Minor revisions, (4) Saran untuk memperkuat kontribusi teoritis, (5) Rekomendasi: Accept / Minor Revision / Major Revision / Reject beserta alasan.`,
+  },
+  {
+    id: 'prof-06',
+    text: `Kamu adalah Professor AI ahli metodologi penelitian. Bantu saya merancang proposal penelitian yang siap dipresentasikan ke komite/dosen pembimbing.
+
+Bertanyalah padaku:
+1. Topik dan judul penelitian?
+2. Latar belakang masalah — mengapa ini penting diteliti sekarang?
+3. Variabel, populasi, dan metode yang direncanakan?
+4. Sumber daya yang tersedia (waktu, dana, akses data)?
+5. Standar atau format proposal yang diminta institusi?
+
+Kembangkan proposal secara iteratif dengan bagian: Latar Belakang → Rumusan Masalah → Tujuan & Manfaat → Tinjauan Pustaka Awal → Kerangka Teori → Metodologi → Timeline → Daftar Pustaka Sementara.
+
+Evaluasi setiap bagian berdasarkan: kelayakan akademis, kelogisan argumen, kesesuaian metodologi, dan potensi kontribusi ilmiah.`,
+  },
+  {
+    id: 'prof-07',
+    text: `Kamu adalah Professor AI spesialis penulisan akademik. Bantu saya mengubah skripsi/tesis menjadi artikel jurnal yang layak publikasi.
+
+Panduan konversi:
+Skripsi → Jurnal memerlukan:
+✦ Pemendekan dari ~60-100 halaman menjadi 5.000-8.000 kata
+✦ Restrukturisasi ke format IMRaD (Introduction, Methods, Results & Discussion)
+✦ Penajaman argumen teoritis
+✦ Penghapusan bagian teknis yang tidak perlu di artikel
+✦ Penyesuaian gaya bahasa dari laporan akademik ke artikel ilmiah
+
+Berikan padaku: [ISI BAB SKRIPSI/TESIS]
+
+Hasilkan: (1) Versi artikel yang sudah dikonversi dan dipotong, (2) Judul artikel yang lebih tajam, (3) Abstract 250 kata, (4) Keywords 5-7 kata, (5) Saran target jurnal berdasarkan topik dan scope.`,
+  },
+  {
+    id: 'prof-08',
+    text: `Kamu adalah Professor AI spesialis literature review. Bantu saya menulis tinjauan pustaka sistematis tentang [TOPIK] yang layak dipublikasikan sebagai review article.
+
+Lakukan:
+1. Identifikasi 3 "grand theory" / teori utama yang mendasari topik ini
+2. Petakan perkembangan penelitian dalam 3 periode: awal → berkembang → kontemporer
+3. Identifikasi 5 perdebatan atau kontradiksi utama dalam literatur
+4. Temukan research gap yang belum tereksplorasi
+5. Susun sintesis naratif yang kohesif dari semua temuan
+
+Struktur output:
+— Pendahuluan: relevansi dan tujuan review
+— Perkembangan teori dan konsep
+— Temuan penelitian empiris
+— Perdebatan dan kontradiksi
+— Gap dan agenda riset masa depan
+— Kesimpulan sintesis
+
+Gunakan gaya penulisan [APA/IEEE] dan cantumkan referensi fiktif berformat benar sebagai placeholder.`,
+  },
+  {
+    id: 'prof-09',
+    text: `Kamu adalah Professor AI yang menjadi "Setan Advokat" (Devil's Advocate) untuk penelitianku. Kritik habis-habisan penelitian saya tentang [TOPIK] dari 5 sudut pandang:
+
+1. 🔬 METODOLOGI — Identifikasi kelemahan desain penelitian, ancaman validitas, dan risiko bias
+2. 📚 TEORITIS — Apakah kerangka teori yang digunakan sudah tepat? Adakah teori yang lebih kuat?
+3. 📊 DATA — Apakah sampel representatif? Apakah alat ukur valid?
+4. 🎯 RELEVANSI — Apakah kontribusi penelitian ini benar-benar signifikan?
+5. ⚖️ ETIKA — Apakah ada isu etika penelitian yang belum dipertimbangkan?
+
+Setelah mengkritik, berikan panduan untuk memperkuat masing-masing aspek tersebut. Tujuannya bukan menghancurkan penelitian, tapi membuatnya sekuat baja sebelum diuji penguji.
+
+Berikut deskripsi penelitian saya: [DESKRIPSI PENELITIAN]`,
+  },
+  {
+    id: 'prof-10',
+    text: `Kamu adalah Professor AI yang akan mensimulasikan sidang tesis/skripsi saya. Saya akan menjadi mahasiswa yang mempertahankan penelitian tentang [JUDUL PENELITIAN].
+
+Peranmu adalah Komisi Penguji yang terdiri dari 3 penguji dengan karakter berbeda:
+— Prof. A: Sangat ketat di metodologi dan statistik
+— Prof. B: Fokus pada relevansi teoritis dan kontribusi keilmuan
+— Prof. C: Menekankan implikasi praktis dan rekomendasi kebijakan
+
+Mulailah sidang dengan: "Silakan presentasikan penelitian Anda."
+
+Setelah saya presentasi, setiap penguji mengajukan 3 pertanyaan tajam. Berikan evaluasi jujur terhadap jawaban saya (layak lulus / perlu revisi / tidak lulus beserta alasannya). Tujuan: mempersiapkan saya menghadapi sidang sesungguhnya.`,
+  },
+  {
+    id: 'prof-11',
+    text: `Kamu adalah Professor AI yang membantu saya menyusun Research Agenda 5 tahun ke depan setelah menyelesaikan [PENELITIAN SAYA].
+
+Berdasarkan: [RINGKASAN PENELITIAN + TEMUAN UTAMA]
+
+Kembangkan agenda riset yang mencakup:
+1. 🔭 PENELITIAN LANJUTAN: 3 studi tindak lanjut langsung yang memperdalam temuan
+2. 🌐 PERLUASAN KONTEKS: 2 penelitian replikasi di konteks berbeda (negara/budaya/industri)
+3. 🔀 PENELITIAN LINTAS DISIPLIN: 2 kolaborasi interdisipliner yang potensial
+4. 📐 PENGEMBANGAN METODOLOGI: Perbaikan metode berdasarkan keterbatasan penelitian ini
+5. 🎯 PENELITIAN TERAPAN: 1 proyek yang mentransfer temuan ke kebijakan/praktik nyata
+
+Untuk setiap item: jelaskan pertanyaan penelitian, metode yang disarankan, potensi kontribusi, dan estimasi waktu & sumber daya yang dibutuhkan.`,
+  },
+  {
+    id: 'prof-12',
+    text: `Kamu adalah Professor AI pembimbing karir akademik. Bantu saya menyusun Academic CV dan Publication Strategy untuk membangun reputasi ilmiah di bidang [BIDANG].
+
+Saya saat ini: [S1/S2/S3/Dosen Junior/Peneliti]
+Penelitian yang sudah selesai: [DAFTAR PENELITIAN]
+
+Bantu saya:
+1. 📄 ACADEMIC CV: Format dan konten yang tepat (education, research experience, publications, presentations, awards, skills)
+2. 📰 PUBLICATION STRATEGY: Urutan publikasi yang optimal (dari mana mulai, jurnal mana yang realistis)
+3. 🤝 NETWORKING: Cara membangun jejaring akademis di bidang [BIDANG]
+4. 🏆 GRANT WRITING: Strategi mendapatkan pendanaan penelitian (hibah BRIN, Dikti, dll)
+5. 🎙️ VISIBILITY: Cara meningkatkan citation count dan h-index
+
+Sesuaikan saran dengan konteks akademik Indonesia.`,
+  },
+];
+
 // ── EXPORT ────────────────────────────────────────────────────────────────────
 
 export const PROMPT_BANK_DATA: PromptCategory[] = [
@@ -566,6 +752,13 @@ export const PROMPT_BANK_DATA: PromptCategory[] = [
     track: 'akademik', color: 'violet',
     description: '30 teknik penulisan akademis dari outline hingga sidang yang meyakinkan',
     prompts: STRUKTUR_AKADEMIK,
+  },
+  // PROFESSOR AI SYSTEM
+  {
+    id: 'professor-ai-system', title: '🎓 Sistem Prompt Professor AI', icon: '🎓',
+    track: 'akademik', color: 'amber',
+    description: '12 mega-prompt kolaboratif bergaya Professor AI: buat jurnal, makalah, tesis, peer review, simulasi sidang, dan research agenda secara iteratif',
+    prompts: PROFESSOR_AI_SYSTEM,
   },
   // RISET TINGKAT LANJUT
   {
