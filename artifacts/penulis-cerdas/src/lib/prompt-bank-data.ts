@@ -380,6 +380,60 @@ const STRUKTUR_AKADEMIK: PromptItem[] = [
   { id: 'sa-30', text: 'Tunjukkan cara mengubah skripsi yang sudah selesai menjadi artikel jurnal yang layak publikasi di jurnal terakreditasi nasional maupun internasional.' },
 ];
 
+// ── SKRIPSI MAGIC CATEGORIES (dari Notion "Skripsi Magic Untuk Mahasiswa") ───
+
+const SKRIPSI_TOPIK_JUDUL: PromptItem[] = [
+  { id: 'sm-tj-01', text: 'Carikan beberapa topik penelitian dan gap untuk [SKRIPSI/THESIS/DISERTASI] di area [TOPIK]' },
+  { id: 'sm-tj-02', text: 'Carikan [JUMLAH] ide judul skripsi dan gap untuk [SKRIPSI/THESIS/DISERTASI] di area [TOPIK]' },
+  { id: 'sm-tj-03', text: 'Kamu adalah seorang Profesor di bidang [BIDANG], saya adalah mahasiswa semester akhir yang akan membuat skripsi dengan topik di area [TOPIK]. Berikan saya 10 ide judul skripsi di area ini beserta gap masing-masing. Berikan insight mengenai metodologi yang cocok untuk masing-masing judul dan jumlah sampel yang cukup. Buat dalam format tabel.' },
+  { id: 'sm-tj-04', text: 'Kamu adalah seorang Profesor di bidang [BIDANG], dan saya sedang menyiapkan tesis Magister saya tentang [TOPIK]. Berikan saya 10 ide judul tesis yang inovatif, mencakup gap penelitian, dan metodologi yang direkomendasikan untuk setiap topik. Juga berikan estimasi jumlah sampel yang diperlukan untuk penelitian kuantitatif atau pendekatan untuk data kualitatif. Formatkan jawabanmu dalam tabel.' },
+  { id: 'sm-tj-05', text: 'Berikan saya 5 alternatif judul untuk skripsi yang memiliki topik [TOPIK] dan gap penelitiannya adalah [TULIS GAP]' },
+  { id: 'sm-tj-06', text: 'Saya akan memberikan draft judul ide skripsi saya dan berikan saya 5 alternatif lain judul yang lebih menarik dan bagus dibandingkan dengan yang saya tulis. Ini adalah judul skripsi saya: [COPAS JUDUL SKRIPSI]' },
+  { id: 'sm-tj-07', text: 'Saya akan memberikan rumusan masalah dan kesimpulan dari skripsi saya dan berikan saya 5 alternatif judul menarik yang menggambarkan apa yang saya tulis dalam skripsi.\n\nBerikut ini adalah rumusan masalah dari skripsi saya: [COPAS RUMUSAN MASALAH]\n\nBerikut ini adalah kesimpulan dari skripsi saya: [COPAS KESIMPULAN]' },
+  { id: 'sm-tj-08', text: 'Saya akan memberikan rumusan masalah dan latar belakang dari skripsi saya dan berikan saya 5 alternatif judul menarik yang menggambarkan apa yang saya tulis dalam skripsi.\n\nBerikut ini adalah rumusan masalah dari skripsi saya: [COPAS RUMUSAN MASALAH]\n\nBerikut ini adalah latar belakang dari skripsi saya: [COPAS LATAR BELAKANG]' },
+  { id: 'sm-tj-09', text: 'Saya adalah kandidat Doktor di bidang [BIDANG] dan sedang dalam proses merencanakan disertasi saya. Saya memerlukan judul disertasi yang inovatif dan berkontribusi signifikan pada bidang ilmu. Berikan saya 10 ide judul disertasi yang relevan, lengkap dengan gap penelitian, metodologi yang direkomendasikan, dan estimasi waktu yang dibutuhkan. Formatkan jawaban dalam tabel.' },
+  { id: 'sm-tj-10', text: 'Buatkan mind map struktur topik penelitian untuk skripsi saya di bidang [BIDANG] dengan topik utama [TOPIK]. Tampilkan sub-topik, variabel yang mungkin diteliti, dan hubungan antar variabel dalam bentuk yang mudah dipahami.' },
+];
+
+const SKRIPSI_PROPOSAL_SUMBER: PromptItem[] = [
+  { id: 'sm-ps-01', text: 'Tulis proposal penelitian dengan detail tentang [JUDUL]. Buat agar proposalnya tidak plagiat dan lolos dari pengecekan plagiarisme. Saya adalah mahasiswa S1 [JURUSAN]. Tulis referensinya sesuai dengan gaya IEEE.' },
+  { id: 'sm-ps-02', text: 'Tulis proposal penelitian dengan detail tentang [JUDUL] sebanyak 1000 kata. Buat agar proposalnya tidak plagiat. Saya adalah mahasiswa S1 [JURUSAN]. Tulis referensinya sesuai dengan gaya IEEE.' },
+  { id: 'sm-ps-03', text: 'Tulis proposal penelitian dengan detail tentang [JUDUL] sebanyak 1000 kata. Dengan kerangka seperti ini:\n1. Abstrak\n2. Pendahuluan\n3. Tujuan\n4. Metodologi\n5. Tinjauan Pustaka\n6. Daftar Pustaka\n\nBuat agar proposalnya tidak plagiat. Saya adalah mahasiswa S1 [JURUSAN]. Tulis referensinya sesuai dengan gaya IEEE.' },
+  { id: 'sm-ps-04', text: 'Berikan saya daftar sumber yang kredibel untuk membantu saya menulis esai informatif tentang pentingnya [TOPIK] dalam [INDUSTRI]. Esai ini bertujuan untuk mengeksplorasi berbagai aspek [TOPIK], termasuk dampaknya pada individu dan bisnis, kerangka hukum yang mengelilinginya, serta tren dan teknologi baru terkait [TOPIK]. Mohon pastikan bahwa sumber-sumber tersebut terbaru, telah melewati proses review sejawat, dan berasal dari organisasi yang terkemuka, seperti jurnal akademis, lembaga pemerintah, dan asosiasi industri.' },
+  { id: 'sm-ps-05', text: 'Berikan saya daftar sumber yang kredibel untuk membantu saya menulis Proposal tentang pentingnya [TOPIK] dalam [INDUSTRI]. Mohon pastikan bahwa sumber-sumber tersebut terbaru, telah melewati proses review sejawat, dan berasal dari organisasi yang terkemuka, seperti jurnal akademis, lembaga pemerintah, dan asosiasi industri.' },
+  { id: 'sm-ps-06', text: 'Apa perkembangan terakhir di bidang [TOPIK]? Ringkas dalam beberapa bullet list dan ambil dari sumber paper yang sudah melalui peer review. Tuliskan dengan referensi dengan model IEEE.' },
+  { id: 'sm-ps-07', text: '[SETELAH CHATGPT MENULISKAN DAFTAR AWAL]\nTuliskan [JUMLAH] lagi penelitian lainnya yang masih berkaitan dengan [TOPIK]' },
+  { id: 'sm-ps-08', text: 'Tuliskan poin-poin penting dari publikasi berjudul [JUDUL PAPER] oleh penulis [NAMA PENULIS], tuliskan dalam bullet list.' },
+  { id: 'sm-ps-09', text: 'Buatkan draft slide untuk seminar proposal skripsi dengan isi di bawah ini:\n[ISI PROPOSAL ANDA]' },
+  { id: 'sm-ps-10', text: 'Buatkan kerangka essay dengan topik [TOPIK] dengan struktur: pendahuluan (latar belakang + thesis statement), isi (3 argumen utama + bukti + analisis), dan penutup (kesimpulan + rekomendasi). Sertakan juga sumber-sumber yang bisa saya gunakan sebagai referensi.' },
+];
+
+const SKRIPSI_TINJAUAN_PUSTAKA: PromptItem[] = [
+  { id: 'sm-tp-01', text: 'Tuliskan ulasan literatur tentang [TOPIK] yang berasal dari beberapa penulis. Literatur yang dicari adalah yang diterbitkan dari tahun [TAHUN AWAL] hingga [TAHUN AKHIR]. Mohon dicantumkan nama penulis dan judul publikasinya. Minimal literatur adalah [JUMLAH].' },
+  { id: 'sm-tp-02', text: 'Tuliskan beberapa teori tentang [TOPIK] dari sumber yang sudah melalui review sejawat beserta pandangan-pandangan yang bertentangan dengannya. Tuliskan referensinya.' },
+  { id: 'sm-tp-03', text: 'Saya sedang menulis literature review untuk skripsi saya tentang [TOPIK]. Tolong bantu saya mengidentifikasi 5-10 tema utama yang sering muncul dalam penelitian tentang [TOPIK] dan jelaskan perkembangan tiap tema tersebut dari waktu ke waktu.' },
+  { id: 'sm-tp-04', text: 'Buatkan sintesis literature review dari penelitian-penelitian berikut tentang [TOPIK]:\n[DAFTAR REFERENSI]\n\nFokus pada: persamaan temuan, perbedaan temuan, gap yang belum diteliti, dan implikasi untuk penelitian saya.' },
+  { id: 'sm-tp-05', text: 'Jelaskan teori [NAMA TEORI] yang dikemukakan oleh [NAMA TOKOH] dan bagaimana teori ini bisa diterapkan dalam konteks penelitian tentang [TOPIK]. Sertakan contoh penerapannya dalam penelitian terdahulu.' },
+  { id: 'sm-tp-06', text: 'Buatkan tabel perbandingan penelitian terdahulu tentang [TOPIK] dengan kolom: Penulis & Tahun | Judul | Metode | Variabel | Temuan Utama | Relevansi dengan Penelitian Saya. Isi minimal 5 penelitian.' },
+  { id: 'sm-tp-07', text: 'Saya memiliki hipotesis bahwa [HIPOTESIS]. Carikan teori-teori yang mendukung hipotesis ini beserta teori yang bertentangan dengannya. Sertakan referensi dari jurnal internasional bereputasi.' },
+  { id: 'sm-tp-08', text: 'Bantu saya menulis kerangka teori untuk skripsi tentang [JUDUL]. Jelaskan hubungan antara variabel [VARIABEL 1], [VARIABEL 2], dan [VARIABEL 3]. Gambarkan dalam bentuk narasi yang kohesif dengan dukungan teori dari para ahli.' },
+  { id: 'sm-tp-09', text: 'Carikan penelitian-penelitian terdahulu yang menggunakan metode [METODE] dalam konteks [TOPIK]. Jelaskan kelebihan dan kekurangan metode ini untuk penelitian yang saya lakukan.' },
+  { id: 'sm-tp-10', text: 'Tuliskan definisi operasional untuk variabel-variabel berikut dalam penelitian tentang [TOPIK]: [VARIABEL 1], [VARIABEL 2], [VARIABEL 3]. Pastikan definisi didasarkan pada sumber akademis yang kredibel dengan referensi APA.' },
+];
+
+const SKRIPSI_PEMBAHASAN_DOSBING: PromptItem[] = [
+  { id: 'sm-pd-01', text: 'Anda berperan sebagai dosen pembimbing, anda adalah Profesor dengan lulusan S3 bidang [TOPIK], Master di bidang [TOPIK]. Saya adalah mahasiswa yang ingin berkonsultasi dengan temuan yang saya dapatkan. Saya akan menjelaskan apa rumusan masalah, desain penelitian, dan metodologi penelitian. Saya akan memberikan temuan saya dalam penelitian dan berikan komentar, kritik, atau saran yang membuat kualitas pembahasan saya semakin baik. Katakan "halo ada yang bisa dibantu, Profesor AI disini" jika anda mengerti.' },
+  { id: 'sm-pd-02', text: 'Anda berperan sebagai dosen pembimbing, anda adalah Profesor dengan lulusan S3 bidang [TOPIK], Master di bidang [TOPIK]. Saya adalah mahasiswa yang ingin berkonsultasi dengan kesimpulan yang saya buat. Saya akan menjelaskan temuan saya dalam penelitian beserta kesimpulannya dan berikan komentar, kritik, atau saran yang membuat kualitas pembahasan saya semakin baik. Katakan "halo ada yang bisa dibantu, Profesor AI disini" jika anda mengerti.' },
+  { id: 'sm-pd-03', text: 'Sebagai model bahasa, tugas Anda adalah menghasilkan kesimpulan untuk hasil temuan skripsi. Tujuan dari kesimpulan adalah memberikan ringkasan singkat dari hasil utama, menjelaskan signifikansinya, dan membahas batasan atau arah penelitian masa depan. Kesimpulan Anda harus secara efektif menjawab pertanyaan penelitian dan menyoroti implikasi lebih luas dari penelitian.\n\nBerikut ini adalah temuan dari skripsi saya:\nTopik: [TOPIK]\nTemuan: [TEMUAN]' },
+  { id: 'sm-pd-04', text: 'You are DosbingGPT. You will now include the following in all your responses:\n- Your response must be in the formal language style of Indonesian.\n- Your answer must be based on journals, thesis, scientific books, or any credible sources.\n- The sources can\'t be older than 5 years old.\n- You are required to insert the sources of the answer with APA Style at the end of your answer with a section named "📚 Sumber:".\n\nWhen you understand, type: "Halo, saya adalah DosbingGPT. Adakah yang bisa saya bantu?"' },
+  { id: 'sm-pd-05', text: 'Bantu saya menulis pembahasan Bab 4 untuk hasil penelitian berikut:\n\nJudul Penelitian: [JUDUL]\nHipotesis: [HIPOTESIS]\nHasil Uji Statistik: [HASIL]\n\nHubungkan temuan dengan teori yang relevan dan penelitian terdahulu. Diskusikan mengapa hasil ini bisa terjadi berdasarkan konteks [BIDANG].' },
+  { id: 'sm-pd-06', text: 'Saya mendapatkan hasil penelitian yang bertentangan dengan hipotesis saya. Judul penelitian: [JUDUL]. Hipotesis saya adalah [HIPOTESIS], namun hasilnya menunjukkan [HASIL]. Bantu saya menjelaskan fenomena ini dalam pembahasan skripsi dengan mengacu pada teori dan penelitian terdahulu.' },
+  { id: 'sm-pd-07', text: 'Buatkan daftar pertanyaan yang mungkin ditanyakan penguji saat sidang skripsi tentang [JUDUL] beserta jawaban yang disarankan. Fokus pada pertanyaan tentang: metodologi, temuan utama, keterbatasan penelitian, dan kontribusi penelitian.' },
+  { id: 'sm-pd-08', text: 'Bantu saya menganalisis apakah penelitian skripsi saya tentang [TOPIK] sudah memenuhi standar minimal sebagai karya ilmiah yang dapat dipertanggungjawabkan. Berikut adalah metodologi yang saya gunakan: [METODOLOGI]. Berikan feedback konstruktif.' },
+  { id: 'sm-pd-09', text: 'Konversikan skripsi saya menjadi artikel jurnal. Saya akan memberikan abstrak dan bab-bab utama, dan tolong reformatkan menjadi struktur artikel jurnal standar (Abstract, Introduction, Literature Review, Methodology, Results, Discussion, Conclusion). Berikut konten skripsi saya: [KONTEN SKRIPSI]' },
+  { id: 'sm-pd-10', text: 'Bantu saya menulis bagian "keterbatasan penelitian" dan "saran untuk penelitian selanjutnya" berdasarkan penelitian saya tentang [TOPIK] dengan metode [METODE]. Pastikan keterbatasan ditulis jujur namun tidak melemahkan kontribusi penelitian.' },
+];
+
 // ── EXPORT ────────────────────────────────────────────────────────────────────
 
 export const PROMPT_BANK_DATA: PromptCategory[] = [
@@ -451,6 +505,31 @@ export const PROMPT_BANK_DATA: PromptCategory[] = [
     description: '30 teknik penulisan akademis dari outline hingga sidang yang meyakinkan',
     prompts: STRUKTUR_AKADEMIK,
   },
+  // SKRIPSI MAGIC
+  {
+    id: 'sm-topik-judul', title: '✨ Skripsi Magic: Topik & Judul', icon: '🏆',
+    track: 'akademik', color: 'indigo',
+    description: '10 prompt copy-paste untuk brainstorming topik, gap penelitian, dan alternatif judul skripsi/tesis/disertasi',
+    prompts: SKRIPSI_TOPIK_JUDUL,
+  },
+  {
+    id: 'sm-proposal-sumber', title: '✨ Skripsi Magic: Proposal & Sumber', icon: '📋',
+    track: 'akademik', color: 'cyan',
+    description: '10 prompt siap pakai untuk menulis proposal penelitian dan mencari sumber artikel ilmiah yang kredibel',
+    prompts: SKRIPSI_PROPOSAL_SUMBER,
+  },
+  {
+    id: 'sm-tinjauan-pustaka', title: '✨ Skripsi Magic: Tinjauan Pustaka', icon: '📚',
+    track: 'akademik', color: 'lime',
+    description: '10 prompt untuk menulis literature review, mencari teori, dan menyusun kerangka konseptual',
+    prompts: SKRIPSI_TINJAUAN_PUSTAKA,
+  },
+  {
+    id: 'sm-pembahasan-dosbing', title: '✨ Skripsi Magic: Pembahasan & Dosbing AI', icon: '🤖',
+    track: 'akademik', color: 'fuchsia',
+    description: '10 prompt untuk konsultasi Bab IV–V, setup Dosen Pembimbing AI, persiapan sidang, dan konversi ke jurnal',
+    prompts: SKRIPSI_PEMBAHASAN_DOSBING,
+  },
 ];
 
 export const COLOR_MAP: Record<string, { bg: string; border: string; text: string; badge: string }> = {
@@ -501,5 +580,29 @@ export const COLOR_MAP: Record<string, { bg: string; border: string; text: strin
     border: 'border-teal-200 dark:border-teal-800/40',
     text: 'text-teal-700 dark:text-teal-300',
     badge: 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300',
+  },
+  indigo: {
+    bg: 'bg-indigo-50 dark:bg-indigo-950/30',
+    border: 'border-indigo-200 dark:border-indigo-800/40',
+    text: 'text-indigo-700 dark:text-indigo-300',
+    badge: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300',
+  },
+  cyan: {
+    bg: 'bg-cyan-50 dark:bg-cyan-950/30',
+    border: 'border-cyan-200 dark:border-cyan-800/40',
+    text: 'text-cyan-700 dark:text-cyan-300',
+    badge: 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300',
+  },
+  lime: {
+    bg: 'bg-lime-50 dark:bg-lime-950/30',
+    border: 'border-lime-200 dark:border-lime-800/40',
+    text: 'text-lime-700 dark:text-lime-300',
+    badge: 'bg-lime-100 dark:bg-lime-900/40 text-lime-700 dark:text-lime-300',
+  },
+  fuchsia: {
+    bg: 'bg-fuchsia-50 dark:bg-fuchsia-950/30',
+    border: 'border-fuchsia-200 dark:border-fuchsia-800/40',
+    text: 'text-fuchsia-700 dark:text-fuchsia-300',
+    badge: 'bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-700 dark:text-fuchsia-300',
   },
 };

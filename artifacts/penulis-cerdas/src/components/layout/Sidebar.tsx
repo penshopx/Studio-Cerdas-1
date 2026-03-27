@@ -213,7 +213,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
           )}>
             <Sparkles className="w-3.5 h-3.5" />
             <span>Bank Prompt</span>
-            <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary/80">330+</span>
+            <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary/80">370+</span>
           </div>
         </Link>
 
