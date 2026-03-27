@@ -496,6 +496,70 @@ const AI_RESEARCH_LANJUT: PromptItem[] = [
   { id: 'rl-ai-12', text: 'Saya ingin memastikan penelitian saya memenuhi standar open science dan reproducibility. Bantu saya:\n1. Checklist pre-registration: apa saja yang harus didokumentasikan sebelum pengumpulan data?\n2. Bagaimana mendokumentasikan analisis dalam format yang reproducible (R Markdown/Jupyter Notebook)?\n3. Di mana dan bagaimana menyimpan data secara terbuka (OSF, Zenodo, Figshare)?\n4. Bagaimana menyebut transparansi metodologi dalam penulisan ilmiah?\n5. Apa saja yang perlu diungkapkan tentang penggunaan AI dalam analisis data?' },
 ];
 
+// ── ALAT BAHASA & KUALITAS TULISAN ───────────────────────────────────────────
+
+const ALAT_BAHASA: PromptItem[] = [
+  { id: 'bhs-01', text: 'Terjemahkan teks berikut ke dalam [BAHASA TARGET] dengan mempertimbangkan konteks kalimat, nada bicara (formal/informal/akademis), dan nuansa budaya. Jangan terjemahkan kata per kata — hasilkan terjemahan yang natural dan terasa seperti ditulis oleh penutur asli:\n\n[PASTE TEKS]' },
+  { id: 'bhs-02', text: 'Parafrase kalimat atau paragraf berikut dengan gaya [FORMAL/INFORMAL/AKADEMIS/JURNALISTIK] sambil mempertahankan makna aslinya sepenuhnya. Hasilkan 3 versi alternatif dengan gaya yang sedikit berbeda agar saya bisa memilih:\n\n[PASTE TEKS]' },
+  { id: 'bhs-03', text: 'Periksa tata bahasa, ejaan, tanda baca, dan gaya penulisan dari teks berikut. Berikan:\n1. Daftar kesalahan yang ditemukan beserta perbaikannya\n2. Saran peningkatan gaya (kalimat yang kaku, berulang, atau ambigu)\n3. Versi teks yang sudah diperbaiki secara keseluruhan\n\nGunakan standar [Bahasa Indonesia EYD/Bahasa Inggris akademis]:\n\n[PASTE TEKS]' },
+  { id: 'bhs-04', text: 'Ubah poin-poin sederhana berikut menjadi kalimat kompleks yang baik untuk [PENULISAN FORMAL/AKADEMIS/LAPORAN PROFESIONAL]. Pastikan kalimat kohesif, logis, dan menggunakan konjungsi yang tepat:\n\n[PASTE POIN-POIN]' },
+  { id: 'bhs-05', text: 'Sederhanakan teks akademis/teknis berikut agar dapat dipahami oleh [mahasiswa S1/pembaca umum/siswa SMA] tanpa kehilangan informasi penting. Hindari jargon teknis dan ganti dengan bahasa sehari-hari:\n\n[PASTE TEKS KOMPLEKS]' },
+  { id: 'bhs-06', text: 'Ubah nada penulisan teks berikut dari [NADA ASAL: formal/kasual/teknis] menjadi [NADA TUJUAN: akademis resmi/santai dan hangat/persuasif/jurnalistik]. Pertahankan isi dan informasi yang sama, hanya ubah gaya bahasanya:\n\n[PASTE TEKS]' },
+  { id: 'bhs-07', text: 'Kembangkan kata kunci atau poin-poin berikut menjadi paragraf yang terstruktur dengan gaya penulisan [AKADEMIS/BLOG/FORMAL] yang konsisten. Setiap paragraf harus memiliki kalimat topik, kalimat penjelas, dan kalimat penutup:\n\n[PASTE KATA KUNCI/POIN]' },
+  { id: 'bhs-08', text: 'Ubah semua kalimat pasif dalam teks berikut menjadi kalimat aktif tanpa mengubah makna. Tandai mana yang berhasil diubah dan mana yang lebih baik tetap pasif beserta alasannya:\n\n[PASTE TEKS]' },
+  { id: 'bhs-09', text: 'Terjemahkan dan jelaskan idiom atau frasa khusus berikut dari [BAHASA ASAL] ke dalam [BAHASA TUJUAN]. Untuk setiap idiom, berikan: (1) terjemahan literal, (2) makna sesungguhnya, (3) padanan idiom dalam bahasa tujuan jika ada, (4) contoh penggunaan dalam kalimat:\n\n[PASTE IDIOM/FRASA]' },
+  { id: 'bhs-10', text: 'Perpanjang dan perkaya kalimat atau paragraf berikut dengan deskripsi, detail, dan informasi tambahan yang relevan. Jaga konsistensi gaya penulisan dan pastikan hasil akhir terasa kohesif — bukan sekadar penambahan kata yang tidak perlu:\n\n[PASTE KALIMAT/PARAGRAF SINGKAT]' },
+];
+
+// ── BLOG & ARTIKEL DIGITAL ────────────────────────────────────────────────────
+
+const BLOG_ARTIKEL: PromptItem[] = [
+  { id: 'blog-01', text: 'Buat 10 judul blog yang menarik dan mengandung kata kunci [KATA KUNCI] untuk topik [TOPIK]. Judul harus: click-worthy, mengandung angka atau pertanyaan jika perlu, dan sesuai untuk target pembaca [TARGET PEMBACA]. Variasikan formatnya (how-to, listicle, pertanyaan, pernyataan).' },
+  { id: 'blog-02', text: 'Tulis paragraf intro blog yang menarik untuk artikel berjudul "[JUDUL ARTIKEL]". Intro harus langsung menghook pembaca, menyentuh pain point atau rasa penasaran, dan diakhiri dengan jembatan ke isi utama. Panjang 100-150 kata.' },
+  { id: 'blog-03', text: 'Buat outline lengkap untuk artikel blog tentang "[TOPIK]" yang menargetkan kata kunci "[KATA KUNCI]". Sertakan: judul utama, 5-7 subjudul H2, poin-poin kunci di bawah setiap H2, dan saran CTA di akhir.' },
+  { id: 'blog-04', text: 'Tulis bagian blog yang lengkap (3-4 paragraf) untuk subjudul "[SUBJUDUL]" dalam artikel tentang "[TOPIK]". Gunakan gaya penulisan [FORMAL/KASUAL/AKADEMIS POPULER], sertakan fakta/contoh konkret, dan akhiri dengan transisi ke bagian berikutnya.' },
+  { id: 'blog-05', text: 'Tulis paragraf kesimpulan yang kuat untuk artikel blog tentang "[TOPIK]". Kesimpulan harus: merangkum 3 poin utama artikel, memberikan insight final yang berkesan, dan mengakhiri dengan call-to-action yang relevan untuk pembaca.' },
+  { id: 'blog-06', text: 'Berikan 10 ide topik blog untuk niche [NICHE/INDUSTRI] yang menargetkan audiens [TARGET PEMBACA]. Untuk setiap ide, sertakan: judul yang mungkin, alasan topik ini relevan sekarang, dan kata kunci utama yang bisa ditargetkan.' },
+  { id: 'blog-07', text: 'Tulis ulang artikel berikut agar terasa lebih segar, menarik, dan orisinal — dengan susunan kalimat yang berbeda namun mempertahankan informasi yang sama persis. Hindari plagiarisme gaya:\n\n[PASTE ARTIKEL ASLI]' },
+  { id: 'blog-08', text: 'Buat artikel lengkap berdasarkan outline dan judul berikut. Pastikan setiap bagian dikembangkan dengan baik, gunakan gaya [FORMAL/KASUAL/JURNALISTIK], sertakan contoh nyata, dan tulis dengan panjang minimal [JUMLAH KATA] kata:\n\nJudul: [JUDUL]\nOutline:\n[PASTE OUTLINE]' },
+  { id: 'blog-09', text: 'Buat ide topik blog berdasarkan kata kunci "[KATA KUNCI]". Hasilkan 8 ide artikel dengan mempertimbangkan search intent (informational, navigational, transactional). Untuk setiap ide: judul, search intent, 3 subtopik yang bisa dikembangkan, dan estimasi tingkat kompetisi (rendah/sedang/tinggi).' },
+  { id: 'blog-10', text: 'Analisis dan tulis ulang artikel berikut secara profesional — perkuat argumentasi, perbaiki struktur, hilangkan informasi tidak relevan, dan tingkatkan readability. Pertahankan suara/tone penulis asli:\n\n[PASTE ARTIKEL]' },
+];
+
+// ── TOOLKIT RISET AKADEMIK BARU ───────────────────────────────────────────────
+
+const TOOLKIT_RISET: PromptItem[] = [
+  { id: 'riset-01', text: 'Buat tinjauan literatur cepat dan ringkas tentang topik "[TOPIK PENELITIAN]" berdasarkan perkembangan studi terbaru (fokus 5-10 tahun terakhir). Sertakan: (1) gambaran umum perkembangan penelitian, (2) teori/konsep utama, (3) temuan-temuan kunci, (4) perdebatan yang masih berlangsung, dan (5) arah penelitian yang sedang populer.' },
+  { id: 'riset-02', text: 'Buat 5 hipotesis yang dapat diuji secara empiris tentang hubungan antara [VARIABEL X] dan [VARIABEL Y] dalam konteks [BIDANG PENELITIAN]. Untuk setiap hipotesis: tuliskan dalam format H0 dan H1, jelaskan landasan teoritisnya, dan sarankan metode pengujian yang sesuai.' },
+  { id: 'riset-03', text: 'Bantu saya menyusun Systematic Literature Review (SLR) tentang "[TOPIK]" menggunakan protokol PRISMA. Buat: (1) strategi pencarian dengan Boolean operators dan kata kunci, (2) kriteria inklusi dan eksklusi, (3) template ekstraksi data, (4) template matriks sintesis, dan (5) panduan untuk menilai kualitas studi.' },
+  { id: 'riset-04', text: 'Analisis tren penelitian terkini dalam bidang "[BIDANG ILMU]" selama 5 tahun terakhir. Identifikasi: (1) topik yang sedang trending (hot topics), (2) topik yang menurun perhatiannya, (3) metodologi yang semakin populer, (4) kolaborasi internasional yang menonjol, dan (5) jurnal-jurnal yang paling banyak mempublikasikan topik ini.' },
+  { id: 'riset-05', text: 'Susun kerangka teoritis (theoretical framework) untuk penelitian tentang "[TOPIK]" yang mencakup: (1) teori utama yang mendasari, (2) konsep-konsep kunci beserta definisi operasionalnya, (3) hubungan antar variabel/konsep, (4) asumsi filosofis penelitian, dan (5) diagram/peta kerangka teori dalam bentuk teks terstruktur.' },
+  { id: 'riset-06', text: 'Bantu saya membuat kerangka berpikir (conceptual framework) untuk penelitian tentang "[TOPIK]". Kerangka harus menjelaskan: bagaimana variabel independen [VARIABEL X] mempengaruhi variabel dependen [VARIABEL Y], peran variabel moderator/mediator [VARIABEL Z] jika ada, landasan teori yang mendukung alur pikir ini, dan gambarkan dalam bentuk diagram tekstual.' },
+  { id: 'riset-07', text: 'Kembangkan kuesioner survei kuantitatif untuk mengukur [VARIABEL/KONSTRUK] dalam konteks [POPULASI/SETTING]. Sertakan: (1) 20-25 item pernyataan dengan skala Likert 5 poin, (2) pembagian dimensi/indikator, (3) pertanyaan demografis yang relevan, dan (4) petunjuk pengisian. Pastikan item mengukur konstruk yang dimaksud (content validity).' },
+  { id: 'riset-08', text: 'Rancang panduan wawancara semi-terstruktur untuk penelitian kualitatif tentang "[TOPIK]" dengan subjek penelitian [DESKRIPSI INFORMAN]. Buat: (1) grand tour question sebagai pembuka, (2) 8-10 pertanyaan inti yang mengeksplorasi tema utama, (3) probing questions untuk setiap pertanyaan inti, dan (4) pertanyaan penutup yang memberi ruang refleksi.' },
+  { id: 'riset-09', text: 'Tulis review jurnal akademik berikut dengan format: (1) Ringkasan tujuan & kontribusi artikel, (2) Kekuatan metodologi, (3) Kelemahan dan keterbatasan, (4) Relevansi dengan bidang ilmu, (5) Penilaian kritis akhir dan saran peningkatan. Gunakan gaya penulisan review akademis yang objektif:\n\n[PASTE ABSTRAK/ISI JURNAL]' },
+  { id: 'riset-10', text: 'Konversi referensi berikut dari format [FORMAT ASAL: APA/MLA/Chicago/IEEE/Vancouver] ke format [FORMAT TUJUAN]. Pastikan semua elemen bibliografi (penulis, tahun, judul, penerbit, DOI, dll) terpenuhi sesuai pedoman format tujuan:\n\n[PASTE DAFTAR REFERENSI]' },
+  { id: 'riset-11', text: 'Perdalam dan perpanjang tulisan berikut di setiap bab dan paragraf. Tambahkan: (1) elaborasi yang lebih detail, (2) contoh konkret atau ilustrasi, (3) transisi antar paragraf yang lebih mulus, (4) dukungan argumen yang lebih kuat. Jaga konsistensi gaya dan hindari pengulangan informasi:\n\n[PASTE TULISAN]' },
+  { id: 'riset-12', text: 'Analisis dan koreksi karya tulis berikut seakan-akan saya adalah dosen penguji. Nilai dari aspek: (1) Kedalaman isi dan orisinalitas argumen, (2) Penggunaan literatur dan kutipan, (3) Kekoherensian struktur, (4) Ketepatan metodologi, (5) Kualitas bahasa dan penulisan. Berikan nilai 1-10 per aspek, catatan kritis, dan rekomendasi perbaikan spesifik:\n\n[PASTE KARYA TULIS]' },
+  { id: 'riset-13', text: 'Hasilkan ide-ide penelitian interdisipliner yang menggabungkan [BIDANG ILMU A] dengan [BIDANG ILMU B]. Untuk setiap ide: (1) pertanyaan penelitian utama, (2) bagaimana kedua disiplin berkontribusi, (3) potensi kontribusi unik dari pendekatan lintas disiplin ini, (4) tantangan yang mungkin dihadapi, dan (5) jurnal atau komunitas akademik yang relevan.' },
+  { id: 'riset-14', text: 'Buat slide presentasi PPT untuk [SKRIPSI/TESIS/PAPER/LAPORAN] tentang "[TOPIK]". Hasilkan: (1) 12-15 slide dengan judul dan poin-poin isi setiap slide, (2) saran visual/infografik untuk setiap slide, (3) skrip pembicara singkat (speaker notes) per slide, dan (4) slide Q&A penutup. Format output: Slide 1: [judul], konten: [isi], visual: [saran], notes: [skrip].' },
+];
+
+// ── KONTEN MEDIA SOSIAL & YOUTUBE ─────────────────────────────────────────────
+
+const MEDIA_SOSIAL_YOUTUBE: PromptItem[] = [
+  { id: 'sosmed-01', text: 'Buat skrip TikTok yang edukatif dan menarik tentang "[TOPIK AKADEMIS/BUKU/TEMA FIKSI]" dengan durasi [30/60/90] detik. Struktur: hook kuat (3 detik pertama) → penjelasan cepat → takeaway utama → CTA. Gunakan bahasa yang mudah dipahami generasi Z, dan sertakan saran visual/transisi di setiap segmen.' },
+  { id: 'sosmed-02', text: 'Buat caption Instagram yang menarik untuk postingan tentang [BUKU/TULISAN/KARYA/PENELITIAN]. Sertakan: hook di kalimat pertama, cerita singkat di tengah, ajakan interaksi (pertanyaan/CTA) di akhir, dan 10 hashtag relevan. Panjang optimal 150-200 kata.' },
+  { id: 'sosmed-03', text: 'Buat postingan LinkedIn profesional untuk mempromosikan [ARTIKEL JURNAL/PENELITIAN/BUKU] saya tentang "[TOPIK]". Tone: otoritatif namun conversational. Sertakan: insight utama, mengapa ini penting bagi profesional, dan ajakan untuk membaca/berdiskusi. Tambahkan 5 hashtag profesional.' },
+  { id: 'sosmed-04', text: 'Tulis deskripsi video YouTube yang menarik dan dioptimalkan untuk SEO untuk video tentang "[TOPIK VIDEO]". Sertakan: (1) 2-3 kalimat pertama yang memancing rasa ingin tahu, (2) daftar poin yang dibahas dalam video, (3) CTA untuk like/subscribe/komentar, (4) timestamp jika ada, (5) link terkait, dan (6) 10 kata kunci/tag yang relevan.' },
+  { id: 'sosmed-05', text: 'Buat skrip video tutorial YouTube tentang "[TOPIK: cara menulis/penelitian/dll]" berdurasi [5-10] menit. Struktur: Intro + hook (30 detik) → pengenalan diri & topik (1 menit) → isi tutorial langkah per langkah → ringkasan → CTA. Sertakan saran visual, grafik, atau B-roll di setiap segmen.' },
+  { id: 'sosmed-06', text: 'Buat skrip video YouTube berformat FAQ tentang pertanyaan-pertanyaan umum seputar "[TOPIK: skripsi/menulis fiksi/dll]". Pilih 7 pertanyaan paling sering ditanya, jawab setiap pertanyaan dalam 60-90 detik dengan jawaban yang jelas dan praktis. Format: pertanyaan → jawaban langsung → contoh → transisi ke pertanyaan berikutnya.' },
+  { id: 'sosmed-07', text: 'Buat skrip video animasi explainer berdurasi [2-3] menit untuk menjelaskan konsep "[KONSEP AKADEMIS/ILMIAH]" kepada pemula. Gunakan analogi sederhana, hindari jargon, dan rancang narasi yang visual dan mudah dibayangkan. Sertakan saran untuk setiap adegan animasi.' },
+  { id: 'sosmed-08', text: 'Hasilkan 30 tag/kata kunci YouTube yang dioptimalkan SEO untuk video tentang "[TOPIK]". Bagi ke dalam 3 kelompok: (1) kata kunci utama/broad (volume tinggi), (2) kata kunci medium (niche spesifik), (3) kata kunci long-tail (kompetisi rendah). Sertakan estimasi relevansi setiap tag.' },
+  { id: 'sosmed-09', text: 'Buat 10 ide konten TikTok/Reels yang berpotensi viral untuk seorang penulis/peneliti di bidang "[BIDANG]". Untuk setiap ide: (1) konsep video 1-2 kalimat, (2) hook pembuka, (3) format video (tutorial/cerita/pendapat/behind the scenes/tantangan), (4) estimasi durasi, dan (5) mengapa berpotensi viral.' },
+  { id: 'sosmed-10', text: 'Buat postingan media sosial (platform: [Instagram/Twitter/LinkedIn]) untuk mempromosikan [BUKU/ARTIKEL/PENELITIAN] baru saya. Buat 3 versi dengan tone berbeda: (1) akademis profesional, (2) personal dan relatable, (3) intriguing/teaser. Masing-masing dengan caption lengkap + hashtag.' },
+];
+
 // ── PROFESSOR AI SYSTEM ───────────────────────────────────────────────────────
 
 const PROFESSOR_AI_SYSTEM: PromptItem[] = [
@@ -784,6 +848,34 @@ export const PROMPT_BANK_DATA: PromptCategory[] = [
     track: 'akademik', color: 'rose',
     description: '12 prompt untuk riset tingkat lanjut: systematic review, bibliometric, meta-analisis, pembersihan data, dan formula prompt analisis data',
     prompts: AI_RESEARCH_LANJUT,
+  },
+  // ALAT BAHASA & KUALITAS TULISAN
+  {
+    id: 'alat-bahasa', title: '✍️ Alat Bahasa & Kualitas Tulisan', icon: '✍️',
+    track: 'akademik', color: 'cyan',
+    description: '10 prompt untuk meningkatkan kualitas bahasa: terjemahan kontekstual, parafrase, grammar check, pengubah nada, simplifikasi teks, dan konversi kalimat pasif-aktif',
+    prompts: ALAT_BAHASA,
+  },
+  // BLOG & ARTIKEL DIGITAL
+  {
+    id: 'blog-artikel', title: '📝 Blog & Artikel Digital', icon: '📝',
+    track: 'akademik', color: 'lime',
+    description: '10 prompt untuk membuat dan mengoptimalkan konten blog: judul, intro, outline, bagian artikel, kesimpulan, rewrite, dan artikel dari outline',
+    prompts: BLOG_ARTIKEL,
+  },
+  // TOOLKIT RISET AKADEMIK BARU
+  {
+    id: 'toolkit-riset', title: '🔬 Toolkit Riset Akademik', icon: '🔬',
+    track: 'akademik', color: 'teal',
+    description: '14 prompt alat riset: tinjauan literatur, hipotesis, SLR, tren penelitian, kerangka teori, kuesioner, panduan wawancara, review jurnal, konversi daftar pustaka, dan slide PPT',
+    prompts: TOOLKIT_RISET,
+  },
+  // KONTEN MEDIA SOSIAL & YOUTUBE
+  {
+    id: 'media-sosial-youtube', title: '📱 Konten Media Sosial & YouTube', icon: '📱',
+    track: 'fiksi', color: 'rose',
+    description: '10 prompt untuk penulis dan peneliti di media sosial: TikTok edukatif, Instagram caption, LinkedIn profesional, YouTube deskripsi & skrip, dan ide konten viral',
+    prompts: MEDIA_SOSIAL_YOUTUBE,
   },
   // SKRIPSI MAGIC
   {
