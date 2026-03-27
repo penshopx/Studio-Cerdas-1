@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { PromptOutput } from "../PromptOutput";
+import { PromptBankWidget } from "../PromptBankWidget";
 import { buildPrompt } from "@/lib/prompt-engine";
 import { useStudioStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -153,6 +154,11 @@ Setelah 5 alternatif, tambahkan:
           <p className="text-muted-foreground mt-1 text-sm">
             Jawab 5 pertanyaan untuk menemukan topik skripsi yang tepat dan layak teliti.
           </p>
+        </div>
+
+        {/* Bank Prompt Widget */}
+        <div className="mb-6">
+          <PromptBankWidget toolId={toolId} defaultCollapsed={true} />
         </div>
 
         {/* Progress Stepper */}

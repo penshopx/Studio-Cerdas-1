@@ -1,23 +1,88 @@
 import { useState, useMemo } from "react";
+import { Link } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { PROMPT_BANK_DATA, COLOR_MAP, type PromptItem, type PromptCategory } from "@/lib/prompt-bank-data";
+import { useStudioStore } from "@/lib/store";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Copy, Check, BookOpen, GraduationCap, Sparkles, ChevronDown, ChevronUp, X } from "lucide-react";
+import { Search, Copy, Check, Sparkles, ChevronDown, ChevronUp, X, Lock, ArrowRight, Wand2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type TrackFilter = 'all' | 'fiksi' | 'akademik';
 
-function PromptCard({ item, color }: { item: PromptItem; color: string }) {
+// Skripsi Magic category IDs — auto-fill applies to these
+const SKRIPSI_MAGIC_IDS = ['sm-topik-judul', 'sm-proposal-sumber', 'sm-tinjauan-pustaka', 'sm-pembahasan-dosbing'];
+
+// Map lock key → placeholder strings in prompts
+const LOCK_PLACEHOLDER_MAP: Record<string, string[]> = {
+  topik:   ['[TOPIK]', '[BIDANG]', '[SKRIPSI/THESIS/DISERTASI]'],
+  gap:     ['[TULIS GAP]', '[GAP]'],
+  rq:      ['[COPAS RUMUSAN MASALAH]', '[RUMUSAN MASALAH]'],
+  metode:  ['[METODE]'],
+  outline: ['[COPAS LATAR BELAKANG]'],
+};
+
+// Tool path map for "Gunakan di Studio" button
+const CATEGORY_TOOL_PATH: Record<string, string> = {
+  'sm-topik-judul':        '/studio/akademik/skripsi/wizard-ide',
+  'sm-proposal-sumber':    '/studio/akademik/skripsi/draft-bab1',
+  'sm-tinjauan-pustaka':   '/studio/akademik/skripsi/draft-bab2',
+  'sm-pembahasan-dosbing': '/studio/akademik/skripsi/draft-bab4',
+  'topik-penelitian':      '/studio/akademik/skripsi/wizard-ide',
+  'riset-metodologi':      '/studio/akademik/skripsi/rancang-metode',
+  'struktur-akademik':     '/studio/akademik/skripsi/outline-bab1-5',
+  'elemen-cerita':         '/studio/fiksi/generator-premis',
+  'pengembangan-karakter': '/studio/fiksi/profil-tokoh',
+  'struktur-plot':         '/studio/fiksi/struktur-3babak',
+  'konflik-ketegangan':    '/studio/fiksi/antagonis',
+  'membangun-dunia':       '/studio/fiksi/world-building',
+  'setting-latar':         '/studio/fiksi/setting-detail',
+  'seni-dialog':           '/studio/fiksi/dialogue-workshop',
+  'gaya-penulisan':        '/studio/fiksi/genre-tone',
+};
+
+function fillPlaceholders(
+  text: string,
+  lockedDecisions: Record<string, { content: string; label: string }>
+): { filled: string; replacedCount: number } {
+  let result = text;
+  let replacedCount = 0;
+  for (const [key, placeholders] of Object.entries(LOCK_PLACEHOLDER_MAP)) {
+    const decision = lockedDecisions[key];
+    if (decision?.content) {
+      const fill = decision.content.slice(0, 120).replace(/\n/g, ' ').trim();
+      for (const ph of placeholders) {
+        const escaped = ph.replace(/[[\]]/g, '\\$&');
+        if (new RegExp(escaped).test(result)) {
+          result = result.replace(new RegExp(escaped, 'g'), `«${fill}»`);
+          replacedCount++;
+        }
+      }
+    }
+  }
+  return { filled: result, replacedCount };
+}
+
+function PromptCard({
+  item, color, filledText, hasAutoFill, categoryId
+}: {
+  item: PromptItem;
+  color: string;
+  filledText?: string;
+  hasAutoFill?: boolean;
+  categoryId: string;
+}) {
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [showFilled, setShowFilled] = useState(!!hasAutoFill);
   const { toast } = useToast();
   const colors = COLOR_MAP[color] || COLOR_MAP['violet'];
-  const isLong = item.text.length > 140;
+  const displayText = showFilled && filledText ? filledText : item.text;
+  const isLong = displayText.length > 140;
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(item.text);
+      await navigator.clipboard.writeText(displayText);
       setCopied(true);
       toast({ title: "Prompt Disalin! ✅", description: "Silakan paste di ChatGPT, Gemini, atau Claude." });
       setTimeout(() => setCopied(false), 2500);
@@ -25,6 +90,8 @@ function PromptCard({ item, color }: { item: PromptItem; color: string }) {
       toast({ title: "Gagal menyalin", variant: "destructive" });
     }
   };
+
+  const toolPath = CATEGORY_TOOL_PATH[categoryId];
 
   return (
     <motion.div
@@ -35,22 +102,53 @@ function PromptCard({ item, color }: { item: PromptItem; color: string }) {
         colors.bg, colors.border
       )}
     >
-      <p className={cn("text-[13px] leading-relaxed", colors.text, !expanded && isLong && "line-clamp-3")}>
-        {item.text}
-      </p>
-      <div className="flex items-center justify-between mt-3 pt-2 border-t border-current/10">
-        {isLong ? (
+      {/* Auto-fill toggle badge */}
+      {hasAutoFill && filledText && (
+        <div className="flex items-center justify-between mb-2">
           <button
-            onClick={() => setExpanded(!expanded)}
-            className={cn("text-[10px] font-semibold flex items-center gap-0.5 opacity-60 hover:opacity-100 transition-opacity", colors.text)}
+            onClick={() => setShowFilled(!showFilled)}
+            className={cn(
+              "flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border transition-all",
+              showFilled
+                ? "bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-300/50"
+                : "bg-muted/40 text-muted-foreground border-border/40"
+            )}
           >
-            {expanded ? <><ChevronUp className="w-3 h-3" /> Ringkas</> : <><ChevronDown className="w-3 h-3" /> Selengkapnya</>}
+            <Lock className="w-2.5 h-2.5" />
+            {showFilled ? "Terisi otomatis" : "Tampilkan template"}
           </button>
-        ) : <span />}
+        </div>
+      )}
+
+      <p className={cn("text-[13px] leading-relaxed whitespace-pre-line", colors.text, !expanded && isLong && "line-clamp-3")}>
+        {displayText}
+      </p>
+
+      <div className="flex items-center justify-between mt-3 pt-2 border-t border-current/10 gap-2 flex-wrap">
+        <div className="flex items-center gap-2">
+          {isLong && (
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className={cn("text-[10px] font-semibold flex items-center gap-0.5 opacity-60 hover:opacity-100 transition-opacity", colors.text)}
+            >
+              {expanded ? <><ChevronUp className="w-3 h-3" /> Ringkas</> : <><ChevronDown className="w-3 h-3" /> Selengkapnya</>}
+            </button>
+          )}
+          {toolPath && (
+            <Link href={toolPath}>
+              <span className={cn(
+                "flex items-center gap-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full border cursor-pointer hover:opacity-90 transition-opacity",
+                "bg-primary/10 text-primary border-primary/20"
+              )}>
+                <ArrowRight className="w-2.5 h-2.5" /> Buka di Studio
+              </span>
+            </Link>
+          )}
+        </div>
         <button
           onClick={handleCopy}
           className={cn(
-            "flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition-all duration-200",
+            "flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition-all duration-200 shrink-0",
             copied
               ? "bg-emerald-500 text-white"
               : cn("opacity-0 group-hover:opacity-100", colors.badge)
@@ -64,9 +162,19 @@ function PromptCard({ item, color }: { item: PromptItem; color: string }) {
   );
 }
 
-function CategorySection({ category, defaultOpen }: { category: PromptCategory; defaultOpen: boolean }) {
+function CategorySection({
+  category,
+  defaultOpen,
+  lockedDecisions,
+}: {
+  category: PromptCategory;
+  defaultOpen: boolean;
+  lockedDecisions: Record<string, { content: string; label: string }>;
+}) {
   const [open, setOpen] = useState(defaultOpen);
   const colors = COLOR_MAP[category.color] || COLOR_MAP['violet'];
+  const isSkripsiMagic = SKRIPSI_MAGIC_IDS.includes(category.id);
+  const hasLocks = Object.keys(lockedDecisions).length > 0 && isSkripsiMagic;
 
   return (
     <div className="border border-border/60 rounded-2xl overflow-hidden">
@@ -89,6 +197,11 @@ function CategorySection({ category, defaultOpen }: { category: PromptCategory; 
             )}>
               {category.track === 'fiksi' ? '✍️ Fiksi' : '🎓 Akademik'}
             </span>
+            {hasLocks && (
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/50 flex items-center gap-0.5">
+                <Lock className="w-2.5 h-2.5" /> Terisi otomatis
+              </span>
+            )}
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5">{category.description}</p>
         </div>
@@ -105,9 +218,21 @@ function CategorySection({ category, defaultOpen }: { category: PromptCategory; 
             className="overflow-hidden border-t border-border/50"
           >
             <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
-              {category.prompts.map((item, i) => (
-                <PromptCard key={item.id} item={item} color={category.color} />
-              ))}
+              {category.prompts.map((item) => {
+                const { filled, replacedCount } = isSkripsiMagic && hasLocks
+                  ? fillPlaceholders(item.text, lockedDecisions)
+                  : { filled: item.text, replacedCount: 0 };
+                return (
+                  <PromptCard
+                    key={item.id}
+                    item={item}
+                    color={category.color}
+                    filledText={replacedCount > 0 ? filled : undefined}
+                    hasAutoFill={replacedCount > 0}
+                    categoryId={category.id}
+                  />
+                );
+              })}
             </div>
           </motion.div>
         )}
@@ -120,6 +245,9 @@ export function PromptBankPage() {
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const { lockedDecisions } = useStudioStore();
+
+  const lockedCount = Object.keys(lockedDecisions).length;
 
   const filteredCategories = useMemo(() => {
     let cats = PROMPT_BANK_DATA;
@@ -170,9 +298,34 @@ export function PromptBankPage() {
           </div>
         </motion.div>
 
+        {/* Auto-fill banner (only when there are locked decisions) */}
+        {lockedCount > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex items-start gap-3 p-4 rounded-2xl border border-amber-300/50 dark:border-amber-700/40 bg-amber-50 dark:bg-amber-950/25"
+          >
+            <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center shrink-0">
+              <Wand2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-bold text-amber-800 dark:text-amber-300">
+                ✨ Auto-Fill Aktif — {lockedCount} keputusan dikunci terdeteksi
+              </p>
+              <p className="text-xs text-amber-700/80 dark:text-amber-400/80 mt-0.5">
+                Placeholder seperti <code className="bg-amber-100 dark:bg-amber-900/60 px-1 rounded">[TOPIK]</code>, <code className="bg-amber-100 dark:bg-amber-900/60 px-1 rounded">[METODE]</code>, dll di kategori <strong>Skripsi Magic</strong> sudah diisi otomatis dari keputusan yang kamu kunci di Orchestrator. Kamu bisa toggle antara template asli dan versi yang sudah terisi.
+              </p>
+            </div>
+            <Link href="/studio/akademik/skripsi/wizard-ide">
+              <span className="shrink-0 flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
+                Ke Orchestrator <ArrowRight className="w-3 h-3" />
+              </span>
+            </Link>
+          </motion.div>
+        )}
+
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3">
-          {/* Search */}
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
             <input
@@ -189,7 +342,6 @@ export function PromptBankPage() {
             )}
           </div>
 
-          {/* Track Filter */}
           <div className="flex gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/50">
             {([
               { id: 'all', label: 'Semua', icon: '📚' },
@@ -274,6 +426,7 @@ export function PromptBankPage() {
                 key={cat.id}
                 category={cat}
                 defaultOpen={i === 0 || !!search || !!selectedCategory}
+                lockedDecisions={lockedDecisions}
               />
             ))}
           </div>

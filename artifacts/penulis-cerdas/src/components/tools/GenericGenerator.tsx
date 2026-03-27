@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { PromptOutput } from "../PromptOutput";
+import { PromptBankWidget } from "../PromptBankWidget";
 import { buildPrompt } from "@/lib/prompt-engine";
 import { useStudioStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -74,6 +75,9 @@ export function GenericGenerator({
             </div>
           </div>
         )}
+
+        {/* Bank Prompt Widget */}
+        <PromptBankWidget toolId={toolId} defaultCollapsed={true} />
 
         {/* Fields */}
         <div className="space-y-5">

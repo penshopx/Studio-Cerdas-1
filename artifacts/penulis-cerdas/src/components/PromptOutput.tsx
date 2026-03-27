@@ -1,10 +1,43 @@
-import { useState } from "react";
-import { Copy, Check, ExternalLink, Bookmark, Clock, ChevronDown, Trash2, Lock, LockOpen } from "lucide-react";
+import { useState, useMemo } from "react";
+import { Link } from "wouter";
+import { Copy, Check, ExternalLink, Bookmark, Clock, ChevronDown, Trash2, Lock, LockOpen, Sparkles, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStudioStore, TOOL_LOCK_MAP } from "@/lib/store";
+import { PROMPT_BANK_DATA, COLOR_MAP } from "@/lib/prompt-bank-data";
 import { cn } from "@/lib/utils";
+
+// ── Inline tool → category mapping (mirrors PromptBankWidget) ────────────────
+const TOOL_PROMPT_MAP: Record<string, string[]> = {
+  'wizard-ide': ['sm-topik-judul', 'topik-penelitian'],
+  'gap-analysis': ['sm-topik-judul', 'topik-penelitian'],
+  'rq-builder': ['sm-topik-judul', 'riset-metodologi'],
+  'rancang-metode': ['riset-metodologi', 'sm-tinjauan-pustaka'],
+  'operasional-var': ['riset-metodologi'],
+  'kalkulator-sampel': ['riset-metodologi'],
+  'outline-bab1-5': ['struktur-akademik', 'sm-proposal-sumber'],
+  'outline-bab1': ['struktur-akademik'],
+  'draft-bab1': ['sm-proposal-sumber', 'struktur-akademik'],
+  'draft-bab2': ['sm-tinjauan-pustaka'],
+  'draft-bab3': ['riset-metodologi', 'sm-tinjauan-pustaka'],
+  'draft-bab4': ['sm-pembahasan-dosbing'],
+  'draft-bab5': ['sm-pembahasan-dosbing'],
+  'simulasi-sempro': ['sm-pembahasan-dosbing'],
+  'simulasi-sidang': ['sm-pembahasan-dosbing'],
+  'proposal-latar': ['sm-proposal-sumber'],
+  'proposal-gap': ['sm-topik-judul'],
+  'generator-premis': ['elemen-cerita', 'struktur-plot'],
+  'logline-builder': ['elemen-cerita'],
+  'genre-tone': ['gaya-penulisan'],
+  'profil-tokoh': ['pengembangan-karakter'],
+  'antagonis': ['pengembangan-karakter', 'konflik-ketegangan'],
+  'world-building': ['membangun-dunia'],
+  'setting-detail': ['setting-latar'],
+  'struktur-3babak': ['struktur-plot', 'konflik-ketegangan'],
+  'dialogue-workshop': ['seni-dialog'],
+  'deskripsi-adegan': ['setting-latar', 'gaya-penulisan'],
+};
 
 interface PromptOutputProps {
   prompt: string;
@@ -19,8 +52,32 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
   const [showHistory, setShowHistory] = useState(false);
   const [savedJustNow, setSavedJustNow] = useState(false);
   const [lockedKeys, setLockedKeys] = useState<Set<string>>(new Set());
+  const [showRelated, setShowRelated] = useState(false);
+  const [copiedRelated, setCopiedRelated] = useState<string | null>(null);
   const { toast } = useToast();
   const { savedOutputs, addSavedOutput, clearSavedOutputs, lockDecision, unlockDecision, lockedDecisions } = useStudioStore();
+
+  // Related Bank Prompt suggestions for this tool
+  const relatedPrompts = useMemo(() => {
+    if (!toolId) return [];
+    const categoryIds = TOOL_PROMPT_MAP[toolId] || [];
+    const results: { text: string; color: string; catTitle: string }[] = [];
+    for (const catId of categoryIds) {
+      const cat = PROMPT_BANK_DATA.find(c => c.id === catId);
+      if (!cat) continue;
+      cat.prompts.slice(0, 2).forEach(p => results.push({ text: p.text, color: cat.color, catTitle: cat.title }));
+    }
+    return results.slice(0, 3);
+  }, [toolId]);
+
+  const handleCopyRelated = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedRelated(text);
+      toast({ title: "Prompt Disalin! ✅", description: "Paste ke ChatGPT, Gemini, atau Claude." });
+      setTimeout(() => setCopiedRelated(null), 2000);
+    } catch { /* ignore */ }
+  };
 
   const history = toolId ? (savedOutputs[toolId] || []) : [];
   const lockOptions = toolId ? (TOOL_LOCK_MAP[toolId] || []) : [];
@@ -198,6 +255,66 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
             </p>
           )}
         </motion.div>
+      )}
+
+      {/* ── PROMPT TERKAIT dari Bank Prompt ────────────────────────────────── */}
+      {relatedPrompts.length > 0 && (
+        <div className="border border-border/50 rounded-xl overflow-hidden">
+          <button
+            onClick={() => setShowRelated(!showRelated)}
+            className="w-full flex items-center gap-2.5 px-4 py-3 hover:bg-muted/30 transition-colors"
+          >
+            <Sparkles className="w-4 h-4 text-primary shrink-0" />
+            <span className="text-sm font-semibold text-foreground flex-1 text-left">
+              Prompt Terkait dari Bank Prompt
+            </span>
+            <span className="text-[10px] text-muted-foreground mr-1">{relatedPrompts.length} prompt</span>
+            <ChevronDown className={cn("w-4 h-4 text-muted-foreground transition-transform", showRelated && "rotate-180")} />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {showRelated && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden border-t border-border/50"
+              >
+                <div className="p-3 space-y-2">
+                  {relatedPrompts.map((rp, i) => {
+                    const colors = COLOR_MAP[rp.color] || COLOR_MAP['violet'];
+                    const isCopied = copiedRelated === rp.text;
+                    return (
+                      <div key={i} className={cn("group relative flex gap-2 p-3 rounded-xl border", colors.bg, colors.border)}>
+                        <div className="flex-1 min-w-0">
+                          <p className={cn("text-[11.5px] leading-relaxed line-clamp-2", colors.text)}>{rp.text}</p>
+                          <p className="text-[10px] text-muted-foreground/60 mt-1">{rp.catTitle}</p>
+                        </div>
+                        <button
+                          onClick={() => handleCopyRelated(rp.text)}
+                          className={cn(
+                            "shrink-0 self-start mt-0.5 p-1.5 rounded-lg transition-all opacity-0 group-hover:opacity-100",
+                            isCopied ? "bg-emerald-500 text-white opacity-100" : cn(colors.badge)
+                          )}
+                        >
+                          {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        </button>
+                      </div>
+                    );
+                  })}
+                  <div className="flex justify-end pt-1">
+                    <Link href="/prompt-bank">
+                      <span className="flex items-center gap-1 text-[11px] text-primary font-semibold hover:underline cursor-pointer">
+                        Lihat semua di Bank Prompt <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       )}
 
       {/* Next step banner */}
