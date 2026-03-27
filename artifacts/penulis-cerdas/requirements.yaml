@@ -1,0 +1,21 @@
+packages:
+  "zustand": "State management for global project settings and persistence"
+  "framer-motion": "Smooth animations for wizard steps and layout transitions"
+  "clsx": "Utility for constructing className strings"
+  "tailwind-merge": "Utility for merging tailwind classes without conflicts"
+  "@hookform/resolvers": "Form validation if needed"
+  "zod": "Schema validation"
+  "lucide-react": "Beautiful consistent icons"
+
+images:
+  - path: "artifacts/penulis-cerdas/public/images/auth-bg.png"
+    description: "Abstract calm waves in navy blue and teal colors, professional academic aesthetic, subtle light leaks"
+    aspect_ratio: "16:9"
+  - path: "artifacts/penulis-cerdas/public/images/logo.png"
+    description: "Minimalist elegant logo combining a modern fountain pen and a glowing spark or brain, navy and teal colors, transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - Application uses entirely client-side state via Zustand and localStorage.
+  - No external API calls are made; it acts as a prompt generator.
+  - Wouter is used for routing.

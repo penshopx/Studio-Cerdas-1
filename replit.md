@@ -48,6 +48,32 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/penulis-cerdas` (Studio Penulis Cerdas)
+
+A full-featured academic and fiction writing assistant web app. It is a **prompt generator tool** — generates structured prompts for users to copy-paste into ChatGPT/Gemini/Claude.
+
+**Key features:**
+- Studio Akademik (Skripsi, Jurnal, Proposal presets) + Studio Fiksi
+- Mode 1–6 navigation: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
+- `buildPrompt()` engine — global prompt header with bilingual support (ID/EN), citation styles (APA/IEEE/Chicago/Vancouver), and structured output rules
+- Wizard Ide (5-step), tool modules for each bab/section
+- Progress tracking with checklist per preset
+- Project Settings modal (saved to localStorage via Zustand)
+- Copy-to-clipboard prompt export
+
+**Stack:** React + Vite, Zustand (zustand + persist), framer-motion, lucide-react, Tailwind CSS
+
+**Files:**
+- `src/lib/store.ts` — global state (settings, project context, progress)
+- `src/lib/navigation.ts` — mode/tool structure definitions
+- `src/lib/prompt-engine.ts` — `buildPrompt()` function
+- `src/components/layout/` — Sidebar, Header, AppLayout
+- `src/components/tools/` — WizardIde, GenericGenerator, EvaluasiRubrik, ToolRegistry
+- `src/components/SettingsModal.tsx`, `PromptOutput.tsx`
+- `src/pages/Dashboard.tsx` — main page
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

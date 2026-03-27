@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Studio Penulis Cerdas"
+version = "1.0.0"
+id = "artifacts/penulis-cerdas"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19149
+
+[services.development]
+run = "pnpm --filter @workspace/penulis-cerdas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/penulis-cerdas", "run", "build" ]
+publicDir = "artifacts/penulis-cerdas/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19149"
+BASE_PATH = "/"

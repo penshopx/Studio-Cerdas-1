@@ -1,0 +1,94 @@
+Pilih yang paling “powerful” (untuk hasil skripsi/jurnal/proposal yang rapi, scalable, dan siap naik level ke DOCX) adalah opsi B dulu: bikin “Prompt Header Global + Placeholder Standar + Kontrak Output Terstruktur” sebagai mesin inti.
+
+Alasannya: Mode 1–6 + preset itu penting untuk UX, tapi tanpa “mesin prompt + output contract” yang konsisten, hasilnya tetap liar dan nanti DOCX rapi akan sulit. Kalau mesin inti sudah beres, memecah UI jadi Mode 1–6 itu tinggal pekerjaan “tata menu”.
+
+Di bawah ini saya beri paket implementasi yang bisa langsung Anda tempel ke proyek React UMD Anda.
+
+1) Core Engine Paling Powerful: buildPrompt()
+
+Tujuan:
+
+- Semua modul punya kualitas output konsisten
+- Bilingual, sitasi bisa diganti
+- Skripsi format BAB bernomor + Format A
+- Output selalu terstruktur (siap diexport DOCX)
+
+A. Settings global (wajib ada)
+
+- studioTrack: akademik|fiksi
+- preset: skripsi|jurnal|proposal (untuk akademik)
+- outputLanguage: id|en (default id)
+- citationStyle: APA|IEEE|Chicago|Vancouver (default APA)
+- docxProfile: a4, margin 4/3/3/3, TNR12, spacing 1.5, formatBab: A
+
+B. Context global (wajib minimal)
+
+- nama, prodi, judul, objek, metode
+- problemStatement, RQ (opsional tapi disarankan)
+
+C. Function “buildPrompt”
+
+Struktur prompt yang saya sarankan (selalu sama):
+
+- ROLE
+- KONTEKS PROYEK (diisi dari context)
+- ATURAN OUTPUT (bahasa, sitasi, struktur preset, format skripsi)
+- TUGAS SPESIFIK (diisi modul)
+- FORMAT OUTPUT (wajib: heading & langkah bertahap)
+
+2) Template buildPrompt (langsung siap tempel)
+
+Gunakan ini sebagai string builder (bukan AI). Semua modul memanggil fungsi ini.
+
+Komponen wajib dalam “ATURAN OUTPUT”
+
+- Bahasa: gunakan {outputLanguage}
+- Sitasi: gunakan {citationStyle}; jika referensi belum ada, gunakan placeholder konsisten
+- Untuk Skripsi:
+    - BAB bernomor otomatis: BAB 1, 1.1, 1.1.1
+    - Format A: “BAB 1” di baris sendiri, judul bab di baris berikutnya
+- Output bertahap: jangan tulis 1 bab penuh sekaligus jika diminta kerangka dulu
+
+3) Contoh penerapan ke modul yang Anda sudah punya
+
+A. ModBab1 (Pendahuluan)
+
+Task spesifik:
+
+- Hasilkan “Kerangka paragraf” dulu (7–10 paragraf) dengan label P1..P10
+- Setiap paragraf punya: ide pokok + bukti/rujukan yang dibutuhkan
+- Setelah itu baru “Draft versi 1” (opsional, atau minta konfirmasi user)
+
+B. ModMetode
+
+Task spesifik:
+
+- Jika Quant: variabel + definisi operasional + instrumen + analisis
+- Jika Qual: fenomena + informan + pedoman wawancara + teknik analisis
+- Output harus jadi subbab 3.1–3.6 (sesuai template skripsi)
+
+C. ModProposalFull
+
+Task spesifik:
+
+- Untuk preset “proposal”: struktur hibah
+- Untuk preset “skripsi”: Bab 1–3 ringkas siap sempro
+- Output wajib heading jelas dan bisa dipotong ke slide
+
+4) Setelah mesin ini jadi, baru Mode 1–6 + preset (tahap 2)
+
+Begitu buildPrompt kuat:
+
+- Anda tinggal kelompokkan modul-modul Anda ke Mode 1–6
+- Tool list berubah otomatis sesuai preset (skripsi/jurnal/proposal)
+- Studio Fiksi tinggal ganti “rules” (tanpa BAB, fokus plot/scene)
+
+5) 2 keputusan kecil agar saya bisa finalkan “Prompt Header Global” versi Anda
+
+Jawab singkat:
+
+1) Nama brand yang dipakai di prompt dan UI: “Penulis Cerdas” atau “SkripsiPRO” atau “SkripsiKit”?
+
+2) Untuk output skripsi, Anda ingin gaya kalimat: “sangat formal akademik” (default) atau “formal tapi lebih mudah dibaca”?
+
+Setelah Anda jawab, saya akan tuliskan teks final “Prompt Header Global” + contoh 3 prompt modul (Bab1, Metode, Outline) yang sudah 100% mengikuti: bilingual, sitasi configurable, dan format BAB A.

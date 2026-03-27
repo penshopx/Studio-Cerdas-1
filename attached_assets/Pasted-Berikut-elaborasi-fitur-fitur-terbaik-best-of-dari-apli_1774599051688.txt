@@ -1,0 +1,169 @@
+Berikut elaborasi “fitur-fitur terbaik” (best-of) dari aplikasi-aplikasi yang Anda kirim (HTML 4-app ecosystem, SkripsiPRO Master Class, SkripsiAI Pro kurikulum, dan SkripsiKit modular). Saya rangkum sebagai paket fitur yang paling kuat untuk dijadikan Penulis Cerdas Studio.
+
+1) Fitur terbaik dari “SkripsiPRO – Integrated Ecosystem” (HTML 4 Apps)
+
+Ini unggul di arsitektur produk dan pengalaman pengguna.
+
+A. Ekosistem 4 tahap (konsep yang sangat kuat)
+
+- Tahap 1: Inkubator Ide
+- Tahap 2: Laboratorium Riset
+- Tahap 3: Studio Penulisan
+- Tahap 4: Arena Sidang
+
+Nilainya: user merasa ada “jalan cerita” jelas dari nol sampai sidang.
+
+B. Tool cards berbasis tujuan (task-based tools)
+
+Setiap kartu = 1 masalah spesifik + 1 flow tanya jawab + 1 output.
+
+C. Dialog Engine multi-turn (flow tanya jawab)
+
+- `flow[]` pertanyaan → kumpulkan input → hasilkan output
+
+Nilainya: output lebih presisi dibanding form statis.
+
+D. Engine selector (direct link ke Gemini/ChatGPT/Claude/Scholar)
+
+- Ini “power move” untuk MVP karena Anda bisa pakai berbagai mesin AI tanpa integrasi API dulu.
+
+E. “Project Context” panel (judul, metode, topik bisa diedit cepat)
+
+- Ini mencegah user bolak-balik isi ulang; konteks hidup selalu ikut.
+
+2) Fitur terbaik dari “SkripsiPRO Master Class” (React wizard + smart prompts)
+
+Ini unggul di “quality booster” untuk ide & Bab 1.
+
+A. Guidance Wizard 5 langkah (minat→akses data→masalah→X→Y)
+
+Ini salah satu mekanisme paling efektif untuk mempercepat mahasiswa menemukan topik feasible.
+
+B. Smart Prompts untuk cari referensi & gap
+
+- State-of-the-art
+- Teori berseberangan
+- Sumber kredibel
+
+Nilainya: kualitas skripsi naik karena user dipaksa membawa bukti.
+
+C. Dual output: Visual Blueprint + Master Prompt (fase 2)
+
+- Visual blueprint: ringkas dan “menghibur”
+- Master prompt: “prompt super” untuk sesi menulis bertahap
+
+Nilainya: workflow tidak berhenti setelah dapat judul—langsung lanjut ke drafting.
+
+D. Prinsip penting: jangan tulis 1 bab penuh sekaligus
+
+Ini sangat tepat untuk hasil yang tidak dangkal.
+
+3) Fitur terbaik dari “SkripsiAI Pro” (Kurikulum + Checklist + Chat + Rubrik)
+
+Ini unggul untuk retensi user dan progress tracking.
+
+A. Kurikulum 6 tahap dengan “Wawasan Ahli”
+
+- Setiap tahap punya insight + key points + action items
+
+Nilainya: bukan hanya generator teks, tapi pendamping proses.
+
+B. Checklist progress (gamification ringan)
+
+- Progres % dari action items
+
+Nilainya: user tidak merasa sendirian, punya sense of completion.
+
+C. Konsultasi chat (FAQ strategis)
+
+- Routing jawaban cepat berdasarkan keyword (evaluasi/ide/sempro)
+
+Nilainya: terasa seperti mentor.
+
+D. Evaluasi dengan rubrik (1–10)
+
+- Skor + alasan + feedback
+
+Nilainya: membantu kontrol kualitas sebelum submit/sidang.
+
+4) Fitur terbaik dari “SkripsiKit” (React modular 1–13 + ModuleGenerator)
+
+Ini unggul untuk “alat produksi” (production toolkit) dan skalabilitas.
+
+A. Modul-modul kecil yang bisa dipakai acak
+
+- Judul, Bab 1, Metode, Bab 4, sidang, dll
+
+Nilainya: user tinggal pilih kebutuhan saat itu.
+
+B. Generator generik berbasis template `${field}`
+
+- Anda bisa bikin modul baru super cepat tanpa coding berat.
+
+C. Internal icon system (tanpa dependency)
+
+- Stabil untuk distribusi dan demo.
+
+D. Simulasi Sempro & Sidang via speechSynthesis
+
+- Ini fitur “wow” yang bikin produk beda dan memorable.
+
+5) Paket “Best-of” yang saya rekomendasikan jadi Penulis Cerdas Studio (gabungan paling powerful)
+
+Kalau digabung, susunan fitur paling kuat adalah:
+
+A. Shell produk
+
+- Ekosistem 4 tahap (dari HTML) sebagai “peta besar”
+- Tapi di dalamnya tetap modular Mode 1–6 (untuk konsistensi engine)
+
+B. Mesin inti (yang membuat semuanya powerful)
+
+1) Prompt Header Global + Placeholder Standar
+
+- Bahasa output (ID/EN)
+- Sitasi configurable (APA/IEEE/Chicago/Vancouver)
+- Preset (Skripsi/Jurnal/Proposal)
+- Aturan format skripsi (BAB bernomor, Format A)
+
+2) Kontrak output terstruktur (heading jelas, bertahap)
+
+Ini fondasi untuk nanti export DOCX rapi.
+
+C. Fitur produksi (untuk hasil naskah)
+
+- Wizard Ide (5 langkah) + Smart Prompts (gap & referensi)
+- Tool Lab Riset (operasionalisasi variabel, sampling, analisis)
+- Drafting bab/section bertahap (kerangka paragraf dulu)
+- Editor + Rubrik evaluasi
+- Simulasi Sempro/Sidang
+
+D. Fitur retensi (yang bikin user betah)
+
+- Checklist progress per preset (Skripsi/Jurnal/Proposal)
+- Version history (simpan output per mode)
+- “Next step” recommendation otomatis (setelah Mode 1 → saran Mode 2, dst)
+
+6) Prioritas MVP (fitur terbaik yang paling berdampak)
+
+Kalau Anda mau paling “powerful” tapi tetap realistis, MVP sebaiknya memuat:
+
+1) Onboarding + Project Settings (preset, bahasa, sitasi)
+
+2) Wizard Ide + Smart Prompts (gap & referensi)
+
+3) Mode Metodologi (quant/qual/mixed)
+
+4) Outline preset (Skripsi/Jurnal/Proposal)
+
+5) Drafting Bab 1 (kerangka paragraf → draf)
+
+6) Evaluasi rubrik + checklist progres
+
+7) Simulasi Sempro (opsional, tapi nilai pembeda tinggi)
+
+Kalau Anda ingin, saya bisa susun “dokumen referensi utama versi final” berupa:
+
+- daftar fitur MVP vs V1,
+- mapping fitur → screen (UI),
+- dan mapping fitur → module/tool dataset (format JSON) supaya developer tinggal implement.

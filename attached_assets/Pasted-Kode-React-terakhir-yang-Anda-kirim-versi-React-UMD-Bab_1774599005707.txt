@@ -1,0 +1,176 @@
+Kode React terakhir yang Anda kirim (versi “React UMD + Babel + Tailwind + internal icons”) itu menurut saya basis MVP yang paling stabil dan paling cepat Anda kembangkan ke “Penulis Cerdas Studio”. Saya rangkum dan arahkan secara konkret: apa yang dipertahankan, apa yang diubah, dan bagaimana mapping modul Anda sekarang → blueprint Studio Akademik/Fiksi + preset Skripsi/Jurnal/Proposal + DOCX spec.
+
+## 1) Rangkuman: Anda sekarang punya 3 “produk” berbeda (dan mana yang dipilih)
+
+Dari semua versi yang Anda kirim, ada 3 arsitektur:
+
+A. SkripsiPRO (HTML 4 apps)  
+
+Bagus untuk “ekosistem” dan dialog flow, tapi banyak vanilla JS + injection.
+
+B. SkripsiAI Pro (React tabs: onboarding/modules/chat/evaluation)  
+
+Bagus untuk “kurikulum & checklist”, tapi bukan “writer studio modular”.
+
+C. SkripsiKit (React UMD/Babel, modul tools 1–13)  
+
+Paling dekat ke “studio modular”, karena:
+
+- sidebar modul,
+- setiap modul punya form kecil + prompt generator,
+- ada generator generik `ModuleGenerator`.
+
+Rekomendasi saya: jadikan C sebagai basis MVP “Penulis Cerdas Studio”, lalu ambil fitur terbaik dari A (dialog engine) dan B (checklist + rubrik) sebagai add-on.
+
+## 2) Perubahan desain paling penting: dari “daftar modul 1–13” → “Mode 1–6 + Preset”
+
+Saat ini sidebar Anda berisi modul campur (judul, bab1, metode, sempro, dst). Agar sesuai blueprint dan scalable, lakukan ini:
+
+### A. Buat level navigasi 2 tingkat
+
+- Tingkat 1: Mode 1–6 (tetap, universal)
+- Tingkat 2: Tool di dalam Mode (berubah sesuai preset)
+
+Contoh untuk Studio Akademik (preset Skripsi):
+
+Mode 1 (Ide & Premis)
+
+- Ideasi Judul (ModIdeasi)
+- Problem → Gap (wizard kecil / flow)
+- Research Question Builder
+
+Mode 2 (Metodologi)
+
+- Perancangan Metode (ModMetode)
+- Operasionalisasi Variabel
+- Kalkulator Sampel
+
+Mode 3 (Outline)
+
+- Outline Skripsi Bab 1–5 (baru)
+- Outline Bab 1 (subsection) (opsional)
+
+Mode 4 (Drafting)
+
+- Bab 1 (ModBab1) → tetapi outputnya harus “kerangka paragraf + draf”
+- Bab 2 (Pustaka)
+- Bab 3 (Metodologi)
+- Bab 4 (ModBab4)
+- Bab 5 (Penutup)
+
+Mode 5 (Editor & Reviewer)
+
+- Revisi Proposal (ModuleGenerator)
+- Evaluasi Rubrik (ambil dari produk B)
+- Checklist kualitas
+
+Mode 6 (Finalisasi & Paket)
+
+- Materi Proposal Lengkap (ModProposalFull) (lebih cocok ke Proposal preset)
+- Simulasi Sempro (ModSempro)
+- Sidang Skripsi (ModSidang)
+- Export DOCX (baru, fokus rapi)
+
+### B. Preset mengubah “tool list”
+
+Preset Akademik:
+
+- Skripsi: tool Bab 1–5 + lampiran + sidang
+- Jurnal: tool IMRaD + response reviewer
+- Proposal: tool latar/urgensi + metodologi + timeline + luaran
+
+Jadi bukan 1 sidebar panjang yang sama untuk semua kebutuhan.
+
+## 3) Tambahkan “Project Settings” global (wajib sesuai keputusan Anda)
+
+Di komponen `ThesisApp`, tambahkan state:
+
+- studioTrack: akademik | fiksi (default akademik)
+- presetAkademik: skripsi | jurnal | proposal (default skripsi)
+- outputLanguage: id | en (default id)
+- citationStyle: APA | IEEE | Chicago | Vancouver (default APA)
+- docxProfile: fixed
+    - A4, margin (4/3/3/3), TNR 12, spacing 1.5, Format A bab
+
+Tampilkan sebagai panel kecil di sidebar atau modal “Project Settings”.
+
+Lalu semua prompt generator harus memasukkan variabel ini.
+
+## 4) Standarisasi placeholder prompt (agar konsisten & scalable)
+
+Saat ini tiap modul menulis prompt sendiri-sendiri. Itu cepat, tapi sulit konsisten.
+
+Saya sarankan definisikan “header prompt” global:
+
+- ROLE: (Pembimbing/Reviewer/Editor)
+- KONTEKS PROYEK: judul, prodi, objek, metode, RQ, variabel
+- OUTPUT RULES:
+    - Bahasa: ID/EN
+    - Sitasi: {citationStyle}
+    - Struktur sesuai preset (Skripsi/Jurnal/Proposal)
+    - Untuk skripsi: Format A Bab bernomor
+
+Kemudian tiap modul hanya menulis “TUGAS SPESIFIK”.
+
+Contoh potongan standar (disisipkan otomatis):
+
+- “Gunakan bahasa {outputLanguage}. Gunakan gaya sitasi {citationStyle}. Untuk Skripsi: gunakan struktur BAB bernomor (BAB 1, 1.1, 1.1.1) dan siapkan output yang mudah diekspor DOCX.”
+
+## 5) Kritis: untuk DOCX rapi, mulai sekarang output jangan “bebas”
+
+Walaupun MVP Anda masih “copy prompt ke Gemini/ChatGPT”, Anda harus melatih output agar terstruktur.
+
+Saya sarankan setiap prompt drafting selalu meminta output dalam format:
+
+- Heading level jelas (BAB / subbab)
+- Paragraf dipisah rapi
+- Tidak ada bullet yang tidak perlu
+- Tidak ada tabel yang aneh (kalau belum siap)
+
+Minimal untuk Bab 1, outputnya:
+
+- Kerangka paragraf (outline paragraf) dulu
+- Setelah user setuju, baru draf paragraf (sesuai instruksi Anda di master prompt sebelumnya)
+
+Ini sesuai prinsip “jangan tulis semua bab sekaligus”.
+
+## 6) Apa yang sebaiknya Anda lakukan sekarang (langkah implementasi paling cepat)
+
+Saya rekomendasikan 3 sprint kecil:
+
+Sprint 1 (1–2 hari): “Penulis Cerdas Studio – Akademik Skripsi”
+
+- Tambahkan Project Settings (preset, bahasa, sitasi)
+- Ubah sidebar jadi Mode 1–6 (dengan subtool)
+- Refactor prompt agar pakai header global
+
+Sprint 2: “Preset Jurnal & Proposal”
+
+- Tool list berubah otomatis sesuai preset
+- Output template IMRaD dan Proposal
+
+Sprint 3: “Studio Fiksi (minimal)”
+
+- Mode 1–3 saja dulu (premis, karakter, outline)
+- Tidak perlu sidang/evaluasi
+
+## 7) Jawaban atas “ini harusnya dibangun pakai apa?”
+
+Karena Anda sudah membuat versi React UMD + Babel (tanpa build system), itu bagus untuk prototyping cepat.
+
+Rekomendasi saya:
+
+- MVP prototype: lanjutkan React UMD ini dulu (biar cepat validasi UX)
+- Setelah fitur stabil: pindah ke Next.js (lebih rapi untuk scaling, routing dashboard/workspace, auth, export DOCX server-side)
+
+## 8) 1 pertanyaan agar saya bisa buatkan “template kode” yang tepat
+
+Anda mau saya fokuskan refactor pertama pada:
+
+A) Mengubah sidebar modul Anda menjadi Mode 1–6 + preset switch (Skripsi/Jurnal/Proposal)  
+
+atau  
+
+B) Membuat “header prompt global + placeholder standar (bahasa/sitasi/format skripsi)” terlebih dulu?
+
+Kalau Anda pilih A, saya akan tuliskan struktur data `modes[]` + `toolsByPreset` yang bisa langsung Anda tempel ke kode React UMD Anda. Jika pilih B, saya tuliskan fungsi `buildPrompt({role, task, settings, context})` lengkap beserta contoh implementasi untuk ModBab1/ModMetode/ModProposal.
