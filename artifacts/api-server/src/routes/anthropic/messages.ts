@@ -3,12 +3,27 @@ import { db } from "@workspace/db";
 import { conversations, messages } from "@workspace/db/schema";
 import { eq } from "drizzle-orm";
 import { anthropic } from "@workspace/integrations-anthropic-ai";
+import { ai as geminiAi } from "@workspace/integrations-gemini-ai";
+import { openrouter } from "@workspace/integrations-openrouter-ai";
 import {
   ORCHESTRATOR_SYSTEM_PROMPT,
   getSpecialistSystemPrompt,
+  APP_KNOWLEDGE,
 } from "./system-knowledge.js";
 
 const router = Router({ mergeParams: true });
+
+const CHAESA_DIRECT_SYSTEM = `Kamu adalah Chaesa, AI helpdesk untuk Studio Penulis Cerdas — platform penulisan akademik dan fiksi untuk mahasiswa dan penulis Indonesia.
+
+${APP_KNOWLEDGE}
+
+Panduan menjawab:
+- Selalu gunakan bahasa Indonesia yang natural dan ramah
+- Berikan jawaban yang konkret, terstruktur, dan langsung berguna
+- Jika user bertanya tentang tool/fitur, jelaskan cara pakainya step-by-step
+- Gunakan bullet points dan heading untuk jawaban panjang
+- Rekomendasikan tool yang tepat untuk kebutuhan user
+- Sarankan langkah selanjutnya yang relevan`;
 
 router.get("/", async (req, res) => {
   const id = parseInt(req.params.id);
@@ -37,13 +52,9 @@ router.post("/", async (req, res) => {
     return;
   }
 
-  const userContent = content;
+  const model = conv.model ?? "claude-sonnet-4-6";
 
-  await db.insert(messages).values({
-    conversationId: id,
-    role: "user",
-    content: userContent,
-  });
+  await db.insert(messages).values({ conversationId: id, role: "user", content });
 
   const history = await db
     .select()
@@ -67,110 +78,179 @@ router.post("/", async (req, res) => {
   };
 
   try {
-    sendEvent({ type: "status", phase: "orchestrating" });
-
-    const orchestratorMsg = await anthropic.messages.create({
-      model: "claude-haiku-4-5",
-      max_tokens: 512,
-      system: ORCHESTRATOR_SYSTEM_PROMPT,
-      messages: [
-        ...chatHistory,
-        { role: "user", content: userContent },
-      ],
-    });
-
-    const orchestratorText =
-      orchestratorMsg.content[0].type === "text"
-        ? orchestratorMsg.content[0].text
-        : "{}";
-
-    let orchestratorResult: {
-      agent: string;
-      agentLabel: string;
-      needsClarification: boolean;
-      clarificationQuestion: string | null;
-      suggestedOptions: string[];
-      userIntent: string;
-      targetTool: string | null;
-      targetPath: string | null;
-    } = {
-      agent: "help",
-      agentLabel: "Agen Bantuan",
-      needsClarification: false,
-      clarificationQuestion: null,
-      suggestedOptions: [],
-      userIntent: userContent,
-      targetTool: null,
-      targetPath: null,
-    };
-
-    try {
-      const jsonMatch = orchestratorText.match(/\{[\s\S]*\}/);
-      if (jsonMatch) {
-        orchestratorResult = { ...orchestratorResult, ...JSON.parse(jsonMatch[0]) };
-      }
-    } catch {
+    if (model.startsWith("claude-")) {
+      await handleAnthropic(model, chatHistory, content, id, sendEvent, res);
+    } else if (model.startsWith("gemini-")) {
+      await handleGemini(model, chatHistory, content, id, sendEvent, res);
+    } else {
+      await handleOpenRouter(model, chatHistory, content, id, sendEvent, res);
     }
-
-    sendEvent({
-      type: "orchestrator",
-      agent: orchestratorResult.agent,
-      agentLabel: orchestratorResult.agentLabel,
-      suggestedOptions: orchestratorResult.suggestedOptions,
-      targetPath: orchestratorResult.targetPath,
-      targetTool: orchestratorResult.targetTool,
-      needsClarification: orchestratorResult.needsClarification,
-      clarificationQuestion: orchestratorResult.clarificationQuestion,
-    });
-
-    const specialistSystemPrompt = getSpecialistSystemPrompt(
-      orchestratorResult.agent,
-      orchestratorResult.userIntent
-    );
-
-    const specialistMessages = [
-      ...chatHistory,
-      { role: "user" as const, content: userContent },
-    ];
-
-    let fullResponse = "";
-
-    const stream = anthropic.messages.stream({
-      model: "claude-sonnet-4-6",
-      max_tokens: 8192,
-      system: specialistSystemPrompt,
-      messages: specialistMessages,
-    });
-
-    for await (const event of stream) {
-      if (
-        event.type === "content_block_delta" &&
-        event.delta.type === "text_delta"
-      ) {
-        fullResponse += event.delta.text;
-        sendEvent({ type: "content", content: event.delta.text });
-      }
-    }
-
-    await db.insert(messages).values({
-      conversationId: id,
-      role: "assistant",
-      content: fullResponse,
-    });
-
-    sendEvent({
-      type: "done",
-      agent: orchestratorResult.agent,
-      agentLabel: orchestratorResult.agentLabel,
-      suggestedOptions: orchestratorResult.suggestedOptions,
-      targetPath: orchestratorResult.targetPath,
-    });
-    res.end();
   } catch (err) {
     const errMsg = err instanceof Error ? err.message : "Unknown error";
     sendEvent({ type: "error", message: errMsg });
     res.end();
   }
 });
+
+async function handleAnthropic(
+  model: string,
+  chatHistory: { role: "user" | "assistant"; content: string }[],
+  userContent: string,
+  convId: number,
+  sendEvent: (data: object) => void,
+  res: import("express").Response
+) {
+  sendEvent({ type: "status", phase: "orchestrating" });
+
+  const orchestratorMsg = await anthropic.messages.create({
+    model: "claude-haiku-4-5",
+    max_tokens: 512,
+    system: ORCHESTRATOR_SYSTEM_PROMPT,
+    messages: [...chatHistory, { role: "user", content: userContent }],
+  });
+
+  const orchestratorText =
+    orchestratorMsg.content[0].type === "text" ? orchestratorMsg.content[0].text : "{}";
+
+  let orchestratorResult = {
+    agent: "help",
+    agentLabel: "Agen Bantuan",
+    needsClarification: false,
+    clarificationQuestion: null as string | null,
+    suggestedOptions: [] as string[],
+    userIntent: userContent,
+    targetTool: null as string | null,
+    targetPath: null as string | null,
+  };
+
+  try {
+    const jsonMatch = orchestratorText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      orchestratorResult = { ...orchestratorResult, ...JSON.parse(jsonMatch[0]) };
+    }
+  } catch {}
+
+  sendEvent({
+    type: "orchestrator",
+    agent: orchestratorResult.agent,
+    agentLabel: orchestratorResult.agentLabel,
+    suggestedOptions: orchestratorResult.suggestedOptions,
+    targetPath: orchestratorResult.targetPath,
+    targetTool: orchestratorResult.targetTool,
+    needsClarification: orchestratorResult.needsClarification,
+    clarificationQuestion: orchestratorResult.clarificationQuestion,
+  });
+
+  const specialistSystemPrompt = getSpecialistSystemPrompt(
+    orchestratorResult.agent,
+    orchestratorResult.userIntent
+  );
+
+  let fullResponse = "";
+  const stream = anthropic.messages.stream({
+    model,
+    max_tokens: 8192,
+    system: specialistSystemPrompt,
+    messages: [...chatHistory, { role: "user" as const, content: userContent }],
+  });
+
+  for await (const event of stream) {
+    if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+      fullResponse += event.delta.text;
+      sendEvent({ type: "content", content: event.delta.text });
+    }
+  }
+
+  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+
+  sendEvent({
+    type: "done",
+    agent: orchestratorResult.agent,
+    agentLabel: orchestratorResult.agentLabel,
+    suggestedOptions: orchestratorResult.suggestedOptions,
+    targetPath: orchestratorResult.targetPath,
+  });
+  res.end();
+}
+
+async function handleGemini(
+  model: string,
+  chatHistory: { role: "user" | "assistant"; content: string }[],
+  userContent: string,
+  convId: number,
+  sendEvent: (data: object) => void,
+  res: import("express").Response
+) {
+  sendEvent({ type: "orchestrator", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null, targetTool: null });
+
+  const geminiMessages = [
+    ...chatHistory.map((m) => ({
+      role: m.role === "assistant" ? ("model" as const) : ("user" as const),
+      parts: [{ text: m.content }],
+    })),
+    { role: "user" as const, parts: [{ text: userContent }] },
+  ];
+
+  let fullResponse = "";
+  const stream = await geminiAi.models.generateContentStream({
+    model,
+    contents: geminiMessages,
+    config: {
+      systemInstruction: CHAESA_DIRECT_SYSTEM,
+      maxOutputTokens: 8192,
+    },
+  });
+
+  for await (const chunk of stream) {
+    const text = chunk.text;
+    if (text) {
+      fullResponse += text;
+      sendEvent({ type: "content", content: text });
+    }
+  }
+
+  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+
+  sendEvent({ type: "done", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null });
+  res.end();
+}
+
+async function handleOpenRouter(
+  model: string,
+  chatHistory: { role: "user" | "assistant"; content: string }[],
+  userContent: string,
+  convId: number,
+  sendEvent: (data: object) => void,
+  res: import("express").Response
+) {
+  sendEvent({ type: "orchestrator", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null, targetTool: null });
+
+  const orMessages: { role: "system" | "user" | "assistant"; content: string }[] = [
+    { role: "system", content: CHAESA_DIRECT_SYSTEM },
+    ...chatHistory,
+    { role: "user", content: userContent },
+  ];
+
+  let fullResponse = "";
+  const stream = await openrouter.chat.completions.create({
+    model,
+    max_tokens: 8192,
+    messages: orMessages,
+    stream: true,
+  });
+
+  for await (const chunk of stream) {
+    const text = chunk.choices[0]?.delta?.content;
+    if (text) {
+      fullResponse += text;
+      sendEvent({ type: "content", content: text });
+    }
+  }
+
+  await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+
+  sendEvent({ type: "done", agent: "help", agentLabel: "Agen Bantuan", suggestedOptions: [], targetPath: null });
+  res.end();
+}
 
 export { router as messagesRouter };

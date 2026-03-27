@@ -15,13 +15,14 @@ router.get("/", async (_req, res) => {
 
 router.post("/", async (req, res) => {
   const title = req.body?.title as string | undefined;
+  const model = (req.body?.model as string | undefined) ?? "claude-sonnet-4-6";
   if (!title || typeof title !== "string") {
     res.status(400).json({ error: "title required" });
     return;
   }
   const [row] = await db
     .insert(conversations)
-    .values({ title })
+    .values({ title, model })
     .returning();
   res.status(201).json(row);
 });

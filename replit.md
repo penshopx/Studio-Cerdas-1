@@ -69,15 +69,19 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - Project Settings modal (saved to localStorage via Zustand)
 - Copy-to-clipboard prompt export with one-click links to ChatGPT, Gemini, Claude
 
-**Chaesa Chatbot (helpdesk AI):**
-- Floating chatbot widget (bottom-right, light theme) powered by Claude (Anthropic via Replit AI Integrations)
-- Multi-agent architecture: Orchestrator (claude-haiku-4-5) → Specialist (claude-sonnet-4-6, SSE streaming)
-- 4 specialist agents: Agen Bantuan, Agen Navigasi, Agen Tugas, Agen Saran
-- App knowledge encoded in system prompts (all 55+ tools, 24 Bank Prompt categories, workflow guidance)
+**Chaesa Chatbot (helpdesk AI — multi-model):**
+- Floating chatbot widget (bottom-right, light theme) with **8 AI model options** selectable by user
+- **Model Picker** in header: Claude Sonnet/Haiku (Anthropic), Gemini 2.5 Flash/Pro (Google), Qwen 3.5 27B, DeepSeek V3, Llama 3.3 70B, Mistral Small (via OpenRouter)
+- Anthropic models: full multi-agent system (Orchestrator claude-haiku-4-5 → Specialist SSE streaming)
+- Gemini models: Replit AI Integrations proxy (`AI_INTEGRATIONS_GEMINI_BASE_URL/API_KEY`)
+- OpenRouter models: Replit AI Integrations proxy (`AI_INTEGRATIONS_OPENROUTER_BASE_URL/API_KEY`)
+- Conversations table has `model` column (default: claude-sonnet-4-6); model stored per conversation
+- 4 specialist agents (Claude only): Agen Bantuan, Agen Navigasi, Agen Tugas, Agen Saran
+- App knowledge encoded in `CHAESA_DIRECT_SYSTEM` for non-Claude models (simpler direct chat)
 - Chat history persisted via PostgreSQL (conversations + messages tables)
-- API proxy via Vite dev server: `/api` → `localhost:8080` (api-server)
-- Icon: Microscope (research-themed) with framer-motion blink animation every 10 seconds
-- Components: `src/components/chatbot/ChatbotWidget.tsx`, `src/components/chatbot/types.ts`
+- API proxy via Vite: `/api` → `localhost:8080`; esbuild bundles `@google/genai` (removed from external list)
+- Icon: Microscope (research-themed) with framer-motion blink every 10s
+- Components: `src/components/chatbot/ChatbotWidget.tsx`, `src/components/chatbot/types.ts` (includes AI_MODELS config)
 
 **Stack:** React + Vite, Zustand (zustand + persist), framer-motion, lucide-react, Tailwind CSS
 

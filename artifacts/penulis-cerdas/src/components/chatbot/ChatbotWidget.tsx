@@ -4,9 +4,11 @@ import { useLocation } from "wouter";
 import {
   Microscope, X, Send, Navigation, Wand2, Lightbulb,
   HelpCircle, ChevronRight, RotateCcw, ExternalLink, Loader2, Zap,
+  ChevronDown, Bot,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ChatMessage, ChatPhase, AgentType, Conversation } from "./types";
+import { AI_MODELS } from "./types";
 
 const AGENT_CONFIG: Record<AgentType, { label: string; icon: React.ReactNode; color: string; bg: string }> = {
   help: {
@@ -243,7 +245,11 @@ export function ChatbotWidget() {
   const [phase, setPhase] = useState<ChatPhase>('idle');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationId, setConversationId] = useState<number | null>(null);
+  const [selectedModelId, setSelectedModelId] = useState(AI_MODELS[0].id);
+  const [showModelPicker, setShowModelPicker] = useState(false);
   const [, navigate] = useLocation();
+
+  const selectedModel = AI_MODELS.find((m) => m.id === selectedModelId) ?? AI_MODELS[0];
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -263,14 +269,24 @@ export function ChatbotWidget() {
     }
   }, [isOpen]);
 
-  const createConversation = async (): Promise<number> => {
+  const createConversation = async (model: string): Promise<number> => {
     const res = await fetch("/api/anthropic/conversations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: "Chat dengan Chaesa" }),
+      body: JSON.stringify({ title: "Chat dengan Chaesa", model }),
     });
     const data = await res.json() as Conversation;
     return data.id;
+  };
+
+  const handleModelChange = (modelId: string) => {
+    setSelectedModelId(modelId);
+    setShowModelPicker(false);
+    abortRef.current?.abort();
+    setMessages([]);
+    setConversationId(null);
+    setPhase('idle');
+    setInput("");
   };
 
   const handleSend = async (text?: string) => {
@@ -300,7 +316,7 @@ export function ChatbotWidget() {
     try {
       let convId = conversationId;
       if (!convId) {
-        convId = await createConversation();
+        convId = await createConversation(selectedModelId);
         setConversationId(convId);
       }
 
@@ -454,40 +470,90 @@ export function ChatbotWidget() {
             style={{ background: "#f8fafc" }}
           >
             {/* Header */}
-            <div
-              className="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0"
-              style={{ background: "linear-gradient(90deg, #0d9488, #0f766e)" }}
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white">
-                  <BlinkingMicroscope size="sm" />
-                </div>
-                <div>
-                  <p className="text-white font-bold text-sm leading-tight">Chaesa</p>
-                  <div className="flex items-center gap-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-teal-200 animate-pulse" />
-                    <p className="text-teal-100 text-[10px]">AI Helpdesk · Multi-Agent</p>
+            <div className="shrink-0" style={{ background: "linear-gradient(90deg, #0d9488, #0f766e)" }}>
+              <div className="flex items-center justify-between px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white">
+                    <BlinkingMicroscope size="sm" />
+                  </div>
+                  <div>
+                    <p className="text-white font-bold text-sm leading-tight">Chaesa</p>
+                    <div className="flex items-center gap-1">
+                      <div className="w-1.5 h-1.5 rounded-full bg-teal-200 animate-pulse" />
+                      <p className="text-teal-100 text-[10px]">AI Helpdesk · Multi-Agent</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="flex items-center gap-1">
-                {!isEmpty && (
+                <div className="flex items-center gap-1">
+                  {!isEmpty && (
+                    <button
+                      onClick={handleNewChat}
+                      className="p-1.5 rounded-lg hover:bg-white/20 text-teal-100 hover:text-white transition-colors"
+                      title="Chat baru"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                   <button
-                    onClick={handleNewChat}
+                    onClick={() => setIsOpen(false)}
                     className="p-1.5 rounded-lg hover:bg-white/20 text-teal-100 hover:text-white transition-colors"
-                    title="Chat baru"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <X className="w-4 h-4" />
                   </button>
-                )}
+                </div>
+              </div>
+              {/* Model selector bar */}
+              <div className="px-4 pb-2.5">
                 <button
-                  onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-white/20 text-teal-100 hover:text-white transition-colors"
+                  onClick={() => setShowModelPicker((v) => !v)}
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 transition-colors w-full text-left"
                 >
-                  <X className="w-4 h-4" />
+                  <Bot className="w-3 h-3 text-teal-100 shrink-0" />
+                  <span className="text-white text-xs font-medium flex-1">{selectedModel.name}</span>
+                  <span className="text-teal-100/70 text-[10px]">{selectedModel.badge}</span>
+                  <ChevronDown className={cn("w-3 h-3 text-teal-100 transition-transform", showModelPicker && "rotate-180")} />
                 </button>
               </div>
             </div>
+
+            {/* Model picker dropdown */}
+            <AnimatePresence>
+              {showModelPicker && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden border-b border-gray-200 shrink-0"
+                  style={{ background: "#f1f5f9" }}
+                >
+                  <div className="p-2 grid grid-cols-2 gap-1.5">
+                    {AI_MODELS.map((m) => (
+                      <button
+                        key={m.id}
+                        onClick={() => handleModelChange(m.id)}
+                        className={cn(
+                          "flex flex-col gap-0.5 p-2 rounded-lg border text-left transition-all",
+                          selectedModelId === m.id
+                            ? "border-teal-400 bg-teal-50 shadow-sm"
+                            : "border-gray-200 bg-white hover:border-teal-300 hover:bg-teal-50/50"
+                        )}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-semibold text-gray-800 leading-tight">{m.name}</span>
+                          {selectedModelId === m.id && (
+                            <div className="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0" />
+                          )}
+                        </div>
+                        <span className="text-[9px] text-gray-400 leading-tight">{m.description}</span>
+                        <span className="text-[9px] font-medium mt-0.5" style={{ color: m.color }}>{m.badge}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="px-3 pb-2 text-[9px] text-gray-400 text-center">Model berubah → percakapan baru dimulai</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Messages */}
             <div
