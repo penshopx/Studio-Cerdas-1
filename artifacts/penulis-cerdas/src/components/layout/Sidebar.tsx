@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { useStudioStore } from "@/lib/store";
 import { getModesForTrack } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import { Feather, CheckCircle2, Circle, Settings, ChevronDown, Home, FileText, Lock } from "lucide-react";
+import { Feather, CheckCircle2, Circle, Settings, ChevronDown, Home, FileText, Lock, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { SettingsModal } from "../SettingsModal";
@@ -193,13 +193,27 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
         {/* Home link */}
         <Link href="/" onClick={() => setMobileOpen(false)}>
           <div className={cn(
-            "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-medium transition-all mb-1",
+            "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-medium transition-all",
             isHome
               ? "bg-primary/15 text-primary"
               : "text-sidebar-foreground/55 hover:text-sidebar-foreground hover:bg-sidebar-accent/40"
           )}>
             <Home className="w-3.5 h-3.5" />
             <span>Dashboard</span>
+          </div>
+        </Link>
+
+        {/* Bank Prompt link */}
+        <Link href="/prompt-bank" onClick={() => setMobileOpen(false)}>
+          <div className={cn(
+            "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-medium transition-all mb-1",
+            location === '/prompt-bank'
+              ? "bg-primary/15 text-primary"
+              : "text-sidebar-foreground/55 hover:text-sidebar-foreground hover:bg-sidebar-accent/40"
+          )}>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Bank Prompt</span>
+            <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary/80">330+</span>
           </div>
         </Link>
 
