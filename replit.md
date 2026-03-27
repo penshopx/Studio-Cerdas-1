@@ -83,6 +83,28 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - Icon: Microscope (research-themed) with framer-motion blink every 10s
 - Components: `src/components/chatbot/ChatbotWidget.tsx`, `src/components/chatbot/types.ts` (includes AI_MODELS config)
 
+**Routing (App.tsx):**
+- `/` → `LandingPage` (marketing/conversion page, standalone with own navbar — no ChatbotWidget)
+- `/studio` → `HomePage` (studio dashboard)
+- `/prompt-bank` → `PromptBankPage`
+- `/studio/:track/:preset/:toolId` → `Dashboard` (tool view)
+- All `/studio/*` and `/prompt-bank` routes share the `ChatbotWidget` via `AppShell`
+
+**Landing Page (`src/pages/LandingPage.tsx`):**
+- Conversion-focused marketing page in Indonesian
+- Sections: Hero (stats bar) → Problem → Solution/How-it-works → Features → AI Demo → Testimonials → Pricing → Final CTA → Footer
+- Pricing display (Gratis / Pro / Lifetime) — no real payment gateway yet; early-bird signup
+- Auth-aware: shows "Buka Studio" if logged in, otherwise "Masuk" + "Daftar Gratis"
+- Login CTA redirects to `/api/login?returnTo=<BASE_URL>/studio` (goes to studio after auth)
+
+**Replit Auth (web-only, OIDC/PKCE):**
+- Backend: `artifacts/api-server/src/lib/auth.ts` — OIDC config, session CRUD (Redis-like via DB), `authMiddleware.ts` — attaches `req.user` from session cookie
+- Routes: `GET /api/login` → Replit OIDC → `GET /api/callback` → session cookie → `GET /api/logout`
+- `GET /api/auth/user` → `GetCurrentAuthUserResponse` (authenticated + user object)
+- DB tables: `users` + `sessions` (pushed to DB already)
+- Frontend hook: `useAuth()` from `@workspace/replit-auth-web` — fetches `/api/auth/user`, exposes `user`, `isAuthenticated`, `isLoading`, `login()`, `logout()`
+- Auth is display-only (no route guards yet); studio accessible without login
+
 **Stack:** React + Vite, Zustand (zustand + persist), framer-motion, lucide-react, Tailwind CSS
 
 **Files:**

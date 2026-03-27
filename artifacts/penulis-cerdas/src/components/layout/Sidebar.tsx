@@ -65,7 +65,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
     <div className="h-full flex flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border w-72">
       {/* Brand */}
       <div className="p-5 border-b border-sidebar-border/50">
-        <Link href="/" onClick={() => setMobileOpen(false)}>
+        <Link href="/studio" onClick={() => setMobileOpen(false)}>
           <div className="flex items-center gap-3 cursor-pointer group">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 shrink-0 group-hover:shadow-primary/50 transition-shadow">
               <Feather className="w-5 h-5 text-primary-foreground" />
@@ -191,7 +191,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
       {/* Navigation */}
       <div className="flex-1 overflow-y-auto py-1.5 px-3 space-y-0.5">
         {/* Home link */}
-        <Link href="/" onClick={() => setMobileOpen(false)}>
+        <Link href="/studio" onClick={() => setMobileOpen(false)}>
           <div className={cn(
             "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-medium transition-all",
             isHome

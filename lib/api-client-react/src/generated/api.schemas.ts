@@ -41,3 +41,23 @@ export interface AnthropicConversationWithMessages {
 export interface AnthropicError {
   error: string;
 }
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  profileImage?: string | null;
+  email?: string | null;
+  bio?: string | null;
+  url?: string | null;
+}
+
+export interface AuthUserEnvelope {
+  authenticated: boolean;
+  user?: AuthUser | null;
+}
+
+export type BeginBrowserLoginParams = {
+  returnTo?: string;
+};

@@ -8,6 +8,32 @@
 import * as zod from "zod";
 
 /**
+ * @summary Get the currently authenticated user
+ */
+export const GetCurrentAuthUserResponse = zod.object({
+  authenticated: zod.boolean(),
+  user: zod
+    .object({
+      id: zod.string(),
+      username: zod.string(),
+      firstName: zod.string().nullish(),
+      lastName: zod.string().nullish(),
+      profileImage: zod.string().nullish(),
+      email: zod.string().nullish(),
+      bio: zod.string().nullish(),
+      url: zod.string().nullish(),
+    })
+    .nullish(),
+});
+
+/**
+ * @summary Start the browser OIDC login flow
+ */
+export const BeginBrowserLoginQueryParams = zod.object({
+  returnTo: zod.coerce.string().optional(),
+});
+
+/**
  * Returns server health status
  * @summary Health check
  */
