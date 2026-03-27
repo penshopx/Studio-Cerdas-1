@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ChatbotWidget } from "@/components/chatbot/ChatbotWidget";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import { Dashboard } from "@/pages/Dashboard";
 import { HomePage } from "@/pages/HomePage";
 import { PromptBankPage } from "@/pages/PromptBankPage";
@@ -34,6 +35,7 @@ function AppShell() {
         <Route component={NotFound} />
       </Switch>
       <ChatbotWidget />
+      <InstallPrompt />
     </>
   );
 }
