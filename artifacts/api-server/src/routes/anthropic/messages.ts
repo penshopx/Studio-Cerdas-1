@@ -87,7 +87,8 @@ router.post("/", async (req, res) => {
     }
   } catch (err) {
     const errMsg = err instanceof Error ? err.message : "Unknown error";
-    sendEvent({ type: "error", message: errMsg });
+    const isRateLimit = errMsg.toLowerCase().includes("rate limit") || errMsg.includes("429");
+    sendEvent({ type: "error", message: errMsg, isRateLimit });
     res.end();
   }
 });
@@ -236,24 +237,44 @@ async function handleOpenRouter(
   let fullResponse = "";
   let orchestratorSent = false;
 
-  const stream = await openrouter.chat.completions.create({
-    model,
-    max_tokens: 8192,
-    messages: orMessages,
-    stream: true,
-  });
-
-  for await (const chunk of stream) {
-    const text = chunk.choices[0]?.delta?.content;
-    if (text) {
-      if (!orchestratorSent) {
-        orchestratorSent = true;
-        sendEvent(ORCHESTRATOR_STUB);
+  const runStream = async (attempt: number): Promise<void> => {
+    let stream;
+    try {
+      stream = await openrouter.chat.completions.create({
+        model,
+        max_tokens: 8192,
+        messages: orMessages,
+        stream: true,
+      });
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status ?? (err as { code?: number })?.code;
+      if (status === 429 && attempt < 2) {
+        // Wait 5 seconds then retry once
+        await new Promise((r) => setTimeout(r, 5000));
+        return runStream(attempt + 1);
       }
-      fullResponse += text;
-      sendEvent({ type: "content", content: text });
+      if (status === 429) {
+        throw new Error(
+          "Batas permintaan model gratis tercapai (rate limit). Tunggu 1-2 menit lalu coba lagi, atau ganti ke model lain di menu atas."
+        );
+      }
+      throw err;
     }
-  }
+
+    for await (const chunk of stream) {
+      const text = chunk.choices[0]?.delta?.content;
+      if (text) {
+        if (!orchestratorSent) {
+          orchestratorSent = true;
+          sendEvent(ORCHESTRATOR_STUB);
+        }
+        fullResponse += text;
+        sendEvent({ type: "content", content: text });
+      }
+    }
+  };
+
+  await runStream(1);
 
   if (!orchestratorSent) sendEvent(ORCHESTRATOR_STUB);
 

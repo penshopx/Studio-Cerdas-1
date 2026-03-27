@@ -429,15 +429,21 @@ export function ChatbotWidget() {
               break;
             } else if (event.type === "error") {
               const errMsg = (event.message as string) || "Terjadi kesalahan pada model AI.";
+              const isRateLimit = !!(event.isRateLimit);
               cleanupStuckMessages();
               setMessages((prev) => [
                 ...prev,
                 {
                   id: `err-${Date.now()}`,
                   role: 'assistant' as const,
-                  content: `❌ ${errMsg}`,
+                  content: isRateLimit
+                    ? "⚠️ **Rate limit model gratis.** Tunggu 1-2 menit lalu coba lagi, atau pilih model lain."
+                    : `❌ ${errMsg}`,
                   agentType: 'help' as AgentType,
                   timestamp: Date.now(),
+                  suggestedOptions: isRateLimit
+                    ? ["Coba lagi sekarang", "Ganti model lain"]
+                    : [],
                 },
               ]);
               setPhase('idle');
@@ -657,7 +663,13 @@ export function ChatbotWidget() {
                   <MessageBubble
                     key={msg.id}
                     msg={msg}
-                    onOptionClick={(opt) => handleSend(opt)}
+                    onOptionClick={(opt) => {
+                      if (opt === "Ganti model lain") {
+                        setShowModelPicker(true);
+                      } else {
+                        handleSend(opt);
+                      }
+                    }}
                     onNavigate={handleNavigate}
                   />
                 ))
