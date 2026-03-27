@@ -5,39 +5,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStudioStore, TOOL_LOCK_MAP } from "@/lib/store";
-import { PROMPT_BANK_DATA, COLOR_MAP } from "@/lib/prompt-bank-data";
+import { PROMPT_BANK_DATA, COLOR_MAP, TOOL_PROMPT_MAP } from "@/lib/prompt-bank-data";
 import { cn } from "@/lib/utils";
-
-// ── Inline tool → category mapping (mirrors PromptBankWidget) ────────────────
-const TOOL_PROMPT_MAP: Record<string, string[]> = {
-  'wizard-ide': ['sm-topik-judul', 'topik-penelitian'],
-  'gap-analysis': ['sm-topik-judul', 'topik-penelitian'],
-  'rq-builder': ['sm-topik-judul', 'riset-metodologi'],
-  'rancang-metode': ['riset-metodologi', 'sm-tinjauan-pustaka'],
-  'operasional-var': ['riset-metodologi'],
-  'kalkulator-sampel': ['riset-metodologi'],
-  'outline-bab1-5': ['struktur-akademik', 'sm-proposal-sumber'],
-  'outline-bab1': ['struktur-akademik'],
-  'draft-bab1': ['sm-proposal-sumber', 'struktur-akademik'],
-  'draft-bab2': ['sm-tinjauan-pustaka'],
-  'draft-bab3': ['riset-metodologi', 'sm-tinjauan-pustaka'],
-  'draft-bab4': ['sm-pembahasan-dosbing'],
-  'draft-bab5': ['sm-pembahasan-dosbing'],
-  'simulasi-sempro': ['sm-pembahasan-dosbing'],
-  'simulasi-sidang': ['sm-pembahasan-dosbing'],
-  'proposal-latar': ['sm-proposal-sumber'],
-  'proposal-gap': ['sm-topik-judul'],
-  'generator-premis': ['elemen-cerita', 'struktur-plot'],
-  'logline-builder': ['elemen-cerita'],
-  'genre-tone': ['gaya-penulisan'],
-  'profil-tokoh': ['pengembangan-karakter'],
-  'antagonis': ['pengembangan-karakter', 'konflik-ketegangan'],
-  'world-building': ['membangun-dunia'],
-  'setting-detail': ['setting-latar'],
-  'struktur-3babak': ['struktur-plot', 'konflik-ketegangan'],
-  'dialogue-workshop': ['seni-dialog'],
-  'deskripsi-adegan': ['setting-latar', 'gaya-penulisan'],
-};
 
 interface PromptOutputProps {
   prompt: string;

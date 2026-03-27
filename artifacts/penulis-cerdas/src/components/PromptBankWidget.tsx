@@ -1,55 +1,10 @@
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import { Sparkles, Copy, Check, ChevronDown, ExternalLink } from "lucide-react";
-import { PROMPT_BANK_DATA, COLOR_MAP } from "@/lib/prompt-bank-data";
+import { PROMPT_BANK_DATA, COLOR_MAP, TOOL_PROMPT_MAP } from "@/lib/prompt-bank-data";
 import { useStudioStore } from "@/lib/store";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-
-// ── Tool → Bank Prompt category mapping ─────────────────────────────────────
-const TOOL_PROMPT_MAP: Record<string, string[]> = {
-  // Akademik Skripsi
-  'wizard-ide':         ['sm-topik-judul', 'topik-penelitian'],
-  'gap-analysis':       ['sm-topik-judul', 'topik-penelitian'],
-  'rq-builder':         ['sm-topik-judul', 'riset-metodologi'],
-  'rancang-metode':     ['toolkit-riset', 'rl-statistik-lanjut'],
-  'operasional-var':    ['toolkit-riset', 'rl-analisis-kuantitatif'],
-  'kalkulator-sampel':  ['toolkit-riset', 'rl-analisis-kuantitatif'],
-  'outline-bab1-5':     ['struktur-akademik', 'sm-proposal-sumber'],
-  'outline-bab1':       ['struktur-akademik'],
-  'draft-bab1':         ['sm-proposal-sumber', 'rl-ai-research'],
-  'draft-bab2':         ['sm-tinjauan-pustaka', 'rl-ai-research'],
-  'draft-bab3':         ['riset-metodologi', 'rl-statistik-lanjut'],
-  'draft-bab4':         ['rl-analisis-kuantitatif', 'rl-analisis-kualitatif'],
-  'draft-bab5':         ['sm-pembahasan-dosbing', 'rl-analisis-kuantitatif'],
-  'revisi-teks':        ['alat-bahasa', 'struktur-akademik'],
-  'simulasi-sempro':    ['professor-ai-system', 'rl-statistik-lanjut'],
-  'simulasi-sidang':    ['professor-ai-system'],
-  'proposal-lengkap':   ['sm-proposal-sumber', 'rl-ai-research'],
-  'proposal-latar':     ['sm-proposal-sumber', 'topik-penelitian'],
-  'proposal-gap':       ['sm-topik-judul', 'rl-ai-research'],
-  // Jurnal
-  'jurnal-topik':       ['professor-ai-system', 'rl-ai-research'],
-  'jurnal-gap':         ['professor-ai-system', 'sm-tinjauan-pustaka'],
-  'imrad-intro':        ['professor-ai-system', 'sm-proposal-sumber'],
-  'imrad-methods':      ['riset-metodologi', 'rl-statistik-lanjut'],
-  // Fiksi
-  'generator-premis':   ['elemen-cerita', 'struktur-plot'],
-  'logline-builder':    ['elemen-cerita'],
-  'genre-tone':         ['gaya-penulisan'],
-  'profil-tokoh':       ['pengembangan-karakter'],
-  'antagonis':          ['pengembangan-karakter', 'konflik-ketegangan'],
-  'karakter-pendukung': ['pengembangan-karakter'],
-  'world-building':     ['membangun-dunia'],
-  'setting-detail':     ['setting-latar'],
-  'struktur-3babak':    ['struktur-plot', 'konflik-ketegangan'],
-  'scene-list':         ['struktur-plot'],
-  'opening-scene':      ['elemen-cerita', 'gaya-penulisan'],
-  'dialogue-workshop':  ['seni-dialog'],
-  'deskripsi-adegan':   ['setting-latar', 'gaya-penulisan'],
-  'consistency-check':  ['elemen-cerita'],
-  'pacing-check':       ['struktur-plot', 'konflik-ketegangan'],
-};
 
 // Map locked decision key → placeholder strings to replace
 const LOCK_PLACEHOLDER_MAP: Record<string, string[]> = {

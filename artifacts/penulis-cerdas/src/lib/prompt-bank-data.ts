@@ -746,6 +746,72 @@ Sesuaikan saran dengan konteks akademik Indonesia.`,
   },
 ];
 
+// ── TOOL → BANK PROMPT CATEGORY MAP (single source of truth) ─────────────────
+// Used by PromptBankWidget AND PromptOutput — import from here, never duplicate!
+export const TOOL_PROMPT_MAP: Record<string, string[]> = {
+  // ── AKADEMIK / SKRIPSI ────────────────────────────────────────────────────
+  'wizard-ide':            ['sm-topik-judul', 'topik-penelitian'],
+  'gap-analysis':          ['sm-topik-judul', 'topik-penelitian'],
+  'rq-builder':            ['sm-topik-judul', 'riset-metodologi'],
+  'rancang-metode':        ['toolkit-riset', 'rl-statistik-lanjut'],
+  'operasional-var':       ['toolkit-riset', 'rl-analisis-kuantitatif'],
+  'kalkulator-sampel':     ['toolkit-riset', 'rl-analisis-kuantitatif'],
+  'outline-bab1-5':        ['struktur-akademik', 'sm-proposal-sumber'],
+  'outline-bab1':          ['struktur-akademik', 'toolkit-riset'],
+  'draft-bab1':            ['sm-proposal-sumber', 'rl-ai-research'],
+  'draft-bab2':            ['sm-tinjauan-pustaka', 'toolkit-riset'],
+  'draft-bab3':            ['riset-metodologi', 'rl-statistik-lanjut'],
+  'draft-bab4':            ['rl-analisis-kuantitatif', 'rl-analisis-kualitatif'],
+  'draft-bab5':            ['sm-pembahasan-dosbing', 'professor-ai-system'],
+  'julycia-orkestrasi':    ['professor-ai-system', 'struktur-akademik'],
+  'audit-naskah-akademik': ['professor-ai-system', 'toolkit-riset'],
+  'revisi-teks':           ['alat-bahasa', 'struktur-akademik'],
+  'evaluasi-rubrik':       ['professor-ai-system', 'toolkit-riset'],
+  'checklist-kualitas':    ['struktur-akademik', 'alat-bahasa'],
+  'proposal-lengkap':      ['sm-proposal-sumber', 'professor-ai-system'],
+  'simulasi-sempro':       ['professor-ai-system', 'rl-statistik-lanjut'],
+  'simulasi-sidang':       ['professor-ai-system'],
+  'panduan-docx':          ['struktur-akademik', 'alat-bahasa'],
+  // ── JURNAL ────────────────────────────────────────────────────────────────
+  'jurnal-topik':          ['professor-ai-system', 'rl-ai-research'],
+  'jurnal-gap':            ['professor-ai-system', 'toolkit-riset'],
+  'imrad-intro':           ['professor-ai-system', 'sm-proposal-sumber'],
+  'imrad-methods':         ['riset-metodologi', 'toolkit-riset'],
+  'imrad-results':         ['rl-analisis-kuantitatif', 'professor-ai-system'],
+  'imrad-discussion':      ['rl-analisis-kualitatif', 'professor-ai-system'],
+  'imrad-conclusion':      ['professor-ai-system', 'alat-bahasa'],
+  'response-reviewer':     ['professor-ai-system', 'alat-bahasa'],
+  'jurnal-abstrak':        ['professor-ai-system', 'alat-bahasa'],
+  'jurnal-cover-letter':   ['alat-bahasa', 'professor-ai-system'],
+  'jurnal-checklist':      ['professor-ai-system', 'toolkit-riset'],
+  // ── PROPOSAL ──────────────────────────────────────────────────────────────
+  'proposal-latar':        ['sm-proposal-sumber', 'topik-penelitian'],
+  'proposal-gap':          ['sm-topik-judul', 'toolkit-riset'],
+  'proposal-timeline':     ['struktur-akademik', 'professor-ai-system'],
+  'proposal-luaran':       ['professor-ai-system', 'sm-proposal-sumber'],
+  'proposal-anggaran':     ['struktur-akademik'],
+  // ── FIKSI ─────────────────────────────────────────────────────────────────
+  'generator-premis':      ['elemen-cerita', 'struktur-plot'],
+  'logline-builder':       ['elemen-cerita'],
+  'genre-tone':            ['gaya-penulisan', 'elemen-cerita'],
+  'arketip-karakter':      ['pengembangan-karakter'],
+  'profil-tokoh':          ['pengembangan-karakter'],
+  'antagonis':             ['pengembangan-karakter', 'konflik-ketegangan'],
+  'karakter-pendukung':    ['pengembangan-karakter'],
+  'world-building':        ['membangun-dunia', 'setting-latar'],
+  'setting-detail':        ['setting-latar', 'membangun-dunia'],
+  'struktur-3babak':       ['struktur-plot', 'konflik-ketegangan'],
+  'scene-list':            ['struktur-plot'],
+  'opening-scene':         ['elemen-cerita', 'gaya-penulisan'],
+  'dialogue-workshop':     ['seni-dialog', 'gaya-penulisan'],
+  'deskripsi-adegan':      ['setting-latar', 'gaya-penulisan'],
+  'consistency-check':     ['elemen-cerita', 'struktur-plot'],
+  'pacing-check':          ['struktur-plot', 'konflik-ketegangan'],
+  'audit-naskah-fiksi':    ['elemen-cerita', 'gaya-penulisan'],
+  // ── PROFESIONAL ───────────────────────────────────────────────────────────
+  'asisten-profesional':   ['blog-artikel', 'media-sosial-youtube'],
+};
+
 // ── EXPORT ────────────────────────────────────────────────────────────────────
 
 export const PROMPT_BANK_DATA: PromptCategory[] = [
