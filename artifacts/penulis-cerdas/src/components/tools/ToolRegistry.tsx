@@ -6,6 +6,7 @@ import { ArketipKarakter } from "./ArketipKarakter";
 import { JulyciaOrkestrasi } from "./JulyciaOrkestrasi";
 import { AuditNaskahFiksi } from "./AuditNaskahFiksi";
 import { AuditNaskahAkademik } from "./AuditNaskahAkademik";
+import { StudioProfesional } from "./StudioProfesional";
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 function t(s: string) { return s.trim(); }
@@ -1821,6 +1822,10 @@ Berikan analisis:
 
     case 'julycia-orkestrasi':
       return <JulyciaOrkestrasi />;
+
+    // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
+    case 'asisten-profesional':
+      return <StudioProfesional />;
 
     // ── FALLBACK ─────────────────────────────────────────────────────────────
     default:

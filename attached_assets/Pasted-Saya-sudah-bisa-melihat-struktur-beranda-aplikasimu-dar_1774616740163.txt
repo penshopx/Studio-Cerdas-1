@@ -1,0 +1,198 @@
+Saya sudah bisa “melihat” struktur beranda aplikasimu dari halaman yang termuat (judul: “Penulis Cerdas Smart Writing Studio”). Dari tampilan teksnya, arahnya sudah tepat: kamu membagi workflow jadi tahapan (Ide → Metodologi → Outline → Drafting → Reviewer → Finalisasi) + ada preset (skripsi/jurnal/proposal) dan progres (0/22 tools). Itu fondasi yang bagus untuk di-*agentify*.
+
+Di bawah ini evaluasi yang spesifik + rancangan perbaikan agar jadi “Multi Agent + Attentif Agentic AI” yang benar-benar terasa canggih dan powerfull saat dieksekusi via OpenClaw.
+
+## 1) Evaluasi cepat (yang sudah bagus)
+
+1) Struktur “peta perjalanan” jelas dan natural untuk penulis akademik: Inkubator Ide → Lab Riset → Studio Penulisan → Arena Sidang.  
+
+2) Ada konsep “tools per modul” dan progres keseluruhan (0/22). Ini cocok untuk arsitektur agentic: tiap tool = satu kemampuan agen spesialis.  
+
+3) Ada “Project Settings & Konteks” (walau saat ini masih berupa ajakan untuk mengisi konteks). Ini kunci untuk personalisasi & memori.
+
+## 2) Masalah utama yang akan muncul (kalau ingin agentic beneran)
+
+Dari tampilan sekarang, aplikasi berpotensi terasa seperti “kumpulan tombol tool” yang memanggil LLM satu-per-satu. Untuk jadi Attentif Agentic AI, kamu perlu 4 hal:
+
+1) Konteks proyek harus jadi “single source of truth” yang mengalir ke semua modul (bukan diulang-ulang).  
+
+2) Ada Orchestrator yang merencanakan langkah, memilih agen, dan mengelola state progres (bukan user yang klik manual terus).  
+
+3) Setiap output harus punya “trace” (kenapa hasilnya begini, sumber asumsi, apa yang belum yakin) dan bisa direvisi bertahap.  
+
+4) Ada kualitas terukur: rubric, checklist, dan evaluasi otomatis yang konsisten, bukan sekadar “terlihat rapi”.
+
+## 3) Perbaikan UX/UI yang paling berdampak (tanpa mengubah visi)
+
+Berikut perbaikan yang biasanya langsung menaikkan “rasa cerdas”:
+
+### A. Jadikan “Project Settings & Konteks” sebagai panel wajib yang hidup
+
+Isi minimal yang wajib (untuk akademik):
+
+- Bidang/topik, latar belakang singkat, tujuan, objek/lokasi data
+- Target output: skripsi/jurnal/proposal, gaya sitasi (APA/IEEE/Vancouver), bahasa, panjang
+- Batasan: metode yang diizinkan, ketersediaan data, deadline
+- Preferensi dosen/pembimbing (kalau ada)
+
+Lalu tampilkan ringkasannya sebagai “Kartu Konteks Aktif” yang selalu terlihat, misal di sidebar:  
+
+- Topik: …
+- RQ: …
+- Metode: …
+- Dataset: …
+- Sitasi: …
+
+### B. “Mulai Sekarang” sebaiknya memicu autoplan
+
+Tombol “Mulai Sekarang” jangan hanya pindah halaman. Jadikan itu:
+
+- Orchestrator menyusun rencana 1–2 minggu (atau 1–3 sesi) berdasarkan preset.
+- Menghasilkan backlog langkah: “isi wizard ide → validasi gap → rumuskan RQ → pilih metode → susun outline bab …”
+- Progres otomatis terhubung ke checklist itu.
+
+### C. Setiap tool punya 3 mode output
+
+Agar terasa agentic dan tidak repetitif:
+
+- Mode “Cepat” (draft cepat)
+- Mode “Standar” (dengan alasan & checklist)
+- Mode “Ketat/Rubrik” (dengan scoring + perbaikan iteratif)
+
+## 4) Rekomendasi arsitektur Multi-Agent (OpenClaw-ready)
+
+Kamu bilang ingin “Orchestrator Agen + Agen Spesialis + Attentif Agentic AI”. Ini rancangan yang biasanya stabil:
+
+### A. Orchestrator (ARCONA-style untuk menulis)
+
+Tugas:
+
+- Membaca Kartu Konteks Aktif + histori pekerjaan
+- Menentukan next-best-action
+- Memecah tugas jadi subtask
+- Memanggil agen spesialis
+- Menggabungkan hasil + menjaga konsistensi dokumen
+
+Output utama Orchestrator setiap kali jalan:
+
+- “Plan” (langkah 1–N)
+- “Delegation” (agen mana mengerjakan apa)
+- “Quality gate” (cek minimal sebelum dianggap selesai)
+
+### B. Agen spesialis (minimal 8–12 untuk versi powerfull)
+
+Untuk Studio Akademik:
+
+1) Ide & Gap Analyst (mencari novelty/gap dari konteks yang user punya)  
+
+2) Research Question Builder (RQ + hipotesis/variabel)  
+
+3) Literature Mapper (membangun peta konsep + kata kunci pencarian + kerangka teori)  
+
+4) Methodology Designer (metode, instrumen, sampling, analisis)  
+
+5) Outline Architect (struktur bab + flow argumentasi)  
+
+6) Draft Writer (menulis sesuai outline)  
+
+7) Academic Style & Citation Agent (gaya ilmiah, konsistensi istilah, format sitasi)  
+
+8) Reviewer Rubrik (cek rubric: koherensi, novelty, validitas, ketepatan metode, dll.)  
+
+9) Plagiarism-Risk & Paraphrase Guard (bukan “mengakali”, tapi menjaga orisinalitas dan parafrase aman)  
+
+10) Consistency Keeper (konsistensi istilah, definisi, variabel, notasi)  
+
+11) Presentation Agent (ringkas jadi slide/outline sidang)  
+
+12) Supervisor/Policy Agent (batasan etika & kepatuhan kampus)
+
+Untuk Studio Fiksi, set yang berbeda (Premis, Plot, Character, World, Style, Editor, Beta Reader, Continuity).
+
+### C. “Attentif” = mekanisme perhatian + memori kerja
+
+Supaya benar-benar Attentif Agentic AI, implementasikan 3 lapis memori:
+
+1) Project Memory (konteks inti yang disetujui)  
+
+2) Document Memory (outline + klaim penting + definisi variabel)  
+
+3) Session Memory (apa yang baru dikerjakan, keputusan terbaru)
+
+Lalu setiap agen spesialis wajib menerima “attention pack” ringkas:
+
+- Tujuan step ini
+- 5–15 fakta/klaim penting dari memori
+- Batasan (bahasa, gaya, panjang, larangan)
+- Output format yang diminta
+
+## 5) Sistem “Quality Gates” (biar progres 0/22 jadi bermakna)
+
+Saat ini progres “0/22 tools selesai” bagus, tapi perlu definisi “selesai” yang objektif.
+
+Contoh gate untuk Tahap 1 (Ide):
+
+- Topik punya: domain, objek, scope, relevansi, urgensi
+- Gap statement: “What is known / unknown / why it matters”
+- RQ: 1 utama + 2–4 turunan, terukur
+- Feasibility: data tersedia + metode cocok + waktu cukup
+
+Gate untuk Drafting:
+
+- Konsistensi istilah
+- Setiap subbab punya: tujuan, argumen, bukti, transisi
+- Tidak ada kontradiksi variabel/definisi
+
+Agen “Reviewer Rubrik” bertugas memberi skor + daftar perbaikan. Orchestrator baru boleh menandai tool “done” jika gate lolos.
+
+## 6) Fitur “canggih” yang akan membuatnya beda dari writing app biasa
+
+Kalau kamu mau benar-benar powerfull, ini 6 fitur yang paling terasa “wow”:
+
+1) Outline-to-Draft dengan “claim graph”  
+
+Setiap bab bukan hanya teks, tapi peta klaim: klaim → alasan → bukti → rujukan → konsekuensi. Ini mencegah tulisan jadi “narasi kosong”.
+
+2) Contradiction detector lintas bab  
+
+Agent khusus yang memeriksa: definisi variabel A berubah, metode tidak match RQ, hasil tidak bisa menjawab tujuan, dll.
+
+3) “Method-to-Instrument generator”  
+
+Jika metode kuantitatif: generate indikator → item kuesioner → skala → rencana uji validitas/reliabilitas.  
+
+Jika kualitatif: guide wawancara → coding scheme awal → rencana triangulasi.
+
+4) Multi-variant drafting  
+
+Sekali klik: buat 3 versi paragraf (ringkas / formal / sangat akademik) lalu user pilih. Ini mempercepat dan terasa seperti “studio”.
+
+5) Evidence checklist sebelum sidang/submission  
+
+Auto-generate daftar lampiran/artefak yang sering diminta: instrumen, surat izin, data, tabel operasional variabel, dsb.
+
+6) Mode “Pembimbing Killer Questions”  
+
+Agen mensimulasikan pertanyaan penguji + menilai jawaban user, lalu menyarankan perbaikan bab yang relevan.
+
+## 7) Prioritas pengerjaan (versi praktis)
+
+Kalau kamu ingin memperbaiki & menyempurnakan paling cepat, urutan yang paling efektif:
+
+1) Perkuat “Project Settings & Konteks” + Kartu Konteks Aktif  
+
+2) Tambahkan Orchestrator autoplan + checklist progres (bukan sekadar angka)  
+
+3) Implementasi 4 agen inti dulu: Ide/GAP, RQ Builder, Methodology, Reviewer Rubrik  
+
+4) Baru tambah drafting & editor lanjutan
+
+## 8) Yang perlu kamu kirim agar aku bisa evaluasi lebih tajam (tanpa tebak-tebakan)
+
+Saat ini yang bisa saya lihat baru beranda dan struktur modul. Agar saya bisa “bedah” lebih detail (alur klik, kualitas output, prompt/agent flow), kirim salah satu:
+
+- Screenshot 3–5 halaman saat tool dibuka (Wizard Ide, RQ Builder, Drafting, Reviewer), atau
+- Salin tempel contoh output yang dihasilkan 1–2 tool + konteks proyek contoh, atau
+- Jika ada repo / struktur OpenClaw agent yang sudah kamu buat, kirim potongan orchestrator spec + daftar tools.
+
+Kalau kamu kirim itu, saya bisa kasih rekomendasi yang lebih “bedah per fitur”: apa yang perlu diubah di prompt, state machine Orchestrator, format memori, dan definisi tool contracts antar agen.

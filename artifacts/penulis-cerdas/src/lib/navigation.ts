@@ -2,7 +2,7 @@ import {
   Lightbulb, Settings2, FileText, PenTool, CheckSquare,
   GraduationCap, BookOpen, User, Globe, LayoutList,
   MessageSquare, Scissors, FlaskConical, ScrollText,
-  Target, Sparkles, Map, Edit3, Star, Layers
+  Target, Sparkles, Map, Edit3, Star, Layers, Briefcase
 } from "lucide-react";
 
 export interface FieldDef {
@@ -259,10 +259,30 @@ export const fiksiModes: ModeDef[] = [
   }
 ];
 
+// ─── PROFESIONAL ─────────────────────────────────────────────────────────────
+
+export const profesionalModes: ModeDef[] = [
+  {
+    id: "p-asisten",
+    title: "Asisten Profesional",
+    icon: Briefcase,
+    tools: [
+      {
+        id: "asisten-profesional",
+        title: "Asisten Profesional",
+        description: "Pilih dari 20 departemen & 100+ peran → generate prompt expert untuk ChatGPT/Gemini/Claude.",
+        type: "standard",
+        badge: "20 Departemen"
+      }
+    ]
+  }
+];
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 export function getModesForTrack(track: string, preset: string): ModeDef[] {
   if (track === 'fiksi') return fiksiModes;
+  if (track === 'profesional') return profesionalModes;
   if (preset === 'jurnal') return akademikJurnalModes;
   if (preset === 'proposal') return akademikProposalModes;
   return akademikSkripsiModes;

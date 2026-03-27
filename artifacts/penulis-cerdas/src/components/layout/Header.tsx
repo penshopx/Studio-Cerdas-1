@@ -16,7 +16,9 @@ export function Header({ onMenuClick, onSettingsClick }: HeaderProps) {
   const navigateTo = (track: string, preset: string) => {
     const modes = getModesForTrack(track, preset);
     const first = modes[0]?.tools[0];
-    const base = track === 'fiksi' ? `/studio/fiksi/fiksi` : `/studio/akademik/${preset}`;
+    let base = `/studio/akademik/${preset}`;
+    if (track === 'fiksi') base = `/studio/fiksi/fiksi`;
+    if (track === 'profesional') base = `/studio/profesional/profesional`;
     window.location.href = first ? `${base}/${first.id}` : '/';
   };
 
@@ -59,6 +61,19 @@ export function Header({ onMenuClick, onSettingsClick }: HeaderProps) {
             }`}
           >
             ✍️ Fiksi
+          </button>
+          <button
+            onClick={() => {
+              setStudioTrack('profesional');
+              navigateTo('profesional', '');
+            }}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
+              studioTrack === 'profesional'
+                ? 'bg-background text-foreground shadow-sm border border-border/50'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            💼 Profesional
           </button>
         </div>
 

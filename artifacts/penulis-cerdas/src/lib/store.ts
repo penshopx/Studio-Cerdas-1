@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type StudioTrack = 'akademik' | 'fiksi';
+export type StudioTrack = 'akademik' | 'fiksi' | 'profesional';
 export type PresetAkademik = 'skripsi' | 'jurnal' | 'proposal';
 export type OutputLanguage = 'id' | 'en';
 export type CitationStyle = 'APA' | 'IEEE' | 'Chicago' | 'Vancouver';

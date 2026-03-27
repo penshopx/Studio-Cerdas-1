@@ -14,8 +14,11 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [expandedMode, setExpandedMode] = useState<string | null>(modes[0]?.id || null);
 
-  const getBasePath = (track: string, preset: string) =>
-    track === 'fiksi' ? `/studio/fiksi/fiksi` : `/studio/akademik/${preset}`;
+  const getBasePath = (track: string, preset: string) => {
+    if (track === 'fiksi') return `/studio/fiksi/fiksi`;
+    if (track === 'profesional') return `/studio/profesional/profesional`;
+    return `/studio/akademik/${preset}`;
+  };
 
   const calculateProgress = () => {
     let total = 0;
@@ -31,12 +34,16 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
   const basePath = getBasePath(studioTrack, presetAkademik);
   const isHome = location === '/';
 
-  const handleTrackSwitch = (track: 'akademik' | 'fiksi') => {
+  const handleTrackSwitch = (track: 'akademik' | 'fiksi' | 'profesional') => {
     setStudioTrack(track);
     if (track === 'fiksi') {
       const modes = getModesForTrack('fiksi', '');
       const first = modes[0]?.tools[0];
       if (first) window.location.href = `/studio/fiksi/fiksi/${first.id}`;
+    } else if (track === 'profesional') {
+      const modes = getModesForTrack('profesional', '');
+      const first = modes[0]?.tools[0];
+      if (first) window.location.href = `/studio/profesional/profesional/${first.id}`;
     } else {
       const modes = getModesForTrack('akademik', presetAkademik);
       const first = modes[0]?.tools[0];
@@ -88,21 +95,34 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
       {/* Studio Track Switcher */}
       <div className="px-4 pt-3 pb-2">
         <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40 mb-2 px-1">Studio</p>
-        <div className="flex rounded-xl bg-sidebar-accent/50 p-1 gap-1">
-          {(['akademik', 'fiksi'] as const).map(track => (
-            <button
-              key={track}
-              onClick={() => handleTrackSwitch(track)}
-              className={cn(
-                "flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200 capitalize",
-                studioTrack === track
-                  ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
-              )}
-            >
-              {track === 'akademik' ? '🎓 Akademik' : '✍️ Fiksi'}
-            </button>
-          ))}
+        <div className="flex flex-col rounded-xl bg-sidebar-accent/50 p-1 gap-1">
+          <div className="flex gap-1">
+            {(['akademik', 'fiksi'] as const).map(track => (
+              <button
+                key={track}
+                onClick={() => handleTrackSwitch(track)}
+                className={cn(
+                  "flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200 capitalize",
+                  studioTrack === track
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
+                )}
+              >
+                {track === 'akademik' ? '🎓 Akademik' : '✍️ Fiksi'}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => handleTrackSwitch('profesional')}
+            className={cn(
+              "w-full py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200",
+              studioTrack === 'profesional'
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
+            )}
+          >
+            💼 Profesional
+          </button>
         </div>
       </div>
 

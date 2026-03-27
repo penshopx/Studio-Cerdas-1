@@ -1,0 +1,254 @@
+Baik, kita fokus MVP “Studio Akademik — Skripsi” dan saya turunkan jadi spesifikasi yang bisa langsung kamu jadikan desain produk + kontrak tool OpenClaw.
+
+## 1) MVP skripsi: definisi output (yang “bernilai”)
+
+MVP harus bisa menghasilkan, secara bertahap dan konsisten:
+
+1) Topik final + batasan scope
+
+2) Gap statement yang spesifik
+
+3) RQ utama + 2–4 RQ turunan + tujuan
+
+4) Metodologi lengkap (desain, data, instrumen, analisis, validitas)
+
+5) Outline Bab 1–5 yang “punya fungsi”
+
+6) Draft Bab 1 + Bab 3 (biasanya paling krusial untuk bimbingan awal)
+
+7) Reviewer rubrik + daftar revisi
+
+8) Paket “bahan bimbingan”: 1 halaman ringkasan + 10 pertanyaan pembimbing
+
+Kalau ini jalan, aplikasi sudah terasa “studio”, bukan chatbot.
+
+## 2) Kartu Konteks Aktif (khusus skripsi) — field wajib & opsional
+
+Ini harus jadi panel hidup yang selalu dipakai Orchestrator.
+
+Wajib:
+
+- Program studi / bidang
+- Tema/topik awal (boleh kasar)
+- Objek penelitian (siapa/apa yang diteliti)
+- Lokasi/konteks (instansi/daerah/setting)
+- Ketersediaan data (punya akses? ya/tidak + jenis data)
+- Batas waktu (tanggal target seminar/sidang kalau ada)
+- Gaya bahasa (Indonesia / campuran) + gaya sitasi (APA/IEEE dll)
+
+Opsional tapi sangat membantu:
+
+- Preferensi pembimbing (mis: suka kuantitatif, minta model tertentu, batas halaman)
+- Metode yang diinginkan (kalau user sudah tahu)
+- Kata kunci wajib (minimal 5)
+- Larangan (mis: tidak boleh survei, tidak boleh eksperimen)
+
+Output dari panel ini:
+
+- “Context Summary” 8–15 bullet (dipakai sebagai attention pack default)
+
+## 3) State machine skripsi (alur yang dikunci)
+
+Agar agentic dan tidak muter-muter, tetapkan status proyek seperti ini:
+
+1) INIT
+
+2) TOPIC_CANDIDATES
+
+3) TOPIC_LOCKED
+
+4) GAP_LOCKED
+
+5) RQ_LOCKED
+
+6) METHOD_LOCKED
+
+7) OUTLINE_LOCKED
+
+8) DRAFTING_BAB1
+
+9) DRAFTING_BAB2
+
+10) DRAFTING_BAB3
+
+11) DRAFTING_BAB4_5
+
+12) FINAL_REVIEW
+
+13) READY_FOR_SUPERVISOR
+
+Aturan penting:
+
+- Tidak boleh drafting sebelum OUTLINE_LOCKED
+- METHOD harus lock sebelum Bab 3
+- RQ harus lock sebelum Bab 2 & Bab 3
+
+## 4) Tool set MVP (skripsi) = 12 tools inti (bukan 22 dulu)
+
+Ini versi ramping tapi powerfull.
+
+Tahap 1 — Ide & Premis
+
+1) Wizard Ide (5 langkah)
+
+2) Gap Analyzer
+
+3) RQ Builder
+
+Tahap 2 — Riset & Metode
+
+4) Theory & Literature Map (tanpa web dulu, fokus kerangka)
+
+5) Methodology Designer
+
+6) Instrument Generator (kuesioner/guide wawancara/lembar observasi)
+
+Tahap 3 — Outline & Drafting
+
+7) Outline Architect Bab 1–5
+
+8) Draft Bab 1 (per subbab)
+
+9) Draft Bab 3 (per subbab)
+
+Tahap 4 — Reviewer & Finalisasi
+
+10) Rubric Reviewer (score + revisi)
+
+11) Consistency Keeper (istilah, variabel, definisi, notasi)
+
+12) Supervisor Pack Generator (1 halaman ringkasan + daftar pertanyaan)
+
+Catatan: Bab 2 & Bab 4/5 bisa menyusul setelah MVP stabil.
+
+## 5) Kontrak input/output tiap tool (OpenClaw-ready)
+
+Format yang konsisten membuat Orchestrator gampang mengorkestrasi.
+
+### Tool 1: Wizard Ide (5 langkah)
+
+Input:
+
+- bidang, minat, masalah nyata, data tersedia, batasan
+
+Output schema:
+
+- topik_candidates: [ {judul, latar_1paragraf, objek, metode_mungkin, data_mungkin, risiko} ] (3 item)
+- recommended_topic_index
+- questions_to_user (maks 5)
+
+### Tool 2: Gap Analyzer
+
+Input:
+
+- topik_terpilih + konteks
+
+Output:
+
+- known (3–7 poin)
+- unknown/gap (3–7 poin)
+- why_it_matters (2–5 poin)
+- contribution_claim (1–2 kalimat)
+- feasibility_notes
+
+### Tool 3: RQ Builder (wajib bisa “lock”)
+
+Output:
+
+- rq_main (1 kalimat tajam)
+- rq_secondary (2–4)
+- objectives (3–6)
+- key_terms (glossary awal)
+- recommended_method_family (kual/kuant/mixed + alasan)
+
+### Tool 5: Methodology Designer (yang paling kritikal)
+
+Output minimal:
+
+- design: jenis penelitian + alasan
+- unit_of_analysis
+- population_sample (atau informan kualitatif)
+- data_sources (primer/sekunder)
+- data_collection_steps
+- instrument_plan
+- analysis_plan (uji statistik / coding tematik / model, dll)
+- validity_trustworthiness_plan
+- ethics
+
+### Tool 7: Outline Architect
+
+Output:
+
+- outline_tree Bab1..Bab5
+    - tiap node: tujuan_subbab, poin_utama, evidence_needed, output_subbab
+- dependencies: subbab mana butuh data/metode final
+
+### Tool 10: Rubric Reviewer
+
+Output:
+
+- scores: { novelty, coherence, feasibility, method_fit, academic_style, consistency } (0–100)
+- must_fix (prioritas 1)
+- should_fix (prioritas 2)
+- questions_to_user (maks 5)
+- pass_gate: true/false
+
+## 6) Quality gates (definisi “selesai” per lock)
+
+Ini yang akan menghidupkan progres bar.
+
+- TOPIC_LOCKED jika:
+    - scope jelas (objek + konteks + batasan)
+    - data minimal feasible
+- RQ_LOCKED jika:
+    - RQ terukur dan tidak melebar
+    - setiap RQ turunan mengarah ke metode yang mungkin
+- METHOD_LOCKED jika:
+    - metode menjawab RQ
+    - langkah pengumpulan + analisis bisa dieksekusi realistis
+- OUTLINE_LOCKED jika:
+    - tiap subbab punya fungsi + evidence_needed
+    - Bab 1 selaras dengan RQ, Bab 3 selaras dengan metode
+
+## 7) Template “attention pack” (yang bikin Attentif)
+
+Setiap kali Orchestrator memanggil agen, kirim ringkasan seperti ini:
+
+- Goal step: (contoh) “Kunci metodologi untuk RQ yang sudah lock”
+- Locked decisions:
+    - Topik: …
+    - RQ utama: …
+    - Metode keluarga: …
+- Constraints:
+    - Bahasa: Indonesia akademik
+    - Sitasi: APA (placeholder dulu)
+    - Panjang output: …
+- Artifacts tersedia:
+    - Gap statement v2
+    - Outline v1 (draft)
+- Output schema: (wajib)
+
+Ini mencegah agen “ngelantur” dan mengulang.
+
+## 8) Yang kamu kerjakan dulu (paling berdampak untuk skripsi)
+
+Urutan implementasi paling aman:
+
+1) Kartu Konteks Aktif + lock decisions
+
+2) Orchestrator autoplan (next 3 actions)
+
+3) Tool 1–3 (Ide, Gap, RQ) sampai bisa “lock”
+
+4) Methodology Designer + gate METHOD_LOCKED
+
+5) Outline Architect + gate OUTLINE_LOCKED
+
+6) Draft Bab 1 + Rubric Reviewer
+
+Begitu 1–6 jalan, kamu sudah punya “Studio Skripsi” yang terasa nyata.
+
+Kalau kamu setuju, langkah berikutnya: kamu kirim format/field “Pengaturan Proyek” yang sekarang sudah ada di aplikasi (apa saja inputnya). Dari situ saya bisa susun:
+
+- schema Project State final (field names)
+- prompt Orchestrator + prompt 3 agen pertama (Wizard Ide, Gap, RQ) yang langsung match UI-mu sekarang.

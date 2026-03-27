@@ -28,10 +28,10 @@ export function Dashboard() {
   useEffect(() => {
     if (!match || syncedRef.current) return;
     syncedRef.current = true;
-    if (urlTrack === "akademik" || urlTrack === "fiksi") {
+    if (urlTrack === "akademik" || urlTrack === "fiksi" || urlTrack === "profesional") {
       setStudioTrack(urlTrack as any);
     }
-    if (urlPreset && urlPreset !== "fiksi") {
+    if (urlPreset && urlPreset !== "fiksi" && urlPreset !== "profesional") {
       setPresetAkademik(urlPreset as any);
     }
   }, [match, urlTrack, urlPreset, setStudioTrack, setPresetAkademik]);
@@ -89,7 +89,9 @@ export function Dashboard() {
   const currentMode = modes[modeIndex];
   let nextStep: { title: string; href: string } | undefined;
   if (currentMode) {
-    const basePath = urlTrack === 'fiksi' ? `/studio/fiksi/fiksi` : `/studio/akademik/${urlPreset}`;
+    const basePath = urlTrack === 'fiksi' ? `/studio/fiksi/fiksi`
+      : urlTrack === 'profesional' ? `/studio/profesional/profesional`
+      : `/studio/akademik/${urlPreset}`;
     if (toolIndex < currentMode.tools.length - 1) {
       const nt = currentMode.tools[toolIndex + 1];
       nextStep = { title: nt.title, href: `${basePath}/${nt.id}` };
@@ -119,8 +121,12 @@ export function Dashboard() {
         <div className="flex items-center text-xs text-muted-foreground mb-5 font-medium gap-1 flex-wrap">
           <span className="uppercase tracking-wider text-muted-foreground/60">{urlTrack}</span>
           <ChevronRight className="w-3 h-3 opacity-40" />
-          <span className="capitalize">{urlPreset !== urlTrack ? urlPreset : 'Fiksi'}</span>
-          <ChevronRight className="w-3 h-3 opacity-40" />
+          {urlTrack !== 'profesional' && (
+            <>
+              <span className="capitalize">{urlPreset !== urlTrack ? urlPreset : 'Fiksi'}</span>
+              <ChevronRight className="w-3 h-3 opacity-40" />
+            </>
+          )}
           <span className="text-primary font-semibold">{modeTitle}</span>
           {expert?.stageLabel && (
             <>

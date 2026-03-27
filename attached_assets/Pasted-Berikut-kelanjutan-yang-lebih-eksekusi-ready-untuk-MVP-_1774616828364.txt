@@ -1,0 +1,276 @@
+Berikut kelanjutan yang lebih “eksekusi-ready” untuk MVP Skripsi: saya turunkan jadi (1) schema Project State, (2) kontrak artefak (format data) + versioning, (3) prompt template Orchestrator + 3 agen pertama (Wizard Ide, Gap, RQ), (4) format UI flow “Sesi” yang enak, dan (5) checklist implementasi cepat.
+
+## 1) Schema “Project State” (satu sumber kebenaran)
+
+Simpan sebagai 1 objek state (JSON atau DB). Ini yang dibaca Orchestrator setiap kali jalan.
+
+A. Metadata
+
+- project_id
+- mode: "akademik"
+- preset: "skripsi"
+- created_at, updated_at
+- status: salah satu state machine (INIT, TOPIC_LOCKED, dst)
+- progress:
+    - total_tools: 12
+    - completed_tools: [tool_id...]
+
+B. Context (Kartu Konteks Aktif)
+
+- context:
+    - program_studi
+    - bidang
+    - topik_awal
+    - objek_penelitian
+    - lokasi_konteks
+    - data_tersedia: { ada: boolean, jenis: ["primer","sekunder"], catatan }
+    - target_deadline: ISO date
+    - bahasa: "id"
+    - sitasi: "APA" | "IEEE" | ...
+    - preferensi_pembimbing: string?
+    - batasan_metode: string? (mis: “tidak boleh survei”)
+
+C. Locked Decisions (yang “dikunci”)
+
+- locked:
+    - topic: { judul, scope, objek, konteks } | null
+    - gap: { known[], unknown_gap[], contribution } | null
+    - rq: { rq_main, rq_secondary[], objectives[], key_terms[] } | null
+    - method: { design, unit, sample, instruments, analysis, validity, ethics } | null
+    - outline: { version_id, outline_tree } | null
+
+D. Artifacts (berversi)
+
+- artifacts:
+    - topic_candidates: [ {version_id, content, created_at} ]
+    - gap_analysis: [ {version_id, content, created_at} ]
+    - rq_pack: [ {version_id, content, created_at} ]
+    - method_pack: [ {version_id, content, created_at} ]
+    - outline: [ {version_id, content, created_at} ]
+    - drafts:
+        - bab1: [ {version_id, sections[], created_at} ]
+        - bab3: [ {version_id, sections[], created_at} ]
+
+E. Review & Risk
+
+- rubric_reviews: [ {version_id, scores, must_fix[], pass_gate, created_at} ]
+- risks_open: [ {id, title, severity, mitigation, status} ]
+- questions_pending: [ {id, question, related_tool, status} ]
+
+Kenapa penting: begitu state ini rapi, “Attentif” akan terjadi otomatis karena semua agen dipaksa membaca ringkasan yang sama.
+
+## 2) Kontrak artefak (biar output agen tidak berantakan)
+
+A. outline_tree format minimal
+
+- Bab 1:
+    - 1.1 Latar Belakang:
+        - tujuan: ...
+        - poin_utama: [...]
+        - evidence_needed: [...]
+        - output: “Paragraf latar + konteks + urgensi”
+    - 1.2 Rumusan Masalah: ...
+    - 1.3 Tujuan: ...
+    - 1.4 Manfaat: ...
+    - 1.5 Batasan: ...
+    - 1.6 Sistematika Penulisan: ...
+- Bab 3: (metode) harus terhubung langsung ke METHOD_LOCKED
+
+B. draft sections format (supaya gampang revisi)
+
+Setiap subbab jadi unit:
+
+- section_id: "B1-1-1"
+- title: "1.1 Latar Belakang"
+- input_refs: [outline_version_id, rq_version_id, method_version_id]
+- text: isi draft
+- notes: catatan asumsi / TODO
+- quality_flags: ["needs_data", "needs_citation", "possible_inconsistency"]
+
+C. versioning rule sederhana
+
+- Setiap “Kunci” membuat version_id baru (mis: rq_v3)
+- Draft selalu mencatat refs supaya konsistensi bisa dicek otomatis
+
+## 3) Prompt template (siap copy ke OpenClaw)
+
+Saya tulis dalam format yang bisa kamu adaptasi. Kuncinya: selalu ada output_schema dan larangan “mengarang konteks”.
+
+### 3.1 Prompt Orchestrator (inti)
+
+System intent:
+
+- Kamu Orchestrator Studio Skripsi. Tugasmu memilih langkah paling tepat berikutnya, memanggil agen spesialis, menggabungkan hasil, dan memperbarui state.
+
+Input (dari app):
+
+- project_state (object)
+
+Rules:
+
+1) Hormati locked decisions.
+
+2) Jika ada konflik dengan locked decisions, jangan override; buat “change request” dan pertanyaan ke user.
+
+3) Maksimal 3 langkah aktif per sesi.
+
+4) Output wajib terstruktur.
+
+Output schema Orchestrator:
+
+- next_actions: [ {tool_id, tool_name, goal, why_now} ] (1–3 item)
+- attention_pack:
+    - context_summary: [bullet...]
+    - locked_decisions_summary: [bullet...]
+    - constraints: {bahasa, sitasi, tone}
+- user_questions: [maks 3]
+- state_updates_plan:
+    - mark_done_tools: [...]
+    - propose_locks: ["TOPIC_LOCKED" | "RQ_LOCKED" ...] (opsional)
+
+Cara Orchestrator menentukan “why_now”:
+
+- pilih bottleneck yang mengunci progress (TOPIC → GAP → RQ → METHOD → OUTLINE → DRAFT)
+
+### 3.2 Prompt Tool 1 — Wizard Ide (5 langkah)
+
+Goal:
+
+- Menghasilkan 3 kandidat topik skripsi yang feasible dan spesifik, lalu memilih 1 rekomendasi.
+
+Input:
+
+- context (Kartu Konteks Aktif)
+- constraints (bahasa, gaya)
+
+Rules:
+
+- Jangan gunakan info di luar konteks user.
+- Kandidat harus berbeda (variasi objek/metode/scope).
+- Pastikan feasible terhadap data_tersedia.
+
+Output schema:
+
+- topik_candidates: [
+    
+    {
+    
+    judul: string,
+    
+    latar_1paragraf: string,
+    
+    objek: string,
+    
+    lokasi_konteks: string,
+    
+    fokus_scope: string,
+    
+    metode_mungkin: string,
+    
+    data_mungkin: string,
+    
+    risiko: string,
+    
+    mitigasi_risiko: string
+    
+    } x3
+    
+- recommended_topic_index: 1|2|3
+- questions_to_user: [maks 5]
+
+### 3.3 Prompt Tool 2 — Gap Analyzer
+
+Input:
+
+- locked_topic (kalau sudah ada) atau topic pilihan user
+- context_summary
+
+Rules:
+
+- Gap harus spesifik: aspek, variabel/konsep, konteks, atau metode.
+- Dilarang “gap generik” seperti “belum pernah diteliti”.
+
+Output schema:
+
+- known: [3–7 poin]
+- unknown_gap: [3–7 poin]
+- why_it_matters: [2–5 poin]
+- contribution_claim: string (1–2 kalimat)
+- scope_boundary: [apa yang termasuk / tidak termasuk]
+- feasibility_check: {data_ok: bool, time_ok: bool, notes}
+
+### 3.4 Prompt Tool 3 — RQ Builder
+
+Input:
+
+- gap_analysis
+- locked_topic
+- constraints
+
+Rules:
+
+- RQ utama 1 kalimat, tidak gabungan 2 pertanyaan.
+- RQ turunan harus bisa dijawab oleh rencana metode yang realistis.
+
+Output schema:
+
+- rq_main
+- rq_secondary: [2–4]
+- objectives: [3–6]
+- key_terms_glossary: [ {term, definisi_singkat} x5–12 ]
+- recommended_method_family: {type: "kual"|"kuant"|"mixed", alasan: [bullet...] }
+- questions_to_user: [maks 5]
+
+## 4) UX “Sesi” (biar user merasa dipandu)
+
+Tambahkan mode kerja “Sesi” di dashboard:
+
+Sesi menampilkan:
+
+1) Fokus sesi ini (1 kalimat)
+
+2) 1–3 langkah (dengan status: ready / blocked / needs input)
+
+3) Tombol:
+
+- Jalankan langkah 1 (auto)
+- Setujui & Kunci (kalau output memenuhi)
+- Minta revisi (dengan 1 textbox “revisi yang diinginkan”)
+
+Output setiap sesi harus menghasilkan “Session Summary” otomatis:
+
+- apa yang diputuskan
+- apa yang dikunci
+- apa yang pending
+
+Ini akan membuat aplikasimu terasa seperti punya manajer proyek.
+
+## 5) Checklist implementasi cepat (konkret)
+
+Kalau kamu mau implementasi tanpa bingung, ini urutan teknis/produk:
+
+1) Buat Project State + simpan di storage
+
+2) Buat UI Kartu Konteks Aktif + tombol “Kunci Topik/RQ/Metode”
+
+3) Implement Orchestrator “decide_next_actions” (tanpa LLM pun bisa rule-based awal)
+
+4) Implement Tool 1–3 (Wizard Ide, Gap, RQ) dengan output terstruktur
+
+5) Render artifacts (versi) + tombol “jadikan versi ini locked”
+
+6) Tambah Reviewer Rubrik belakangan, setelah alur lock stabil
+
+## 6) Agar lebih “powerfull” walau MVP: 3 trik kecil, impact besar
+
+1) “Kamus Istilah” otomatis dari RQ Builder (key_terms_glossary) dan selalu tampil di sidebar.
+
+2) Setiap output agen selalu punya “Pertanyaan paling penting” (maks 3–5) agar tidak buntu.
+
+3) Setiap artefak punya status: Draft / Reviewed / Locked.
+
+Kalau kamu kirimkan sekarang “field apa saja” yang sudah ada di halaman Pengaturan Proyek (yang di UI-mu), saya akan:
+
+- memetakan field UI-mu ke schema Project State di atas,
+- menyesuaikan prompt tool 1–3 supaya outputnya pas dengan inputmu (tidak kebanyakan asumsi),
+- dan menyusun “definition of done” yang langsung cocok dengan progres 0/22 (atau 0/12 untuk MVP).
