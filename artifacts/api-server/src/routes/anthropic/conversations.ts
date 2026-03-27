@@ -15,7 +15,7 @@ router.get("/", async (_req, res) => {
 
 router.post("/", async (req, res) => {
   const title = req.body?.title as string | undefined;
-  const model = (req.body?.model as string | undefined) ?? "claude-sonnet-4-6";
+  const model = (req.body?.model as string | undefined) ?? "meta-llama/llama-3.3-70b-instruct:free";
   if (!title || typeof title !== "string") {
     res.status(400).json({ error: "title required" });
     return;

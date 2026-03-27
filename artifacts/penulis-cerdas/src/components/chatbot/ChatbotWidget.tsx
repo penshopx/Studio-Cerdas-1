@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ChatMessage, ChatPhase, AgentType, Conversation } from "./types";
-import { AI_MODELS } from "./types";
+import { AI_MODELS, FREE_MODELS, PREMIUM_MODELS } from "./types";
 
 const AGENT_CONFIG: Record<AgentType, { label: string; icon: React.ReactNode; color: string; bg: string }> = {
   help: {
@@ -510,7 +510,11 @@ export function ChatbotWidget() {
                 >
                   <Bot className="w-3 h-3 text-teal-100 shrink-0" />
                   <span className="text-white text-xs font-medium flex-1">{selectedModel.name}</span>
-                  <span className="text-teal-100/70 text-[10px]">{selectedModel.badge}</span>
+                  {selectedModel.free ? (
+                    <span className="text-[9px] font-bold text-green-300 bg-green-900/40 px-1.5 py-0.5 rounded-full">GRATIS</span>
+                  ) : (
+                    <span className="text-[9px] text-amber-200/70 bg-amber-900/30 px-1.5 py-0.5 rounded-full">credits</span>
+                  )}
                   <ChevronDown className={cn("w-3 h-3 text-teal-100 transition-transform", showModelPicker && "rotate-180")} />
                 </button>
               </div>
@@ -527,30 +531,68 @@ export function ChatbotWidget() {
                   className="overflow-hidden border-b border-gray-200 shrink-0"
                   style={{ background: "#f1f5f9" }}
                 >
-                  <div className="p-2 grid grid-cols-2 gap-1.5">
-                    {AI_MODELS.map((m) => (
-                      <button
-                        key={m.id}
-                        onClick={() => handleModelChange(m.id)}
-                        className={cn(
-                          "flex flex-col gap-0.5 p-2 rounded-lg border text-left transition-all",
-                          selectedModelId === m.id
-                            ? "border-teal-400 bg-teal-50 shadow-sm"
-                            : "border-gray-200 bg-white hover:border-teal-300 hover:bg-teal-50/50"
-                        )}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-semibold text-gray-800 leading-tight">{m.name}</span>
-                          {selectedModelId === m.id && (
-                            <div className="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0" />
-                          )}
-                        </div>
-                        <span className="text-[9px] text-gray-400 leading-tight">{m.description}</span>
-                        <span className="text-[9px] font-medium mt-0.5" style={{ color: m.color }}>{m.badge}</span>
-                      </button>
-                    ))}
+                  <div className="p-2 space-y-2">
+                    {/* FREE section */}
+                    <div>
+                      <div className="flex items-center gap-1.5 px-1 mb-1.5">
+                        <span className="text-[9px] font-bold text-green-600 uppercase tracking-wide">✦ GRATIS — Tanpa Biaya</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {FREE_MODELS.map((m) => (
+                          <button
+                            key={m.id}
+                            onClick={() => handleModelChange(m.id)}
+                            className={cn(
+                              "flex flex-col gap-0.5 p-2 rounded-lg border text-left transition-all",
+                              selectedModelId === m.id
+                                ? "border-green-400 bg-green-50 shadow-sm"
+                                : "border-gray-200 bg-white hover:border-green-300 hover:bg-green-50/50"
+                            )}
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[10px] font-semibold text-gray-800 leading-tight truncate">{m.name}</span>
+                              {selectedModelId === m.id && (
+                                <div className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
+                              )}
+                            </div>
+                            <span className="text-[9px] text-gray-400 leading-tight">{m.description}</span>
+                            <span className="text-[9px] font-medium mt-0.5" style={{ color: m.color }}>{m.badge}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* PREMIUM section */}
+                    <div>
+                      <div className="flex items-center gap-1.5 px-1 mb-1.5 mt-0.5">
+                        <span className="text-[9px] font-bold text-amber-600 uppercase tracking-wide">◈ PREMIUM — Replit Credits</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {PREMIUM_MODELS.map((m) => (
+                          <button
+                            key={m.id}
+                            onClick={() => handleModelChange(m.id)}
+                            className={cn(
+                              "flex flex-col gap-0.5 p-2 rounded-lg border text-left transition-all",
+                              selectedModelId === m.id
+                                ? "border-amber-400 bg-amber-50 shadow-sm"
+                                : "border-gray-200 bg-white hover:border-amber-300 hover:bg-amber-50/50"
+                            )}
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[10px] font-semibold text-gray-800 leading-tight truncate">{m.name}</span>
+                              {selectedModelId === m.id && (
+                                <div className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                              )}
+                            </div>
+                            <span className="text-[9px] text-gray-400 leading-tight">{m.description}</span>
+                            <span className="text-[9px] font-medium mt-0.5" style={{ color: m.color }}>{m.badge}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <p className="px-3 pb-2 text-[9px] text-gray-400 text-center">Model berubah → percakapan baru dimulai</p>
+                  <p className="px-3 pb-2 text-[9px] text-gray-400 text-center">Ganti model → percakapan baru dimulai otomatis</p>
                 </motion.div>
               )}
             </AnimatePresence>
