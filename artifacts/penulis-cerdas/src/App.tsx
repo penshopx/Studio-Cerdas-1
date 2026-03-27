@@ -25,24 +25,16 @@ function Router() {
 
 function AppShell() {
   return (
-    <Switch>
-      {/* Landing page has its own nav — no chatbot widget */}
-      <Route path="/" component={LandingPage} />
-      {/* All studio routes share the chatbot widget */}
-      <Route>
-        {() => (
-          <>
-            <Switch>
-              <Route path="/studio" component={HomePage} />
-              <Route path="/prompt-bank" component={PromptBankPage} />
-              <Route path="/studio/:track/:preset/:toolId" component={Dashboard} />
-              <Route component={NotFound} />
-            </Switch>
-            <ChatbotWidget />
-          </>
-        )}
-      </Route>
-    </Switch>
+    <>
+      <Switch>
+        <Route path="/" component={LandingPage} />
+        <Route path="/studio" component={HomePage} />
+        <Route path="/prompt-bank" component={PromptBankPage} />
+        <Route path="/studio/:track/:preset/:toolId" component={Dashboard} />
+        <Route component={NotFound} />
+      </Switch>
+      <ChatbotWidget />
+    </>
   );
 }
 
