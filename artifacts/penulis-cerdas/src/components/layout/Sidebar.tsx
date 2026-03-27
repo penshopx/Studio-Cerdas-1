@@ -2,14 +2,15 @@ import { Link, useLocation } from "wouter";
 import { useStudioStore } from "@/lib/store";
 import { getModesForTrack } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import { Feather, CheckCircle2, Circle, Settings, ChevronDown, Home, FileText } from "lucide-react";
+import { Feather, CheckCircle2, Circle, Settings, ChevronDown, Home, FileText, Lock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { SettingsModal } from "../SettingsModal";
 
 export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean; setMobileOpen: (v: boolean) => void }) {
   const [location] = useLocation();
-  const { studioTrack, presetAkademik, completedTools, setStudioTrack, setPresetAkademik, projectContext } = useStudioStore();
+  const { studioTrack, presetAkademik, completedTools, setStudioTrack, setPresetAkademik, projectContext, lockedDecisions } = useStudioStore();
+  const lockedCount = Object.keys(lockedDecisions).length;
   const modes = getModesForTrack(studioTrack, presetAkademik);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [expandedMode, setExpandedMode] = useState<string | null>(modes[0]?.id || null);
@@ -89,6 +90,28 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
               {projectContext.judul}
             </p>
           )}
+        </div>
+      )}
+
+      {/* Locked Decisions Mini Badge */}
+      {lockedCount > 0 && studioTrack !== 'profesional' && (
+        <div className="mx-3 mb-1 px-3 py-2 rounded-xl bg-amber-500/8 border border-amber-300/30">
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <Lock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">
+              {lockedCount} Keputusan Dikunci
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {Object.values(lockedDecisions).slice(0, 5).map(d => (
+              <span
+                key={d.key}
+                className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 font-semibold"
+              >
+                🔒 {d.label}
+              </span>
+            ))}
+          </div>
         </div>
       )}
 

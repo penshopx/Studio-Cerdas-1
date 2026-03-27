@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Copy, Check, ExternalLink, Bookmark, Clock, ChevronDown, Trash2 } from "lucide-react";
+import { Copy, Check, ExternalLink, Bookmark, Clock, ChevronDown, Trash2, Lock, LockOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
-import { useStudioStore } from "@/lib/store";
+import { useStudioStore, TOOL_LOCK_MAP } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 interface PromptOutputProps {
@@ -18,10 +18,12 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
   const [copied, setCopied] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [savedJustNow, setSavedJustNow] = useState(false);
+  const [lockedKeys, setLockedKeys] = useState<Set<string>>(new Set());
   const { toast } = useToast();
-  const { savedOutputs, addSavedOutput, clearSavedOutputs } = useStudioStore();
+  const { savedOutputs, addSavedOutput, clearSavedOutputs, lockDecision, unlockDecision, lockedDecisions } = useStudioStore();
 
   const history = toolId ? (savedOutputs[toolId] || []) : [];
+  const lockOptions = toolId ? (TOOL_LOCK_MAP[toolId] || []) : [];
 
   const handleCopy = async (text = prompt) => {
     if (!text) return;
@@ -45,6 +47,23 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
     setSavedJustNow(true);
     toast({ title: "Disimpan ke Riwayat!", description: "Cek di bagian Riwayat di bawah." });
     setTimeout(() => setSavedJustNow(false), 3000);
+  };
+
+  const handleLock = (opt: { key: string; label: string; btnLabel: string }) => {
+    const alreadyLocked = lockedDecisions[opt.key];
+    if (alreadyLocked) {
+      unlockDecision(opt.key);
+      setLockedKeys(prev => { const s = new Set(prev); s.delete(opt.key); return s; });
+      toast({ title: `🔓 Kunci Dilepas`, description: `"${opt.label}" sudah tidak dikunci.` });
+    } else {
+      const contentToLock = prompt.slice(0, 800);
+      lockDecision(opt.key, opt.label, contentToLock, toolId || '');
+      setLockedKeys(prev => new Set([...prev, opt.key]));
+      toast({
+        title: `🔒 Keputusan Dikunci!`,
+        description: `"${opt.label}" sekarang menjadi referensi wajib di semua prompt berikutnya.`,
+      });
+    }
   };
 
   const formatTime = (ts: number) => {
@@ -136,6 +155,51 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
         </div>
       </div>
 
+      {/* ── LOCK DECISION BANNER ──────────────────────────────────────────── */}
+      {lockOptions.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="border border-amber-300/60 dark:border-amber-700/40 bg-amber-50/70 dark:bg-amber-950/20 rounded-xl px-4 py-3.5"
+        >
+          <div className="flex items-center gap-2 mb-2.5">
+            <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span className="text-xs font-bold text-amber-800 dark:text-amber-300">Kunci Keputusan Ini</span>
+            <span className="text-[10px] text-amber-600/70 dark:text-amber-500/70 hidden sm:block">
+              — dikunci = otomatis jadi referensi di semua prompt berikutnya
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {lockOptions.map(opt => {
+              const isLocked = !!lockedDecisions[opt.key];
+              return (
+                <button
+                  key={opt.key}
+                  onClick={() => handleLock(opt)}
+                  className={cn(
+                    "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all duration-200",
+                    isLocked
+                      ? "bg-amber-500 text-white border-amber-500 hover:bg-amber-600"
+                      : "bg-white dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700/60 hover:bg-amber-100 dark:hover:bg-amber-900/40"
+                  )}
+                >
+                  {isLocked
+                    ? <><Check className="w-3 h-3" /> {opt.label} Dikunci</>
+                    : <><Lock className="w-3 h-3" /> {opt.btnLabel}</>
+                  }
+                </button>
+              );
+            })}
+          </div>
+          {lockOptions.some(opt => lockedDecisions[opt.key]) && (
+            <p className="text-[10px] text-amber-600/70 dark:text-amber-500/60 mt-2 flex items-center gap-1">
+              <LockOpen className="w-3 h-3" />
+              Klik tombol kuning untuk melepas kunci
+            </p>
+          )}
+        </motion.div>
+      )}
+
       {/* Next step banner */}
       {nextStep && copied && (
         <motion.div
@@ -205,7 +269,7 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
                     <Button
                       variant="ghost" size="sm"
                       className="h-6 text-xs text-muted-foreground hover:text-destructive gap-1"
-                      onClick={() => { clearSavedOutputs(toolId); setShowHistory(false); }}
+                      onClick={() => { if (toolId) clearSavedOutputs(toolId); setShowHistory(false); }}
                     >
                       <Trash2 className="w-3 h-3" /> Hapus Riwayat
                     </Button>

@@ -6,6 +6,7 @@ import { stageMap } from "@/lib/expert-content";
 import { ArrowRight, CheckCircle2, TrendingUp, BookOpen, Zap, Target } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { OrchestratorPanel } from "@/components/OrchestratorPanel";
 
 const STAGE_COLORS: Record<string, { bg: string; border: string; ring: string; text: string; icon: string }> = {
   inkubator: { bg: "bg-blue-50 dark:bg-blue-950/30",    border: "border-blue-200 dark:border-blue-800/50",   ring: "bg-blue-500",    text: "text-blue-700 dark:text-blue-300",   icon: "💡" },
@@ -150,6 +151,9 @@ export function HomePage() {
             </div>
           </div>
         </motion.div>
+
+        {/* Orchestrator Panel — Komandan Proyek */}
+        {studioTrack !== 'profesional' && <OrchestratorPanel />}
 
         {/* Journey map */}
         <div>

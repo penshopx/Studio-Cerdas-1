@@ -14,6 +14,7 @@ export function buildPrompt(config: PromptConfig): string {
   const lang = state.outputLanguage;
   const citation = state.citationStyle;
   const ctx = state.projectContext;
+  const locked = state.lockedDecisions;
 
   const isAkademik = track === 'akademik';
   const langRule = lang === 'id'
@@ -43,14 +44,14 @@ export function buildPrompt(config: PromptConfig): string {
 ═══════════════════════════════════════
 KONTEKS PROYEK PENELITIAN
 ═══════════════════════════════════════
-• Nama Penulis   : ${ctx.nama || '—'}
-• Program Studi  : ${ctx.prodi || '—'}
-• Judul/Topik    : ${ctx.judul || '—'}
+• Nama Penulis    : ${ctx.nama || '—'}
+• Program Studi   : ${ctx.prodi || '—'}
+• Judul/Topik     : ${ctx.judul || '—'}
 • Objek Penelitian: ${ctx.objek || '—'}
 • Problem Statement: ${ctx.problemStatement || '—'}
 • Research Question: ${ctx.researchQuestion || '—'}
 • Metode Penelitian: ${ctx.metode || '—'}
-• Variabel       : ${ctx.variabel || '—'}`;
+• Variabel        : ${ctx.variabel || '—'}`;
     } else {
       contextBlock = `
 ═══════════════════════════════════════
@@ -60,6 +61,29 @@ KONTEKS CERITA/PROYEK FIKSI
 • Premis Singkat : ${ctx.problemStatement || '—'}
 • Genre/Tone     : ${ctx.metode || '—'}`;
     }
+  }
+
+  // ── KEPUTUSAN YANG SUDAH DIKUNCI (MULTI-AGENT MEMORY) ────────────────────
+  const lockKeys = Object.keys(locked);
+  let lockedBlock = '';
+  if (lockKeys.length > 0) {
+    const lockOrder = ['topik', 'gap', 'rq', 'metode', 'outline', 'premis', 'karakter'];
+    const orderedKeys = [
+      ...lockOrder.filter(k => locked[k]),
+      ...lockKeys.filter(k => !lockOrder.includes(k)),
+    ];
+    const lines = orderedKeys.map(k => {
+      const d = locked[k];
+      const excerpt = d.content.length > 500 ? d.content.slice(0, 500) + '…' : d.content;
+      return `• [${d.label.toUpperCase()}]\n  ${excerpt}`;
+    });
+    lockedBlock = `
+═══════════════════════════════════════
+KEPUTUSAN YANG SUDAH DIKUNCI (IKUTI KONSISTEN)
+═══════════════════════════════════════
+${lines.join('\n\n')}
+
+⚠️  Semua keputusan di atas sudah FINAL dan disepakati. Gunakan sebagai landasan wajib. Jangan mengubah, mengabaikan, atau mengusulkan alternatif kecuali diminta secara eksplisit.`;
   }
 
   // ── ATURAN OUTPUT ─────────────────────────────────────────────────────────
@@ -106,7 +130,7 @@ FORMAT OUTPUT YANG DIHARAPKAN
 ═══════════════════════════════════════
 ${config.outputFormat}` : '';
 
-  return [role, contextBlock, rulesBlock, taskBlock, formatBlock]
+  return [role, contextBlock, lockedBlock, rulesBlock, taskBlock, formatBlock]
     .filter(Boolean)
     .join('\n')
     .trim();
