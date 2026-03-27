@@ -69,6 +69,15 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - Project Settings modal (saved to localStorage via Zustand)
 - Copy-to-clipboard prompt export with one-click links to ChatGPT, Gemini, Claude
 
+**ARIA Chatbot (helpdesk AI):**
+- Floating chatbot widget (bottom-right) powered by Claude (Anthropic via Replit AI Integrations)
+- Multi-agent architecture: Orchestrator (claude-haiku-4-5) → Specialist (claude-sonnet-4-6, SSE streaming)
+- 4 specialist agents: Agen Bantuan, Agen Navigasi, Agen Tugas, Agen Saran
+- App knowledge encoded in system prompts (all 55+ tools, 24 Bank Prompt categories, workflow guidance)
+- Chat history persisted via PostgreSQL (conversations + messages tables)
+- API proxy via Vite dev server: `/api` → `localhost:8080` (api-server)
+- Components: `src/components/chatbot/ChatbotWidget.tsx`, `src/components/chatbot/types.ts`
+
 **Stack:** React + Vite, Zustand (zustand + persist), framer-motion, lucide-react, Tailwind CSS
 
 **Files:**
