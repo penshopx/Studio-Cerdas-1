@@ -80,7 +80,7 @@ router.get("/auth/user", (req: Request, res: Response) => {
         username: req.user!.id,
         firstName: req.user!.firstName,
         lastName: req.user!.lastName,
-        profileImage: req.user!.profileImageUrl,
+        profileImage: req.user!.profileImage,
         email: req.user!.email,
       } : null,
     }),
@@ -164,10 +164,11 @@ router.get("/callback", async (req: Request, res: Response) => {
   const sessionData: SessionData = {
     user: {
       id: dbUser.id,
+      username: dbUser.id,
       email: dbUser.email,
       firstName: dbUser.firstName,
       lastName: dbUser.lastName,
-      profileImageUrl: dbUser.profileImageUrl,
+      profileImage: dbUser.profileImageUrl,
     },
     access_token: tokens.access_token,
     refresh_token: tokens.refresh_token,

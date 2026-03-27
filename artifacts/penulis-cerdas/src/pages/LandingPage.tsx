@@ -1,21 +1,20 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useAuth } from "@workspace/replit-auth-web";
 import { Link } from "wouter";
 import {
   Zap, BookOpen, Brain, Target, CheckCircle2, Star, ArrowRight, Users,
   FileText, Sparkles, Shield, Clock, TrendingUp, Award, ChevronRight,
   Microscope, Pen, GraduationCap, Lightbulb, BarChart3, MessageSquare,
-  X, Check, ChevronDown, Copy, ExternalLink, Layers, BookMarked,
-  FlaskConical, PenLine, Trophy, ScrollText, Search, Wand2,
+  X, Check, ChevronDown, Copy, ExternalLink,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" as const } },
 };
-const stagger = {
+const stagger: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09 } },
 };

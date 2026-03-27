@@ -26,7 +26,7 @@ Panduan menjawab:
 - Sarankan langkah selanjutnya yang relevan`;
 
 router.get("/", async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt((req.params as { id: string }).id);
   const msgs = await db
     .select()
     .from(messages)
@@ -36,7 +36,7 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt((req.params as { id: string }).id);
   const content = req.body?.content as string | undefined;
   if (!content || typeof content !== "string") {
     res.status(400).json({ error: "content required" });
