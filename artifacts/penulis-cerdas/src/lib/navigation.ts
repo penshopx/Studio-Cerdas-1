@@ -1,11 +1,26 @@
-import { Lightbulb, Settings2, FileText, PenTool, CheckSquare, GraduationCap, BookOpen, User, Globe, LayoutList, MessageSquare, Scissors } from "lucide-react";
+import {
+  Lightbulb, Settings2, FileText, PenTool, CheckSquare,
+  GraduationCap, BookOpen, User, Globe, LayoutList,
+  MessageSquare, Scissors, FlaskConical, ScrollText,
+  Target, Sparkles, Map, Edit3, Star, Layers
+} from "lucide-react";
+
+export interface FieldDef {
+  id: string;
+  label: string;
+  placeholder: string;
+  isTextarea?: boolean;
+  type?: 'text' | 'textarea' | 'select' | 'radio';
+  options?: { value: string; label: string }[];
+  hint?: string;
+}
 
 export interface ToolDef {
   id: string;
   title: string;
   description: string;
   type: 'wizard' | 'standard' | 'rubric';
-  placeholder?: string;
+  badge?: string;
 }
 
 export interface ModeDef {
@@ -15,24 +30,27 @@ export interface ModeDef {
   tools: ToolDef[];
 }
 
+// ─── AKADEMIK: SKRIPSI ───────────────────────────────────────────────────────
+
 export const akademikSkripsiModes: ModeDef[] = [
   {
     id: "m1-ide",
     title: "Ide & Premis",
     icon: Lightbulb,
     tools: [
-      { id: "wizard-ide", title: "Wizard Ide", description: "Temukan topik skripsi dari minat dan akses data Anda.", type: "wizard" },
-      { id: "gap-analysis", title: "Problem & Gap Analysis", description: "Rancang rumusan masalah yang tajam.", type: "standard" },
-      { id: "rq-builder", title: "Research Question Builder", description: "Buat pertanyaan penelitian terstruktur.", type: "standard" }
+      { id: "wizard-ide", title: "Wizard Ide (5 Langkah)", description: "Temukan topik skripsi dari minat Anda secara bertahap.", type: "wizard", badge: "Mulai di sini" },
+      { id: "gap-analysis", title: "Problem & Gap Analysis", description: "Rancang rumusan masalah yang tajam (Das Sollen vs Das Sein).", type: "standard" },
+      { id: "rq-builder", title: "Research Question Builder", description: "Susun pertanyaan penelitian yang terstruktur dan terukur.", type: "standard" }
     ]
   },
   {
     id: "m2-metode",
     title: "Metodologi",
-    icon: Settings2,
+    icon: FlaskConical,
     tools: [
-      { id: "rancang-metode", title: "Perancangan Metode", description: "Tentukan pendekatan Kuantitatif/Kualitatif/Mixed.", type: "standard" },
-      { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke dalam indikator terukur.", type: "standard" }
+      { id: "rancang-metode", title: "Perancangan Metode", description: "Tentukan pendekatan Kuantitatif / Kualitatif / Mixed.", type: "standard" },
+      { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke dalam dimensi dan indikator terukur.", type: "standard" },
+      { id: "kalkulator-sampel", title: "Panduan Sampling", description: "Tentukan teknik dan ukuran sampel yang tepat.", type: "standard" }
     ]
   },
   {
@@ -40,8 +58,8 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Outline",
     icon: LayoutList,
     tools: [
-      { id: "outline-bab1-5", title: "Outline Skripsi Full", description: "Struktur lengkap Bab 1 sampai 5.", type: "standard" },
-      { id: "outline-bab1", title: "Outline Bab 1 Detail", description: "Struktur per paragraf untuk Latar Belakang.", type: "standard" }
+      { id: "outline-bab1-5", title: "Outline Skripsi Lengkap", description: "Kerangka daftar isi dari Bab 1 hingga Bab 5.", type: "standard" },
+      { id: "outline-bab1", title: "Outline Bab 1 Detail", description: "Rancang per-paragraf latar belakang (P1–P10).", type: "standard" }
     ]
   },
   {
@@ -49,9 +67,11 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Drafting",
     icon: PenTool,
     tools: [
-      { id: "draft-bab1", title: "Bab 1 - Pendahuluan", description: "Tulis draf lengkap Bab 1.", type: "standard" },
-      { id: "draft-bab2", title: "Bab 2 - Tinjauan Pustaka", description: "Sintesis literatur dan kerangka teori.", type: "standard" },
-      { id: "draft-bab3", title: "Bab 3 - Metodologi", description: "Jabarkan prosedur penelitian.", type: "standard" }
+      { id: "draft-bab1", title: "Bab 1 — Pendahuluan", description: "Draf latar belakang, rumusan masalah, tujuan, manfaat.", type: "standard" },
+      { id: "draft-bab2", title: "Bab 2 — Tinjauan Pustaka", description: "Sintesis literatur, kerangka teori, dan hipotesis.", type: "standard" },
+      { id: "draft-bab3", title: "Bab 3 — Metodologi", description: "Prosedur lengkap penelitian subbab 3.1–3.6.", type: "standard" },
+      { id: "draft-bab4", title: "Bab 4 — Hasil & Pembahasan", description: "Sajikan temuan dan diskusikan berdasarkan teori.", type: "standard" },
+      { id: "draft-bab5", title: "Bab 5 — Penutup", description: "Kesimpulan, implikasi, dan saran penelitian.", type: "standard" }
     ]
   },
   {
@@ -59,8 +79,9 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Editor & Reviewer",
     icon: CheckSquare,
     tools: [
-      { id: "revisi-teks", title: "Revisi & Perbaikan", description: "Perbaiki tata bahasa dan alur paragraf.", type: "standard" },
-      { id: "evaluasi-rubrik", title: "Evaluasi Rubrik", description: "Nilai kualitas tulisan Anda 1-10.", type: "rubric" }
+      { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
+      { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
+      { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
     ]
   },
   {
@@ -68,20 +89,111 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Finalisasi",
     icon: GraduationCap,
     tools: [
-      { id: "simulasi-sempro", title: "Simulasi Sempro", description: "Prediksi pertanyaan penguji & strategi jawaban.", type: "standard" },
-      { id: "simulasi-sidang", title: "Simulasi Sidang", description: "Persiapan mental dan materi untuk sidang akhir.", type: "standard" }
+      { id: "proposal-lengkap", title: "Kompilasi Proposal Sempro", description: "Gabungkan Bab 1–3 ke dalam proposal yang siap dipresentasikan.", type: "standard" },
+      { id: "simulasi-sempro", title: "Simulasi Sempro", description: "Prediksi 10 pertanyaan penguji seminar proposal.", type: "standard", badge: "Populer" },
+      { id: "simulasi-sidang", title: "Simulasi Sidang Akhir", description: "Persiapan mental & materi untuk sidang komprehensif.", type: "standard" },
+      { id: "panduan-docx", title: "Panduan Format DOCX", description: "Prompt untuk format A4, TNR12, margin 4/3/3/3.", type: "standard" }
     ]
   }
 ];
+
+// ─── AKADEMIK: JURNAL ─────────────────────────────────────────────────────────
+
+export const akademikJurnalModes: ModeDef[] = [
+  {
+    id: "j1-ide",
+    title: "Ide & Kebaruan",
+    icon: Lightbulb,
+    tools: [
+      { id: "jurnal-topik", title: "Pencarian Topik Jurnal", description: "Temukan topik dengan novelty dan contribution yang kuat.", type: "standard", badge: "Mulai di sini" },
+      { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu.", type: "standard" }
+    ]
+  },
+  {
+    id: "j2-imrad",
+    title: "Struktur IMRaD",
+    icon: Layers,
+    tools: [
+      { id: "imrad-intro", title: "Introduction", description: "Background, research gap, dan objective penelitian.", type: "standard" },
+      { id: "imrad-methods", title: "Methods", description: "Research design, sampling, dan analisis data.", type: "standard" },
+      { id: "imrad-results", title: "Results", description: "Penyajian temuan secara objektif dan terstruktur.", type: "standard" },
+      { id: "imrad-discussion", title: "Discussion", description: "Interpretasi, komparasi, dan implikasi temuan.", type: "standard" },
+      { id: "imrad-conclusion", title: "Conclusion & Abstract", description: "Simpulan kuat dan abstrak bilingual.", type: "standard" }
+    ]
+  },
+  {
+    id: "j3-revisi",
+    title: "Review & Revisi",
+    icon: Edit3,
+    tools: [
+      { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
+      { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
+    ]
+  },
+  {
+    id: "j4-submit",
+    title: "Submission",
+    icon: Star,
+    tools: [
+      { id: "jurnal-cover-letter", title: "Cover Letter Editor", description: "Surat pengantar ke editor jurnal.", type: "standard" },
+      { id: "jurnal-checklist", title: "Submission Checklist", description: "Checklist sebelum submit ke jurnal.", type: "standard" }
+    ]
+  }
+];
+
+// ─── AKADEMIK: PROPOSAL ───────────────────────────────────────────────────────
+
+export const akademikProposalModes: ModeDef[] = [
+  {
+    id: "p1-ide",
+    title: "Urgensi & Latar",
+    icon: Target,
+    tools: [
+      { id: "proposal-latar", title: "Latar Belakang Urgensi", description: "Bangun argumen mengapa penelitian ini penting dan mendesak.", type: "standard", badge: "Mulai di sini" },
+      { id: "proposal-gap", title: "Research Gap & Novelty", description: "Tunjukkan kebaruan dan gap yang diisi oleh penelitian ini.", type: "standard" }
+    ]
+  },
+  {
+    id: "p2-metode",
+    title: "Metodologi",
+    icon: FlaskConical,
+    tools: [
+      { id: "rancang-metode", title: "Desain Penelitian", description: "Rancang metodologi lengkap yang feasible.", type: "standard" },
+      { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke indikator terukur.", type: "standard" }
+    ]
+  },
+  {
+    id: "p3-rencana",
+    title: "Rencana & Luaran",
+    icon: Map,
+    tools: [
+      { id: "proposal-timeline", title: "Timeline Penelitian", description: "Jadwal rinci dari awal hingga laporan akhir.", type: "standard" },
+      { id: "proposal-luaran", title: "Target Luaran", description: "Definisikan output: artikel, HKI, prototipe, dll.", type: "standard" },
+      { id: "proposal-anggaran", title: "Justifikasi Anggaran", description: "Rincian biaya dan alasan kebutuhan anggaran.", type: "standard" }
+    ]
+  },
+  {
+    id: "p4-final",
+    title: "Finalisasi",
+    icon: ScrollText,
+    tools: [
+      { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
+      { id: "evaluasi-rubrik", title: "Review Proposal", description: "Evaluasi kekuatan dan kelemahan proposal.", type: "rubric" }
+    ]
+  }
+];
+
+// ─── FIKSI ────────────────────────────────────────────────────────────────────
 
 export const fiksiModes: ModeDef[] = [
   {
     id: "f1-premis",
     title: "Premis & Konsep",
-    icon: BookOpen,
+    icon: Sparkles,
     tools: [
-      { id: "generator-premis", title: "Generator Premis", description: "Cari ide cerita yang unik.", type: "standard" },
-      { id: "logline-builder", title: "Logline Builder", description: "Rangkum cerita dalam satu kalimat menarik.", type: "standard" }
+      { id: "generator-premis", title: "Generator Premis", description: "Cari ide cerita yang unik dengan konflik sentral yang kuat.", type: "standard", badge: "Mulai di sini" },
+      { id: "logline-builder", title: "Logline Builder", description: "Rangkum seluruh cerita dalam 1–2 kalimat menarik.", type: "standard" },
+      { id: "genre-tone", title: "Tone & Genre Mixer", description: "Tentukan suasana, genre, dan target pembaca.", type: "standard" }
     ]
   },
   {
@@ -89,8 +201,9 @@ export const fiksiModes: ModeDef[] = [
     title: "Karakter",
     icon: User,
     tools: [
-      { id: "profil-tokoh", title: "Profil Tokoh Utama", description: "Gali motivasi, kelemahan, dan arc karakter.", type: "standard" },
-      { id: "antagonis", title: "Antagonis & Konflik", description: "Rancang oposisi yang tangguh.", type: "standard" }
+      { id: "profil-tokoh", title: "Profil Tokoh Utama", description: "Gali motivasi, kelemahan, ketakutan, dan arc protagonis.", type: "standard" },
+      { id: "antagonis", title: "Antagonis & Konflik", description: "Rancang oposisi yang kuat dan believable.", type: "standard" },
+      { id: "karakter-pendukung", title: "Karakter Pendukung", description: "Tentukan peran dan dinamika karakter sekunder.", type: "standard" }
     ]
   },
   {
@@ -98,16 +211,47 @@ export const fiksiModes: ModeDef[] = [
     title: "Dunia & Setting",
     icon: Globe,
     tools: [
-      { id: "world-building", title: "World Building", description: "Aturan sihir, politik, dan geografi.", type: "standard" }
+      { id: "world-building", title: "World Building", description: "Aturan sihir/teknologi, politik, geografi, dan budaya.", type: "standard" },
+      { id: "setting-detail", title: "Detail Setting Adegan", description: "Rancang latar tempat/waktu yang imersif.", type: "standard" }
+    ]
+  },
+  {
+    id: "f4-outline",
+    title: "Outline Cerita",
+    icon: LayoutList,
+    tools: [
+      { id: "struktur-3babak", title: "Struktur 3 Babak", description: "Kerangka cerita: Setup, Confrontation, Resolution.", type: "standard" },
+      { id: "scene-list", title: "Scene List", description: "Daftar adegan utama dengan tujuan plot masing-masing.", type: "standard" }
+    ]
+  },
+  {
+    id: "f5-drafting",
+    title: "Drafting",
+    icon: PenTool,
+    tools: [
+      { id: "opening-scene", title: "Opening Scene", description: "Tulis adegan pembuka yang langsung menarik perhatian.", type: "standard", badge: "Penting" },
+      { id: "dialogue-workshop", title: "Dialogue Workshop", description: "Buat dialog natural, penuh subtext, dan karakter-spesifik.", type: "standard" },
+      { id: "deskripsi-adegan", title: "Deskripsi Adegan", description: "Tulis narasi dengan sensory detail yang kaya.", type: "standard" }
+    ]
+  },
+  {
+    id: "f6-revisi",
+    title: "Revisi",
+    icon: CheckSquare,
+    tools: [
+      { id: "consistency-check", title: "Consistency Check", description: "Cek konsistensi plot, karakter, dan dunia cerita.", type: "standard" },
+      { id: "pacing-check", title: "Pacing & Tempo", description: "Evaluasi ritme cerita—terlalu lambat atau terlalu cepat.", type: "standard" }
     ]
   }
 ];
 
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
 export function getModesForTrack(track: string, preset: string): ModeDef[] {
   if (track === 'fiksi') return fiksiModes;
-  // Currently simplifying all akademik presets to use the robust Skripsi list for demonstration
-  // In a full massive app, we would have distinct lists for jurnal and proposal
-  return akademikSkripsiModes; 
+  if (preset === 'jurnal') return akademikJurnalModes;
+  if (preset === 'proposal') return akademikProposalModes;
+  return akademikSkripsiModes;
 }
 
 export function getToolDetails(track: string, preset: string, toolId: string): ToolDef | undefined {

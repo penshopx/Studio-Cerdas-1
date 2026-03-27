@@ -1,6 +1,7 @@
 import { useStudioStore } from './store';
 
-interface PromptConfig {
+export interface PromptConfig {
+  role?: string;
   taskDescription: string;
   additionalContext?: string;
   outputFormat?: string;
@@ -8,60 +9,105 @@ interface PromptConfig {
 
 export function buildPrompt(config: PromptConfig): string {
   const state = useStudioStore.getState();
-  const { track, preset, lang, citation, context } = {
-    track: state.studioTrack,
-    preset: state.presetAkademik,
-    lang: state.outputLanguage,
-    citation: state.citationStyle,
-    context: state.projectContext
-  };
+  const track = state.studioTrack;
+  const preset = state.presetAkademik;
+  const lang = state.outputLanguage;
+  const citation = state.citationStyle;
+  const ctx = state.projectContext;
 
   const isAkademik = track === 'akademik';
+  const langRule = lang === 'id'
+    ? 'Bahasa Indonesia baku, akademis, dan formal sesuai PUEBI'
+    : 'Academic English, formal and objective tone';
 
-  // 1. ROLE
-  const roleStr = isAkademik 
-    ? `Bertindaklah sebagai asisten akademis ahli, profesor pembimbing, dan editor profesional untuk penulisan ${preset === 'skripsi' ? 'skripsi/tesis' : preset === 'jurnal' ? 'artikel jurnal' : 'proposal penelitian'}.`
-    : `Bertindaklah sebagai editor fiksi profesional, penulis novel best-seller, dan ahli penceritaan kreatif.`;
+  // ── ROLE ──────────────────────────────────────────────────────────────────
+  const roleDefault = isAkademik
+    ? `Bertindaklah sebagai Profesor Pembimbing dan Editor Akademis Senior yang ahli dalam penulisan ${
+        preset === 'skripsi' ? 'skripsi/tesis' :
+        preset === 'jurnal' ? 'artikel jurnal ilmiah' :
+        'proposal penelitian'
+      }. Anda memiliki pengalaman lebih dari 20 tahun membimbing mahasiswa dan mereview naskah ilmiah.`
+    : `Bertindaklah sebagai Editor Fiksi Profesional dan Penulis Novel Best-Seller dengan keahlian dalam penceritaan kreatif, struktur naratif, dan pengembangan karakter.`;
 
-  // 2. KONTEKS PROYEK
-  let contextStr = ``;
-  if (isAkademik && (context.judul || context.prodi || context.problemStatement)) {
-    contextStr = `
-[KONTEKS PROYEK PENELITIAN]
-- Program Studi/Bidang: ${context.prodi || '-'}
-- Judul/Topik: ${context.judul || '-'}
-- Objek Penelitian: ${context.objek || '-'}
-- Masalah Utama (Problem Statement): ${context.problemStatement || '-'}
-- Metode yang Direncanakan: ${context.metode || '-'}
-`;
-  } else if (!isAkademik && context.judul) {
-    contextStr = `
-[KONTEKS CERITA]
-- Judul Kerja: ${context.judul || '-'}
-- Premis Singkat: ${context.problemStatement || '-'}
-`;
+  const role = config.role || roleDefault;
+
+  // ── KONTEKS PROYEK ────────────────────────────────────────────────────────
+  const hasContext = isAkademik
+    ? (ctx.judul || ctx.prodi || ctx.problemStatement || ctx.metode)
+    : (ctx.judul || ctx.problemStatement);
+
+  let contextBlock = '';
+  if (hasContext) {
+    if (isAkademik) {
+      contextBlock = `
+═══════════════════════════════════════
+KONTEKS PROYEK PENELITIAN
+═══════════════════════════════════════
+• Nama Penulis   : ${ctx.nama || '—'}
+• Program Studi  : ${ctx.prodi || '—'}
+• Judul/Topik    : ${ctx.judul || '—'}
+• Objek Penelitian: ${ctx.objek || '—'}
+• Problem Statement: ${ctx.problemStatement || '—'}
+• Research Question: ${ctx.researchQuestion || '—'}
+• Metode Penelitian: ${ctx.metode || '—'}
+• Variabel       : ${ctx.variabel || '—'}`;
+    } else {
+      contextBlock = `
+═══════════════════════════════════════
+KONTEKS CERITA/PROYEK FIKSI
+═══════════════════════════════════════
+• Judul Kerja    : ${ctx.judul || '—'}
+• Premis Singkat : ${ctx.problemStatement || '—'}
+• Genre/Tone     : ${ctx.metode || '—'}`;
+    }
   }
 
-  // 3. ATURAN
-  const rulesStr = `
-[ATURAN OUTPUT]
-- Bahasa: ${lang === 'id' ? 'Bahasa Indonesia yang baku, akademis, dan formal (sesuai PUEBI)' : 'Academic English, formal and objective'}.
-${isAkademik ? `- Gaya Sitasi: ${citation}. Gunakan format ini jika menyarankan referensi.` : '- Gaya Bahasa: Mengalir, evokatif, show don\'t tell.'}
-- Dilarang memberikan penjelasan meta (jangan tulis "Tentu, ini drafnya..."). Langsung berikan output yang diminta.
-`;
+  // ── ATURAN OUTPUT ─────────────────────────────────────────────────────────
+  const akademikFormatRules = preset === 'skripsi' ? `
+• Gunakan heading bernomor: BAB 1, 1.1, 1.1.1 (Format A)
+• Tulis "BAB X" di baris tersendiri, judul bab di baris berikutnya
+• Hindari bullet point berlebihan dalam draf narasi—tulis dalam paragraf
+• Setiap sub-bab minimal 2–3 paragraf penuh
+• Dilarang tulis "Tentu, berikut drafnya…" atau komentar meta apapun` : preset === 'jurnal' ? `
+• Gunakan heading IMRaD standar: Introduction, Methods, Results, Discussion, Conclusion
+• Format referensi dalam teks: (Author, Year) atau numbered [1] sesuai gaya sitasi
+• Panjang abstrak: 150–250 kata
+• Dilarang komentar meta—langsung tulis konten yang diminta` : `
+• Gunakan heading proposal standar yang jelas
+• Sertakan nomor bab/bagian
+• Dilarang komentar meta`;
 
-  // 4. TUGAS
-  const taskStr = `
-[TUGAS SPESIFIK]
-${config.taskDescription}
-${config.additionalContext ? `\nInformasi Tambahan:\n${config.additionalContext}` : ''}
-`;
+  const fiksiFormatRules = `
+• Gunakan "show, don't tell"—hindari penjelasan langsung emosi/perasaan
+• Variasikan panjang kalimat untuk ritme
+• Dialog: indentasi, tanda petik Indonesia ("…"), tanpa filter tag berlebihan
+• Dilarang penjelasan meta—langsung tulis konten kreatif`;
 
-  // 5. FORMAT
-  const formatStr = config.outputFormat ? `
-[FORMAT OUTPUT YANG DIHARAPKAN]
-${config.outputFormat}
-` : '';
+  const rulesBlock = `
+═══════════════════════════════════════
+ATURAN OUTPUT WAJIB
+═══════════════════════════════════════
+• Bahasa      : ${langRule}
+${isAkademik
+  ? `• Gaya Sitasi : Gunakan format ${citation}. Jika referensi belum tersedia, tulis placeholder: [Nama Penulis, Tahun, hal. X]`
+  : `• Gaya Bahasa : Mengalir, evokatif, immersive`}${isAkademik ? akademikFormatRules : fiksiFormatRules}`;
 
-  return `${roleStr}\n${contextStr}${rulesStr}${taskStr}${formatStr}`.trim();
+  // ── TUGAS SPESIFIK ────────────────────────────────────────────────────────
+  const taskBlock = `
+═══════════════════════════════════════
+TUGAS SPESIFIK
+═══════════════════════════════════════
+${config.taskDescription}${config.additionalContext ? `\n\nInformasi Tambahan:\n${config.additionalContext}` : ''}`;
+
+  // ── FORMAT OUTPUT ─────────────────────────────────────────────────────────
+  const formatBlock = config.outputFormat ? `
+═══════════════════════════════════════
+FORMAT OUTPUT YANG DIHARAPKAN
+═══════════════════════════════════════
+${config.outputFormat}` : '';
+
+  return [role, contextBlock, rulesBlock, taskBlock, formatBlock]
+    .filter(Boolean)
+    .join('\n')
+    .trim();
 }

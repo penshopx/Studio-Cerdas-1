@@ -2,70 +2,1817 @@ import { GenericGenerator } from "./GenericGenerator";
 import { WizardIde } from "./WizardIde";
 import { EvaluasiRubrik } from "./EvaluasiRubrik";
 
-// A registry mapping tool IDs to their specific UI implementations or generic configurations
+// ─── Helper ──────────────────────────────────────────────────────────────────
+function t(s: string) { return s.trim(); }
+
+// ─── Main Registry ────────────────────────────────────────────────────────────
 export function renderTool(toolId: string) {
   switch (toolId) {
+
+    // ── WIZARD (custom step component) ──────────────────────────────────────
     case 'wizard-ide':
       return <WizardIde toolId={toolId} />;
-    
+
     case 'evaluasi-rubrik':
       return <EvaluasiRubrik toolId={toolId} />;
 
+    // ── IDE & PREMIS ─────────────────────────────────────────────────────────
     case 'gap-analysis':
-      return <GenericGenerator 
+      return <GenericGenerator
         toolId={toolId}
         title="Problem & Gap Analysis"
-        description="Rumuskan masalah penelitian berdasarkan kesenjangan antara teori/harapan dan realita."
-        fields={[
-          { id: 'harapan', label: 'Harapan / Das Sollen (Teori/Aturan)', placeholder: 'Contoh: UU mengharuskan X, atau teori menyatakan Y', isTextarea: true },
-          { id: 'kenyataan', label: 'Kenyataan / Das Sein (Realita lapangan)', placeholder: 'Contoh: Pada praktiknya masyarakat melakukan Z...', isTextarea: true }
+        description="Rumuskan masalah penelitian berdasarkan kesenjangan antara teori/harapan dan realita lapangan."
+        badge="Penting"
+        tips={[
+          "Das Sollen = kondisi ideal (norma, undang-undang, teori, harapan).",
+          "Das Sein = kondisi nyata di lapangan yang berbeda dari ideal.",
+          "Kesenjangan antara keduanya inilah yang menjadi rumusan masalah."
         ]}
-        taskTemplate={(i) => `Tolong buatkan deskripsi "Research Gap" atau rumusan masalah yang tajam berdasarkan:\nKondisi Ideal: ${i.harapan}\nKondisi Realita: ${i.kenyataan}\n\nBuat dalam 3 paragraf naratif yang kohesif.`}
+        fields={[
+          {
+            id: 'harapan', label: 'Kondisi Ideal / Das Sollen',
+            placeholder: 'Contoh: Berdasarkan UU No. X dan teori Y, seharusnya perilaku Z terjadi karena...',
+            isTextarea: true,
+            hint: 'Apa yang seharusnya terjadi menurut teori, peraturan, atau standar?'
+          },
+          {
+            id: 'kenyataan', label: 'Kondisi Realita / Das Sein',
+            placeholder: 'Contoh: Namun pada praktiknya, data menunjukkan bahwa masyarakat/lembaga/individu justru...',
+            isTextarea: true,
+            hint: 'Apa yang benar-benar terjadi di lapangan?'
+          },
+          {
+            id: 'dampak', label: 'Dampak Kesenjangan (opsional)',
+            placeholder: 'Contoh: Hal ini mengakibatkan rendahnya produktivitas, kerugian ekonomi X miliar, dll.',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya merumuskan "Research Problem" atau "Latar Belakang Masalah" yang kuat dari data berikut:
+
+KONDISI IDEAL (Das Sollen): ${i.harapan || '—'}
+KONDISI REALITA (Das Sein): ${i.kenyataan || '—'}
+DAMPAK: ${i.dampak || 'belum disebutkan'}
+
+Tugas:
+1. Tuliskan paragraf Latar Belakang Masalah (3–4 paragraf) yang menggambarkan kesenjangan ini secara naratif dari luas ke spesifik (funnel approach).
+2. Rumuskan 1 rumusan masalah utama dalam kalimat tanya yang tajam dan terukur.
+3. Berikan 2–3 justifikasi mengapa penelitian ini penting dilakukan saat ini.`)}
+        outputFormat={t(`1. LATAR BELAKANG MASALAH (3–4 paragraf naratif)
+2. RUMUSAN MASALAH UTAMA (1 kalimat tanya)
+3. JUSTIFIKASI PENELITIAN (poin-poin singkat)`)}
       />;
 
-    case 'outline-bab1-5':
-      return <GenericGenerator 
+    case 'rq-builder':
+      return <GenericGenerator
         toolId={toolId}
-        title="Outline Skripsi Lengkap"
-        description="Buat kerangka daftar isi dari Bab 1 hingga Bab 5 yang terstruktur."
-        fields={[
-          { id: 'fokus', label: 'Fokus/Pendekatan Utama', placeholder: 'Contoh: Studi komparatif, atau analisis regresi berganda', isTextarea: false }
+        title="Research Question Builder"
+        description="Susun pertanyaan penelitian yang spesifik, terukur, dan dapat dijawab melalui penelitian."
+        tips={[
+          "RQ yang baik: spesifik, tidak terlalu luas, memiliki jawaban empiris.",
+          "Untuk kuantitatif: mulai dengan 'Seberapa besar…', 'Apakah terdapat pengaruh…'",
+          "Untuk kualitatif: mulai dengan 'Bagaimana…', 'Mengapa…', 'Apa makna…'"
         ]}
-        taskTemplate={(i) => `Buatkan outline/daftar isi lengkap untuk skripsi dari Bab 1 (Pendahuluan) sampai Bab 5 (Penutup). Fokus penelitian ini adalah: ${i.fokus}. Sesuaikan sub-bab dengan standar akademis universitas pada umumnya.`}
+        fields={[
+          {
+            id: 'topik', label: 'Topik Penelitian',
+            placeholder: 'Contoh: Pengaruh media sosial terhadap prestasi akademik mahasiswa',
+          },
+          {
+            id: 'metode', label: 'Pendekatan Penelitian',
+            type: 'radio',
+            placeholder: '',
+            options: [
+              { value: 'Kuantitatif', label: 'Kuantitatif' },
+              { value: 'Kualitatif', label: 'Kualitatif' },
+              { value: 'Mixed Method', label: 'Mixed Method' },
+            ]
+          },
+          {
+            id: 'variabel', label: 'Variabel / Konsep Utama',
+            placeholder: 'Contoh: X = intensitas penggunaan Instagram, Y = IPK mahasiswa',
+          },
+          {
+            id: 'konteks', label: 'Konteks / Lokus Penelitian',
+            placeholder: 'Contoh: Mahasiswa S1 Universitas X semester 3–6, tahun 2024',
+          }
+        ]}
+        taskTemplate={i => t(`Saya sedang merancang penelitian dengan detail berikut:
+Topik: ${i.topik || '—'}
+Pendekatan: ${i.metode || 'belum ditentukan'}
+Variabel/Konsep: ${i.variabel || '—'}
+Konteks/Lokus: ${i.konteks || '—'}
+
+Bantu saya menyusun:
+1. PERTANYAAN PENELITIAN UTAMA (1 RQ) — tajam, spesifik, dan sesuai pendekatan ${i.metode || 'yang dipilih'}
+2. PERTANYAAN PENELITIAN PENDUKUNG (2–3 sub-RQ) yang memperinci RQ utama
+3. TUJUAN PENELITIAN yang menjawab RQ tersebut (formulasi kalimat "Penelitian ini bertujuan untuk…")
+4. HIPOTESIS AWAL (jika kuantitatif) atau PROPOSISI (jika kualitatif)`)}
+        outputFormat={t(`1. PERTANYAAN PENELITIAN UTAMA
+2. SUB-PERTANYAAN PENDUKUNG (2–3 poin)
+3. TUJUAN PENELITIAN
+4. HIPOTESIS / PROPOSISI`)}
       />;
-      
-    case 'draft-bab1':
-      return <GenericGenerator 
+
+    // ── METODOLOGI ───────────────────────────────────────────────────────────
+    case 'rancang-metode':
+      return <GenericGenerator
         toolId={toolId}
-        title="Drafting Latar Belakang (Bab 1)"
-        description="Ubah poin-poin ide Anda menjadi paragraf latar belakang yang mengalir dan akademis."
+        title="Perancangan Metodologi Penelitian"
+        description="Rancang metodologi yang koheren dan feasible, lengkap dari desain hingga teknik analisis."
         fields={[
-          { id: 'poin', label: 'Poin-poin Utama (Bullet points)', placeholder: '- Poin 1: Pentingnya isu X\n- Poin 2: Data terbaru masalah Y\n- Poin 3: Alasan meneliti Z', isTextarea: true }
+          {
+            id: 'jenis', label: 'Jenis / Pendekatan Penelitian',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Kuantitatif Eksplanatif', label: 'Kuantitatif' },
+              { value: 'Kualitatif Interpretatif', label: 'Kualitatif' },
+              { value: 'Mixed Method (Sequential)', label: 'Mixed Method' },
+            ]
+          },
+          {
+            id: 'desain', label: 'Desain Penelitian Spesifik',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Survei Deskriptif', label: 'Survei Deskriptif' },
+              { value: 'Eksperimen Semu (Quasi)', label: 'Eksperimen Semu (Quasi)' },
+              { value: 'Studi Kasus', label: 'Studi Kasus' },
+              { value: 'Fenomenologi', label: 'Fenomenologi' },
+              { value: 'Grounded Theory', label: 'Grounded Theory' },
+              { value: 'Korelasional', label: 'Korelasional' },
+              { value: 'Komparatif', label: 'Komparatif' },
+              { value: 'Deskriptif Kualitatif', label: 'Deskriptif Kualitatif' },
+            ]
+          },
+          {
+            id: 'populasi', label: 'Populasi & Sampel',
+            placeholder: 'Contoh: Seluruh karyawan PT X (N=350), sampel 183 orang (Slovin, e=5%)',
+          },
+          {
+            id: 'instrumen', label: 'Instrumen Pengumpulan Data',
+            placeholder: 'Contoh: Kuesioner Likert 5 skala, wawancara semi-terstruktur, observasi non-partisipan',
+          },
+          {
+            id: 'analisis', label: 'Rencana Analisis Data',
+            placeholder: 'Contoh: Regresi linier berganda (SPSS), tematik Braun & Clarke, SEM-PLS',
+          }
         ]}
-        taskTemplate={(i) => `Tuliskan DRAF AWAL bagian "Latar Belakang Penelitian" sepanjang 4-5 paragraf berdasarkan poin-poin berikut:\n${i.poin}\n\nPastikan transisi antar paragraf mulus (gunakan piramida terbalik: dari isu umum ke masalah spesifik).`}
+        taskTemplate={i => t(`Rancangkan bab Metodologi Penelitian saya secara lengkap berdasarkan:
+Jenis Penelitian: ${i.jenis || '—'}
+Desain Penelitian: ${i.desain || '—'}
+Populasi & Sampel: ${i.populasi || '—'}
+Instrumen: ${i.instrumen || '—'}
+Analisis Data: ${i.analisis || '—'}
+
+Tuliskan setiap sub-bab berikut secara naratif dan substantif:
+3.1 Jenis dan Pendekatan Penelitian (jelaskan alasan pemilihan)
+3.2 Lokasi dan Waktu Penelitian (buat template yang bisa saya sesuaikan)
+3.3 Populasi, Sampel, dan Teknik Sampling (sertakan rumus jika relevan)
+3.4 Teknik Pengumpulan Data dan Instrumen Penelitian
+3.5 Uji Validitas dan Reliabilitas (sesuaikan dengan jenis penelitian)
+3.6 Teknik Analisis Data (langkah-langkah operasional)`)}
+        outputFormat="Tulis dalam format subbab 3.1 sampai 3.6, masing-masing minimal 2 paragraf substantif."
+      />;
+
+    case 'operasional-var':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Operasionalisasi Variabel"
+        description="Jabarkan variabel penelitian ke dalam dimensi, indikator, dan item pengukuran yang konkret."
+        tips={[
+          "Setiap variabel harus bisa diukur—itulah tujuan operasionalisasi.",
+          "Variabel abstrak (kepuasan, motivasi) perlu dipecah ke dimensi, lalu ke indikator.",
+          "Sertakan referensi teori yang mendukung definisi operasional Anda."
+        ]}
+        fields={[
+          {
+            id: 'variabel_x', label: 'Variabel Independen (X)',
+            placeholder: 'Contoh: Intensitas Penggunaan Media Sosial',
+          },
+          {
+            id: 'variabel_y', label: 'Variabel Dependen (Y)',
+            placeholder: 'Contoh: Prestasi Akademik Mahasiswa',
+          },
+          {
+            id: 'skala', label: 'Skala Pengukuran',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Skala Likert (1–5)', label: 'Likert 1–5' },
+              { value: 'Skala Likert (1–4)', label: 'Likert 1–4' },
+              { value: 'Semantik Diferensial', label: 'Semantik Diferensial' },
+              { value: 'Dikotomi (Ya/Tidak)', label: 'Dikotomi' },
+            ]
+          },
+          {
+            id: 'teori_dasar', label: 'Teori/Ahli yang Dijadikan Referensi (opsional)',
+            placeholder: 'Contoh: Bandura (1997), Robbins & Judge (2017)',
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan tabel operasionalisasi variabel penelitian saya:
+Variabel X (Independen): ${i.variabel_x || '—'}
+Variabel Y (Dependen): ${i.variabel_y || '—'}
+Skala Pengukuran: ${i.skala || 'Likert 1-5'}
+Referensi Teori: ${i.teori_dasar || 'teori yang relevan'}
+
+Untuk setiap variabel, buatkan:
+1. DEFINISI KONSEPTUAL (berdasarkan teori/ahli yang relevan)
+2. DEFINISI OPERASIONAL (bagaimana variabel ini diukur dalam penelitian ini)
+3. TABEL DIMENSI, INDIKATOR, DAN ITEM KUESIONER (minimal 3 dimensi, 3 indikator per dimensi, 2 item per indikator)
+4. FORMAT TABEL: Variabel | Dimensi | Indikator | Item Pernyataan | Skala`)}
+        outputFormat="Sajikan dalam format tabel yang siap disalin ke dokumen Word/Excel, dilengkapi definisi konseptual dan operasional."
+      />;
+
+    case 'kalkulator-sampel':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Panduan Teknik Sampling"
+        description="Tentukan ukuran sampel yang valid dan teknik pengambilan sampel yang tepat untuk penelitian Anda."
+        fields={[
+          {
+            id: 'populasi_total', label: 'Ukuran Populasi (N)',
+            placeholder: 'Contoh: 500, atau "tidak terbatas / tidak diketahui"',
+          },
+          {
+            id: 'jenis_penelitian', label: 'Jenis Penelitian',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Kuantitatif Survei', label: 'Kuantitatif' },
+              { value: 'Kualitatif', label: 'Kualitatif' },
+              { value: 'Eksperimen', label: 'Eksperimen' },
+            ]
+          },
+          {
+            id: 'karakteristik', label: 'Karakteristik Populasi',
+            placeholder: 'Contoh: Heterogen berdasarkan divisi kerja, atau homogen—semua mahasiswa tingkat 3',
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menentukan teknik dan ukuran sampel yang tepat:
+Ukuran Populasi: ${i.populasi_total || '—'}
+Jenis Penelitian: ${i.jenis_penelitian || '—'}
+Karakteristik Populasi: ${i.karakteristik || '—'}
+
+Berikan:
+1. REKOMENDASI TEKNIK SAMPLING beserta alasan ilmiah kenapa teknik ini tepat
+2. PERHITUNGAN UKURAN SAMPEL: gunakan rumus Slovin (kuantitatif), atau prinsip saturasi data (kualitatif). Tunjukkan langkah perhitungan.
+3. PROSEDUR PENGAMBILAN SAMPEL: langkah operasional yang bisa langsung saya ikuti
+4. POTENSI BIAS SAMPLING dan cara mengatasinya`)}
+      />;
+
+    // ── OUTLINE ──────────────────────────────────────────────────────────────
+    case 'outline-bab1-5':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Outline Skripsi Lengkap (Bab 1–5)"
+        description="Buat kerangka daftar isi komprehensif dari Bab 1 Pendahuluan hingga Bab 5 Penutup."
+        tips={[
+          "Outline ini akan jadi 'peta jalan' penulisan skripsi Anda.",
+          "Semakin detail judul dan fokus yang Anda berikan, semakin presisi outlinenya.",
+        ]}
+        fields={[
+          {
+            id: 'fokus', label: 'Fokus / Pendekatan Utama',
+            placeholder: 'Contoh: Studi komparatif kinerja karyawan remote vs WFO menggunakan survei',
+          },
+          {
+            id: 'metode', label: 'Metode Penelitian',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Kuantitatif', label: 'Kuantitatif' },
+              { value: 'Kualitatif', label: 'Kualitatif' },
+              { value: 'Mixed Method', label: 'Mixed Method' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan outline lengkap skripsi dengan:
+Fokus: ${i.fokus || '—'}
+Metode: ${i.metode || '—'}
+
+Buat daftar isi hingga level sub-subbab (1.1.1) untuk setiap bab:
+BAB 1 PENDAHULUAN
+BAB 2 TINJAUAN PUSTAKA DAN KERANGKA TEORI
+BAB 3 METODE PENELITIAN
+BAB 4 HASIL DAN PEMBAHASAN
+BAB 5 PENUTUP
+DAFTAR PUSTAKA
+LAMPIRAN
+
+Setiap bab harus memiliki minimal 4 sub-bab yang relevan.`)}
+        outputFormat="Format: Nomor + Judul Sub-bab (misal: 1.1 Latar Belakang Masalah / 1.1.1 Gambaran Umum...)"
+      />;
+
+    case 'outline-bab1':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Outline Bab 1 — Per Paragraf"
+        description="Rancang setiap paragraf Latar Belakang (P1–P10) secara strategis menggunakan funnel approach."
+        tips={[
+          "Paragraf awal: gambar besar/isu global.",
+          "Paragraf tengah: perkecil ke isu nasional, lalu lokal/objek penelitian.",
+          "Paragraf akhir: rumuskan masalah dan justifikasi penelitian ini."
+        ]}
+        fields={[
+          {
+            id: 'topik', label: 'Topik / Judul Penelitian',
+            placeholder: 'Contoh: Pengaruh Employee Wellbeing terhadap Turnover Intention',
+          },
+          {
+            id: 'fakta_kunci', label: 'Fakta / Data Kunci yang Ingin Dimasukkan',
+            placeholder: 'Contoh: Data BPS 2023 tentang angka pengangguran, Laporan WHO tentang burnout, studi Gallup...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan "Paragraph Blueprint" untuk Bab 1 (Latar Belakang) skripsi saya:
+Topik: ${i.topik || '—'}
+Data/fakta yang ingin dimasukkan: ${i.fakta_kunci || 'belum ada'}
+
+Buat rencana 8–10 paragraf dengan format:
+P[nomor]: [FUNGSI PARAGRAF] — [Ide Pokok] — [Data/Referensi yang Dibutuhkan]
+
+Pastikan alur funnel: isu global → isu nasional → isu lokal/objek → masalah penelitian → urgensi → tujuan penelitian.`)}
+        outputFormat="Format per baris: P1: [Fungsi] — [Ide Pokok] — [Data yang Perlu Dicari]"
+      />;
+
+    // ── DRAFTING ─────────────────────────────────────────────────────────────
+    case 'draft-bab1':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Drafting Bab 1 — Pendahuluan"
+        description="Hasilkan draf Latar Belakang, Rumusan Masalah, Tujuan, Manfaat, dan Sistematika Penulisan."
+        tips={[
+          "Isi Project Settings terlebih dahulu agar prompt mengandung konteks judul dan metode.",
+          "Pilih mode output: kerangka dulu (lebih aman) atau langsung draf paragraf.",
+        ]}
+        fields={[
+          {
+            id: 'mode_output', label: 'Mode Output',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'kerangka_paragraf', label: 'Kerangka Paragraf Dulu (Rekomendasi)' },
+              { value: 'draft_langsung', label: 'Langsung Draf Paragraf' },
+            ]
+          },
+          {
+            id: 'isu_utama', label: 'Isu Utama dan Konteks Masalah',
+            placeholder: 'Contoh: Tingginya angka dropout mahasiswa vokasi dikaitkan dengan rendahnya kesiapan kerja...',
+            isTextarea: true,
+          },
+          {
+            id: 'data_pendukung', label: 'Data/Fakta Pendukung (yang sudah Anda punya)',
+            placeholder: 'Contoh: Data Kemendikbud 2023: 30% mahasiswa tidak bekerja sesuai bidang studi...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => {
+          const isKerangka = !i.mode_output || i.mode_output === 'kerangka_paragraf';
+          return t(`Bantu saya membuat ${isKerangka ? 'KERANGKA PARAGRAF (paragraph blueprint)' : 'DRAF LENGKAP'} untuk BAB 1 PENDAHULUAN skripsi:
+
+Isu Utama: ${i.isu_utama || '—'}
+Data Pendukung: ${i.data_pendukung || 'belum ada, sertakan placeholder [DATA]'}
+
+${isKerangka
+  ? `Tugas: Buat kerangka per paragraf (P1–P10) dengan format:
+P[n]: [Fungsi] — [Ide pokok kalimat topik] — [Referensi/data yang dibutuhkan]
+Sertakan juga draf kalimat topik (topic sentence) untuk setiap paragraf.`
+  : `Tugas: Tulis draf penuh 5–7 paragraf Latar Belakang yang mengalir, lalu tambahkan:
+1.1 Latar Belakang Masalah
+1.2 Rumusan Masalah (dalam kalimat tanya)
+1.3 Tujuan Penelitian
+1.4 Manfaat Penelitian (teoretis dan praktis)
+1.5 Sistematika Penulisan`}`);
+        }}
+        outputFormat="Format BAB bernomor dengan heading jelas. Paragraph blueprint: P1, P2, P3... dst."
+      />;
+
+    case 'draft-bab2':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Drafting Bab 2 — Tinjauan Pustaka"
+        description="Susun kerangka kajian teori, penelitian terdahulu, dan kerangka pemikiran."
+        tips={[
+          "Tinjauan pustaka bukan sekadar rangkuman—tunjukkan bagaimana teori relevan dengan penelitian Anda.",
+          "Penelitian terdahulu: cari setidaknya 5 penelitian serupa (3–5 tahun terakhir).",
+        ]}
+        fields={[
+          {
+            id: 'variabel_utama', label: 'Variabel / Konsep Utama yang Perlu Dikaji',
+            placeholder: 'Contoh: Kepemimpinan Transformasional, Kepuasan Kerja, Kinerja Karyawan',
+          },
+          {
+            id: 'teori_dasar', label: 'Teori Utama yang Digunakan',
+            placeholder: 'Contoh: Teori Motivasi Herzberg, Social Learning Theory Bandura, dll.',
+          },
+          {
+            id: 'penelitian_terdahulu', label: 'Penelitian Terdahulu (jika sudah ada)',
+            placeholder: 'Contoh: Santoso (2021) menemukan X. Pratiwi & Ahmad (2022) menunjukkan Y...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menyusun Bab 2 Tinjauan Pustaka untuk:
+Variabel/Konsep: ${i.variabel_utama || '—'}
+Teori Dasar: ${i.teori_dasar || '—'}
+Penelitian Terdahulu: ${i.penelitian_terdahulu || 'belum ada, buat contoh placeholder'}
+
+Tulis draf berikut:
+2.1 Kajian Teori (untuk setiap variabel: definisi dari minimal 3 ahli, dimensi/indikator, dan relevansi dengan penelitian ini)
+2.2 Kajian Penelitian Terdahulu (tabel + narasi perbandingan: penulis, tahun, judul, metode, hasil, persamaan/perbedaan)
+2.3 Kerangka Teori / Model Konseptual (narasi hubungan antar variabel, sertakan penjelasan gambar/diagram kerangka)
+2.4 Hipotesis Penelitian (jika kuantitatif) / Proposisi (jika kualitatif)`)}
+        outputFormat="Format subbab 2.1–2.4 dengan heading bernomor. Tabel penelitian terdahulu dengan 6 kolom."
+      />;
+
+    case 'draft-bab3':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Drafting Bab 3 — Metodologi"
+        description="Tulis bab metodologi lengkap dengan detail prosedur yang bisa langsung diikuti."
+        fields={[
+          {
+            id: 'jenis', label: 'Jenis Penelitian',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Kuantitatif Survei Eksplanatif', label: 'Kuantitatif' },
+              { value: 'Kualitatif Studi Kasus', label: 'Kualitatif' },
+              { value: 'Mixed Method Sequential', label: 'Mixed Method' },
+            ]
+          },
+          {
+            id: 'detail_populasi', label: 'Populasi & Sampel',
+            placeholder: 'Contoh: 200 karyawan PT X, teknik proportionate stratified random sampling, n=133 (Slovin)',
+          },
+          {
+            id: 'pengumpulan', label: 'Instrumen & Pengumpulan Data',
+            placeholder: 'Contoh: Kuesioner Google Form, 40 item Likert 5 skala, diuji validitas konstruk CFA',
+          },
+          {
+            id: 'analisis', label: 'Teknik Analisis',
+            placeholder: 'Contoh: Regresi linier berganda, uji asumsi klasik (normalitas, heteroskedastisitas)',
+          }
+        ]}
+        taskTemplate={i => t(`Tuliskan Bab 3 Metode Penelitian secara lengkap:
+Jenis: ${i.jenis || '—'}
+Populasi/Sampel: ${i.detail_populasi || '—'}
+Instrumen/Pengumpulan: ${i.pengumpulan || '—'}
+Teknik Analisis: ${i.analisis || '—'}
+
+Susun setiap subbab berikut secara naratif (masing-masing 2–3 paragraf):
+3.1 Jenis dan Pendekatan Penelitian
+3.2 Lokasi dan Waktu Penelitian [buat template yang bisa saya isi]
+3.3 Populasi, Sampel, dan Teknik Sampling (lengkap dengan rumus)
+3.4 Teknik Pengumpulan Data dan Instrumen
+3.5 Uji Validitas dan Reliabilitas (prosedur detail)
+3.6 Teknik Analisis Data (tahapan operasional)`)}
+        outputFormat="Format subbab bernomor 3.1–3.6, masing-masing minimal 2 paragraf substantif."
+      />;
+
+    case 'draft-bab4':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Drafting Bab 4 — Hasil & Pembahasan"
+        description="Sajikan dan interpretasikan temuan penelitian berdasarkan teori."
+        tips={[
+          "Hasil = faktual/deskriptif: apa yang ditemukan.",
+          "Pembahasan = interpretatif: mengapa demikian, kaitannya dengan teori/hipotesis.",
+        ]}
+        fields={[
+          {
+            id: 'temuan_utama', label: 'Temuan / Hasil Utama Penelitian',
+            placeholder: 'Contoh: Variabel X berpengaruh signifikan terhadap Y (β=0.45, p<0.05). Informan menyatakan bahwa...',
+            isTextarea: true,
+          },
+          {
+            id: 'hipotesis_awal', label: 'Hipotesis / Proposisi yang Diuji',
+            placeholder: 'Contoh: H1: X berpengaruh positif terhadap Y; H2: Moderasi Z...',
+            isTextarea: false,
+          },
+          {
+            id: 'teori_pembanding', label: 'Teori / Penelitian untuk Komparasi',
+            placeholder: 'Contoh: Sejalan dengan teori X (Bandura, 1997). Berbeda dengan temuan Santoso (2021)...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menulis Bab 4 Hasil dan Pembahasan:
+Temuan Utama: ${i.temuan_utama || '—'}
+Hipotesis/Proposisi: ${i.hipotesis_awal || '—'}
+Teori/Penelitian Pembanding: ${i.teori_pembanding || '—'}
+
+Tulis:
+4.1 Gambaran Umum Objek/Lokasi Penelitian [template singkat]
+4.2 Deskripsi Responden / Profil Informan [template tabel/narasi]
+4.3 Hasil Uji Instrumen (validitas & reliabilitas) [template naratif]
+4.4 Hasil Analisis Data Utama (sajikan temuan secara sistematis)
+4.5 Pembahasan (interpretasi tiap temuan, kaitkan dengan teori, jelaskan persamaan/perbedaan dengan penelitian terdahulu)
+
+Untuk setiap poin pembahasan gunakan pola: TEMUAN → INTERPRETASI → DASAR TEORI → KOMPARASI → IMPLIKASI`)}
+        outputFormat="Format subbab 4.1–4.5 dengan heading bernomor. Setiap poin pembahasan mengikuti pola TIDKI."
+      />;
+
+    case 'draft-bab5':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Drafting Bab 5 — Penutup"
+        description="Tulis kesimpulan, implikasi, keterbatasan, dan saran penelitian yang kuat."
+        tips={[
+          "Kesimpulan bukan ringkasan—harus langsung menjawab rumusan masalah.",
+          "Saran harus konkret dan actionable, bukan klise.",
+        ]}
+        fields={[
+          {
+            id: 'rumusan_masalah', label: 'Rumusan Masalah yang Dijawab',
+            placeholder: 'Contoh: Apakah intensitas X berpengaruh signifikan terhadap Y pada populasi Z?',
+            isTextarea: true,
+          },
+          {
+            id: 'temuan_ringkas', label: 'Ringkasan Temuan Utama',
+            placeholder: 'Contoh: Hasil menunjukkan X berpengaruh positif dan signifikan (β=0.45) terhadap Y...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Tuliskan Bab 5 Penutup berdasarkan:
+Rumusan Masalah: ${i.rumusan_masalah || '—'}
+Temuan Utama: ${i.temuan_ringkas || '—'}
+
+Susun:
+5.1 Kesimpulan — jawab setiap rumusan masalah secara langsung dan tegas, dalam paragraf berstruktur
+5.2 Implikasi Penelitian (implikasi teoretis: kontribusi terhadap ilmu; implikasi praktis: rekomendasi bagi pihak terkait)
+5.3 Keterbatasan Penelitian (minimal 3 keterbatasan yang diakui secara jujur)
+5.4 Saran untuk Penelitian Selanjutnya (minimal 3 saran yang spesifik dan konkret)`)}
+        outputFormat="Format subbab 5.1–5.4 dengan heading bernomor. Kesimpulan menjawab langsung setiap RQ."
+      />;
+
+    // ── EDITOR & REVIEWER ────────────────────────────────────────────────────
+    case 'revisi-teks':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Revisi & Perbaikan Teks Akademis"
+        description="Tingkatkan kualitas tulisan dari segi tata bahasa, kohesi, dan keilmiahan."
+        tips={[
+          "Paste teks asli Anda, pilih fokus revisi, lalu dapatkan versi yang diperbaiki.",
+          "Gunakan 'Perbaikan Total' jika teks masih kasar. Gunakan 'Poles Bahasa' jika sudah cukup baik."
+        ]}
+        fields={[
+          {
+            id: 'fokus_revisi', label: 'Fokus Revisi',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'perbaikan_total', label: 'Perbaikan Total' },
+              { value: 'poles_bahasa', label: 'Poles & Perhalus Bahasa' },
+              { value: 'koherensi', label: 'Koherensi & Transisi' },
+              { value: 'sitasi', label: 'Tambah Placeholder Sitasi' },
+            ]
+          },
+          {
+            id: 'teks_asli', label: 'Teks yang Ingin Direvisi',
+            placeholder: 'Paste paragraf atau bagian teks yang ingin diperbaiki di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'konteks_tambahan', label: 'Konteks Tambahan (opsional)',
+            placeholder: 'Contoh: Ini adalah paragraf latar belakang Bab 1, untuk skripsi ilmu komunikasi...',
+          }
+        ]}
+        taskTemplate={i => t(`Lakukan REVISI teks akademis berikut dengan fokus: ${i.fokus_revisi || 'perbaikan total'}.
+Konteks: ${i.konteks_tambahan || 'teks akademis umum'}
+
+TEKS ASLI:
+"""
+${i.teks_asli || '[teks belum diisi]'}
+"""
+
+Tugas:
+1. TEKS REVISI — berikan versi teks yang sudah diperbaiki (jangan potong/hilangkan konten inti)
+2. CATATAN PERUBAHAN — jelaskan maksimal 5 perubahan signifikan yang dilakukan dan mengapa
+3. SARAN TAMBAHAN — apakah ada informasi yang perlu ditambahkan agar teks lebih kuat?`)}
+        outputFormat={`1. TEKS REVISI (full paragraf)
+2. CATATAN PERUBAHAN (poin-poin singkat)
+3. SARAN TAMBAHAN`}
+      />;
+
+    case 'checklist-kualitas':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Checklist Kualitas Skripsi"
+        description="Verifikasi kelengkapan, konsistensi, dan standar akademis skripsi sebelum diserahkan."
+        fields={[
+          {
+            id: 'tahap', label: 'Tahap yang Ingin Dicek',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'proposal_sempro', label: 'Proposal Sempro (Bab 1–3)' },
+              { value: 'draft_skripsi', label: 'Draft Skripsi (Bab 1–5)' },
+              { value: 'sebelum_sidang', label: 'Sebelum Sidang Akhir' },
+            ]
+          },
+          {
+            id: 'kondisi_saat_ini', label: 'Kondisi Skripsi Saat Ini',
+            placeholder: 'Contoh: Bab 1-3 sudah selesai, belum ada daftar pustaka, lampiran kuesioner sudah ada...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan CHECKLIST KUALITAS skripsi untuk tahap: ${i.tahap || 'draft skripsi'}.
+Kondisi saat ini: ${i.kondisi_saat_ini || '—'}
+
+Berikan:
+1. CHECKLIST KOMPONEN WAJIB — daftar komponen yang harus ada (centang ✅ atau ❌)
+2. CHECKLIST KUALITAS KONTEN — kriteria kualitas per bagian (skala: Terpenuhi / Perlu Diperkuat / Belum Ada)
+3. CHECKLIST FORMAT — margin, font, spasi, nomor halaman, daftar isi, dll.
+4. RED FLAGS — kesalahan umum yang sering menyebabkan revisi dari pembimbing
+5. PRIORITAS PERBAIKAN — urutkan dari yang paling penting diperbaiki`)}
+      />;
+
+    // ── FINALISASI ───────────────────────────────────────────────────────────
+    case 'proposal-lengkap':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Kompilasi Proposal Sempro"
+        description="Susun proposal komprehensif (Bab 1–3) yang siap dipresentasikan di seminar proposal."
+        fields={[
+          {
+            id: 'ringkasan_bab1', label: 'Ringkasan Bab 1 (poin-poin utama)',
+            placeholder: 'Contoh: Topik: X, Masalah: Y, Tujuan: Z, Manfaat: W',
+            isTextarea: true,
+          },
+          {
+            id: 'ringkasan_bab2', label: 'Ringkasan Bab 2 (teori yang digunakan)',
+            placeholder: 'Contoh: Teori X (Bandura), Teori Y (Rogers), 8 penelitian terdahulu',
+          },
+          {
+            id: 'ringkasan_bab3', label: 'Ringkasan Bab 3 (metode)',
+            placeholder: 'Contoh: Kuantitatif survei, 183 sampel, kuesioner Likert, regresi berganda',
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan EXECUTIVE SUMMARY PROPOSAL PENELITIAN yang komprehensif dan siap dipresentasikan:
+Inti Bab 1: ${i.ringkasan_bab1 || '—'}
+Inti Bab 2: ${i.ringkasan_bab2 || '—'}
+Inti Bab 3: ${i.ringkasan_bab3 || '—'}
+
+Hasilkan:
+1. JUDUL LENGKAP (berikan 3 alternatif judul yang baik sesuai kaidah)
+2. ABSTRAK PROPOSAL (250 kata: latar belakang + masalah + tujuan + metode + manfaat)
+3. RANGKUMAN EKSEKUTIF (1 halaman: isu, gap, tujuan, metode, kontribusi)
+4. SLIDE DECK OUTLINE (8–10 slide: judul setiap slide + poin utama)`)}
+        outputFormat="1. Judul (3 alternatif) 2. Abstrak 3. Rangkuman Eksekutif 4. Outline Slide Presentasi"
+      />;
+
+    case 'simulasi-sempro':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Simulasi Pertanyaan Sempro"
+        description="Prediksi pertanyaan penguji seminar proposal dan strategi menjawab secara kompeten."
+        badge="Populer"
+        tips={[
+          "Penguji sempro fokus pada: kelayakan masalah, kualitas teori, dan feasibility metode.",
+          "Siapkan jawaban untuk 'Mengapa tidak menggunakan metode X?' dan 'Apa novelty penelitian ini?'"
+        ]}
+        fields={[
+          {
+            id: 'judul_penelitian', label: 'Judul / Topik Penelitian',
+            placeholder: 'Contoh: Pengaruh Work-Life Balance terhadap Burnout pada Karyawan Milenial',
+          },
+          {
+            id: 'metode_singkat', label: 'Metode Singkat',
+            placeholder: 'Contoh: Kuantitatif, survei 150 responden, regresi berganda SPSS',
+          },
+          {
+            id: 'kelemahan', label: 'Kelemahan / Keterbatasan yang Anda Khawatirkan',
+            placeholder: 'Contoh: Sampel terlalu sempit, instrumen belum diuji, teori masih satu perspektif',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Simulasikan seminar proposal dengan judul:
+"${i.judul_penelitian || 'Judul belum diisi'}"
+Metode: ${i.metode_singkat || '—'}
+Kelemahan yang saya khawatirkan: ${i.kelemahan || '—'}
+
+Berikan 10 pertanyaan penguji sempro yang paling mungkin ditanyakan, meliputi:
+- Pertanyaan tentang urgensi dan novelty
+- Pertanyaan kritis tentang teori/kajian pustaka
+- Pertanyaan tentang kelayakan metode
+- Pertanyaan tentang keterbatasan
+- Pertanyaan "jebakan" tentang definisi dan konsep
+
+Untuk setiap pertanyaan:
+PERTANYAAN: [teks pertanyaan]
+TIPE: [Klarifikasi / Tantangan / Eksplorasi]
+STRATEGI JAWABAN: [cara menjawab agar terkesan kompeten, termasuk frasa pembuka yang baik]`)}
+        outputFormat="10 pertanyaan masing-masing dengan: Pertanyaan | Tipe | Strategi Jawaban"
       />;
 
     case 'simulasi-sidang':
-      return <GenericGenerator 
+      return <GenericGenerator
         toolId={toolId}
-        title="Simulasi Pertanyaan Sidang"
-        description="Dapatkan daftar pertanyaan jebakan penguji beserta cara menjawabnya."
+        title="Simulasi Sidang Akhir"
+        description="Persiapan komprehensif untuk sidang skripsi: pertanyaan sulit, strategi defensi, dan manajemen tekanan."
         fields={[
-          { id: 'kelemahan', label: 'Apa kelemahan/keterbatasan penelitian Anda?', placeholder: 'Contoh: Sampel terlalu kecil, instrumen tidak diuji validitas', isTextarea: true }
+          {
+            id: 'judul', label: 'Judul Skripsi',
+            placeholder: 'Contoh: Analisis Pengaruh X, Y, Z terhadap W pada Perusahaan...',
+          },
+          {
+            id: 'temuan_kontroversial', label: 'Temuan yang Mungkin Diperdebatkan',
+            placeholder: 'Contoh: H2 ditolak, sampel tidak representatif, ada outlier yang tidak dijelaskan',
+            isTextarea: true,
+          },
+          {
+            id: 'tipe_sidang', label: 'Tipe Sidang',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'sidang_skripsi_s1', label: 'Sidang Skripsi S1' },
+              { value: 'sidang_tesis_s2', label: 'Sidang Tesis S2' },
+              { value: 'ujian_komprehensif', label: 'Ujian Komprehensif' },
+            ]
+          }
         ]}
-        taskTemplate={(i) => `Simulasikan sidang akhir. Saya mengakui penelitian saya memiliki keterbatasan: ${i.kelemahan}.\nBerikan 7 pertanyaan paling sulit/jebakan yang mungkin ditanyakan dosen penguji terkait keterbatasan tersebut, lalu sertakan strategi cara saya (mahasiswa) harus menjawabnya agar tetap terlihat kompeten.`}
+        taskTemplate={i => t(`Bantu saya mempersiapkan ${i.tipe_sidang || 'sidang skripsi'} untuk judul:
+"${i.judul || '—'}"
+Temuan yang mungkin diperdebatkan: ${i.temuan_kontroversial || '—'}
+
+Berikan:
+1. 12 PERTANYAAN SIDANG PALING SULIT (termasuk 3 "pertanyaan jebakan" tentang metodologi)
+   Format: [Pertanyaan] + [Mengapa Penguji Menanyakan Ini] + [Strategi Jawaban Ideal]
+2. TEMPLATE PEMBUKAAN PRESENTASI SINGKAT (2 menit, menarik dan percaya diri)
+3. KALIMAT STANDAR untuk situasi tidak tahu jawaban: cara merespons jujur tapi tetap profesional
+4. TIPS MANAJEMEN TEKANAN: 5 strategi mental untuk tetap tenang saat sidang`)}
+        outputFormat="Bagian 1: 12 pertanyaan + strategi. Bagian 2: Template pembukaan. Bagian 3-4: Kalimat & tips."
       />;
 
-    // Fallback for any tool not specifically mapped yet
-    default:
-      return <GenericGenerator 
+    case 'panduan-docx':
+      return <GenericGenerator
         toolId={toolId}
-        title={`Generator: ${toolId}`}
-        description="Alat ini sedang dalam versi beta generik."
+        title="Panduan Format DOCX Skripsi"
+        description="Prompt untuk memformat naskah sesuai standar A4, TNR 12, margin 4/3/3/3, spasi 1.5."
         fields={[
-          { id: 'input', label: 'Informasi Kunci', placeholder: 'Masukkan detail yang dibutuhkan...', isTextarea: true }
+          {
+            id: 'bagian_format', label: 'Bagian yang Perlu Diformat',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'seluruh_dokumen', label: 'Seluruh Dokumen' },
+              { value: 'heading_saja', label: 'Heading & Hierarki' },
+              { value: 'daftar_pustaka', label: 'Daftar Pustaka' },
+              { value: 'tabel_gambar', label: 'Tabel & Gambar' },
+            ]
+          },
+          {
+            id: 'kebutuhan_khusus', label: 'Kebutuhan / Catatan Khusus',
+            placeholder: 'Contoh: Kampus saya menggunakan margin 4/3/3/3, spasi 1.5 untuk body, 1.0 untuk kutipan panjang',
+          }
         ]}
-        taskTemplate={(i) => `Bantu saya membuat konten untuk bagian ${toolId} berdasarkan informasi ini: ${i.input}`}
+        taskTemplate={i => t(`Berikan panduan lengkap dan prompt AI untuk memformat ${i.bagian_format || 'seluruh dokumen'} skripsi ke standar akademis Indonesia:
+Kebutuhan khusus: ${i.kebutuhan_khusus || 'standar umum'}
+
+Berikan:
+1. SPESIFIKASI FORMAT LENGKAP:
+   - Kertas: A4, orientasi Portrait
+   - Margin: Kiri 4cm, Kanan 3cm, Atas 3cm, Bawah 3cm
+   - Font Body: Times New Roman 12pt
+   - Spasi Body: 1,5 baris | Spasi Kutipan Panjang: 1,0 baris
+   - Heading BAB: TNR 14pt, Bold, Kapital, Tengah
+   - Sub-bab 1.1: TNR 12pt, Bold, kiri
+   - Sub-subbab 1.1.1: TNR 12pt, Bold, Italic, kiri
+   - Penomoran halaman: awal romawi kecil, isi angka Arab
+2. INSTRUKSI WORD STEP-BY-STEP untuk menerapkan format ini
+3. PROMPT AI untuk minta AI merapikan satu bagian dokumen sesuai format ini`)}
+      />;
+
+    // ── JURNAL TOOLS ─────────────────────────────────────────────────────────
+    case 'jurnal-topik':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Pencarian Topik Jurnal dengan Novelty"
+        description="Temukan topik artikel jurnal yang memiliki kebaruan dan kontribusi yang jelas."
+        badge="Mulai di sini"
+        fields={[
+          {
+            id: 'bidang', label: 'Bidang / Sub-bidang Ilmu',
+            placeholder: 'Contoh: Manajemen SDM, Pendidikan STEM, Kesehatan Masyarakat',
+          },
+          {
+            id: 'keahlian', label: 'Data / Keahlian yang Anda Miliki',
+            placeholder: 'Contoh: Akses ke data perusahaan startup, pengalaman mengajar 3 tahun, data survey 200 responden',
+            isTextarea: true,
+          },
+          {
+            id: 'target_jurnal', label: 'Target Jurnal (opsional)',
+            placeholder: 'Contoh: Jurnal Sinta 2 Indonesia, Scopus Q3 bidang education',
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menemukan topik artikel jurnal yang memiliki novelty tinggi:
+Bidang: ${i.bidang || '—'}
+Aset/Keahlian saya: ${i.keahlian || '—'}
+Target jurnal: ${i.target_jurnal || 'jurnal terindeks nasional'}
+
+Berikan:
+1. 5 IDE TOPIK dengan tingkat novelty berbeda (dari incremental sampai disruptive)
+   Format: [Judul Draft] | [Novelty/Kontribusi] | [Tingkat Kesulitan] | [Estimasi Waktu Penelitian]
+2. Untuk topik terbaik: OUTLINE SINGKAT struktur IMRaD
+3. STRATEGI PENCARIAN LITERATUR: 5 keyword Boolean untuk database Scopus/WoS`)}
+      />;
+
+    case 'jurnal-gap':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Literature Gap Analysis untuk Jurnal"
+        description="Identifikasi celah dari literatur yang ada untuk membangun justifikasi penelitian."
+        fields={[
+          {
+            id: 'topik', label: 'Topik Penelitian',
+            placeholder: 'Contoh: Dampak AI terhadap pekerjaan kreatif',
+          },
+          {
+            id: 'literatur_yang_ada', label: 'Ringkasan Literatur yang Sudah Anda Baca',
+            placeholder: 'Contoh: Smith (2022) fokus di negara maju. Zhang (2023) hanya lihat desainer grafis. Belum ada yang...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya mengidentifikasi literature gap untuk:
+Topik: ${i.topik || '—'}
+Literatur yang sudah ada: ${i.literatur_yang_ada || '—'}
+
+Berikan:
+1. PETA LITERATUR: kluster penelitian yang sudah ada (oleh siapa, fokus apa)
+2. IDENTIFIKASI GAP: 3–4 celah spesifik (metodologis, kontekstual, konseptual, atau temporal)
+3. POSISI PENELITIAN ANDA: kalimat "The present study aims to fill the gap by…"
+4. PARAGRAF JUSTIFIKASI NOVELTY yang bisa langsung dimasukkan di Introduction`)}
+      />;
+
+    case 'imrad-intro':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Introduction — IMRaD"
+        description="Tulis Introduction jurnal: background, research gap, tujuan, dan kontribusi penelitian."
+        fields={[
+          {
+            id: 'topik_singkat', label: 'Topik & Konteks Penelitian',
+            placeholder: 'Contoh: Efektivitas pembelajaran berbasis game untuk meningkatkan literasi sains siswa SMP',
+          },
+          {
+            id: 'gap_singkat', label: 'Research Gap Utama',
+            placeholder: 'Contoh: Penelitian sebelumnya belum menguji efek jangka panjang dan konteks Indonesia',
+          },
+          {
+            id: 'tujuan', label: 'Tujuan / Research Objective',
+            placeholder: 'Contoh: Menguji efektivitas X terhadap Y dalam konteks Z',
+          }
+        ]}
+        taskTemplate={i => t(`Tuliskan bagian INTRODUCTION artikel jurnal ilmiah:
+Topik: ${i.topik_singkat || '—'}
+Research Gap: ${i.gap_singkat || '—'}
+Tujuan: ${i.tujuan || '—'}
+
+Gunakan struktur funnel (CARS model - Swales):
+1. Move 1 — Establishing Territory: gambar kondisi global/area penelitian (2 paragraf)
+2. Move 2 — Establishing Niche: tunjukkan gap/masalah yang belum terselesaikan (1–2 paragraf)
+3. Move 3 — Occupying the Niche: state tujuan, kontribusi, dan struktur artikel ini (1 paragraf)
+
+Total: 400–600 kata. Sertakan placeholder sitasi [Author, Year].`)}
+        outputFormat="Struktur 3-Move Introduction, total 400–600 kata, dengan placeholder sitasi."
+      />;
+
+    case 'imrad-methods':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Methods — IMRaD"
+        description="Tulis bagian Methods yang reproducible, detail, dan sesuai standar jurnal internasional."
+        fields={[
+          {
+            id: 'desain', label: 'Research Design',
+            placeholder: 'Contoh: Quasi-experimental, pre-post test with control group',
+          },
+          {
+            id: 'partisipan', label: 'Participants / Sample',
+            placeholder: 'Contoh: 60 undergraduate students, purposive sampling, inclusion criteria: ...',
+          },
+          {
+            id: 'instrumen', label: 'Instruments & Measures',
+            placeholder: 'Contoh: Validated 20-item Likert scale (α=0.87), adapted from Smith (2019)',
+          },
+          {
+            id: 'prosedur_analisis', label: 'Procedure & Analysis',
+            placeholder: 'Contoh: 8-week intervention, ANOVA with post-hoc Tukey, SPSS v.26',
+          }
+        ]}
+        taskTemplate={i => t(`Write the METHODS section of a journal article:
+Design: ${i.desain || '—'}
+Participants: ${i.partisipan || '—'}
+Instruments: ${i.instrumen || '—'}
+Procedure & Analysis: ${i.prosedur_analisis || '—'}
+
+Write subsections:
+2.1 Research Design and Setting
+2.2 Participants / Data Sources
+2.3 Instruments and Measures (include reliability info if provided)
+2.4 Procedure / Data Collection
+2.5 Data Analysis
+
+Each subsection: 2–3 sentences minimum. Use passive voice where appropriate for objectivity. Total: 300–500 words.`)}
+      />;
+
+    case 'imrad-results':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Results — IMRaD"
+        description="Sajikan temuan secara objektif, terstruktur, dan informatif."
+        fields={[
+          {
+            id: 'temuan_data', label: 'Ringkasan Data / Temuan',
+            placeholder: 'Contoh: Group A mean=78.5 (SD=6.2), Group B mean=65.3 (SD=7.1), F(1,58)=42.3, p<.001, η²=.42',
+            isTextarea: true,
+          },
+          {
+            id: 'hipotesis_teruji', label: 'Hipotesis yang Diuji',
+            placeholder: 'Contoh: H1: Game-based learning meningkatkan skor sains (supported). H2: tidak ada efek jender (not supported)',
+            isTextarea: false,
+          }
+        ]}
+        taskTemplate={i => t(`Write the RESULTS section for a journal article:
+Data/Findings: ${i.temuan_data || '—'}
+Hypotheses tested: ${i.hipotesis_teruji || '—'}
+
+Present results with:
+1. Brief description of sample characteristics
+2. Main findings organized by research questions/hypotheses
+3. Statistical values in APA format: F(df1,df2)=X, p=.XXX, effect size
+4. Mention tables/figures as needed: "As shown in Table 1…"
+5. NO interpretation (save for Discussion)
+
+Total: 300–400 words.`)}
+      />;
+
+    case 'imrad-discussion':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Discussion — IMRaD"
+        description="Interpretasikan, bandingkan, dan implikasikan temuan penelitian."
+        fields={[
+          {
+            id: 'temuan_kunci', label: 'Temuan Kunci yang Perlu Diinterpretasikan',
+            placeholder: 'Contoh: Intervensi berhasil meningkatkan skor (effect size besar), perbedaan jender tidak signifikan',
+            isTextarea: true,
+          },
+          {
+            id: 'literatur_komparasi', label: 'Penelitian Sebelumnya untuk Dibandingkan',
+            placeholder: 'Contoh: Sejalan dengan Smith (2022). Berbeda dengan Zhang (2021) yang menemukan...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Write the DISCUSSION section for a journal article:
+Key findings: ${i.temuan_kunci || '—'}
+Comparison literature: ${i.literatur_komparasi || '—'}
+
+Follow this structure:
+1. Restate most important finding (1 sentence — no new data)
+2. Interpretation — WHY did these results occur? (theoretical explanation)
+3. Comparison with prior literature (align & contrast, using [Author, Year])
+4. Theoretical contribution — what does this add to the field?
+5. Practical implications (2–3 actionable recommendations)
+6. Limitations (2–3 honest limitations)
+7. Future research directions (2–3 suggestions)
+
+Total: 500–700 words.`)}
+      />;
+
+    case 'imrad-conclusion':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Conclusion & Abstract — IMRaD"
+        description="Tulis kesimpulan yang kuat dan abstrak bilingual siap submit."
+        fields={[
+          {
+            id: 'tujuan_awal', label: 'Tujuan Penelitian (dari Introduction)',
+            placeholder: 'Contoh: This study aimed to examine the effectiveness of X on Y in context Z',
+          },
+          {
+            id: 'temuan_kunci', label: 'Temuan Kunci (1–3 poin)',
+            placeholder: 'Contoh: (1) X significantly improved Y. (2) No gender difference. (3) Effect size was large.',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Write CONCLUSION and ABSTRACT for a journal article:
+Objective: ${i.tujuan_awal || '—'}
+Key findings: ${i.temuan_kunci || '—'}
+
+1. CONCLUSION (150–200 words):
+   - What was studied
+   - Main findings (answer the research objectives)
+   - Contribution and implications
+   - Closing sentence about significance
+
+2. ABSTRACT IN ENGLISH (200–250 words):
+   Background | Objective | Methods | Results | Conclusion | Keywords (5)
+
+3. ABSTRAK DALAM BAHASA INDONESIA (200–250 kata):
+   Latar Belakang | Tujuan | Metode | Hasil | Kesimpulan | Kata Kunci (5)`)}
+        outputFormat="1. Conclusion 2. Abstract (English) 3. Abstrak (Indonesian)"
+      />;
+
+    case 'response-reviewer':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Response to Reviewer"
+        description="Balas komentar reviewer secara profesional, sistematis, dan persuasif."
+        badge="Penting"
+        tips={[
+          "Selalu berterima kasih kepada reviewer meski kritiknya keras.",
+          "Untuk setiap komentar: Acknowledge → Explain → Show change → Point to manuscript.",
+        ]}
+        fields={[
+          {
+            id: 'komentar_reviewer', label: 'Komentar Reviewer (paste di sini)',
+            placeholder: 'Reviewer 1, Comment 1: The sample size seems insufficient...\nReviewer 1, Comment 2: The theoretical framework...',
+            isTextarea: true,
+          },
+          {
+            id: 'keputusan_editor', label: 'Keputusan Editor',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Major Revision', label: 'Major Revision' },
+              { value: 'Minor Revision', label: 'Minor Revision' },
+              { value: 'Revise & Resubmit', label: 'Revise & Resubmit' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`Help me write a professional "Response to Reviewers" letter for a ${i.keputusan_editor || 'Major Revision'}.
+
+REVIEWER COMMENTS:
+${i.komentar_reviewer || '[reviewer comments not provided]'}
+
+For each comment, provide:
+COMMENT [number]: [quote the comment]
+RESPONSE: [3–4 sentence response: thank the reviewer, explain your decision to accept/reject the suggestion, describe what change was made, cite manuscript location]
+MANUSCRIPT CHANGE: [exact change made or "No change — explanation"]
+
+Start with a professional cover letter paragraph thanking the editors and reviewers.`)}
+      />;
+
+    case 'jurnal-abstrak':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Poles Abstrak Jurnal"
+        description="Perbaiki abstrak agar memenuhi standar kualitas jurnal terindeks Scopus/Sinta."
+        fields={[
+          {
+            id: 'abstrak_asli', label: 'Abstrak Asli',
+            placeholder: 'Paste abstrak jurnal Anda di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'target_jurnal', label: 'Target Jurnal',
+            placeholder: 'Contoh: International Journal of Education, Scopus Q2',
+          }
+        ]}
+        taskTemplate={i => t(`Perbaiki abstrak jurnal berikut untuk memenuhi standar ${i.target_jurnal || 'jurnal internasional terindeks'}:
+
+ABSTRAK ASLI:
+"${i.abstrak_asli || '[abstrak belum diisi]'}"
+
+Berikan:
+1. ANALISIS ABSTRAK ASLI: identifikasi kekurangan (komponen yang hilang, kalimat yang tidak jelas)
+2. ABSTRAK YANG DIPERBAIKI (200–250 kata): harus mengandung Background, Gap, Objective, Method, Results, Conclusion, Keywords
+3. VERSI BAHASA INDONESIA (jika abstrak asli dalam bahasa Inggris, atau sebaliknya)`)}
+      />;
+
+    case 'jurnal-cover-letter':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Cover Letter ke Editor Jurnal"
+        description="Tulis cover letter profesional yang meningkatkan peluang artikel diterima."
+        fields={[
+          {
+            id: 'judul_artikel', label: 'Judul Artikel',
+            placeholder: 'Contoh: The Effect of Game-Based Learning on Science Literacy...',
+          },
+          {
+            id: 'nama_jurnal', label: 'Nama Jurnal Tujuan',
+            placeholder: 'Contoh: Journal of Science Education and Technology',
+          },
+          {
+            id: 'novelty_singkat', label: 'Novelty / Kontribusi Utama (2–3 kalimat)',
+            placeholder: 'Contoh: This study is the first to examine X in the context of Y...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Write a professional cover letter for manuscript submission:
+Article: "${i.judul_artikel || '—'}"
+Journal: ${i.nama_jurnal || '—'}
+Novelty: ${i.novelty_singkat || '—'}
+
+Include:
+1. Opening: why this journal is appropriate for the manuscript
+2. Brief abstract-like summary (3–4 sentences)
+3. Statement of novelty and contribution to the field
+4. Confirmation of ethical compliance (no plagiarism, not under review elsewhere)
+5. Professional closing
+
+Tone: Formal, confident, concise (300–400 words)`)}
+      />;
+
+    case 'jurnal-checklist':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Submission Checklist Jurnal"
+        description="Verifikasi semua persyaratan sebelum submit ke jurnal agar tidak ditolak tanpa review."
+        fields={[
+          {
+            id: 'jurnal_target', label: 'Jurnal Target',
+            placeholder: 'Contoh: Jurnal Pendidikan Indonesia (Sinta 2), atau nama jurnal Scopus',
+          },
+          {
+            id: 'status_naskah', label: 'Status Naskah Saat Ini',
+            placeholder: 'Contoh: IMRaD lengkap, belum ada supplementary, referensi belum dicek ulang',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan submission checklist komprehensif untuk ${i.jurnal_target || 'jurnal ilmiah'}:
+Status naskah: ${i.status_naskah || '—'}
+
+Berikan checklist mencakup:
+1. FORMAT NASKAH (font, margin, spasi, word count, heading style)
+2. KONTEN WAJIB (abstrak, kata kunci, acknowledgment, conflict of interest, ethical statement)
+3. REFERENSI (jumlah, gaya sitasi, kemutakhiran)
+4. FILE SUBMISSION (file naskah, cover letter, supplementary, author info)
+5. PLAGIARISM (batas toleransi, software yang disarankan)
+6. RED FLAGS UMUM yang menyebabkan desk rejection`)}
+      />;
+
+    // ── PROPOSAL TOOLS ───────────────────────────────────────────────────────
+    case 'proposal-latar':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Latar Belakang Urgensi Proposal"
+        description="Bangun argumen mengapa penelitian ini penting dan perlu didanai sekarang."
+        badge="Mulai di sini"
+        fields={[
+          {
+            id: 'masalah', label: 'Masalah yang Ditangani',
+            placeholder: 'Contoh: Tingginya angka stunting di daerah terpencil akibat kurangnya akses informasi gizi',
+            isTextarea: true,
+          },
+          {
+            id: 'urgensi', label: 'Mengapa Harus Sekarang?',
+            placeholder: 'Contoh: Target SDGs 2030, program pemerintah X, data terbaru menunjukkan peningkatan masalah',
+          },
+          {
+            id: 'target_funder', label: 'Lembaga Pemberi Dana (Target)',
+            placeholder: 'Contoh: Kemdikbud (Hibah Riset), BRIN, Kemenkes, LSM Internasional',
+          }
+        ]}
+        taskTemplate={i => t(`Tuliskan Latar Belakang Proposal Penelitian dengan fokus URGENSI:
+Masalah: ${i.masalah || '—'}
+Urgensi waktu: ${i.urgensi || '—'}
+Target funder: ${i.target_funder || 'lembaga akademis/pemerintah'}
+
+Tulis 4–5 paragraf yang:
+1. Gambarkan skala masalah (data kuantitatif global → nasional → lokal)
+2. Tunjukkan dampak negatif jika masalah tidak ditangani
+3. Jelaskan mengapa solusi yang ada belum cukup (gap intervensi)
+4. Tunjukkan mengapa tim peneliti ini yang tepat untuk menanganinya
+5. Tegaskan urgensi waktu dan relevansi dengan prioritas funder`)}
+      />;
+
+    case 'proposal-gap':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Research Gap & Novelty Proposal"
+        description="Tunjukkan kebaruan penelitian dan celah yang belum diisi oleh penelitian sebelumnya."
+        fields={[
+          {
+            id: 'topik', label: 'Topik Penelitian',
+            placeholder: 'Contoh: Intervensi berbasis komunitas untuk mengurangi stunting',
+          },
+          {
+            id: 'penelitian_ada', label: 'Penelitian yang Sudah Ada',
+            placeholder: 'Contoh: Penelitian terdahulu hanya fokus pada program pemerintah, belum ada yang menguji pendekatan komunitas organik',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya memformulasikan Research Gap dan Novelty untuk proposal:
+Topik: ${i.topik || '—'}
+Penelitian yang ada: ${i.penelitian_ada || '—'}
+
+Berikan:
+1. ANALISIS GAP: 3 jenis gap (metodologis / kontekstual / konseptual) yang membuka ruang penelitian ini
+2. PERNYATAAN NOVELTY (2–3 kalimat tajam): apa yang belum pernah dilakukan sebelumnya
+3. KONTRIBUSI PENELITIAN: dampak ilmiah (terhadap teori) dan praktis (terhadap kebijakan/masyarakat)
+4. PARAGRAF "STATE OF THE ART" siap pakai untuk dimasukkan di proposal`)}
+      />;
+
+    case 'proposal-timeline':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Timeline Penelitian"
+        description="Buat jadwal penelitian yang realistis dan detail sesuai durasi yang ditetapkan funder."
+        fields={[
+          {
+            id: 'durasi', label: 'Durasi Penelitian',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: '6 bulan', label: '6 Bulan' },
+              { value: '1 tahun', label: '1 Tahun' },
+              { value: '2 tahun', label: '2 Tahun' },
+              { value: '3 tahun', label: '3 Tahun' },
+            ]
+          },
+          {
+            id: 'metode_penelitian', label: 'Metode Penelitian',
+            placeholder: 'Contoh: Survei + analisis statistik, atau Eksperimen lapangan + FGD',
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan timeline penelitian ${i.durasi || '1 tahun'} untuk:
+Metode: ${i.metode_penelitian || '—'}
+
+Format tabel Gantt chart dengan kolom:
+Kegiatan | Bulan 1 | Bulan 2 | ... dst
+
+Kegiatan harus mencakup:
+- Persiapan (studi literatur, perizinan, instrumen)
+- Pengumpulan data
+- Analisis data
+- Penulisan laporan
+- Diseminasi (seminar, publikasi)
+- Luaran spesifik per tahap
+
+Juga berikan narasi justifikasi timeline.`)}
+        outputFormat="Tabel Gantt + Narasi Justifikasi Timeline"
+      />;
+
+    case 'proposal-luaran':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Target Luaran Penelitian"
+        description="Definisikan luaran wajib dan tambahan yang realistis sesuai ekspektasi funder."
+        fields={[
+          {
+            id: 'jenis_hibah', label: 'Jenis Hibah / Skema',
+            placeholder: 'Contoh: Penelitian Dasar Unggulan (PDU), Hibah Brin, Penelitian Terapan',
+          },
+          {
+            id: 'resources', label: 'Kapasitas Tim',
+            placeholder: 'Contoh: 2 dosen, 3 mahasiswa S2, akses laboratorium, jaringan industri',
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya merancang Target Luaran Penelitian untuk ${i.jenis_hibah || 'hibah penelitian'}:
+Kapasitas tim: ${i.resources || '—'}
+
+Susun:
+1. LUARAN WAJIB sesuai skema hibah (artikel jurnal, laporan, prototipe, dll)
+2. LUARAN TAMBAHAN (HKI, buku, modul, kebijakan rekomendasi)
+3. INDIKATOR KEBERHASILAN per luaran (terukur dan spesifik)
+4. TARGET JURNAL untuk publikasi (nama jurnal, level Sinta/Scopus)
+5. STRATEGI DISEMINASI (seminar, workshop, media)`)}
+      />;
+
+    case 'proposal-anggaran':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Justifikasi Anggaran Penelitian"
+        description="Buat rincian anggaran yang logis, terperinci, dan mudah disetujui reviewer."
+        fields={[
+          {
+            id: 'total_anggaran', label: 'Total Anggaran yang Diajukan',
+            placeholder: 'Contoh: Rp 50.000.000 atau Rp 200.000.000',
+          },
+          {
+            id: 'komponen', label: 'Komponen Biaya Utama',
+            placeholder: 'Contoh: Survey lapangan ke 3 kota, uji lab, honorarium RA, pembelian bahan habis pakai',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menyusun justifikasi anggaran penelitian:
+Total Anggaran: ${i.total_anggaran || '—'}
+Komponen Utama: ${i.komponen || '—'}
+
+Berikan:
+1. TABEL RINCIAN ANGGARAN dengan kolom: No | Komponen | Volume | Satuan | Harga Satuan | Total
+   Kategorikan ke: (a) Personalia, (b) Bahan Habis Pakai, (c) Perjalanan, (d) Sewa/Jasa
+2. JUSTIFIKASI NARATIF per kategori: mengapa biaya ini diperlukan dan wajar
+3. PROPORSI YANG DISARANKAN (% per kategori sesuai standar umum hibah)
+4. TIPS agar anggaran lebih mudah disetujui reviewer`)}
+      />;
+
+    // ── FIKSI TOOLS ──────────────────────────────────────────────────────────
+    case 'generator-premis':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Premis Cerita"
+        description="Temukan ide cerita unik dengan konflik sentral yang kuat dan relevan."
+        badge="Mulai di sini"
+        fields={[
+          {
+            id: 'genre', label: 'Genre Utama',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Thriller Psikologis', label: 'Thriller' },
+              { value: 'Romansa Kontemporer', label: 'Romansa' },
+              { value: 'Fantasi', label: 'Fantasi' },
+              { value: 'Fiksi Ilmiah', label: 'Sci-Fi' },
+              { value: 'Horor', label: 'Horor' },
+              { value: 'Slice of Life', label: 'Slice of Life' },
+            ]
+          },
+          {
+            id: 'tema', label: 'Tema / Isu yang Ingin Dieksplorasi',
+            placeholder: 'Contoh: identitas, pengkhianatan, keluarga disfungsional, teknologi vs humanitas',
+          },
+          {
+            id: 'inspirasi', label: 'Inspirasi / Elemen Khusus (opsional)',
+            placeholder: 'Contoh: Setting Indonesia 2040, karakter perempuan usia 30-an, unsur folklore Jawa',
+          }
+        ]}
+        taskTemplate={i => t(`Berikan 5 PREMIS CERITA ${i.genre || 'fiksi'} yang unik dan powerful:
+Tema yang ingin dieksplorasi: ${i.tema || 'bebas'}
+Elemen khusus: ${i.inspirasi || 'tidak ada'}
+
+Untuk setiap premis:
+PREMIS [n]: [1–2 kalimat deskripsi inti cerita]
+KONFLIK SENTRAL: [kalimat 1: apa yang dipertaruhkan?]
+HOOK: [mengapa pembaca tidak bisa berhenti baca?]
+POTENSI TEMA: [apa makna atau pesan yang bisa digali?]
+TINGKAT KESULITAN PENULISAN: [Pemula / Menengah / Mahir]
+
+Setelah 5 premis, rekomendasikan premis terbaik untuk saya beserta alasannya.`)}
+      />;
+
+    case 'logline-builder':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Logline Builder"
+        description="Rangkum seluruh cerita dalam 1–2 kalimat yang langsung membuat orang ingin membaca."
+        tips={[
+          "Logline terbaik mengandung: Protagonis + Tujuan + Antagonis/Hambatan + Taruhan.",
+          "Hindari nama karakter—gunakan identitas: 'seorang detektif tua', 'mahasiswi ambisius'.",
+        ]}
+        fields={[
+          {
+            id: 'premis', label: 'Premis / Sinopsis Singkat',
+            placeholder: 'Ceritakan ide cerita Anda secara bebas...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya membuat LOGLINE dari cerita ini:
+"${i.premis || '[premis belum diisi]'}"
+
+Berikan:
+1. 3 VERSI LOGLINE (masing-masing 1–2 kalimat, berbeda pendekatan: emosional, aksi, misteri)
+2. Analisis KEKUATAN dan KELEMAHAN masing-masing logline
+3. LOGLINE TERBAIK dengan penjelasan mengapa paling efektif
+4. ELEVATOR PITCH (30 detik verbal version): cara cerita cerita ini ke orang yang baru kenal`)}
+      />;
+
+    case 'genre-tone':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Tone, Genre & Target Pembaca"
+        description="Tentukan DNA cerita Anda: suasana, gaya bahasa, dan siapa yang ingin Anda jangkau."
+        fields={[
+          {
+            id: 'cerita_singkat', label: 'Cerita / Premis Singkat',
+            placeholder: 'Contoh: Kisah tentang seorang ahli kriptografi yang menemukan pesan tersembunyi di balik lukisan modern',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Analisis dan rekomendasikan DNA cerita berikut:
+"${i.cerita_singkat || '—'}"
+
+Berikan:
+1. REKOMENDASI GENRE UTAMA + SUB-GENRE (contoh: Literary Fiction / Psychological Thriller)
+2. TONE & MOOD SPECTRUM: dari gelap-terang, serius-ringan, intim-epik — posisikan cerita ini di mana
+3. TARGET PEMBACA PRIMER: demografi, minat, preferensi baca
+4. COMPARATIVE TITLES: 3 novel/film yang mirip ("Jika kamu suka X, kamu akan suka cerita ini")
+5. GAYA BAHASA yang disarankan: POV, tense, sentence rhythm, level vocabulary`)}
+      />;
+
+    case 'profil-tokoh':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Profil Tokoh Utama (Protagonis)"
+        description="Gali karakter yang multidimensional—motivasi, luka batin, kelemahan, dan arc transformasi."
+        tips={[
+          "Karakter terbaik punya Want (tujuan eksternal) vs Need (kebutuhan internal yang berlawanan).",
+          "Kelemahan protagonis harus langsung relevan dengan konflik utama cerita.",
+        ]}
+        fields={[
+          {
+            id: 'nama_karakter', label: 'Nama & Identitas Dasar',
+            placeholder: 'Contoh: Arya, 28 tahun, analis keuangan, Jakarta',
+          },
+          {
+            id: 'peran', label: 'Peran dalam Cerita',
+            placeholder: 'Contoh: Protagonis utama yang harus mengungkap konspirasi sambil menyelamatkan ayahnya',
+          },
+          {
+            id: 'backstory', label: 'Latar Belakang / Trauma (opsional)',
+            placeholder: 'Contoh: Ditinggal ibu saat usia 7 tahun, selalu merasa tidak cukup baik',
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya mengembangkan karakter:
+Identitas: ${i.nama_karakter || '—'}
+Peran: ${i.peran || '—'}
+Backstory: ${i.backstory || 'belum ada'}
+
+Buatkan profil karakter komprehensif:
+1. DIMENSI FISIK: penampilan, cara bicara, gesture khas
+2. DIMENSI PSIKOLOGIS:
+   - WANT: apa yang secara sadar mereka kejar
+   - NEED: apa yang sebenarnya mereka butuhkan (sering berlawanan dengan want)
+   - FEAR: ketakutan terdalam
+   - FLAW: kelemahan karakter yang menjadi hambatan
+   - WOUND: luka masa lalu yang membentuk mereka
+3. DIMENSI SOSIAL: relasi dengan keluarga, teman, musuh
+4. ARC TRANSFORMASI: perubahan apa yang akan dialami dari awal ke akhir cerita?
+5. VOICE SAMPLE: contoh 3 dialog khas yang mencerminkan suara unik karakter ini`)}
+      />;
+
+    case 'antagonis':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Antagonis & Desain Konflik"
+        description="Rancang penentang yang kuat, believable, dan membuat protagonis benar-benar terancam."
+        tips={[
+          "Antagonis terbaik percaya mereka adalah pahlawan dalam cerita mereka sendiri.",
+          "Antagonis yang kuat = protagonis yang kesulitan. Jangan buat antagonis yang terlalu mudah dikalahkan.",
+        ]}
+        fields={[
+          {
+            id: 'jenis_antagonis', label: 'Jenis Antagonis',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Antagonis Personal (karakter manusia)', label: 'Karakter Manusia' },
+              { value: 'Antagonis Sistem/Institusi', label: 'Sistem/Institusi' },
+              { value: 'Antagonis Internal (diri sendiri)', label: 'Internal/Diri Sendiri' },
+              { value: 'Antagonis Alam/Supernatural', label: 'Alam/Supernatural' },
+            ]
+          },
+          {
+            id: 'konteks_konflik', label: 'Konteks Konflik dengan Protagonis',
+            placeholder: 'Contoh: Keduanya menginginkan hal yang sama tapi memiliki nilai berbeda. Atau: antagonis adalah cermin gelap protagonis',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya merancang antagonis ${i.jenis_antagonis || 'karakter manusia'} yang kuat:
+Konteks konflik: ${i.konteks_konflik || '—'}
+
+Kembangkan:
+1. MOTIVASI ANTAGONIS: mengapa mereka melakukan ini (dari sudut pandang mereka sendiri, logis dan simpatetik)
+2. WORLDVIEW: bagaimana mereka melihat dunia berbeda dari protagonis
+3. KEKUATAN yang membuat mereka benar-benar mengancam
+4. KELEMAHAN tersembunyi (yang bisa dieksploitasi tapi tidak klise)
+5. HUBUNGAN dengan protagonis: apa yang mengikat dan apa yang memisahkan mereka?
+6. POLA ESKALASI KONFLIK: bagaimana antagonis memperburuk situasi di Act 1, 2, dan 3
+7. QUOTE ICONIC: 2–3 kalimat khas yang mencerminkan worldview mereka`)}
+      />;
+
+    case 'karakter-pendukung':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Karakter Pendukung & Dinamika Relasi"
+        description="Rancang karakter sekunder yang memperkaya dunia cerita dan mempengaruhi protagonist."
+        fields={[
+          {
+            id: 'peran_pendukung', label: 'Peran yang Dibutuhkan',
+            placeholder: 'Contoh: Sahabat yang jadi mentor, mentor yang ternyata punya agenda, rival yang akhirnya jadi sekutu',
+          },
+          {
+            id: 'dinamika_utama', label: 'Dinamika dengan Protagonis',
+            placeholder: 'Contoh: Teman masa kecil yang kini berbeda jalan, bos yang misterius, adik yang menjadi beban',
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya merancang karakter pendukung:
+Peran: ${i.peran_pendukung || '—'}
+Dinamika dengan protagonis: ${i.dinamika_utama || '—'}
+
+Berikan:
+1. PROFIL SINGKAT: nama, identitas, peran fungsional dalam plot
+2. FUNGSI NARATIF: apa yang mereka "lakukan" untuk cerita (foil, mentor, comic relief, dll)
+3. DINAMIKA RELASI: bagaimana relasi ini berkembang dari awal ke akhir
+4. ARC SENDIRI: apakah karakter ini punya perubahan sendiri, atau statis?
+5. SCENE KUNCI: 2–3 momen penting karakter ini dengan protagonis`)}
+      />;
+
+    case 'world-building':
+      return <GenericGenerator
+        toolId={toolId}
+        title="World Building"
+        description="Bangun dunia cerita yang konsisten, imajinatif, dan penuh dengan detail yang hidup."
+        fields={[
+          {
+            id: 'setting_dasar', label: 'Setting Dasar',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'Dunia Nyata Kontemporer', label: 'Dunia Nyata' },
+              { value: 'Dunia Fantasi Sekunder', label: 'Fantasi' },
+              { value: 'Fiksi Ilmiah (masa depan)', label: 'Sci-Fi Masa Depan' },
+              { value: 'Alternate History', label: 'Sejarah Alternatif' },
+              { value: 'Dunia Pasca-Apokalips', label: 'Post-Apokalips' },
+            ]
+          },
+          {
+            id: 'elemen_unik', label: 'Elemen Unik / Premis Dunia',
+            placeholder: 'Contoh: Dunia di mana kenangan bisa dijual. Atau: Nusantara 2150, laut naik 10 meter',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya membangun dunia untuk cerita ${i.setting_dasar || 'fiksi'}:
+Premis unik: ${i.elemen_unik || '—'}
+
+Kembangkan dunia ini dalam aspek-aspek berikut:
+1. GEOGRAFI & FISIKA DUNIA: peta konseptual, iklim, batas-batas penting
+2. SISTEM KEKUASAAN: pemerintahan, hierarki sosial, konflik antar kekuatan
+3. EKONOMI & KEHIDUPAN SEHARI-HARI: bagaimana orang hidup, bekerja, bertahan
+4. BUDAYA & TRADISI: kepercayaan, seni, ritual, bahasa/slang unik
+5. RULES OF THE WORLD: apa yang bisa dan tidak bisa dilakukan (terutama untuk elemen fantasi/sci-fi)
+6. TENSIONS & CONFLICTS: konflik struktural yang built-in dalam dunia ini
+7. DETAIL SENSORI: suara, bau, rasa khas dunia ini untuk membuat setting terasa nyata`)}
+      />;
+
+    case 'setting-detail':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Detail Setting Adegan"
+        description="Rancang latar tempat dan waktu yang imersif untuk satu adegan spesifik."
+        fields={[
+          {
+            id: 'lokasi', label: 'Lokasi Adegan',
+            placeholder: 'Contoh: Pasar malam di kota pelabuhan kuno, atau lab penelitian bawah tanah',
+          },
+          {
+            id: 'mood_adegan', label: 'Mood / Atmosfer yang Diinginkan',
+            placeholder: 'Contoh: Menegangkan dan klaustrofobik, atau magis dan nostalgis',
+          },
+          {
+            id: 'karakter_hadir', label: 'Karakter yang Ada di Adegan',
+            placeholder: 'Contoh: Protagonis baru pertama kali ke sana, merasa asing dan waspada',
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menulis DESKRIPSI SETTING yang imersif untuk adegan di:
+Lokasi: ${i.lokasi || '—'}
+Mood: ${i.mood_adegan || '—'}
+Karakter: ${i.karakter_hadir || '—'}
+
+Tulis:
+1. DESKRIPSI SETTING (2 paragraf, POV karakter): gunakan sensory details (visual, suara, bau, tekstur, suhu)
+2. DETAIL UNIK yang membuat setting ini tak terlupakan (1–2 elemen "worldbuilding")
+3. CARA MENGINTEGRASIKAN karakter dengan setting (bukan hanya latar pasif—setting harus bereaksi/mempengaruhi karakter)
+4. FORESHADOWING OPTION: elemen setting yang bisa digunakan sebagai simbol atau foreshadowing`)}
+      />;
+
+    case 'struktur-3babak':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Struktur 3 Babak"
+        description="Rancang kerangka cerita: Setup, Confrontation, Resolution dengan plot points kunci."
+        tips={[
+          "Act 1 (~25%): perkenalkan dunia dan karakter, akhiri dengan Inciting Incident.",
+          "Act 2 (~50%): protagonis berjuang, gagal, belajar, akhiri dengan Dark Night of the Soul.",
+          "Act 3 (~25%): klimaks, resolusi, dan new normal.",
+        ]}
+        fields={[
+          {
+            id: 'premis', label: 'Premis / Logline Cerita',
+            placeholder: 'Contoh: Seorang dokter yang kehilangan ingatannya harus menemukan siapa yang meracuninya sebelum ia mati',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya merancang STRUKTUR 3 BABAK untuk:
+"${i.premis || '[premis belum diisi]'}"
+
+Breakdown setiap babak:
+ACT 1 — SETUP:
+- Opening Image & Hook
+- Ordinary World
+- Inciting Incident
+- Debate / Refusal of Call
+- Break into Act 2 (Plot Point 1)
+
+ACT 2 — CONFRONTATION:
+- Fun & Games / Rising Stakes
+- Midpoint (False Victory / False Defeat)
+- Bad Guys Close In
+- All Is Lost
+- Dark Night of the Soul
+- Break into Act 3 (Plot Point 2)
+
+ACT 3 — RESOLUTION:
+- Climax
+- Climactic Moment
+- Resolution / Denouement
+- Final Image
+
+Untuk setiap beat: [Beat Name]: [Apa yang terjadi — 2–3 kalimat konkret]`)}
+      />;
+
+    case 'scene-list':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Scene List"
+        description="Buat daftar adegan utama dengan tujuan plot yang jelas untuk setiap adegan."
+        fields={[
+          {
+            id: 'ringkasan_cerita', label: 'Ringkasan Cerita / Outline Kasar',
+            placeholder: 'Ceritakan garis besar alur cerita Anda...',
+            isTextarea: true,
+          },
+          {
+            id: 'jumlah_bab', label: 'Estimasi Jumlah Bab/Adegan',
+            placeholder: 'Contoh: 20 bab, atau novel pendek ~15 adegan',
+          }
+        ]}
+        taskTemplate={i => t(`Buat SCENE LIST untuk:
+Ringkasan cerita: ${i.ringkasan_cerita || '—'}
+Target: ${i.jumlah_bab || '~20 adegan'}
+
+Untuk setiap adegan gunakan format:
+ADEGAN [n]: [Judul Singkat]
+LOKASI & WAKTU: [di mana dan kapan]
+KARAKTER: [siapa yang hadir]
+TUJUAN PLOT: [apa yang harus terjadi secara naratif]
+TUJUAN KARAKTER: [apa yang karakter inginkan dalam adegan ini]
+KONFLIK: [apa hambatan/ketegangan adegan ini]
+ENDING ADEGAN: [bagaimana adegan berakhir — berhasil/gagal/twist]
+KONEKSI KE TEMA: [opsional]`)}
+      />;
+
+    case 'opening-scene':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Opening Scene"
+        description="Tulis adegan pembuka yang langsung menarik perhatian dan memperkenalkan dunia cerita."
+        badge="Penting"
+        tips={[
+          "In medias res: mulai di tengah aksi, bukan di latar belakang.",
+          "5 baris pertama menentukan apakah pembaca lanjut atau tidak.",
+          "Perkenalkan protagonist, suara/tone, dan stakes dalam 3 halaman pertama.",
+        ]}
+        fields={[
+          {
+            id: 'premis', label: 'Premis / Konteks Cerita',
+            placeholder: 'Contoh: Thriller tentang jurnalis yang menemukan konspirasi di balik perusahaan farmasi terbesar Indonesia',
+          },
+          {
+            id: 'opening_type', label: 'Tipe Opening yang Diinginkan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'In Medias Res (langsung di aksi)', label: 'In Medias Res' },
+              { value: 'Character Intro (perkenalan karakter kuat)', label: 'Character Intro' },
+              { value: 'World Building (perkenalan dunia)', label: 'World Building' },
+              { value: 'Mystery Hook (pertanyaan langsung)', label: 'Mystery Hook' },
+            ]
+          },
+          {
+            id: 'tone', label: 'Tone / Suasana',
+            placeholder: 'Contoh: Gelap dan menegangkan, atau hangat tapi dengan undertone melankolis',
+          }
+        ]}
+        taskTemplate={i => t(`Tulis OPENING SCENE (500–800 kata) untuk:
+Cerita: ${i.premis || '—'}
+Tipe opening: ${i.opening_type || 'In Medias Res'}
+Tone: ${i.tone || '—'}
+
+Opening yang kuat harus:
+- Mulai dengan kalimat pertama yang menghantam
+- Segera perkenalkan protagonis dalam aksi (bukan deskripsi pasif)
+- Establish tone dan voice cerita
+- Plant sebuah pertanyaan yang membuat pembaca penasaran
+- Akhiri adegan pertama dengan hook yang kuat
+
+Setelah menulis opening, berikan:
+ANALISIS: 3 pilihan kalimat pertama alternatif dengan efek yang berbeda`)}
+      />;
+
+    case 'dialogue-workshop':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Dialogue Workshop"
+        description="Tulis dialog natural, penuh subtext, dan mencerminkan kepribadian unik setiap karakter."
+        tips={[
+          "Dialog terbaik melakukan dua hal sekaligus: maju-plot dan reveal-character.",
+          "Orang jarang berkata langsung apa yang mereka maksud—gunakan subtext.",
+          "Setiap karakter harus punya 'suara' berbeda yang bisa dikenali tanpa nama.",
+        ]}
+        fields={[
+          {
+            id: 'situasi', label: 'Situasi / Konteks Adegan',
+            placeholder: 'Contoh: Dua bersaudara yang lama tidak bertemu, bertemu di rumah sakit menjaga ayah yang sekarat',
+            isTextarea: true,
+          },
+          {
+            id: 'tujuan_dialog', label: 'Apa yang Harus Dicapai Dialog Ini',
+            placeholder: 'Contoh: Kakak mencoba meminta maaf tanpa langsung berkata maaf. Adik belum siap memaafkan tapi juga ingin rujuk.',
+          }
+        ]}
+        taskTemplate={i => t(`Tulis DIALOG untuk adegan:
+Situasi: ${i.situasi || '—'}
+Tujuan: ${i.tujuan_dialog || '—'}
+
+Tulis dialog 300–500 kata dengan:
+- Setiap karakter bicara BERBEDA (ritme, kosakata, cara menghindari topik)
+- SUBTEXT kuat — apa yang tidak diucapkan sama pentingnya dengan yang diucapkan
+- Stage direction minimal (hindari: "kata A dengan marah", lebih ke dialog itu sendiri yang menunjukkan emosi)
+- Natural gaps: interupsi, kalimat tidak selesai, perubahan topik mendadak
+
+Setelah dialog, berikan:
+ANALISIS SUBTEXT: apa yang sebenarnya dikatakan vs dipikirkan setiap karakter`)}
+      />;
+
+    case 'deskripsi-adegan':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Deskripsi Naratif & Sensory Detail"
+        description="Tulis narasi yang imersif dengan detail sensoris yang kaya—bukan sekadar visual."
+        fields={[
+          {
+            id: 'adegan', label: 'Adegan yang Ingin Ditulis',
+            placeholder: 'Contoh: Karakter memasuki pasar malam pertama kalinya setelah bertahun-tahun pergi dari kampung halaman',
+          },
+          {
+            id: 'emosi_karakter', label: 'Keadaan Emosi Karakter',
+            placeholder: 'Contoh: Nostalgia bercampur kecemasan, takut menemukan sesuatu yang sudah berubah',
+          }
+        ]}
+        taskTemplate={i => t(`Tulis DESKRIPSI NARATIF yang imersif untuk:
+Adegan: ${i.adegan || '—'}
+Emosi karakter: ${i.emosi_karakter || '—'}
+
+Tulis 2–3 paragraf dengan:
+- SEMUA 5 INDERA: visual (warna/gerakan), suara (spesifik, bukan "ramai"), bau (konkret), sentuhan/tekstur, rasa (jika relevan)
+- FILTER PERSEPSI karakter: detail apa yang mereka perhatikan dan apa yang mereka abaikan (sesuai emosi mereka)
+- INTERNAL MONOLOGUE yang muncul organik dari deskripsi
+- Satu METAFORA atau IMAGE yang memorable
+
+Hindari: purple prose, deskripsi yang menghentikan alur, kata sifat berlebihan.`)}
+      />;
+
+    case 'consistency-check':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Consistency Check"
+        description="Identifikasi inkonsistensi plot, karakter, dan dunia cerita yang perlu diperbaiki."
+        fields={[
+          {
+            id: 'sinopsis', label: 'Sinopsis / Ringkasan Cerita',
+            placeholder: 'Ceritakan plot secara kronologis, termasuk detail yang mungkin bertentangan...',
+            isTextarea: true,
+          },
+          {
+            id: 'kekhawatiran', label: 'Kekhawatiran / Inkonsistensi yang Sudah Anda Curigai',
+            placeholder: 'Contoh: Di bab 3 karakter X belum tahu tentang Y, tapi di bab 7 dia bertindak seolah tahu',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`Lakukan CONSISTENCY CHECK untuk cerita:
+Sinopsis: ${i.sinopsis || '—'}
+Kekhawatiran: ${i.kekhawatiran || '—'}
+
+Periksa dan laporkan:
+1. PLOT HOLES: kejadian yang tidak logis atau tidak memiliki setup yang cukup
+2. CHARACTER INCONSISTENCIES: perilaku atau pengetahuan karakter yang bertentangan
+3. WORLD-BUILDING INCONSISTENCIES: aturan dunia yang dilanggar
+4. TIMELINE ISSUES: kejadian yang tidak cocok secara kronologis
+5. CONTINUITY ERRORS: detail kecil yang berubah tanpa penjelasan
+
+Untuk setiap masalah: [Bab/Adegan] + [Masalah] + [Solusi yang Disarankan]`)}
+      />;
+
+    case 'pacing-check':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Pacing & Tempo Check"
+        description="Evaluasi ritme cerita—bagian mana yang terlalu lambat dan mana yang terlalu terburu-buru."
+        fields={[
+          {
+            id: 'scene_list', label: 'Daftar Adegan / Bab',
+            placeholder: 'Tuliskan judul/ringkasan tiap bab secara berurutan...',
+            isTextarea: true,
+          },
+          {
+            id: 'masalah_pacing', label: 'Masalah Pacing yang Sudah Anda Rasakan',
+            placeholder: 'Contoh: Bab 5–8 terasa sangat lambat, klimaks di bab 20 terlalu terburu-buru',
+          }
+        ]}
+        taskTemplate={i => t(`Evaluasi PACING cerita berdasarkan:
+Struktur adegan: ${i.scene_list || '—'}
+Masalah yang dirasakan: ${i.masalah_pacing || '—'}
+
+Berikan analisis:
+1. PACING DIAGRAM: identifikasi ritme tiap segmen (lambat/sedang/cepat)
+2. TENSION ARC: apakah ketegangan naik secara konsisten menuju klimaks?
+3. BAGIAN TERLALU LAMBAT: identifikasi dan berikan solusi (potong, kompres, atau tambah konflik)
+4. BAGIAN TERLALU CEPAT: identifikasi dan berikan solusi (perlambat, tambah scene transisi)
+5. BREATHING ROOM: apakah ada cukup momen tenang di antara momen intens?
+6. REKOMENDASI STRUKTURAL: saran konkret untuk meningkatkan pacing secara keseluruhan`)}
+      />;
+
+    // ── FALLBACK ─────────────────────────────────────────────────────────────
+    default:
+      return <GenericGenerator
+        toolId={toolId}
+        title={`Tool: ${toolId.replace(/-/g, ' ')}`}
+        description="Alat ini sedang dalam pengembangan. Gunakan form di bawah untuk membuat prompt custom."
+        fields={[
+          {
+            id: 'input', label: 'Informasi / Konteks',
+            placeholder: 'Masukkan detail yang Anda butuhkan...',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => `Bantu saya dengan topik berikut:\n${i.input || '—'}`}
       />;
   }
 }
