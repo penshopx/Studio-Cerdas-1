@@ -2,6 +2,7 @@ import React from "react";
 import { GenericGenerator } from "./GenericGenerator";
 import { WizardIde } from "./WizardIde";
 import { EvaluasiRubrik } from "./EvaluasiRubrik";
+import { ArketipKarakter } from "./ArketipKarakter";
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 function t(s: string) { return s.trim(); }
@@ -1385,6 +1386,9 @@ Berikan:
 4. COMPARATIVE TITLES: 3 novel/film yang mirip ("Jika kamu suka X, kamu akan suka cerita ini")
 5. GAYA BAHASA yang disarankan: POV, tense, sentence rhythm, level vocabulary`)}
       />;
+
+    case 'arketip-karakter':
+      return <ArketipKarakter />;
 
     case 'profil-tokoh':
       return <GenericGenerator

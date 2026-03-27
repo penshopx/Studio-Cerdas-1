@@ -201,6 +201,7 @@ export const fiksiModes: ModeDef[] = [
     title: "Karakter",
     icon: User,
     tools: [
+      { id: "arketip-karakter", title: "Perpustakaan Arketip (100+)", description: "Pilih dari 100+ arketip karakter dan generate prompt profil instan.", type: "standard", badge: "Baru" },
       { id: "profil-tokoh", title: "Profil Tokoh Utama", description: "Gali motivasi, kelemahan, ketakutan, dan arc protagonis.", type: "standard" },
       { id: "antagonis", title: "Antagonis & Konflik", description: "Rancang oposisi yang kuat dan believable.", type: "standard" },
       { id: "karakter-pendukung", title: "Karakter Pendukung", description: "Tentukan peran dan dinamika karakter sekunder.", type: "standard" }

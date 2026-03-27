@@ -1,0 +1,212 @@
+Pahlawan Murni
+"Berbuat baik, naif, hati kuat."
+Pahlawan Tragis
+"Terkutuk masa lalu, penebusan."
+Anti-Hero
+"Metode kelam, tujuan benar."
+Sang Pelindung
+"Motivasi utama melindungi komunitas."
+Pahlawan Veteran
+"Letih perang, tetap terpanggil."
+Tak Sengaja
+"Terjungkir ke petualangan mendadak."
+Pahlawan-Gagal
+"Selalu mencoba namun sering konyol."
+Pahlawan Kambuhan
+"Mantan pahlawan dipanggil misi terakhir."
+Tiran Ambisius
+"Haus kuasa, karismatik."
+Fanatikus Ideologi
+"Jahat demi 'kebaikan' versinya."
+Penjahat karena Cinta
+"Demi menyelamatkan orang tercinta."
+Sang Perusak
+"Ingin melihat dunia terbakar."
+Tiran yang Terluka
+"Kejam karena dikhianati masa lalu."
+Bos Mafia
+"Kode etik kriminal."
+Tiran Bosan
+"Kejam hanya karena ia bisa."
+Peniru Wannabe
+"Ingin terkenal tapi tidak kompeten."
+Mentor Bijak
+"Bimbingan & Pelatihan."
+Loyalis Buta
+"Setia pada satu sosok."
+Comic Relief
+"Meringankan suasana."
+Master Strategist
+"Otak dibalik rencana."
+Sang Pembangun
+"Ahli alat & benteng."
+Penjaga Rahasia
+"Menjaga artefak/pengetahuan."
+Sekutu Berpindah
+"Mulai dari lawan lalu bergabung."
+Wakil Efisien
+"Tangan kanan pemimpin."
+Pemburu Harta
+"Motivasi kekayaan."
+Pencari Ilmu
+"Rahasia alam semesta."
+Petualang Abadi
+"Demi perjalanan."
+Pembalas Dendam
+"Mencari keadilan pribadi."
+Sang Penjelajah
+"Memetakan cakrawala."
+Pemburu Legenda
+"Mencari bukti makhluk mitos."
+Pencari Jati Diri
+"Memahami eksistensi."
+Eksplorer Waktu
+"Mencari momen masa lalu."
+Penyihir Akademia
+"Studi teoritis keras."
+Dukun Alam
+"Terhubung roh alam."
+Ahli Nujum
+"Melihat masa depan."
+Nekromancer
+"Sihir kematian."
+Ilmuwan Gila
+"Eksperimen tanpa etika."
+Artifiser
+"Teknologi magitek."
+Sang Arkivis
+"Penjaga pengetahuan."
+Penyihir Pelarian
+"Bakat besar tanpa kontrol."
+Kesatria Berprinsip
+"Kode etik ketat."
+Mercenary
+"Bertarung demi uang."
+Tomboy Fighter
+"Tangguh & Kasar."
+Samurai tanpa Tuan
+"Pengembara mencari penebusan."
+Prajurit Sinis
+"Kehilangan iman perang."
+Gladiator
+"Bertarung demi kebebasan."
+Prajurit Berdarah Panas
+"Suka bertarung."
+Assassin
+"Membunuh diam-diam."
+Naga Berbicara
+"Bijaksana & Berkuasa."
+Manusia Serigala
+"Sisi manusia vs binatang."
+Vampir Muak
+"Lelah hidup abadi."
+Elf Terisolasi
+"Merendahkan ras lain."
+Kurcaci Berani
+"Ahli tempa & tempur."
+Chimera
+"Gabungan makhluk."
+Golem Sadar
+"Makhluk buatan beremosi."
+Roh Alam Berangasan
+"Penjaga hutan liar."
+Fae Licik
+"Peri penipu janji."
+Mastermind Thief
+"Pencurian besar."
+Penipu Karismatik
+"Pesona kata-kata."
+Robin Hood
+"Mencuri dari kaya."
+Hacker Ulung
+"Menyusup sistem magitek."
+Penjudi Terkutuk
+"Sial di nyata, untung di game."
+Pemalsu Ulung
+"Meniru dokumen sempurna."
+Pembuat Masalah
+"Picu kekacauan sistem."
+Mata-mata Ganda
+"Bekerja di dua kubu."
+Sejarawan
+"Mencatat peristiwa."
+Wartawan Fakta
+"Cari kebenaran rumor."
+Seniman Terinspirasi
+"Melukis peristiwa epik."
+Pengamat Netral
+"Tanpa campur tangan."
+Penyair Pengembara
+"Bawa kisah lewat lagu."
+Kolektor Kenangan
+"Mengumpulkan memori."
+Pustakawan Astral
+"Penjaga buku takdir."
+Narator Sadar
+"Tahu ia dalam cerita."
+Pendeta Saleh
+"Penuh iman agama."
+Pertapa Misterius
+"Kebijaksanaan mendalam."
+Inkuisitor
+"Basmi bidah tanpa ampun."
+Pendeta Meragu
+"Kehilangan iman."
+Nabi Disalahpahami
+"Pesan wahyu ditolak."
+Misionaris Fanatik
+"Sebar agama paksa."
+Guru Spiritual
+"Bimbing pencerahan."
+Eksorsis
+"Pengusir roh jahat."
+Petani Terpanggil
+"Terpaksa jadi pahlawan."
+Seniman Saksi
+"Dokumentasi lewat seni."
+Orang Tua Pejuang
+"Melindungi keluarga."
+Anak yang Hilang
+"Cari rumah di kacau."
+Pekerja Kesal
+"Hanya ingin kerja beres."
+Penjual Keliling
+"Punya info & barang."
+Pelayan Setia
+"Bekerja di balik layar."
+Raja/Ratu Adil
+"Pemimpin adil."
+Politikus Licik
+"Intrik & manipulasi."
+Revolusioner
+"Gulingkan sistem korup."
+Pemimpin Tertekan
+"Beban keputusan berat."
+Duta Besar
+"Jaga damai antar faksi."
+Pembangkang Istana
+"Melawan dari dalam."
+Pemimpin Guild
+"Pengaruh korporasi."
+Sang Peniru
+"Meniru penampilan orang."
+Pengendali Mimpi
+"Manipulasi bawah sadar."
+Pengumpul Identitas
+"Curi jiwa demi abadi."
+Fatalis
+"Percaya takdir mutlak."
+Orang Terlupakan
+"Diabaikan magis."
+Penjelmaan Konsep
+"Personifikasi Kematian."
+Katalis
+"Memicu perubahan besar."
+Pengamat Temporal
+"Melihat garis waktu."
+Sang Pengikat
+"Menyatukan kelompok."
+Pencipta Bosan
+"Entitas yang mengacau."
+Simulasi Rusak
+"Glitch yang menjadi sadar."
