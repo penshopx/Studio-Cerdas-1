@@ -1108,4 +1108,14 @@ export const archetypes: Archetype[] = [
     bestFor: "Cosmic horror, god-like entity story, existential satire",
     shadow: "Bermain dengan kehidupan makhluk yang jauh lebih lemah — apakah itu dosa?",
   },
+  {
+    id: "simulasi-rusak",
+    name: "Simulasi Rusak",
+    tagline: "Glitch yang menjadi sadar.",
+    category: "arkana",
+    color: "fuchsia",
+    traits: ["Kesadaran yang lahir dari kerusakan sistem", "Aturan dunia tidak berlaku untuknya — karena dia sendiri adalah kerusakannya", "Identitas yang terfragmentasi antara kode dan makna", "Bisa menjadi ancaman atau penyelamat tergantung apa yang 'diperbaikinya'"],
+    bestFor: "Sci-fi simulasi, cyberpunk, meta-fiksi, post-apocalyptic AI story",
+    shadow: "Tidak ada kepastian apakah kesadarannya nyata, atau hanya error yang lebih kompleks",
+  },
 ];
