@@ -92,6 +92,8 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi — kurangi deteksi AI tanpa mengubah makna.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak, bab, atau bagian skripsi ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang tepat.", type: "standard", badge: "Baru" },
       { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Ubah kejadian sehari-hari menjadi abstrak jurnal ilmiah yang berbobot — bisa serius, absurd, atau total chaos.", type: "standard", badge: "Viral 🔥" },
+      { id: "feedback-dosen", title: "Simulasi Feedback Dosen Pembimbing", description: "Paste draft — AI berperan sebagai dosen pembimbing dan berikan feedback: poin kuat, kelemahan kritis, prioritas revisi, dan pertanyaan yang akan diajukan.", type: "standard", badge: "Baru" },
+      { id: "cek-plagiarisme", title: "Cek Plagiarisme & Strategi Originalitas", description: "Identifikasi pola teks berisiko plagiarisme dan dapatkan versi yang lebih original — siap sebelum dicek Turnitin.", type: "standard", badge: "Baru" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
       { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
     ]
@@ -148,6 +150,8 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Reviewer nasional, internasional, metodolog, dan editor jurnal dalam satu sistem.", type: "custom", badge: "Baru" },
       { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang berbeda — persiapan terbaik sebelum submit ke jurnal.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
+      { id: "feedback-dosen", title: "Simulasi Feedback Dosen Pembimbing", description: "AI berperan sebagai dosen pembimbing/editor — feedback terstruktur: poin kuat, kelemahan, prioritas revisi, dan pertanyaan bimbingan.", type: "standard", badge: "Baru" },
+      { id: "cek-plagiarisme", title: "Cek Plagiarisme & Strategi Originalitas", description: "Identifikasi pola teks berisiko plagiarisme dan dapatkan versi yang lebih original — siap sebelum cek Turnitin/Urkund.", type: "standard", badge: "Baru" },
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
@@ -211,6 +215,8 @@ export const akademikProposalModes: ModeDef[] = [
     tools: [
       { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang berbeda — persiapan terbaik sebelum sempro.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
+      { id: "feedback-dosen", title: "Simulasi Feedback Dosen Pembimbing", description: "AI berperan sebagai dosen pembimbing — feedback terstruktur: poin kuat, kelemahan, prioritas revisi, dan pertanyaan yang akan diajukan saat bimbingan.", type: "standard", badge: "Baru" },
+      { id: "cek-plagiarisme", title: "Cek Plagiarisme & Strategi Originalitas", description: "Identifikasi pola teks berisiko plagiarisme dan dapatkan versi yang lebih original sebelum dicek Turnitin.", type: "standard", badge: "Baru" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan proposal ke Inggris (atau sebaliknya) untuk keperluan jurnal atau presentasi internasional.", type: "standard", badge: "Baru" },
@@ -307,6 +313,34 @@ export const profesionalModes: ModeDef[] = [
         description: "Pilih dari 20 departemen & 100+ peran → generate prompt expert untuk ChatGPT/Gemini/Claude.",
         type: "standard",
         badge: "20 Departemen"
+      }
+    ]
+  },
+  {
+    id: "p-dosen",
+    title: "Dosen & Pengampu",
+    icon: GraduationCap,
+    tools: [
+      {
+        id: "feedback-dosen",
+        title: "Simulasi Feedback Dosen Pembimbing",
+        description: "AI berperan sebagai dosen pembimbing — review draft mahasiswa & hasilkan feedback terstruktur: poin kuat, kelemahan kritis, prioritas revisi, dan prediksi pertanyaan bimbingan.",
+        type: "standard",
+        badge: "Untuk Dosen"
+      },
+      {
+        id: "cek-plagiarisme",
+        title: "Cek Plagiarisme & Strategi Originalitas",
+        description: "Analisis teks mahasiswa untuk pola berisiko plagiarisme — kalimat generik, terjemahan literal, parafrase buruk — dan hasilkan strategi orisinalitas konkret.",
+        type: "standard",
+        badge: "Untuk Dosen"
+      },
+      {
+        id: "rps-silabus",
+        title: "Generator RPS & Silabus Berbasis OBE",
+        description: "Buat Rencana Pembelajaran Semester (RPS/RPKPS) lengkap berbasis OBE — CPL, CPMK, materi per pertemuan, metode, penilaian, dan referensi — siap upload ke sistem akademik.",
+        type: "standard",
+        badge: "Untuk Dosen"
       }
     ]
   }

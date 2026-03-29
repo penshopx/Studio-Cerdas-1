@@ -2965,6 +2965,269 @@ Buat checklist "Apa yang harus saya kuasai sebelum sidang/ujian":
 5. CHECKLIST PERSIAPAN`}
       />;
 
+    // ── FEEDBACK DOSEN PEMBIMBING ─────────────────────────────────────────────
+    case 'feedback-dosen': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Simulasi Feedback Dosen Pembimbing"
+        description="Paste draft atau paragraf — AI simulasikan respons dosen pembimbing: poin kuat, kelemahan kritis, prioritas revisi, dan pertanyaan yang akan diajukan saat bimbingan."
+        tip="Gunakan untuk 'test' draft sebelum bimbingan sungguhan. Semakin detail draftmu, semakin akurat feedback-nya."
+        fields={[
+          {
+            id: 'bab', label: 'Bab / Bagian yang Di-review',
+            placeholder: 'Contoh: Bab 1 Latar Belakang, Bab 2 Kajian Pustaka, Bab 3 Metodologi...',
+            type: 'select',
+            options: [
+              { value: 'Bab 1 — Latar Belakang & Rumusan Masalah', label: 'Bab 1 — Latar Belakang & Rumusan Masalah' },
+              { value: 'Bab 2 — Kajian Pustaka / Tinjauan Teori', label: 'Bab 2 — Kajian Pustaka / Tinjauan Teori' },
+              { value: 'Bab 3 — Metodologi Penelitian', label: 'Bab 3 — Metodologi Penelitian' },
+              { value: 'Bab 4 — Hasil & Pembahasan', label: 'Bab 4 — Hasil & Pembahasan' },
+              { value: 'Bab 5 — Kesimpulan & Saran', label: 'Bab 5 — Kesimpulan & Saran' },
+              { value: 'Abstrak', label: 'Abstrak' },
+              { value: 'Proposal Penelitian (Bab 1–3)', label: 'Proposal Penelitian (Bab 1–3)' },
+              { value: 'Draft Jurnal (IMRAD)', label: 'Draft Jurnal (IMRAD)' },
+            ]
+          },
+          {
+            id: 'draft', label: 'Draft / Teks yang Ingin Di-review',
+            placeholder: 'Paste paragraf atau bagian draft skripsi/jurnal Anda di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'rigor', label: 'Tingkat Kekritisan Dosen',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Pembimbing Supportif — fokus pada perbaikan bertahap, nada membangun', label: 'Supportif' },
+              { value: 'Pembimbing Standar — seimbang antara pujian dan kritik konstruktif', label: 'Standar' },
+              { value: 'Pembimbing Ketat — detail, kritis, tidak ada yang lolos, standar tinggi', label: 'Ketat' },
+              { value: 'Penguji Sidang — sangat kritis, cari kelemahan dari semua sudut', label: 'Penguji Sidang' },
+            ]
+          },
+          {
+            id: 'fokus', label: 'Fokus Review Khusus (opsional)',
+            placeholder: 'Contoh: "Tolong cek apakah argumentasi latar belakang sudah kuat" atau "Fokus ke koherensi antar paragraf"',
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah dosen pembimbing skripsi/tesis berpengalaman dengan tingkat kekritisan: **${i.rigor || 'Standar'}**.
+
+Mahasiswa membawa draft **${i.bab || 'bab belum ditentukan'}** untuk bimbingan. Berikan feedback yang komprehensif dan terstruktur.
+
+**DRAFT YANG DIBAWA MAHASISWA:**
+${i.draft || '—'}
+
+${i.fokus ? `**PERMINTAAN KHUSUS MAHASISWA:** ${i.fokus}` : ''}
+
+Berikan feedback bimbingan yang realistis dan actionable.`}
+        outputFormat={`**FEEDBACK BIMBINGAN**
+
+---
+
+## ✅ POIN KUAT (Yang Sudah Baik)
+[3–5 poin spesifik yang perlu dipertahankan]
+
+## ❌ KELEMAHAN KRITIS (Harus Direvisi)
+[Urutkan dari yang paling prioritas ke minor — spesifik dan actionable]
+
+## 📋 PRIORITAS REVISI
+| # | Masalah | Saran Perbaikan | Urgensi |
+|---|---------|-----------------|---------|
+
+## ❓ PERTANYAAN YANG AKAN DIAJUKAN SAAT BIMBINGAN
+[5–8 pertanyaan yang kemungkinan besar akan diajukan dosen pembimbing]
+
+## 💡 SARAN PENGEMBANGAN
+[Langkah konkret agar draft ini naik ke level berikutnya]
+
+## 📊 ESTIMASI SIAP BIMBINGAN
+[Skala 1–10 beserta penjelasan singkat mengapa]`}
+      />;
+    }
+
+    // ── CEK PLAGIARISME & ORIGINALITAS ───────────────────────────────────────
+    case 'cek-plagiarisme': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Cek Plagiarisme & Strategi Originalitas"
+        description="Identifikasi pola teks yang berisiko plagiarisme — kalimat generik, terjemahan literal, parafrase buruk — dan dapatkan versi yang lebih original dengan tetap mempertahankan makna akademis."
+        tip="Tool ini bukan pengganti Turnitin/iThenticate, tapi membantu Anda memperbaiki teks SEBELUM dicek. Fokus pada pola bahasa dan strategi orisinalitas."
+        fields={[
+          {
+            id: 'teks', label: 'Teks / Paragraf yang Ingin Dicek',
+            placeholder: 'Paste paragraf atau bagian tulisan yang ingin dianalisis...',
+            isTextarea: true,
+          },
+          {
+            id: 'topik', label: 'Topik / Judul Penelitian (opsional)',
+            placeholder: 'Contoh: Pengaruh media sosial terhadap prestasi belajar mahasiswa',
+          },
+          {
+            id: 'gaya', label: 'Output yang Diinginkan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Analisis lengkap + versi yang diperbaiki', label: 'Analisis + Perbaikan' },
+              { value: 'Hanya analisis risiko dan diagnosis', label: 'Hanya Analisis' },
+              { value: 'Langsung berikan versi original tanpa analisis panjang', label: 'Langsung Perbaiki' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah pakar deteksi plagiarisme akademik dan penulisan ilmiah. Analisis teks berikut untuk risiko plagiarisme dan bantu tingkatkan orisinalitasnya.
+
+**TEKS YANG DIANALISIS:**
+${i.teks || '—'}
+
+${i.topik ? `**KONTEKS PENELITIAN:** ${i.topik}` : ''}
+
+**MODE OUTPUT:** ${i.gaya || 'Analisis lengkap + versi yang diperbaiki'}
+
+Fokus pada: pola kalimat generik/klise, terjemahan literal yang kaku, struktur yang terlalu mirip sumber, dan frasa akademis yang terlalu umum.`}
+        outputFormat={`## 🔍 DIAGNOSIS RISIKO PLAGIARISME
+
+**Estimasi Risiko:** [RENDAH / SEDANG / TINGGI]
+
+### Pola Berisiko yang Terdeteksi:
+| # | Kalimat/Frasa Bermasalah | Jenis Risiko | Saran |
+|---|--------------------------|--------------|-------|
+
+---
+
+## ⚠️ BAGIAN KRITIS (Prioritas Perbaikan)
+[Kutip bagian spesifik dan jelaskan mengapa berisiko]
+
+---
+
+## ✏️ VERSI YANG DIREKOMENDASIKAN
+[Teks yang sama, ditulis ulang dengan:
+- Struktur kalimat yang lebih unik
+- Kosakata akademis yang lebih spesifik
+- Argumentasi yang lebih personal/analitis]
+
+---
+
+## 💡 STRATEGI ORIGINALITAS
+[5 tips konkret untuk membuat tulisan ini lebih original tanpa mengubah substansi]`}
+      />;
+    }
+
+    // ── GENERATOR RPS & SILABUS OBE ──────────────────────────────────────────
+    case 'rps-silabus': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator RPS & Silabus Berbasis OBE"
+        description="Buat Rencana Pembelajaran Semester (RPS/RPKPS) yang lengkap sesuai standar OBE (Outcome-Based Education) — siap diunggah ke sistem akademik kampus."
+        tip="OBE mensyaratkan keselarasan antara CPL → CPMK → Indikator → Metode → Penilaian. AI akan otomatis membangun keselarasan ini."
+        fields={[
+          {
+            id: 'matkul', label: 'Nama Mata Kuliah',
+            placeholder: 'Contoh: Metodologi Penelitian, Kalkulus I, Hukum Perdata, Psikologi Sosial...',
+          },
+          {
+            id: 'sks', label: 'Beban SKS & Jenis',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: '2 SKS (Teori)', label: '2 SKS — Teori' },
+              { value: '3 SKS (Teori)', label: '3 SKS — Teori' },
+              { value: '2 SKS (Praktikum)', label: '2 SKS — Praktikum' },
+              { value: '3 SKS (Teori 2 + Praktikum 1)', label: '3 SKS — Teori 2 + Praktikum 1' },
+              { value: '4 SKS (Teori 3 + Praktikum 1)', label: '4 SKS — Teori 3 + Praktikum 1' },
+              { value: '6 SKS (Skripsi/Tugas Akhir)', label: '6 SKS — Skripsi/Tugas Akhir' },
+            ]
+          },
+          {
+            id: 'prodi', label: 'Program Studi & Jenjang',
+            placeholder: 'Contoh: S1 Manajemen, S1 Teknik Informatika, S2 Hukum, D3 Keperawatan...',
+          },
+          {
+            id: 'cpl', label: 'Capaian Pembelajaran Lulusan (CPL) yang Didukung',
+            placeholder: 'Contoh: CPL-3: Mampu menganalisis masalah bisnis menggunakan metode kuantitatif; CPL-7: Mampu bekerja dalam tim multidisiplin...',
+            isTextarea: true,
+          },
+          {
+            id: 'metode', label: 'Metode Pembelajaran Utama',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'Problem-Based Learning (PBL)', label: 'Problem-Based Learning (PBL)' },
+              { value: 'Project-Based Learning (PjBL)', label: 'Project-Based Learning (PjBL)' },
+              { value: 'Case-Based Learning (CBL)', label: 'Case-Based Learning (CBL)' },
+              { value: 'Ceramah + Diskusi + Tugas', label: 'Ceramah + Diskusi + Tugas (Konvensional)' },
+              { value: 'Flipped Classroom + Diskusi', label: 'Flipped Classroom' },
+              { value: 'Kombinasi (sesuaikan per pertemuan)', label: 'Kombinasi Adaptif' },
+            ]
+          },
+          {
+            id: 'pertemuan', label: 'Jumlah Pertemuan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: '14 pertemuan (+ UTS + UAS)', label: '14 pertemuan (standar)' },
+              { value: '16 pertemuan (+ UTS + UAS)', label: '16 pertemuan' },
+              { value: '8 pertemuan (Semester Pendek)', label: '8 pertemuan (Smtr Pendek)' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah pakar kurikulum OBE (Outcome-Based Education) yang berpengalaman merancang RPS untuk perguruan tinggi Indonesia.
+
+Buat RPS/RPKPS lengkap berbasis OBE untuk:
+
+**MATA KULIAH:** ${i.matkul || '—'}
+**SKS:** ${i.sks || '—'}
+**PROGRAM STUDI:** ${i.prodi || '—'}
+**CPL YANG DIDUKUNG:** ${i.cpl || 'Disesuaikan dengan mata kuliah'}
+**METODE PEMBELAJARAN:** ${i.metode || 'Kombinasi Adaptif'}
+**JUMLAH PERTEMUAN:** ${i.pertemuan || '14 pertemuan'}
+
+Pastikan keselarasan penuh: CPL → CPMK → Indikator Penilaian → Materi → Metode → Bobot Nilai.`}
+        outputFormat={`# RENCANA PEMBELAJARAN SEMESTER (RPS)
+
+**Mata Kuliah:** | **SKS:** | **Program Studi:**
+**Semester:** | **Dosen Pengampu:**
+
+---
+
+## A. CAPAIAN PEMBELAJARAN
+
+### CPL yang Didukung:
+[Daftar CPL dari prodi]
+
+### Capaian Pembelajaran Mata Kuliah (CPMK):
+| CPMK | Deskripsi | CPL yang Didukung |
+|------|-----------|-------------------|
+
+---
+
+## B. RENCANA PERTEMUAN
+
+| Prt | Kemampuan Akhir (Sub-CPMK) | Materi Pokok | Metode | Media | Penilaian | Bobot |
+|-----|---------------------------|--------------|--------|-------|-----------|-------|
+[14/16 baris pertemuan]
+
+---
+
+## C. SISTEM PENILAIAN
+
+| Komponen | Instrumen | Bobot |
+|----------|-----------|-------|
+| Tugas/Project | | |
+| UTS | | |
+| UAS | | |
+| Partisipasi | | |
+| **Total** | | **100%** |
+
+---
+
+## D. REFERENSI
+[Minimal 5 referensi: buku teks utama + jurnal + sumber digital]
+
+---
+
+## E. CATATAN DOSEN
+[Tips implementasi per pertemuan + warning materi yang sering salah pahami mahasiswa]`}
+      />;
+    }
+
     // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
     case 'asisten-profesional':
       return <StudioProfesional />;
