@@ -1823,6 +1823,182 @@ Berikan analisis:
     case 'julycia-orkestrasi':
       return <JulyciaOrkestrasi />;
 
+    // ── BRAIN DUMP → OUTLINE PENELITIAN ───────────────────────────────────────
+    case 'brain-dump':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Brain Dump → Outline Penelitian"
+        description="Tuang semua pikiran, catatan kasar, transkripsi diskusi, atau voice note — AI akan mengubahnya menjadi komponen penelitian yang terstruktur dan siap dikerjakan."
+        tips={[
+          "Terinspirasi dari Notis.ai: buang semua 'busywork' ke AI. Tidak perlu rapi — tulis saja apa yang ada di kepala.",
+          "Cocok untuk: transkripsi diskusi dengan dosen, catatan saat baca jurnal, coret-coretan mind map, atau voice note yang sudah ditranskrip.",
+          "AI akan mengidentifikasi: topik, gap, RQ, metode, variabel, dan langkah berikutnya — semuanya dari catatan mentah Anda."
+        ]}
+        fields={[
+          {
+            id: 'catatan_mentah', label: 'Catatan Mentah / Brain Dump',
+            placeholder: `Tulis atau paste apapun — format bebas, tidak perlu rapi!
+
+Contoh:
+- jadi aku mau neliti soal burnout di startup, kayaknya banyak yang stress banget apalagi post-pandemi
+- baca paper Chen 2022 kayaknya ada gap soal konteks Asia Tenggara belum banyak diteliti
+- dosen bilang mending fokus ke startup tahap early stage dulu
+- variabel: beban kerja, dukungan atasan, burnout, mungkin moderasi sama usia/gender?
+- metode kayaknya survei aja, kalau bisa 100-150 orang
+- deadline sempro bulan depan, udah kepikiran judul tapi belum pasti`,
+            isTextarea: true,
+          },
+          {
+            id: 'jenis_output', label: 'Apa yang Paling Kamu Butuhkan Sekarang?',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'outline_lengkap', label: 'Outline penelitian lengkap (judul, gap, RQ, metode, variabel)' },
+              { value: 'langkah_berikutnya', label: 'Langkah konkret yang harus dilakukan selanjutnya' },
+              { value: 'pertanyaan_dosen', label: 'Pertanyaan yang perlu ditanyakan ke dosen pembimbing' },
+              { value: 'semua', label: 'Semua di atas — ringkasan + outline + langkah + pertanyaan' },
+            ]
+          },
+          {
+            id: 'konteks', label: 'Konteks Tambahan (opsional)',
+            placeholder: 'Contoh: S1 manajemen, semester 6, target jurnal SINTA 2, pembimbing ketat soal metode kuantitatif',
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Ubah catatan mentah / brain dump berikut menjadi outline penelitian yang terstruktur dan actionable.
+
+CATATAN MENTAH:
+"""
+${i.catatan_mentah || '[catatan belum diisi]'}
+"""
+
+Kebutuhan utama: ${i.jenis_output || 'semua'}
+Konteks: ${i.konteks || 'tidak ada'}
+
+Instruksi pemrosesan:
+1. EKSTRAKSI INFORMASI — Identifikasi semua informasi yang tersembunyi dalam catatan mentah ini:
+   - Topik/bidang yang diminati
+   - Masalah atau gap yang diidentifikasi
+   - Pertanyaan penelitian yang tersirat
+   - Variabel/konsep yang disebutkan
+   - Metode yang dipertimbangkan
+   - Kendala atau batasan yang ada
+
+2. OUTPUT sesuai kebutuhan (${i.jenis_output || 'semua'}):
+
+   A. OUTLINE PENELITIAN TERSTRUKTUR:
+      - Judul sementara (2-3 opsi, dari yang paling konservatif ke paling ambisius)
+      - Topik & bidang ilmu
+      - Latar belakang masalah (3 poin utama)
+      - Research gap yang teridentifikasi
+      - Rumusan masalah (dalam bentuk pertanyaan)
+      - Tujuan penelitian
+      - Variabel penelitian (dependen, independen, moderasi jika ada)
+      - Pendekatan metodologi yang disarankan
+      - Populasi & sampel (estimasi)
+
+   B. LANGKAH BERIKUTNYA (to-do list prioritas):
+      - 5-7 langkah konkret yang harus dilakukan, urut dari yang paling mendesak
+      - Estimasi waktu per langkah
+
+   C. PERTANYAAN UNTUK DOSEN:
+      - 5 pertanyaan terpenting yang perlu dikonfirmasi ke pembimbing
+
+   D. CATATAN PENTING — hal yang perlu diperhatikan / risiko yang teridentifikasi dari catatan ini`)}
+        outputFormat={`A. OUTLINE PENELITIAN TERSTRUKTUR
+B. LANGKAH BERIKUTNYA (prioritas)
+C. PERTANYAAN UNTUK DOSEN
+D. CATATAN PENTING & RISIKO`}
+      />;
+
+    // ── DEVIL'S ADVOCATE ───────────────────────────────────────────────────────
+    case 'devil-advocate':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Devil's Advocate — Tantang Penelitianku"
+        description="AI bermain sebagai kritikus keras dan menantang seluruh rencana penelitian Anda dari 5 sudut pandang berbeda — persiapan terbaik sebelum sempro dan sidang."
+        tips={[
+          "Terinspirasi dari Notis.ai: 'Play devil's advocate on my idea.' Bukan untuk mematahkan semangat — tapi agar penelitian Anda jauh lebih defensible.",
+          "Semakin lengkap informasi yang Anda berikan, semakin tajam dan relevan kritik yang akan dihasilkan.",
+          "Gunakan hasil ini untuk memperkuat Bab 1 (latar belakang), Bab 3 (metodologi), dan persiapan jawaban sidang."
+        ]}
+        fields={[
+          {
+            id: 'judul', label: 'Judul Penelitian',
+            placeholder: 'Contoh: Pengaruh Kepemimpinan Transformasional terhadap Kinerja Karyawan dengan Motivasi sebagai Variabel Intervening pada Startup di Jakarta',
+          },
+          {
+            id: 'latar', label: 'Latar Belakang & Masalah (singkat)',
+            placeholder: 'Jelaskan: mengapa topik ini penting? Apa masalah yang ingin dipecahkan? Apa research gap yang diisi?',
+            isTextarea: true,
+          },
+          {
+            id: 'metode', label: 'Metode & Desain Penelitian',
+            placeholder: 'Contoh: Kuantitatif, survei, 150 karyawan startup, purposive sampling, analisis SEM-PLS, instrumen kuesioner Likert',
+          },
+          {
+            id: 'fokus_kritik', label: 'Area yang Paling Ingin Dikritik',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'semua', label: 'Semua aspek — kritik menyeluruh' },
+              { value: 'relevansi', label: 'Relevansi & urgensi topik' },
+              { value: 'metodologi', label: 'Kelemahan metodologi & sampling' },
+              { value: 'novelty', label: 'Novelty & kontribusi ilmiah' },
+              { value: 'defensibility', label: 'Defensibility saat sidang' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Bermain sebagai Devil's Advocate — kritik penelitian berikut dari berbagai sudut pandang yang ketat.
+
+PENELITIAN YANG DIKRITIK:
+Judul: ${i.judul || '[judul belum diisi]'}
+Latar Belakang: ${i.latar || '[belum ada]'}
+Metode: ${i.metode || '[belum ada]'}
+Fokus kritik: ${i.fokus_kritik || 'semua'}
+
+INSTRUKSI: Berikan kritik yang konstruktif tapi tajam dari 5 persona berbeda:
+
+---
+👨‍⚖️ PERSONA 1 — PENGUJI SIDANG PALING KRITIS
+(Dosen senior 20+ tahun pengalaman, paling ketat soal metodologi)
+Pertanyaan dan sanggahan terkuat yang akan ia lontarkan (minimal 5):
+- [pertanyaan + mengapa itu bermasalah]
+Kelemahan fatal yang paling mungkin ia temukan:
+
+---
+📚 PERSONA 2 — REVIEWER JURNAL INTERNASIONAL
+(Journal reviewer yang skeptis dan standar tinggi)
+Alasan ia akan REJECT penelitian ini:
+- [poin-poin penolakan]
+Apa yang harus diperbaiki agar lolos review:
+
+---
+👩‍🏫 PERSONA 3 — DOSEN PEMBIMBING YANG PERFEKSIONIS
+(Pembimbing yang selalu meminta revisi, sangat detail)
+Revisi yang pasti akan diminta sebelum ACC sempro:
+- [list revisi prioritas]
+
+---
+🏭 PERSONA 4 — PRAKTISI / PROFESIONAL DI BIDANG INI
+(Orang yang bekerja langsung di bidang yang diteliti)
+Keberatan dari sudut pandang realitas lapangan:
+- [gap antara teori dan praktik nyata]
+Pertanyaan tentang relevansi praktis:
+
+---
+🔬 PERSONA 5 — METODOLOG / STATISTISI
+(Pakar metode penelitian dan analisis data)
+Kelemahan methodologis yang serius:
+- [issue sampling, validitas, reliabilitas, analisis]
+Saran perbaikan metodologi yang spesifik:
+
+---
+🛡️ REKOMENDASI FINAL — CARA MEMPERTAHANKAN PENELITIAN INI
+Setelah semua kritik di atas, berikan:
+1. Argumentasi terkuat untuk menjawab masing-masing persona
+2. 3 perubahan paling kritis yang harus dilakukan sekarang
+3. Kalimat pembuka sempro yang langsung menangkal kritik utama`)}
+        outputFormat={`5 PERSONA KRITIKUS + REKOMENDASI FINAL`}
+      />;
+
     // ── TABEL SINTESIS LITERATUR ───────────────────────────────────────────────
     case 'tabel-sintesis':
       return <GenericGenerator

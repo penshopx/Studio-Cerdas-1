@@ -38,6 +38,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Ide & Premis",
     icon: Lightbulb,
     tools: [
+      { id: "brain-dump", title: "Brain Dump → Outline Penelitian", description: "Tuang catatan mentah, diskusi dosen, atau voice note — AI ubah jadi outline penelitian terstruktur.", type: "standard", badge: "Baru" },
       { id: "wizard-ide", title: "Wizard Ide (5 Langkah)", description: "Temukan topik skripsi dari minat Anda secara bertahap.", type: "wizard", badge: "Mulai di sini" },
       { id: "gap-analysis", title: "Problem & Gap Analysis", description: "Rancang rumusan masalah yang tajam (Das Sollen vs Das Sein).", type: "standard" },
       { id: "rq-builder", title: "Research Question Builder", description: "Susun pertanyaan penelitian yang terstruktur dan terukur.", type: "standard" },
@@ -82,6 +83,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     icon: CheckSquare,
     tools: [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "20 persona akademik spesialis × 11 industri. Reviewer, editor, metodolog, dan lebih.", type: "custom", badge: "Baru" },
+      { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang (penguji, reviewer jurnal, pembimbing, praktisi, metodolog) — persiapan terbaik sebelum sempro/sidang.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — efektif untuk menghindari plagiarisme dan menyegarkan tulisan.", type: "standard", badge: "Baru" },
@@ -111,6 +113,7 @@ export const akademikJurnalModes: ModeDef[] = [
     title: "Ide & Kebaruan",
     icon: Lightbulb,
     tools: [
+      { id: "brain-dump", title: "Brain Dump → Outline Penelitian", description: "Tuang catatan mentah, diskusi, atau voice note — AI ubah jadi outline penelitian terstruktur.", type: "standard", badge: "Baru" },
       { id: "jurnal-topik", title: "Pencarian Topik Jurnal", description: "Temukan topik dengan novelty dan contribution yang kuat.", type: "standard", badge: "Mulai di sini" },
       { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu.", type: "standard" },
       { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
@@ -135,6 +138,7 @@ export const akademikJurnalModes: ModeDef[] = [
     icon: Edit3,
     tools: [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Reviewer nasional, internasional, metodolog, dan editor jurnal dalam satu sistem.", type: "custom", badge: "Baru" },
+      { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang berbeda — persiapan terbaik sebelum submit ke jurnal.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
@@ -161,6 +165,7 @@ export const akademikProposalModes: ModeDef[] = [
     title: "Urgensi & Latar",
     icon: Target,
     tools: [
+      { id: "brain-dump", title: "Brain Dump → Outline Penelitian", description: "Tuang catatan mentah, diskusi, atau voice note — AI ubah jadi outline penelitian terstruktur.", type: "standard", badge: "Baru" },
       { id: "proposal-latar", title: "Latar Belakang Urgensi", description: "Bangun argumen mengapa penelitian ini penting dan mendesak.", type: "standard", badge: "Mulai di sini" },
       { id: "proposal-gap", title: "Research Gap & Novelty", description: "Tunjukkan kebaruan dan gap yang diisi oleh penelitian ini.", type: "standard" },
       { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
@@ -191,6 +196,7 @@ export const akademikProposalModes: ModeDef[] = [
     title: "Finalisasi",
     icon: ScrollText,
     tools: [
+      { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang berbeda — persiapan terbaik sebelum sempro.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },

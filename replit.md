@@ -58,10 +58,12 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - Studio Akademik (Skripsi, Jurnal, Proposal presets) + Studio Fiksi
 - Mode 1–6 navigation per track: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
 - `buildPrompt()` engine — global prompt header with bilingual support (ID/EN), citation styles (APA/IEEE/Chicago/Vancouver), and structured output rules
-- Wizard Ide (5-step), tool modules for each bab/section (61+ tools total)
+- Wizard Ide (5-step), tool modules for each bab/section (65+ tools total)
 - **AI to Human** (humanizer teks AI) and **Parafrase Paragraf** tools added to Editor & Reviewer section
 - **Tabel Sintesis Literatur**: scite.ai-inspired tool — auto-generates "tabel penelitian terdahulu" for Bab 2 with columns (metode, sampel, temuan, relevansi, kebaruan)
 - **Evaluasi Kekuatan Klaim & Hipotesis**: scite.ai fact-check inspired — rates hypothesis strength (KUAT/MODERAT/LEMAH/DIPERDEBATKAN/NOVELTY), shows supporting & contradicting evidence
+- **Brain Dump → Outline Penelitian**: notis.ai-inspired — dump messy notes/voice transcripts/discussions → AI extracts structured research components (judul, gap, RQ, variabel, metode, next steps, dosen questions)
+- **Devil's Advocate — Tantang Penelitianku**: notis.ai-inspired — AI critiques the full research plan from 5 harsh personas (penguji sidang, reviewer jurnal, pembimbing perfeksionis, praktisi, metodolog)
 - **Comparison table on landing page**: Studio Penulis Cerdas vs ChatGPT/Gemini/Claude — 7-row feature table
 - **Wawasan Ahli** expert curriculum cards per mode (insight, key points, action items, tools)
 - **Stage map**: 4-stage journey labels (Inkubator Ide → Laboratorium → Studio → Arena) shown in breadcrumb
