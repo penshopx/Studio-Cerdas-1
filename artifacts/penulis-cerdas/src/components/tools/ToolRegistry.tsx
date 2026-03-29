@@ -2970,77 +2970,139 @@ Buat checklist "Apa yang harus saya kuasai sebelum sidang/ujian":
       return <GenericGenerator
         toolId={toolId}
         title="Simulasi Feedback Dosen Pembimbing"
-        description="Paste draft atau paragraf — AI simulasikan respons dosen pembimbing: poin kuat, kelemahan kritis, prioritas revisi, dan pertanyaan yang akan diajukan saat bimbingan."
-        tip="Gunakan untuk 'test' draft sebelum bimbingan sungguhan. Semakin detail draftmu, semakin akurat feedback-nya."
+        description="Paste draft bab atau paragraf — AI berperan sebagai dosen pembimbing yang memberikan feedback berlapis: skor per dimensi, kelemahan kritis dengan kutipan langsung, prioritas revisi terurut, dan prediksi pertanyaan bimbingan yang spesifik."
+        tip="Semakin detail draft dan konteks penelitianmu (topik, metode, jurusan), semakin akurat simulasinya. Cocok untuk 'test' sebelum bimbingan resmi — perlakukan seperti bimbingan bayangan."
         fields={[
           {
             id: 'bab', label: 'Bab / Bagian yang Di-review',
-            placeholder: 'Contoh: Bab 1 Latar Belakang, Bab 2 Kajian Pustaka, Bab 3 Metodologi...',
+            placeholder: '',
             type: 'select',
             options: [
               { value: 'Bab 1 — Latar Belakang & Rumusan Masalah', label: 'Bab 1 — Latar Belakang & Rumusan Masalah' },
-              { value: 'Bab 2 — Kajian Pustaka / Tinjauan Teori', label: 'Bab 2 — Kajian Pustaka / Tinjauan Teori' },
-              { value: 'Bab 3 — Metodologi Penelitian', label: 'Bab 3 — Metodologi Penelitian' },
-              { value: 'Bab 4 — Hasil & Pembahasan', label: 'Bab 4 — Hasil & Pembahasan' },
-              { value: 'Bab 5 — Kesimpulan & Saran', label: 'Bab 5 — Kesimpulan & Saran' },
-              { value: 'Abstrak', label: 'Abstrak' },
-              { value: 'Proposal Penelitian (Bab 1–3)', label: 'Proposal Penelitian (Bab 1–3)' },
-              { value: 'Draft Jurnal (IMRAD)', label: 'Draft Jurnal (IMRAD)' },
+              { value: 'Bab 2 — Kajian Pustaka / Tinjauan Teori & Kerangka Konseptual', label: 'Bab 2 — Kajian Pustaka & Kerangka Konseptual' },
+              { value: 'Bab 3 — Metodologi Penelitian (desain, populasi, instrumen, analisis)', label: 'Bab 3 — Metodologi Penelitian' },
+              { value: 'Bab 4 — Hasil Penelitian & Pembahasan', label: 'Bab 4 — Hasil & Pembahasan' },
+              { value: 'Bab 5 — Kesimpulan, Implikasi & Saran', label: 'Bab 5 — Kesimpulan & Saran' },
+              { value: 'Abstrak (Skripsi/Tesis/Jurnal)', label: 'Abstrak' },
+              { value: 'Proposal Penelitian Lengkap (Bab 1–3)', label: 'Proposal Penelitian (Bab 1–3)' },
+              { value: 'Draft Jurnal Ilmiah — format IMRAD', label: 'Draft Jurnal Ilmiah (IMRAD)' },
+              { value: 'Tinjauan Pustaka / Literature Review mandiri', label: 'Tinjauan Pustaka / Lit. Review' },
             ]
           },
           {
             id: 'draft', label: 'Draft / Teks yang Ingin Di-review',
-            placeholder: 'Paste paragraf atau bagian draft skripsi/jurnal Anda di sini...',
+            placeholder: 'Paste bagian draft skripsi, tesis, atau jurnal di sini. Bisa satu paragraf, satu sub-bab, atau keseluruhan bab...',
             isTextarea: true,
           },
           {
-            id: 'rigor', label: 'Tingkat Kekritisan Dosen',
+            id: 'konteks', label: 'Konteks Penelitian (judul/topik/metode)',
+            placeholder: 'Contoh: "Skripsi S1 Manajemen, topik: pengaruh disiplin kerja terhadap kinerja karyawan BUMN, metode: kuantitatif survey, 120 responden, regresi linear berganda"',
+          },
+          {
+            id: 'rigor', label: 'Persona Dosen Pembimbing',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Pembimbing Supportif — fokus pada perbaikan bertahap, nada membangun', label: 'Supportif' },
-              { value: 'Pembimbing Standar — seimbang antara pujian dan kritik konstruktif', label: 'Standar' },
-              { value: 'Pembimbing Ketat — detail, kritis, tidak ada yang lolos, standar tinggi', label: 'Ketat' },
-              { value: 'Penguji Sidang — sangat kritis, cari kelemahan dari semua sudut', label: 'Penguji Sidang' },
+              { value: 'Pembimbing Supportif: nada positif dan membangun, fokus progress bertahap, tidak terlalu kritis pada detail kecil', label: '🤝 Supportif' },
+              { value: 'Pembimbing Standar: seimbang antara apresiasi dan kritik konstruktif, realistis, standar kampus pada umumnya', label: '⚖️ Standar' },
+              { value: 'Pembimbing Ketat: sangat detail dan kritis, tidak ada yang lolos, standar jurnal internasional, tidak sabar dengan kualitas biasa-biasa saja', label: '🔬 Ketat & Perfeksionis' },
+              { value: 'Penguji Sidang: mode adversarial penuh, cari semua kelemahan dari sudut metodologi, teori, dan logika argumen sebelum mahasiswa maju sidang', label: '⚔️ Penguji Sidang' },
             ]
           },
           {
-            id: 'fokus', label: 'Fokus Review Khusus (opsional)',
-            placeholder: 'Contoh: "Tolong cek apakah argumentasi latar belakang sudah kuat" atau "Fokus ke koherensi antar paragraf"',
+            id: 'fokus', label: 'Aspek yang Ingin Difokuskan (opsional)',
+            placeholder: 'Contoh: "Fokus ke kekuatan argumentasi latar belakang", "Cek apakah variabel sudah terdefinisi operasional dengan baik", "Nilai koherensi antar paragraf"...',
           },
         ]}
-        taskTemplate={i => `Kamu adalah dosen pembimbing skripsi/tesis berpengalaman dengan tingkat kekritisan: **${i.rigor || 'Standar'}**.
+        taskTemplate={i => `Kamu adalah dosen pembimbing akademik berpengalaman (20+ tahun membimbing skripsi/tesis) dengan persona: **${i.rigor || 'Pembimbing Standar'}**.
 
-Mahasiswa membawa draft **${i.bab || 'bab belum ditentukan'}** untuk bimbingan. Berikan feedback yang komprehensif dan terstruktur.
+Mahasiswa datang membawa draft untuk bimbingan. Berikan feedback yang sangat komprehensif, spesifik, dan terstruktur — kutip langsung dari teks jika ada masalah.
 
-**DRAFT YANG DIBAWA MAHASISWA:**
-${i.draft || '—'}
-
+**BAGIAN YANG DIBAWA:** ${i.bab || 'Belum ditentukan'}
+**KONTEKS PENELITIAN:** ${i.konteks || 'Tidak disebutkan — inferensikan dari draft'}
 ${i.fokus ? `**PERMINTAAN KHUSUS MAHASISWA:** ${i.fokus}` : ''}
 
-Berikan feedback bimbingan yang realistis dan actionable.`}
-        outputFormat={`**FEEDBACK BIMBINGAN**
+**DRAFT YANG DIBAWA MAHASISWA:**
+---
+${i.draft || '—'}
+---
+
+PANDUAN FEEDBACK BERBASIS BAB:
+- Bab 1: Periksa urgency argumen (Das Sollen vs Das Sein), ketajaman rumusan masalah, kejelasan tujuan dan manfaat penelitian
+- Bab 2: Periksa kedalaman sintesis (bukan sekadar meringkas), relevansi teori, kerangka konseptual yang logis, keterkaitan hipotesis dengan teori
+- Bab 3: Periksa justifikasi desain penelitian, validitas & reliabilitas instrumen, ketepatan teknik analisis dengan tujuan penelitian
+- Bab 4: Periksa konsistensi hasil dengan RQ, kedalaman interpretasi (bukan sekadar deskripsi angka), keterhubungan dengan teori di Bab 2
+- Bab 5: Periksa keselarasan kesimpulan dengan tujuan penelitian, implikasi yang konkret, saran yang actionable (bukan generik)
+- Abstrak: Periksa 5 elemen standar (latar, tujuan, metode, hasil, kesimpulan), word count, ketiadaan sitasi
+- Jurnal IMRAD: Periksa novelty, contribution statement, kekuatan discussion section, alignment dengan scope jurnal target
+
+Berikan skor per dimensi (1–10), kutip langsung teks yang bermasalah, dan tunjukkan versi perbaikan yang konkret.`}
+        outputFormat={`## 📋 LAPORAN BIMBINGAN — [BAB/BAGIAN]
 
 ---
 
-## ✅ POIN KUAT (Yang Sudah Baik)
-[3–5 poin spesifik yang perlu dipertahankan]
+### 🎯 SKOR KESIAPAN KESELURUHAN
+**[X/10]** — [STATUS: BELUM LAYAK / PERLU REVISI MAYOR / PERLU REVISI MINOR / SIAP LANJUT]
 
-## ❌ KELEMAHAN KRITIS (Harus Direvisi)
-[Urutkan dari yang paling prioritas ke minor — spesifik dan actionable]
+---
 
-## 📋 PRIORITAS REVISI
-| # | Masalah | Saran Perbaikan | Urgensi |
-|---|---------|-----------------|---------|
+### 📊 SKOR PER DIMENSI
+| Dimensi | Skor | Keterangan Singkat |
+|---------|------|-------------------|
+| Kejelasan Argumen / Logika | /10 | |
+| Kedalaman Konten / Analisis | /10 | |
+| Ketepatan Metodologi / Teori | /10 | |
+| Koherensi & Alur Tulisan | /10 | |
+| Penggunaan Referensi / Sitasi | /10 | |
+| Kesesuaian Format & Bahasa | /10 | |
 
-## ❓ PERTANYAAN YANG AKAN DIAJUKAN SAAT BIMBINGAN
-[5–8 pertanyaan yang kemungkinan besar akan diajukan dosen pembimbing]
+---
 
-## 💡 SARAN PENGEMBANGAN
-[Langkah konkret agar draft ini naik ke level berikutnya]
+### ✅ YANG SUDAH BAIK (Pertahankan)
+1. [Poin kuat spesifik — kutip dari teks jika relevan]
+2. [Poin kuat spesifik]
+3. [Poin kuat spesifik]
 
-## 📊 ESTIMASI SIAP BIMBINGAN
-[Skala 1–10 beserta penjelasan singkat mengapa]`}
+---
+
+### ❌ KELEMAHAN KRITIS (Wajib Direvisi)
+
+**[1] [Nama Masalah]** 🔴 KRITIS
+> Kutipan teks bermasalah: *"..."*
+- **Masalah:** [penjelasan spesifik mengapa ini bermasalah]
+- **Saran perbaikan:** [instruksi konkret apa yang harus dilakukan]
+- **Contoh revisi:** [berikan versi yang diperbaiki jika memungkinkan]
+
+**[2] [Nama Masalah]** 🟡 PENTING
+> [Kutipan jika ada]
+- **Masalah:** ...
+- **Saran perbaikan:** ...
+
+**[3] [Nama Masalah]** 🟢 MINOR
+[dst.]
+
+---
+
+### 📋 ROADMAP REVISI (Urutan Prioritas)
+| # | Tugas Revisi | Estimasi Waktu | Urgensi |
+|---|--------------|----------------|---------|
+| 1 | | | 🔴 Wajib sebelum bimbingan berikut |
+| 2 | | | 🟡 Selesaikan minggu ini |
+| 3 | | | 🟢 Bisa paralel |
+
+---
+
+### ❓ PREDIKSI PERTANYAAN SAAT BIMBINGAN
+1. [Pertanyaan spesifik yang kemungkinan besar akan muncul — berdasarkan kelemahan yang teridentifikasi]
+2. [Pertanyaan tentang teori atau referensi]
+3. [Pertanyaan metodologis]
+4. [Pertanyaan tentang relevansi/kontribusi]
+5. [Pertanyaan yang menjebak / devil's advocate]
+
+---
+
+### 💡 CATATAN AKHIR DOSEN
+[Komentar penutup realistis sesuai persona — apakah mahasiswa ini bisa maju ke bab berikutnya, atau perlu revisi total]`}
       />;
     }
 
@@ -3049,64 +3111,107 @@ Berikan feedback bimbingan yang realistis dan actionable.`}
       return <GenericGenerator
         toolId={toolId}
         title="Cek Plagiarisme & Strategi Originalitas"
-        description="Identifikasi pola teks yang berisiko plagiarisme — kalimat generik, terjemahan literal, parafrase buruk — dan dapatkan versi yang lebih original dengan tetap mempertahankan makna akademis."
-        tip="Tool ini bukan pengganti Turnitin/iThenticate, tapi membantu Anda memperbaiki teks SEBELUM dicek. Fokus pada pola bahasa dan strategi orisinalitas."
+        description="Analisis mendalam pola teks yang berisiko plagiarisme: kalimat generik, terjemahan literal, parafrase buruk, self-plagiarism. Hasilkan estimasi risiko per kalimat, kategori masalah (bukan hanya 'berisiko'), dan versi yang diperbaiki menggunakan teknik parafrase akademis yang tepat."
+        tip="Tool ini tidak menggantikan Turnitin — tapi menyelamatkan Anda dari similarity tinggi sebelum terlambat. Semakin detail teks dan konteksnya, semakin tajam diagnosisnya."
         fields={[
           {
             id: 'teks', label: 'Teks / Paragraf yang Ingin Dicek',
-            placeholder: 'Paste paragraf atau bagian tulisan yang ingin dianalisis...',
+            placeholder: 'Paste satu atau beberapa paragraf yang ingin dianalisis. Bisa dari Bab 2 Tinjauan Pustaka, Bab 1 Latar Belakang, atau bagian mana saja...',
             isTextarea: true,
           },
           {
-            id: 'topik', label: 'Topik / Judul Penelitian (opsional)',
-            placeholder: 'Contoh: Pengaruh media sosial terhadap prestasi belajar mahasiswa',
+            id: 'konteks', label: 'Konteks & Asal Teks',
+            placeholder: 'Contoh: "Ini parafrase dari jurnal Smith et al. (2022) tentang motivasi kerja" atau "Ini terjemahan dari buku berbahasa Inggris" atau "Ini tulisan saya sendiri, khawatir terlalu klise"',
           },
           {
-            id: 'gaya', label: 'Output yang Diinginkan',
+            id: 'jenis', label: 'Jenis Risiko yang Dikuatirkan',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Analisis lengkap + versi yang diperbaiki', label: 'Analisis + Perbaikan' },
-              { value: 'Hanya analisis risiko dan diagnosis', label: 'Hanya Analisis' },
-              { value: 'Langsung berikan versi original tanpa analisis panjang', label: 'Langsung Perbaiki' },
+              { value: 'Plagiarisme verbatim / copy-paste: kalimat terlalu mirip sumber asli', label: '📋 Verbatim / Copy-paste' },
+              { value: 'Plagiarisme terjemahan: terjemahan terlalu literal dari sumber asing', label: '🌐 Terjemahan Literal' },
+              { value: 'Parafrase dangkal: kata diganti tapi struktur kalimat sama persis', label: '♻️ Parafrase Dangkal' },
+              { value: 'Self-plagiarism: teks diambil dari karya sendiri yang sudah pernah dipublikasi', label: '🔄 Self-Plagiarism' },
+              { value: 'Analisis menyeluruh: cek semua jenis risiko di atas sekaligus', label: '🔍 Analisis Menyeluruh' },
             ]
           },
+          {
+            id: 'output', label: 'Mode Output',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Diagnosis lengkap per kalimat + versi yang diperbaiki dengan teknik parafrase yang dijelaskan', label: 'Diagnosis Lengkap + Perbaikan' },
+              { value: 'Hanya diagnosis dan estimasi risiko — tanpa perbaikan', label: 'Hanya Diagnosis' },
+              { value: 'Langsung tulis ulang semua teks menjadi versi yang lebih original', label: 'Tulis Ulang Langsung' },
+            ]
+          },
+          {
+            id: 'target_similarity', label: 'Target Similarity (opsional)',
+            placeholder: 'Contoh: "Kampus kami batas Turnitin 20%", "Target di bawah 15%", "Untuk jurnal Scopus, target < 10%"',
+          },
         ]}
-        taskTemplate={i => `Kamu adalah pakar deteksi plagiarisme akademik dan penulisan ilmiah. Analisis teks berikut untuk risiko plagiarisme dan bantu tingkatkan orisinalitasnya.
+        taskTemplate={i => `Kamu adalah pakar deteksi plagiarisme akademik dan konsultan penulisan ilmiah dengan pemahaman mendalam tentang standar Turnitin, iThenticate, dan pola bahasa akademis.
 
 **TEKS YANG DIANALISIS:**
+---
 ${i.teks || '—'}
+---
 
-${i.topik ? `**KONTEKS PENELITIAN:** ${i.topik}` : ''}
+**KONTEKS / ASAL TEKS:** ${i.konteks || 'Tidak disebutkan'}
+**JENIS RISIKO YANG DIKUATIRKAN:** ${i.jenis || 'Analisis menyeluruh'}
+**MODE OUTPUT:** ${i.output || 'Diagnosis lengkap per kalimat + versi yang diperbaiki'}
+${i.target_similarity ? `**TARGET SIMILARITY:** ${i.target_similarity}` : ''}
 
-**MODE OUTPUT:** ${i.gaya || 'Analisis lengkap + versi yang diperbaiki'}
-
-Fokus pada: pola kalimat generik/klise, terjemahan literal yang kaku, struktur yang terlalu mirip sumber, dan frasa akademis yang terlalu umum.`}
-        outputFormat={`## 🔍 DIAGNOSIS RISIKO PLAGIARISME
-
-**Estimasi Risiko:** [RENDAH / SEDANG / TINGGI]
-
-### Pola Berisiko yang Terdeteksi:
-| # | Kalimat/Frasa Bermasalah | Jenis Risiko | Saran |
-|---|--------------------------|--------------|-------|
+PANDUAN ANALISIS:
+1. Periksa setiap kalimat atau kelompok kalimat untuk pola berisiko
+2. Kategorikan: [VERBATIM] [TERJEMAHAN LITERAL] [PARAFRASE DANGKAL] [KALIMAT GENERIK/KLISE] [AMAN]
+3. Untuk yang berisiko: jelaskan MENGAPA berisiko dan gunakan teknik parafrase yang tepat (restrukturisasi kalimat, sinonim akademis, synthesizing, paraphrase + cite, summarizing)
+4. Berikan estimasi persentase similarity per segmen teks
+5. Hasilkan versi yang diperbaiki dengan penjelasan teknik yang digunakan`}
+        outputFormat={`## 🔍 LAPORAN DETEKSI PLAGIARISME
 
 ---
 
-## ⚠️ BAGIAN KRITIS (Prioritas Perbaikan)
-[Kutip bagian spesifik dan jelaskan mengapa berisiko]
+### 📊 RINGKASAN RISIKO
+**Estimasi Similarity Keseluruhan:** ~[X]% (sebelum perbaikan)
+**Target Setelah Perbaikan:** ~[X]% (proyeksi)
+
+| Kategori Risiko | Jumlah Kalimat | Tingkat Urgensi |
+|-----------------|----------------|-----------------|
+| 🔴 VERBATIM / Copy-paste | | Wajib Tulis Ulang |
+| 🟠 Terjemahan Literal | | Perlu Restrukturisasi |
+| 🟡 Parafrase Dangkal | | Perlu Sinonim + Restruktur |
+| 🟢 Kalimat Generik/Klise | | Opsional — Perkaya |
+| ✅ Aman | | Pertahankan |
 
 ---
 
-## ✏️ VERSI YANG DIREKOMENDASIKAN
-[Teks yang sama, ditulis ulang dengan:
-- Struktur kalimat yang lebih unik
-- Kosakata akademis yang lebih spesifik
-- Argumentasi yang lebih personal/analitis]
+### 🔬 ANALISIS PER KALIMAT / SEGMEN
+
+**[Kalimat/Segmen 1]:**
+> *"[kutip teks asli]"*
+- **Kategori:** [VERBATIM / TERJEMAHAN / PARAFRASE DANGKAL / GENERIK / AMAN]
+- **Masalah:** [jelaskan spesifik mengapa berisiko]
+- **Teknik Perbaikan:** [nama teknik: restrukturisasi / sinonim akademis / synthesizing / dll.]
+- **Versi Diperbaiki:** *"[teks yang sudah diperbaiki]"*
+
+[Ulangi untuk setiap kalimat/segmen berisiko]
 
 ---
 
-## 💡 STRATEGI ORIGINALITAS
-[5 tips konkret untuk membuat tulisan ini lebih original tanpa mengubah substansi]`}
+### ✏️ VERSI TEKS LENGKAP YANG SUDAH DIPERBAIKI
+[Seluruh teks, ditulis ulang dengan semua perbaikan terintegrasi — siap copy-paste]
+
+---
+
+### 💡 TEKNIK PARAFRASE YANG DIGUNAKAN
+| Teknik | Contoh Penerapan di Teks Ini |
+|--------|------------------------------|
+
+---
+
+### 🎯 REKOMENDASI LANJUTAN
+[Saran konkret untuk menurunkan similarity lebih lanjut + tips untuk bab/bagian lain yang biasanya berisiko tinggi]`}
       />;
     }
 
@@ -3115,86 +3220,129 @@ Fokus pada: pola kalimat generik/klise, terjemahan literal yang kaku, struktur y
       return <GenericGenerator
         toolId={toolId}
         title="Journal Finder — Rekomendasi Jurnal Target"
-        description="Masukkan abstrak atau topik riset → AI rekomendasikan jurnal Scopus/WoS/Sinta yang paling cocok, lengkap dengan Impact Factor, Acceptance Rate, dan strategi submit."
-        tip="Inspirasi dari fitur Journal Finder AI Bedah Jurnal. Semakin detail abstraknya, semakin akurat rekomendasinya. Sebutkan bidang keilmuan dan metode penelitian."
+        description="Masukkan abstrak + bidang + metode → AI rekomendasikan 3 jurnal utama + tabel alternatif, lengkap dengan Impact Factor, CiteScore, Acceptance Rate, APC, review time, sistem submit, scope match, dan strategi submit yang disesuaikan dengan naskahmu."
+        tip="Terinspirasi dari Journal Finder AI Bedah Jurnal. Sertakan kata kunci penelitian dan metode yang digunakan — ini menentukan kecocokan scope jurnal. Waspada terhadap jurnal predator: AI akan memperingatkan jika ada nama jurnal yang mencurigakan."
         fields={[
           {
             id: 'abstrak', label: 'Abstrak / Ringkasan Penelitian',
-            placeholder: 'Paste abstrak jurnal Anda di sini — atau tuliskan ringkasan topik, metode, dan temuan utama...',
+            placeholder: 'Paste abstrak jurnal Anda di sini — atau tuliskan ringkasan topik, metode penelitian, temuan utama, dan kontribusi penelitian...',
             isTextarea: true,
           },
           {
-            id: 'bidang', label: 'Bidang / Disiplin Ilmu',
-            placeholder: 'Contoh: Manajemen Pendidikan, Teknik Informatika, Hukum Bisnis, Kesehatan Masyarakat...',
+            id: 'bidang', label: 'Bidang / Sub-Disiplin Ilmu',
+            placeholder: 'Contoh: "Psikologi Organisasi — motivasi dan kinerja karyawan sektor publik", "Computer Science — federated learning untuk mobile IoT devices", "Hukum Bisnis — perlindungan konsumen e-commerce di ASEAN"',
+          },
+          {
+            id: 'metode', label: 'Metode Penelitian',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'Kuantitatif — survei / kuesioner / pengujian hipotesis statistik', label: 'Kuantitatif (survei/hipotesis)' },
+              { value: 'Kuantitatif — eksperimen / quasi-eksperimen', label: 'Kuantitatif (eksperimen)' },
+              { value: 'Kualitatif — wawancara / observasi / studi kasus / grounded theory', label: 'Kualitatif' },
+              { value: 'Mixed Methods — kombinasi kuantitatif dan kualitatif', label: 'Mixed Methods' },
+              { value: 'Systematic Literature Review / Meta-Analysis / Bibliometric', label: 'SLR / Meta-Analysis / Bibliometric' },
+              { value: 'Pengembangan model / framework / algoritma / sistem', label: 'Model / Framework / Algoritma' },
+              { value: 'Studi kasus tunggal atau multipel', label: 'Studi Kasus' },
+              { value: 'Penelitian hukum normatif / doktrinal', label: 'Hukum Normatif' },
+            ]
           },
           {
             id: 'target', label: 'Target Indeksasi',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Scopus Q1 atau Q2 — jurnal internasional bereputasi tinggi', label: 'Scopus Q1/Q2' },
-              { value: 'Scopus Q3 atau Q4 — jurnal internasional terindeks', label: 'Scopus Q3/Q4' },
-              { value: 'WoS (Web of Science) — jurnal high-impact factor', label: 'WoS / ESCI' },
-              { value: 'Sinta 1 atau Sinta 2 — jurnal nasional terakreditasi', label: 'Sinta 1/2' },
-              { value: 'Sinta 3 sampai Sinta 6 — jurnal nasional', label: 'Sinta 3–6' },
-              { value: 'Semua opsi — tampilkan dari nasional hingga internasional', label: 'Semua (nasional + internasional)' },
+              { value: 'Scopus Q1 atau Q2 — jurnal internasional bereputasi tinggi, IF > 2.0', label: 'Scopus Q1/Q2' },
+              { value: 'Scopus Q3 atau Q4 — jurnal internasional terindeks, IF < 2.0', label: 'Scopus Q3/Q4' },
+              { value: 'WoS (Web of Science) / ESCI / SSCI / SCI — high-impact', label: 'WoS / ESCI' },
+              { value: 'Sinta 1 atau Sinta 2 — jurnal nasional terakreditasi Dikti', label: 'Sinta 1/2' },
+              { value: 'Sinta 3 sampai Sinta 6 — jurnal nasional terindeks', label: 'Sinta 3–6' },
+              { value: 'Semua opsi — dari nasional Sinta hingga internasional Scopus Q1', label: 'Semua (nasional + internasional)' },
             ]
           },
           {
-            id: 'syarat', label: 'Syarat Khusus (opsional)',
-            placeholder: 'Contoh: open access, biaya APC < $500, review time < 3 bulan, terbitan Indonesia...',
+            id: 'syarat', label: 'Preferensi & Syarat Khusus (opsional)',
+            placeholder: 'Contoh: "Harus open access / diamond OA", "APC < USD 500 atau gratis", "Review time < 3 bulan", "Penerbit bereputasi (Elsevier/Springer/Taylor&Francis)", "Bukan hybrid journal", "Ada waiver untuk negara berkembang"',
+          },
+          {
+            id: 'keywords', label: 'Kata Kunci Penelitian (opsional)',
+            placeholder: 'Contoh: "digital literacy, self-regulated learning, higher education, Indonesia" atau "deep learning, object detection, YOLO, embedded systems"',
           },
         ]}
-        taskTemplate={i => `Kamu adalah pakar bibliometrik dan publikasi akademik ilmiah yang memahami lanskap jurnal Scopus, WoS, dan Sinta secara mendalam.
+        taskTemplate={i => `Kamu adalah pakar bibliometrik, akademisi dengan pengalaman publikasi di 50+ jurnal internasional, dan konsultan strategi publikasi yang memahami lanskap Scopus, WoS, Sinta, dan DOAJ secara mendalam.
 
-Bantu peneliti menemukan jurnal target yang paling cocok berdasarkan:
+Bantu peneliti menemukan jurnal target yang paling strategis berdasarkan:
 
-**ABSTRAK / RINGKASAN PENELITIAN:**
+**ABSTRAK / RINGKASAN:**
 ${i.abstrak || '—'}
 
-**BIDANG ILMU:** ${i.bidang || 'Belum disebutkan'}
+**BIDANG / SUB-DISIPLIN:** ${i.bidang || 'Belum disebutkan'}
+**METODE PENELITIAN:** ${i.metode || 'Belum disebutkan'}
 **TARGET INDEKSASI:** ${i.target || 'Semua opsi'}
+${i.keywords ? `**KATA KUNCI:** ${i.keywords}` : ''}
 ${i.syarat ? `**SYARAT KHUSUS:** ${i.syarat}` : ''}
 
-Berikan rekomendasi yang actionable, realistis, dan strategis. Untuk setiap jurnal, jelaskan mengapa naskah ini cocok dan apa yang perlu diperhatikan sebelum submit.`}
+PANDUAN:
+1. Rekomendasikan hanya jurnal yang SUNGGUH-SUNGGUH ada dan terindeks — jangan mengarang
+2. Berikan estimasi IF/SJR/CiteScore terbaru yang Anda ketahui (tandai jika tidak yakin)
+3. Periksa apakah ada indikasi jurnal predator (tanpa peer-review ketat, fee tidak transparan) — beri peringatan
+4. Sesuaikan scope match dengan metode penelitian dan sub-bidang yang spesifik
+5. Berikan strategi submit yang berbeda untuk setiap jurnal berdasarkan karakteristiknya`}
         outputFormat={`## 🎯 REKOMENDASI JURNAL TARGET
 
 ---
 
-### 🥇 PILIHAN UTAMA (Paling Cocok)
-**Nama Jurnal:** [Nama lengkap]
-**Penerbit:** | **ISSN:** | **Indeksasi:**
-**Impact Factor / SJR:** | **CiteScore:**
-**Acceptance Rate:** | **Review Time:**
-**APC (Open Access):** | **Bahasa Naskah:**
-**Scope:** [mengapa topik ini masuk cakupan jurnal]
-**Keunggulan Strategis:** [mengapa jurnal ini cocok untuk naskah ini]
-**Perhatian:** [apa yang perlu diperbaiki agar peluang diterima tinggi]
-**Link:** [URL halaman jurnal / Submit]
+### 🥇 PILIHAN UTAMA — Paling Strategis
+**Nama Jurnal:** [Nama lengkap resmi]
+**Penerbit:** [Nama penerbit] | **ISSN:** [p-ISSN / e-ISSN]
+**Indeksasi:** [Scopus Qx / WoS / Sinta-x] | **CiteScore:** [angka] | **SJR:** [angka]
+**Impact Factor (JIF):** [angka, tahun] | **h-index:** [angka]
+**Acceptance Rate:** ~[X]% | **Review Time:** ~[X] minggu
+**APC:** [Gratis / USD/EUR xxx] | **Open Access:** [Ya/Tidak/Hybrid]
+**Sistem Submit:** [OJS / ScholarOne / Editorial Manager / Email]
+**Scope Match:** ⭐⭐⭐⭐⭐ — [Penjelasan mengapa topik ini sangat cocok dengan scope jurnal]
+**Strategi Spesifik:** [Tips untuk jurnal ini — apa yang editor suka, bagian yang perlu diperkuat]
+**⚠️ Perhatian:** [Hal kritis yang harus disiapkan sebelum submit ke jurnal ini]
+🔗 **Link:** [URL halaman Author Guidelines / Submit]
 
 ---
 
-### 🥈 PILIHAN CADANGAN 1
-[Format sama seperti di atas]
+### 🥈 CADANGAN 1 — Alternatif Realistis
+[Format yang sama persis — lengkap dengan semua field di atas]
 
 ---
 
-### 🥉 PILIHAN CADANGAN 2
-[Format sama seperti di atas]
+### 🥉 CADANGAN 2 — Opsi Lebih Mudah / Cepat
+[Format yang sama persis]
 
 ---
 
-### 📋 ALTERNATIF LAINNYA
-| Jurnal | Indeksasi | IF/SJR | Acceptance Rate | Cocok Karena |
-|--------|-----------|--------|-----------------|--------------|
+### 📋 JURNAL ALTERNATIF LAINNYA
+| Jurnal | Penerbit | Indeksasi | IF/SJR | Accept Rate | APC | Scope Match |
+|--------|----------|-----------|--------|-------------|-----|-------------|
+| | | | | | | ⭐⭐⭐ |
 
 ---
 
-## 💡 STRATEGI SUBMIT
-[Urutan prioritas submit + tips meningkatkan peluang diterima di masing-masing jurnal]
+### ⚠️ PERINGATAN JURNAL PREDATOR (jika relevan)
+[Nama jurnal yang mencurigakan + alasan mengapa harus dihindari]
 
-## ⚠️ YANG PERLU DISIAPKAN SEBELUM SUBMIT
-[Checklist spesifik berdasarkan naskah ini]`}
+---
+
+### 📈 ROADMAP SUBMIT STRATEGIS
+| Urutan | Jurnal | Alasan Urutan | Estimasi Keputusan |
+|--------|--------|---------------|-------------------|
+| 1 | | | |
+| 2 (jika ditolak) | | | |
+| 3 (fallback) | | | |
+
+---
+
+### 🛠️ CHECKLIST PERSIAPAN SEBELUM SUBMIT
+- [ ] [Item spesifik berdasarkan persyaratan jurnal yang direkomendasikan]
+- [ ] [Kesesuaian format — jumlah kata, gambar, referensi minimum]
+- [ ] [Cover letter — poin yang harus ada]
+- [ ] [Hal teknis: DOI, ORCID, ethics statement, data availability]`}
       />;
     }
 
@@ -3203,77 +3351,107 @@ Berikan rekomendasi yang actionable, realistis, dan strategis. Untuk setiap jurn
       return <GenericGenerator
         toolId={toolId}
         title="Elevator Bahasa Inggris Akademis"
-        description="Upgrade paragraf bahasa Inggris ke level native academic — dari terjemahan kaku menjadi prosa ilmiah yang elegan dan siap diterima editor jurnal Scopus/WoS."
-        tip="Terinspirasi dari fitur 'Academic Tone Elevator' AI Bedah Jurnal. Berbeda dari Humanizer — tool ini khusus MENINGKATKAN, bukan menyembunyikan AI. Cocok untuk abstrak, pendahuluan, diskusi, dan kesimpulan."
+        description="Upgrade teks bahasa Inggris per kalimat ke level native academic — dari terjemahan kaku menjadi prosa ilmiah yang presisi, elegan, dan sophisticated. Hasilkan tabel perubahan annotated (sebelum–sesudah–alasan) dan evaluasi bahasa dengan skor progres."
+        tip="Terinspirasi dari 'Academic Tone Elevator' AI Bedah Jurnal. Berbeda dari Humanizer — tool ini MENINGKATKAN KUALITAS akademis, bukan menyamarkan AI. Sebutkan bidang ilmu agar terminologi teknis tetap akurat."
         fields={[
           {
             id: 'teks', label: 'Teks Bahasa Inggris yang Ingin Di-upgrade',
-            placeholder: 'Paste paragraf bahasa Inggris Anda di sini — boleh hasil terjemahan Google Translate, DeepL, atau tulisan sendiri...',
+            placeholder: 'Paste teks di sini — boleh hasil Google Translate, DeepL, atau tulisan sendiri yang masih terasa kaku. Bisa 1 kalimat sampai beberapa paragraf...',
             isTextarea: true,
           },
           {
-            id: 'bagian', label: 'Bagian Naskah Jurnal',
+            id: 'bagian', label: 'Bagian Naskah (untuk konteks tone & style)',
             placeholder: '',
             type: 'select',
             options: [
-              { value: 'Abstract', label: 'Abstract' },
-              { value: 'Introduction / Background', label: 'Introduction / Background' },
-              { value: 'Literature Review / Theoretical Framework', label: 'Literature Review' },
-              { value: 'Methodology / Research Method', label: 'Methodology' },
-              { value: 'Results / Findings', label: 'Results / Findings' },
-              { value: 'Discussion', label: 'Discussion' },
-              { value: 'Conclusion / Implications', label: 'Conclusion & Implications' },
-              { value: 'Cover Letter / Response to Reviewer', label: 'Cover Letter / Rebuttal' },
+              { value: 'Abstract — ringkas, informatif, mengikuti struktur IMRAD mini, tanpa sitasi', label: 'Abstract' },
+              { value: 'Introduction / Background — argumentatif, membangun case untuk penelitian, novelty statement', label: 'Introduction / Background' },
+              { value: 'Literature Review — sintesis kritis, bukan summary, menunjukkan gap pengetahuan', label: 'Literature Review' },
+              { value: 'Methodology — presisi teknis, reproducible, passive/active voice sesuai disiplin', label: 'Methodology' },
+              { value: 'Results / Findings — faktual, objektif, tidak interpretif, data-driven', label: 'Results / Findings' },
+              { value: 'Discussion — interpretatif, komparatif dengan literatur, implikasi teoritis', label: 'Discussion' },
+              { value: 'Conclusion & Implications — meringkas kontribusi, limitation, future research', label: 'Conclusion & Implications' },
+              { value: 'Cover Letter ke Editor Jurnal — profesional, persuasif, concise', label: 'Cover Letter' },
+              { value: 'Response to Reviewer / Rebuttal Letter — diplomatik, defensible, systematic', label: 'Rebuttal / Response to Reviewer' },
+              { value: 'Keywords — relevan, terindeks, sesuai standar jurnal target', label: 'Keywords' },
             ]
+          },
+          {
+            id: 'bidang', label: 'Bidang Keilmuan (untuk terminologi teknis)',
+            placeholder: 'Contoh: "Social Sciences / Education", "Engineering / Computer Science", "Medical / Health Sciences", "Law / Humanities", "Natural Sciences / Biology"',
           },
           {
             id: 'target', label: 'Target Standar Bahasa',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Academic English (Scopus Q3/Q4) — tata bahasa benar dan formal', label: 'Scopus Q3/Q4 Ready' },
-              { value: 'High-Impact Academic English (Scopus Q1/Q2) — presisi, elegan, sophisticated', label: 'Scopus Q1/Q2 Ready' },
-              { value: 'Native-Level Academic English (WoS/Nature/Elsevier) — level tertinggi', label: 'WoS / Top Journal' },
+              { value: 'Academic English — level Scopus Q3/Q4: grammar benar, formal, clear, tidak ada error kritis', label: '📗 Scopus Q3/Q4 (Acceptable)' },
+              { value: 'High-Impact Academic English — level Scopus Q1/Q2: presisi tinggi, vocabulary sophisticated, argumentation sharp', label: '📘 Scopus Q1/Q2 (High Standard)' },
+              { value: 'Native-Level Academic English — level WoS/Nature/Science/Elsevier flagship: nuanced, concise, elegant, publishable as-is', label: '📕 WoS / Top-tier Journal (Native)' },
             ]
           },
           {
-            id: 'catatan', label: 'Konteks / Catatan Khusus (opsional)',
-            placeholder: 'Contoh: "Pertahankan semua angka statistik", "Jangan ubah nama teori", "Tolong buat lebih concise"...',
+            id: 'instruksi', label: 'Instruksi Khusus (opsional)',
+            placeholder: 'Contoh: "Jangan ubah angka dan nama proper", "Pertahankan active voice", "Buat lebih concise — maks 150 kata", "Hindari kata-kata yang sangat formal/archaic", "Cocokkan dengan style APA 7"',
           },
         ]}
-        taskTemplate={i => `Kamu adalah native English academic editor dengan pengalaman peer-review di jurnal Scopus Q1 dan WoS. Tugas kamu adalah mengubah teks bahasa Inggris akademis berikut menjadi versi yang jauh lebih elegan, precise, dan natural — setara dengan standar penulis native.
+        taskTemplate={i => `Kamu adalah native English academic editor dan peer reviewer berpengalaman di jurnal ${i.target?.includes('WoS') ? 'WoS/Nature/Elsevier flagship' : i.target?.includes('Q1') ? 'Scopus Q1/Q2' : 'Scopus Q3/Q4'} dengan spesialisasi di bidang ${i.bidang || 'academic writing'}.
+
+Tugasmu: upgrade teks bahasa Inggris akademis berikut ke standar: **${i.target || 'Scopus Q1/Q2 Ready'}**
 
 **BAGIAN NASKAH:** ${i.bagian || 'Academic paper'}
-**TARGET STANDAR:** ${i.target || 'Scopus Q1/Q2 Ready'}
-${i.catatan ? `**INSTRUKSI KHUSUS:** ${i.catatan}` : ''}
+**BIDANG KEILMUAN:** ${i.bidang || 'General academic'}
+${i.instruksi ? `**INSTRUKSI KHUSUS:** ${i.instruksi}` : ''}
 
 **TEKS ASLI:**
+---
 ${i.teks || '—'}
-
-Untuk setiap perubahan signifikan, berikan penjelasan singkat mengapa versi baru lebih kuat secara akademis.`}
-        outputFormat={`## ✏️ VERSI YANG DI-UPGRADE
-
-> [Teks hasil upgrade — siap copy-paste ke naskah]
-
 ---
 
-## 🔍 PENJELASAN PERUBAHAN UTAMA
+PANDUAN UPGRADE PER BAGIAN:
+- Abstract: pastikan 5 elemen ada (background, gap, objective, method, result/conclusion), tidak ada "In this study we" berulang, gunakan present tense untuk hasil
+- Introduction: perkuat "research gap" statement, hindari "However, limited studies have...", gunakan transisi yang lebih sophisticated
+- Literature Review: ganti summary menjadi synthesis, hindari "Many researchers said", gunakan hedging language yang tepat
+- Methodology: passive voice untuk mendeskripsikan prosedur, presisi dalam naming teknik statistik/analisis
+- Results: hindari interpretasi prematur, buat kalimat topik yang informatif
+- Discussion: perkuat "This finding aligns with / contradicts / extends..." pattern
+- Conclusion: hindari "In conclusion, this study concludes...", langsung ke kontribusi
 
-| # | Frasa Asli | Versi Upgrade | Alasan |
-|---|------------|---------------|--------|
+Berikan output yang sangat terstruktur — annotated changes dengan penjelasan linguistik yang spesifik.`}
+        outputFormat={`## ✏️ TEKS HASIL UPGRADE
+> [Teks lengkap yang sudah di-upgrade — siap copy-paste langsung ke naskah]
 
 ---
 
 ## 📊 EVALUASI BAHASA
 
-**Sebelum:** [Deskripsi singkat — kualitas bahasa awal]
-**Sesudah:** [Deskripsi singkat — kualitas bahasa setelah upgrade]
-**Level Perkiraan:** [Setara dengan standar jurnal apa]
+| Aspek | Sebelum | Sesudah | Keterangan |
+|-------|---------|---------|------------|
+| Grammar & Syntax | /10 | /10 | |
+| Vocabulary & Tone | /10 | /10 | |
+| Conciseness | /10 | /10 | |
+| Academic Sophistication | /10 | /10 | |
+| Section-Specific Conventions | /10 | /10 | |
+| **Total** | **/50** | **/50** | |
+
+**Level Teks Sebelum:** [Setara Scopus Q? / Level apa]
+**Level Teks Sesudah:** [Setara Scopus Q? / Level apa]
 
 ---
 
-## 💡 SARAN LANJUTAN
-[3–5 tips untuk meningkatkan bagian lain naskah yang mungkin memiliki masalah serupa]`}
+## 🔍 ANNOTATED CHANGES (Perubahan Kalimat per Kalimat)
+
+| # | Kalimat Asli | Kalimat Diperbaiki | Kategori Masalah | Penjelasan Linguistik |
+|---|-------------|-------------------|-----------------|----------------------|
+| 1 | *"..."* | *"..."* | [Grammar/Vocabulary/Conciseness/Tone/Convention] | [Penjelasan spesifik mengapa versi baru lebih kuat] |
+
+---
+
+## 💡 POLA MASALAH YANG DITEMUKAN
+[3–5 pola berulang dalam tulisan ini yang perlu diperhatikan untuk bagian lain naskah — dengan contoh dan solusi]
+
+## 🎯 SARAN UNTUK BAGIAN LAIN
+[Tips spesifik untuk meningkatkan bagian lain naskah berdasarkan pola yang ditemukan]`}
       />;
     }
 
@@ -3282,12 +3460,12 @@ Untuk setiap perubahan signifikan, berikan penjelasan singkat mengapa versi baru
       return <GenericGenerator
         toolId={toolId}
         title="Cek & Format Referensi / Daftar Pustaka"
-        description="Paste daftar pustaka atau sitasi — AI validasi kelengkapan elemen, deteksi kesalahan format, dan hasilkan versi yang benar sesuai gaya sitasi yang dipilih (APA, IEEE, Chicago, Vancouver, Harvard)."
-        tip="Terinspirasi dari fitur 'Cek Referensi' AI Bedah Jurnal. Satu kesalahan format referensi bisa menjadi alasan minor revision dari reviewer. Gunakan ini sebelum submit!"
+        description="Paste daftar pustaka — AI identifikasi tipe setiap sumber (jurnal/buku/book chapter/website/thesis/laporan), validasi kelengkapan elemen per tipe, deteksi kesalahan format spesifik, dan hasilkan versi yang benar sesuai gaya sitasi. Termasuk cek DOI format, author name inversion, dan konsistensi."
+        tip="Terinspirasi dari fitur 'Cek Referensi' AI Bedah Jurnal. Satu baris referensi yang salah bisa jadi alasan minor revision. Untuk hasil terbaik, tempelkan setiap referensi di baris terpisah."
         fields={[
           {
-            id: 'referensi', label: 'Daftar Referensi / Sitasi',
-            placeholder: 'Paste daftar pustaka Anda di sini — satu referensi per baris atau dalam format apapun...',
+            id: 'referensi', label: 'Daftar Referensi / Daftar Pustaka',
+            placeholder: 'Paste daftar pustaka di sini — satu referensi per baris. Bisa dalam format apapun (belum diformat, campuran, atau sudah diformat tapi ingin dicek)...',
             isTextarea: true,
           },
           {
@@ -3295,66 +3473,116 @@ Untuk setiap perubahan signifikan, berikan penjelasan singkat mengapa versi baru
             placeholder: '',
             type: 'select',
             options: [
-              { value: 'APA 7th Edition', label: 'APA 7th Edition (paling umum)' },
-              { value: 'APA 6th Edition', label: 'APA 6th Edition' },
-              { value: 'IEEE', label: 'IEEE (teknik & sains)' },
-              { value: 'Chicago Author-Date', label: 'Chicago Author-Date' },
-              { value: 'Chicago Notes & Bibliography', label: 'Chicago Notes & Bibliography' },
-              { value: 'Vancouver', label: 'Vancouver (kedokteran & kesehatan)' },
-              { value: 'Harvard', label: 'Harvard' },
-              { value: 'MLA 9th Edition', label: 'MLA 9th Edition (sastra & humaniora)' },
+              { value: 'APA 7th Edition (American Psychological Association, edisi terbaru)', label: 'APA 7th Edition — paling umum' },
+              { value: 'APA 6th Edition (American Psychological Association, edisi lama)', label: 'APA 6th Edition' },
+              { value: 'IEEE (Institute of Electrical and Electronics Engineers — teknik, sains)', label: 'IEEE — teknik & sains' },
+              { value: 'Chicago Author-Date (author-year dalam teks)', label: 'Chicago Author-Date' },
+              { value: 'Chicago Notes & Bibliography (footnote/endnote)', label: 'Chicago Notes & Bibliography' },
+              { value: 'Vancouver (numerical, kedokteran & kesehatan)', label: 'Vancouver — kedokteran' },
+              { value: 'Harvard (author-date, varian UK)', label: 'Harvard' },
+              { value: 'MLA 9th Edition (Modern Language Association — sastra & humaniora)', label: 'MLA 9th Edition — humaniora' },
+              { value: 'Turabian 9th Edition (simplified Chicago untuk mahasiswa)', label: 'Turabian 9th Edition' },
             ]
           },
           {
-            id: 'tipe', label: 'Mode Cek',
+            id: 'tipe', label: 'Mode Operasi',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Validasi + perbaikan lengkap: deteksi semua kesalahan dan hasilkan versi yang benar', label: 'Validasi + Perbaikan' },
-              { value: 'Hanya deteksi kesalahan dan daftar elemen yang hilang', label: 'Hanya Deteksi Masalah' },
-              { value: 'Konversi format: ubah dari satu gaya ke gaya target tanpa diagnosis panjang', label: 'Konversi Format' },
+              { value: 'Validasi + perbaikan lengkap: identifikasi tipe sumber, deteksi semua kesalahan, dan hasilkan versi yang benar sesuai gaya sitasi target', label: 'Validasi + Perbaikan Lengkap' },
+              { value: 'Hanya diagnosis: daftar semua kesalahan dan elemen yang hilang, tanpa menulis ulang', label: 'Hanya Diagnosis Masalah' },
+              { value: 'Konversi format: ubah dari gaya sitasi saat ini ke gaya sitasi target', label: 'Konversi Gaya Sitasi' },
+              { value: 'Cek DOI & URL: validasi semua DOI dan URL apakah formatnya benar dan lengkap', label: 'Fokus Cek DOI & URL' },
             ]
           },
           {
-            id: 'catatan', label: 'Catatan Khusus (opsional)',
-            placeholder: 'Contoh: "Ada referensi dari website, buku, dan jurnal campuran", "Beberapa tidak ada DOI", "Semua referensi berbahasa Indonesia"...',
+            id: 'info_tambahan', label: 'Informasi Tambahan (opsional)',
+            placeholder: 'Contoh: "Campuran referensi jurnal, buku, dan website", "Beberapa referensi Indonesia tanpa DOI", "Sudah diformat APA tapi tidak yakin benar", "Ada referensi dari proceedings dan conference"',
+          },
+          {
+            id: 'prioritas_cek', label: 'Prioritas Pemeriksaan (opsional)',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Cek semua elemen secara menyeluruh', label: 'Cek Semua Elemen' },
+              { value: 'Prioritaskan kesalahan yang paling sering menyebabkan penolakan reviewer', label: 'Prioritas Masalah Kritis' },
+              { value: 'Cek alfabet dan urutan daftar pustaka', label: 'Cek Urutan Alfabetis' },
+            ]
           },
         ]}
-        taskTemplate={i => `Kamu adalah pakar format sitasi akademik dengan keahlian mendalam di gaya ${i.gaya || 'APA 7th Edition'}.
+        taskTemplate={i => `Kamu adalah pakar format sitasi akademik dengan keahlian mendalam di gaya **${i.gaya || 'APA 7th Edition'}** dan semua gaya sitasi akademis internasional. Kamu memahami perbedaan format per tipe sumber secara detail.
 
 **MODE:** ${i.tipe || 'Validasi + perbaikan lengkap'}
 **GAYA SITASI TARGET:** ${i.gaya || 'APA 7th Edition'}
-${i.catatan ? `**CATATAN:** ${i.catatan}` : ''}
+${i.info_tambahan ? `**INFORMASI TAMBAHAN:** ${i.info_tambahan}` : ''}
+${i.prioritas_cek ? `**PRIORITAS CEK:** ${i.prioritas_cek}` : ''}
 
-**DAFTAR REFERENSI YANG INGIN DICEK:**
+**DAFTAR REFERENSI:**
+---
 ${i.referensi || '—'}
+---
 
-Untuk setiap referensi: identifikasi tipe sumber (jurnal, buku, book chapter, website, thesis, dll.), deteksi elemen yang salah atau hilang, dan hasilkan versi yang benar sesuai ${i.gaya || 'APA 7th Edition'}.`}
-        outputFormat={`## 📚 HASIL CEK REFERENSI — [GAYA SITASI]
+PANDUAN VALIDASI PER TIPE SUMBER:
+- **Jurnal Artikel**: Author(s), Tahun, Judul artikel (sentence case), Nama Jurnal (italic, title case), Volume, Issue/Number, Halaman, DOI (format: https://doi.org/xxx)
+- **Buku**: Author(s)/Editor, Tahun, Judul Buku (italic, sentence case), Edisi (jika ada), Kota: Penerbit
+- **Book Chapter**: Author(s) chapter, Tahun, Judul chapter, In Editor (Ed./Eds.), Judul Buku (italic), halaman chapter, Penerbit
+- **Thesis/Disertasi**: Author, Tahun, Judul (italic), [Jenis: Skripsi/Tesis/Disertasi, Nama Institusi]
+- **Website/Online**: Author/Organisasi, Tahun, Judul halaman, Nama website, URL, Tanggal akses
+- **Proceedings/Conference**: Author(s), Tahun, Judul paper, Nama Conference/Proceedings, Halaman/Article ID
+
+Untuk setiap referensi: (1) identifikasi tipe sumber, (2) deteksi elemen yang salah/hilang, (3) hasilkan versi yang benar.`}
+        outputFormat={`## 📚 LAPORAN CEK REFERENSI — [GAYA SITASI]
 
 ---
 
-### ⚠️ RINGKASAN MASALAH
-| Jenis Masalah | Jumlah | Contoh |
-|---------------|--------|--------|
+### 📊 RINGKASAN STATISTIK
+**Total Referensi:** [n]
+**Referensi Bermasalah:** [n] ([x]%)
+**Referensi Sudah Benar:** [n] ([x]%)
+
+| Jenis Sumber | Jumlah | Bermasalah |
+|--------------|--------|------------|
+| Artikel Jurnal | | |
+| Buku | | |
+| Book Chapter | | |
+| Website / Online | | |
+| Thesis / Disertasi | | |
+| Proceedings | | |
+| Lainnya | | |
+
+---
+
+### ⚠️ JENIS KESALAHAN YANG DITEMUKAN
+| Jenis Kesalahan | Frekuensi | Tingkat Kritis |
+|-----------------|-----------|----------------|
+| DOI hilang atau format salah | | 🔴 Kritis |
+| Nama penulis tidak diinversi | | 🟡 Penting |
+| Judul tidak sentence case (APA) | | 🟡 Penting |
+| Volume/issue/halaman hilang | | 🔴 Kritis |
+| Tahun tidak ada atau salah posisi | | 🔴 Kritis |
+| Italic tidak tepat | | 🟢 Minor |
 
 ---
 
 ### ✅ DAFTAR REFERENSI YANG SUDAH DIPERBAIKI
 
-[Nomor]. [Referensi dalam format yang benar — satu per baris, sesuai gaya sitasi]
+[Daftar lengkap — satu per baris, sudah diformat benar sesuai gaya sitasi, diurutkan alfabetis jika diperlukan]
 
 ---
 
 ### 🔍 DETAIL KESALAHAN PER REFERENSI
 
-| # | Referensi Asli | Masalah | Versi Benar |
-|---|----------------|---------|-------------|
+| # | Referensi Asli (ringkas) | Tipe Sumber | Kesalahan Spesifik | Versi Benar |
+|---|--------------------------|-------------|-------------------|-------------|
 
 ---
 
-### 💡 TIPS FORMAT [GAYA SITASI]
-[5 aturan paling sering dilanggar dalam gaya sitasi ini + contoh yang benar]`}
+### 💡 ATURAN PALING SERING DILANGGAR — [GAYA SITASI]
+1. [Aturan + contoh salah vs benar]
+2. [Aturan + contoh]
+3. [Aturan + contoh]
+4. [Aturan + contoh]
+5. [Aturan + contoh]`}
       />;
     }
 
@@ -3363,116 +3591,215 @@ Untuk setiap referensi: identifikasi tipe sumber (jurnal, buku, book chapter, we
       return <GenericGenerator
         toolId={toolId}
         title="Generator RPS & Silabus Berbasis OBE"
-        description="Buat Rencana Pembelajaran Semester (RPS/RPKPS) yang lengkap sesuai standar OBE (Outcome-Based Education) — siap diunggah ke sistem akademik kampus."
-        tip="OBE mensyaratkan keselarasan antara CPL → CPMK → Indikator → Metode → Penilaian. AI akan otomatis membangun keselarasan ini."
+        description="Buat Rencana Pembelajaran Semester (RPS/RPKPS) yang lengkap dan siap pakai: keselarasan CPL→CPMK→Sub-CPMK→Indikator, jadwal per pertemuan dengan sub-topik, rubrik penilaian, dan catatan implementasi per metode pembelajaran — sesuai standar BAN-PT / AUN-QA."
+        tip="OBE mensyaratkan keselarasan penuh: CPL → CPMK → Sub-CPMK → Indikator → Metode → Penilaian. Sertakan CPL dari kurikulum prodi Anda untuk hasil yang paling selaras. Hasil RPS ini siap diunggah ke SISTER/SPADA/SiAkad."
         fields={[
           {
             id: 'matkul', label: 'Nama Mata Kuliah',
-            placeholder: 'Contoh: Metodologi Penelitian, Kalkulus I, Hukum Perdata, Psikologi Sosial...',
+            placeholder: 'Contoh: Metodologi Penelitian, Kalkulus I, Hukum Perdata, Manajemen Strategis, Pemrograman Web...',
           },
           {
-            id: 'sks', label: 'Beban SKS & Jenis',
+            id: 'sks', label: 'Beban SKS & Jenis Perkuliahan',
             placeholder: '',
             type: 'select',
             options: [
-              { value: '2 SKS (Teori)', label: '2 SKS — Teori' },
-              { value: '3 SKS (Teori)', label: '3 SKS — Teori' },
-              { value: '2 SKS (Praktikum)', label: '2 SKS — Praktikum' },
-              { value: '3 SKS (Teori 2 + Praktikum 1)', label: '3 SKS — Teori 2 + Praktikum 1' },
-              { value: '4 SKS (Teori 3 + Praktikum 1)', label: '4 SKS — Teori 3 + Praktikum 1' },
-              { value: '6 SKS (Skripsi/Tugas Akhir)', label: '6 SKS — Skripsi/Tugas Akhir' },
+              { value: '2 SKS — Teori (50 menit/sesi × 2 sesi/minggu)', label: '2 SKS — Teori' },
+              { value: '3 SKS — Teori (50 menit/sesi × 3 sesi/minggu)', label: '3 SKS — Teori' },
+              { value: '2 SKS — Praktikum (100 menit/sesi × 1 sesi/minggu)', label: '2 SKS — Praktikum' },
+              { value: '3 SKS — Teori 2 + Praktikum 1 (gabungan)', label: '3 SKS — Teori 2 + Praktikum 1' },
+              { value: '4 SKS — Teori 3 + Praktikum 1', label: '4 SKS — Teori 3 + Praktikum 1' },
+              { value: '6 SKS — Skripsi / Tugas Akhir / Penelitian', label: '6 SKS — Skripsi / TA' },
             ]
           },
           {
-            id: 'prodi', label: 'Program Studi & Jenjang',
-            placeholder: 'Contoh: S1 Manajemen, S1 Teknik Informatika, S2 Hukum, D3 Keperawatan...',
+            id: 'prodi', label: 'Program Studi, Jenjang & Semester Ke-',
+            placeholder: 'Contoh: "S1 Manajemen, Semester 5", "S1 Teknik Informatika, Semester 3", "S2 Hukum, Semester 1", "D3 Keperawatan, Semester 4"',
           },
           {
             id: 'cpl', label: 'Capaian Pembelajaran Lulusan (CPL) yang Didukung',
-            placeholder: 'Contoh: CPL-3: Mampu menganalisis masalah bisnis menggunakan metode kuantitatif; CPL-7: Mampu bekerja dalam tim multidisiplin...',
+            placeholder: 'Contoh:\nCPL-3: Mampu menganalisis masalah bisnis menggunakan metode kuantitatif dan kualitatif\nCPL-5: Mampu berkomunikasi secara efektif dalam tim lintas disiplin\nCPL-7: Mampu mengaplikasikan teori dalam konteks kerja nyata\n\nJika tidak tahu, kosongkan — AI akan inferensikan dari nama matkul.',
             isTextarea: true,
           },
           {
-            id: 'metode', label: 'Metode Pembelajaran Utama',
+            id: 'metode', label: 'Pendekatan / Metode Pembelajaran Dominan',
             placeholder: '',
             type: 'select',
             options: [
-              { value: 'Problem-Based Learning (PBL)', label: 'Problem-Based Learning (PBL)' },
-              { value: 'Project-Based Learning (PjBL)', label: 'Project-Based Learning (PjBL)' },
-              { value: 'Case-Based Learning (CBL)', label: 'Case-Based Learning (CBL)' },
-              { value: 'Ceramah + Diskusi + Tugas', label: 'Ceramah + Diskusi + Tugas (Konvensional)' },
-              { value: 'Flipped Classroom + Diskusi', label: 'Flipped Classroom' },
-              { value: 'Kombinasi (sesuaikan per pertemuan)', label: 'Kombinasi Adaptif' },
+              { value: 'Problem-Based Learning (PBL) — mahasiswa belajar melalui pemecahan masalah nyata, dosen sebagai fasilitator', label: 'Problem-Based Learning (PBL)' },
+              { value: 'Project-Based Learning (PjBL) — mahasiswa menghasilkan produk/project nyata sebagai output pembelajaran', label: 'Project-Based Learning (PjBL)' },
+              { value: 'Case-Based Learning (CBL) — analisis studi kasus dari industri atau penelitian, diskusi kelompok', label: 'Case-Based Learning (CBL)' },
+              { value: 'Flipped Classroom — materi dipelajari mandiri sebelum kelas, waktu kelas untuk diskusi dan latihan', label: 'Flipped Classroom' },
+              { value: 'Ceramah + Diskusi + Tugas — metode konvensional terstruktur', label: 'Ceramah + Diskusi + Tugas' },
+              { value: 'Collaborative Learning + Peer Teaching — belajar berbasis kelompok, presentasi antar mahasiswa', label: 'Collaborative / Peer Learning' },
+              { value: 'Kombinasi Adaptif — variasikan metode per topik sesuai kebutuhan', label: 'Kombinasi Adaptif (Recommended)' },
             ]
           },
           {
-            id: 'pertemuan', label: 'Jumlah Pertemuan',
+            id: 'pertemuan', label: 'Struktur Pertemuan dalam Semester',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: '14 pertemuan (+ UTS + UAS)', label: '14 pertemuan (standar)' },
-              { value: '16 pertemuan (+ UTS + UAS)', label: '16 pertemuan' },
-              { value: '8 pertemuan (Semester Pendek)', label: '8 pertemuan (Smtr Pendek)' },
+              { value: '16 pertemuan: 7 pertemuan + UTS (ke-8) + 7 pertemuan + UAS (ke-16)', label: '16 pertemuan (standar nasional)' },
+              { value: '14 pertemuan: 6 pertemuan + UTS (ke-7) + 6 pertemuan + UAS (ke-14) + 2 cadangan', label: '14 pertemuan' },
+              { value: '8 pertemuan: Semester Pendek / Akselerasi', label: '8 pertemuan (Smester Pendek)' },
             ]
           },
+          {
+            id: 'standar_akreditasi', label: 'Standar Akreditasi yang Diacu',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'BAN-PT (Badan Akreditasi Nasional Perguruan Tinggi) — standar akreditasi Indonesia', label: 'BAN-PT (Indonesia)' },
+              { value: 'AUN-QA (ASEAN University Network Quality Assurance) — standar internasional ASEAN', label: 'AUN-QA (ASEAN)' },
+              { value: 'ABET (Accreditation Board for Engineering and Technology) — standar teknik internasional', label: 'ABET (Teknik)' },
+              { value: 'Standar internal kampus — tidak mengacu standar akreditasi eksternal tertentu', label: 'Standar Internal Kampus' },
+            ]
+          },
+          {
+            id: 'info_tambahan', label: 'Konteks Tambahan (opsional)',
+            placeholder: 'Contoh: "Ini matkul wajib kurikulum baru 2024", "Ada komponen MBKM/magang", "Mahasiswa beragam background (teknik dan bisnis campuran)", "Perlu output praktis berupa laporan/prototype"',
+          },
         ]}
-        taskTemplate={i => `Kamu adalah pakar kurikulum OBE (Outcome-Based Education) yang berpengalaman merancang RPS untuk perguruan tinggi Indonesia.
+        taskTemplate={i => `Kamu adalah pakar desain kurikulum OBE (Outcome-Based Education) dengan pengalaman merancang RPS untuk 100+ mata kuliah di perguruan tinggi Indonesia, dan memahami standar ${i.standar_akreditasi || 'BAN-PT'}.
 
-Buat RPS/RPKPS lengkap berbasis OBE untuk:
+Buat RPS/RPKPS LENGKAP berbasis OBE untuk:
 
 **MATA KULIAH:** ${i.matkul || '—'}
-**SKS:** ${i.sks || '—'}
+**SKS & JENIS:** ${i.sks || '—'}
 **PROGRAM STUDI:** ${i.prodi || '—'}
-**CPL YANG DIDUKUNG:** ${i.cpl || 'Disesuaikan dengan mata kuliah'}
+**CPL YANG DIDUKUNG:**
+${i.cpl || '(Inferensikan dari nama mata kuliah)'}
 **METODE PEMBELAJARAN:** ${i.metode || 'Kombinasi Adaptif'}
-**JUMLAH PERTEMUAN:** ${i.pertemuan || '14 pertemuan'}
+**STRUKTUR PERTEMUAN:** ${i.pertemuan || '16 pertemuan'}
+**STANDAR AKREDITASI:** ${i.standar_akreditasi || 'BAN-PT'}
+${i.info_tambahan ? `**KONTEKS TAMBAHAN:** ${i.info_tambahan}` : ''}
 
-Pastikan keselarasan penuh: CPL → CPMK → Indikator Penilaian → Materi → Metode → Bobot Nilai.`}
-        outputFormat={`# RENCANA PEMBELAJARAN SEMESTER (RPS)
+PANDUAN PEMBUATAN RPS OBE:
+1. CPMK harus diturunkan langsung dari CPL (relasi eksplisit)
+2. Sub-CPMK per pertemuan harus bisa diukur (gunakan kata kerja Bloom's Taxonomy yang tepat per level)
+3. Bloom's Taxonomy level: Mengingat (C1) → Memahami (C2) → Menerapkan (C3) → Menganalisis (C4) → Mengevaluasi (C5) → Menciptakan (C6)
+4. Metode assessment harus selaras dengan level Bloom's yang ditargetkan
+5. Tugas dan rubrik harus spesifik dan terukur — hindari "mahasiswa mampu memahami" (tidak terukur)
+6. Pertemuan UTS dan UAS harus mengevaluasi CPMK secara kumulatif
+7. Referensi: minimal 3 buku teks + 3 jurnal ilmiah + 2 sumber digital/OER terkini
 
-**Mata Kuliah:** | **SKS:** | **Program Studi:**
-**Semester:** | **Dosen Pengampu:**
+Buat jadwal pertemuan yang REALISTIS dan TERPERINCI — setiap pertemuan harus ada sub-topik spesifik, bukan hanya judul besar.`}
+        outputFormat={`# 📋 RENCANA PEMBELAJARAN SEMESTER (RPS)
+**Standar Akreditasi:** [BAN-PT / AUN-QA / dll.]
+
+---
+
+## IDENTITAS MATA KULIAH
+
+| Field | Detail |
+|-------|--------|
+| Nama Mata Kuliah | |
+| Kode Mata Kuliah | [MK-XXX] |
+| SKS / Jenis | |
+| Program Studi / Jenjang | |
+| Semester | |
+| Prasyarat | [Nama matkul prasyarat / Tidak ada] |
+| Dosen Pengampu | ________________ |
+| Tahun Akademik | [20XX/20XX] |
 
 ---
 
 ## A. CAPAIAN PEMBELAJARAN
 
-### CPL yang Didukung:
-[Daftar CPL dari prodi]
+### A1. CPL yang Didukung Mata Kuliah Ini:
+| Kode CPL | Deskripsi CPL | Aspek (Sikap/Pengetahuan/Keterampilan Umum/Keterampilan Khusus) |
+|----------|---------------|--------------------------------------------------------------|
 
-### Capaian Pembelajaran Mata Kuliah (CPMK):
-| CPMK | Deskripsi | CPL yang Didukung |
-|------|-----------|-------------------|
+### A2. Capaian Pembelajaran Mata Kuliah (CPMK):
+| Kode | CPMK | Level Bloom's | CPL yang Didukung |
+|------|------|--------------|------------------|
+| CPMK-1 | Mahasiswa mampu... | C[x] — [nama level] | CPL-x |
+| CPMK-2 | | | |
+
+### A3. Sub-CPMK (Kemampuan Akhir per Pertemuan):
+| Sub-CPMK | Deskripsi Terukur | Level Bloom's | CPMK yang Didukung |
+|----------|------------------|--------------|-------------------|
 
 ---
 
-## B. RENCANA PERTEMUAN
+## B. JADWAL PERTEMUAN DETAIL
 
-| Prt | Kemampuan Akhir (Sub-CPMK) | Materi Pokok | Metode | Media | Penilaian | Bobot |
-|-----|---------------------------|--------------|--------|-------|-----------|-------|
-[14/16 baris pertemuan]
+| Prt | Sub-CPMK | Topik Utama | Sub-Topik & Aktivitas | Metode | Media | Instrumen Penilaian | Bobot |
+|-----|----------|-------------|----------------------|--------|-------|-------------------|-------|
+| 1 | | [Pendahuluan / Kontrak Belajar] | [Sub-topik detail] | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
+| 6 | | | | | | | |
+| 7 | | | | | | | |
+| **8 / UTS** | | **UJIAN TENGAH SEMESTER** | [Cakupan UTS: CPMK 1–x] | Ujian | | Soal UTS | |
+| 9 | | | | | | | |
+| 10 | | | | | | | |
+| 11 | | | | | | | |
+| 12 | | | | | | | |
+| 13 | | | | | | | |
+| 14 | | | | | | | |
+| 15 | | [Review & Persiapan UAS] | | | | | |
+| **16 / UAS** | | **UJIAN AKHIR SEMESTER** | [Cakupan UAS: CPMK x–y] | Ujian | | Soal UAS | |
 
 ---
 
-## C. SISTEM PENILAIAN
+## C. SISTEM PENILAIAN & RUBRIK
 
-| Komponen | Instrumen | Bobot |
-|----------|-----------|-------|
-| Tugas/Project | | |
-| UTS | | |
-| UAS | | |
-| Partisipasi | | |
-| **Total** | | **100%** |
+### C1. Komponen Penilaian:
+| Komponen | Instrumen | CPMK yang Dinilai | Bobot |
+|----------|-----------|------------------|-------|
+| Tugas Individu | | | % |
+| Tugas Kelompok / Project | | | % |
+| Kuis | | | % |
+| UTS | Soal esai / MCQ / kasus | CPMK 1–x | % |
+| UAS | Soal komprehensif | CPMK semua | % |
+| Partisipasi & Keaktifan | | | % |
+| **Total** | | | **100%** |
+
+### C2. Kriteria Kelulusan:
+- Nilai minimum lulus: [C / 56 / sesuai ketentuan prodi]
+- Kehadiran minimum: [75% / sesuai kebijakan kampus]
+- Syarat ikut UAS: [selesaikan tugas besar / kehadiran / dll.]
+
+### C3. Rubrik Penilaian Tugas Utama:
+| Kriteria | Sangat Baik (85–100) | Baik (70–84) | Cukup (56–69) | Kurang (<56) | Bobot |
+|----------|---------------------|--------------|---------------|--------------|-------|
+| [Kriteria 1] | | | | | % |
+| [Kriteria 2] | | | | | % |
 
 ---
 
 ## D. REFERENSI
-[Minimal 5 referensi: buku teks utama + jurnal + sumber digital]
+
+### D1. Buku Teks Utama (Wajib):
+1. [Penulis. (Tahun). *Judul Buku*. Penerbit.]
+2.
+3.
+
+### D2. Jurnal Ilmiah Pendukung:
+1. [Author. (Tahun). Judul artikel. *Nama Jurnal*, Vol(No), hal. DOI]
+2.
+3.
+
+### D3. Sumber Digital & OER:
+1. [Nama Sumber — URL]
+2.
 
 ---
 
-## E. CATATAN DOSEN
-[Tips implementasi per pertemuan + warning materi yang sering salah pahami mahasiswa]`}
+## E. CATATAN IMPLEMENTASI DOSEN
+
+### Tips per Metode Pembelajaran:
+[Panduan praktis untuk mengimplementasikan metode yang dipilih di kelas]
+
+### Topik yang Sering Sulit Dipahami Mahasiswa:
+| Pertemuan | Topik Rawan | Strategi Mitigasi |
+|-----------|-------------|-------------------|
+
+### Integrasi MBKM (jika relevan):
+[Cara mengintegrasikan kegiatan MBKM (magang/proyek/riset) ke dalam mata kuliah ini]`}
       />;
     }
 
