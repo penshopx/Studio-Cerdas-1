@@ -3110,6 +3110,254 @@ Fokus pada: pola kalimat generik/klise, terjemahan literal yang kaku, struktur y
       />;
     }
 
+    // ── JOURNAL FINDER ───────────────────────────────────────────────────────
+    case 'journal-finder': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Journal Finder — Rekomendasi Jurnal Target"
+        description="Masukkan abstrak atau topik riset → AI rekomendasikan jurnal Scopus/WoS/Sinta yang paling cocok, lengkap dengan Impact Factor, Acceptance Rate, dan strategi submit."
+        tip="Inspirasi dari fitur Journal Finder AI Bedah Jurnal. Semakin detail abstraknya, semakin akurat rekomendasinya. Sebutkan bidang keilmuan dan metode penelitian."
+        fields={[
+          {
+            id: 'abstrak', label: 'Abstrak / Ringkasan Penelitian',
+            placeholder: 'Paste abstrak jurnal Anda di sini — atau tuliskan ringkasan topik, metode, dan temuan utama...',
+            isTextarea: true,
+          },
+          {
+            id: 'bidang', label: 'Bidang / Disiplin Ilmu',
+            placeholder: 'Contoh: Manajemen Pendidikan, Teknik Informatika, Hukum Bisnis, Kesehatan Masyarakat...',
+          },
+          {
+            id: 'target', label: 'Target Indeksasi',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Scopus Q1 atau Q2 — jurnal internasional bereputasi tinggi', label: 'Scopus Q1/Q2' },
+              { value: 'Scopus Q3 atau Q4 — jurnal internasional terindeks', label: 'Scopus Q3/Q4' },
+              { value: 'WoS (Web of Science) — jurnal high-impact factor', label: 'WoS / ESCI' },
+              { value: 'Sinta 1 atau Sinta 2 — jurnal nasional terakreditasi', label: 'Sinta 1/2' },
+              { value: 'Sinta 3 sampai Sinta 6 — jurnal nasional', label: 'Sinta 3–6' },
+              { value: 'Semua opsi — tampilkan dari nasional hingga internasional', label: 'Semua (nasional + internasional)' },
+            ]
+          },
+          {
+            id: 'syarat', label: 'Syarat Khusus (opsional)',
+            placeholder: 'Contoh: open access, biaya APC < $500, review time < 3 bulan, terbitan Indonesia...',
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah pakar bibliometrik dan publikasi akademik ilmiah yang memahami lanskap jurnal Scopus, WoS, dan Sinta secara mendalam.
+
+Bantu peneliti menemukan jurnal target yang paling cocok berdasarkan:
+
+**ABSTRAK / RINGKASAN PENELITIAN:**
+${i.abstrak || '—'}
+
+**BIDANG ILMU:** ${i.bidang || 'Belum disebutkan'}
+**TARGET INDEKSASI:** ${i.target || 'Semua opsi'}
+${i.syarat ? `**SYARAT KHUSUS:** ${i.syarat}` : ''}
+
+Berikan rekomendasi yang actionable, realistis, dan strategis. Untuk setiap jurnal, jelaskan mengapa naskah ini cocok dan apa yang perlu diperhatikan sebelum submit.`}
+        outputFormat={`## 🎯 REKOMENDASI JURNAL TARGET
+
+---
+
+### 🥇 PILIHAN UTAMA (Paling Cocok)
+**Nama Jurnal:** [Nama lengkap]
+**Penerbit:** | **ISSN:** | **Indeksasi:**
+**Impact Factor / SJR:** | **CiteScore:**
+**Acceptance Rate:** | **Review Time:**
+**APC (Open Access):** | **Bahasa Naskah:**
+**Scope:** [mengapa topik ini masuk cakupan jurnal]
+**Keunggulan Strategis:** [mengapa jurnal ini cocok untuk naskah ini]
+**Perhatian:** [apa yang perlu diperbaiki agar peluang diterima tinggi]
+**Link:** [URL halaman jurnal / Submit]
+
+---
+
+### 🥈 PILIHAN CADANGAN 1
+[Format sama seperti di atas]
+
+---
+
+### 🥉 PILIHAN CADANGAN 2
+[Format sama seperti di atas]
+
+---
+
+### 📋 ALTERNATIF LAINNYA
+| Jurnal | Indeksasi | IF/SJR | Acceptance Rate | Cocok Karena |
+|--------|-----------|--------|-----------------|--------------|
+
+---
+
+## 💡 STRATEGI SUBMIT
+[Urutan prioritas submit + tips meningkatkan peluang diterima di masing-masing jurnal]
+
+## ⚠️ YANG PERLU DISIAPKAN SEBELUM SUBMIT
+[Checklist spesifik berdasarkan naskah ini]`}
+      />;
+    }
+
+    // ── ELEVATOR BAHASA INGGRIS AKADEMIS ─────────────────────────────────────
+    case 'english-elevator': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Elevator Bahasa Inggris Akademis"
+        description="Upgrade paragraf bahasa Inggris ke level native academic — dari terjemahan kaku menjadi prosa ilmiah yang elegan dan siap diterima editor jurnal Scopus/WoS."
+        tip="Terinspirasi dari fitur 'Academic Tone Elevator' AI Bedah Jurnal. Berbeda dari Humanizer — tool ini khusus MENINGKATKAN, bukan menyembunyikan AI. Cocok untuk abstrak, pendahuluan, diskusi, dan kesimpulan."
+        fields={[
+          {
+            id: 'teks', label: 'Teks Bahasa Inggris yang Ingin Di-upgrade',
+            placeholder: 'Paste paragraf bahasa Inggris Anda di sini — boleh hasil terjemahan Google Translate, DeepL, atau tulisan sendiri...',
+            isTextarea: true,
+          },
+          {
+            id: 'bagian', label: 'Bagian Naskah Jurnal',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'Abstract', label: 'Abstract' },
+              { value: 'Introduction / Background', label: 'Introduction / Background' },
+              { value: 'Literature Review / Theoretical Framework', label: 'Literature Review' },
+              { value: 'Methodology / Research Method', label: 'Methodology' },
+              { value: 'Results / Findings', label: 'Results / Findings' },
+              { value: 'Discussion', label: 'Discussion' },
+              { value: 'Conclusion / Implications', label: 'Conclusion & Implications' },
+              { value: 'Cover Letter / Response to Reviewer', label: 'Cover Letter / Rebuttal' },
+            ]
+          },
+          {
+            id: 'target', label: 'Target Standar Bahasa',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Academic English (Scopus Q3/Q4) — tata bahasa benar dan formal', label: 'Scopus Q3/Q4 Ready' },
+              { value: 'High-Impact Academic English (Scopus Q1/Q2) — presisi, elegan, sophisticated', label: 'Scopus Q1/Q2 Ready' },
+              { value: 'Native-Level Academic English (WoS/Nature/Elsevier) — level tertinggi', label: 'WoS / Top Journal' },
+            ]
+          },
+          {
+            id: 'catatan', label: 'Konteks / Catatan Khusus (opsional)',
+            placeholder: 'Contoh: "Pertahankan semua angka statistik", "Jangan ubah nama teori", "Tolong buat lebih concise"...',
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah native English academic editor dengan pengalaman peer-review di jurnal Scopus Q1 dan WoS. Tugas kamu adalah mengubah teks bahasa Inggris akademis berikut menjadi versi yang jauh lebih elegan, precise, dan natural — setara dengan standar penulis native.
+
+**BAGIAN NASKAH:** ${i.bagian || 'Academic paper'}
+**TARGET STANDAR:** ${i.target || 'Scopus Q1/Q2 Ready'}
+${i.catatan ? `**INSTRUKSI KHUSUS:** ${i.catatan}` : ''}
+
+**TEKS ASLI:**
+${i.teks || '—'}
+
+Untuk setiap perubahan signifikan, berikan penjelasan singkat mengapa versi baru lebih kuat secara akademis.`}
+        outputFormat={`## ✏️ VERSI YANG DI-UPGRADE
+
+> [Teks hasil upgrade — siap copy-paste ke naskah]
+
+---
+
+## 🔍 PENJELASAN PERUBAHAN UTAMA
+
+| # | Frasa Asli | Versi Upgrade | Alasan |
+|---|------------|---------------|--------|
+
+---
+
+## 📊 EVALUASI BAHASA
+
+**Sebelum:** [Deskripsi singkat — kualitas bahasa awal]
+**Sesudah:** [Deskripsi singkat — kualitas bahasa setelah upgrade]
+**Level Perkiraan:** [Setara dengan standar jurnal apa]
+
+---
+
+## 💡 SARAN LANJUTAN
+[3–5 tips untuk meningkatkan bagian lain naskah yang mungkin memiliki masalah serupa]`}
+      />;
+    }
+
+    // ── CEK & FORMAT REFERENSI ───────────────────────────────────────────────
+    case 'cek-referensi': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Cek & Format Referensi / Daftar Pustaka"
+        description="Paste daftar pustaka atau sitasi — AI validasi kelengkapan elemen, deteksi kesalahan format, dan hasilkan versi yang benar sesuai gaya sitasi yang dipilih (APA, IEEE, Chicago, Vancouver, Harvard)."
+        tip="Terinspirasi dari fitur 'Cek Referensi' AI Bedah Jurnal. Satu kesalahan format referensi bisa menjadi alasan minor revision dari reviewer. Gunakan ini sebelum submit!"
+        fields={[
+          {
+            id: 'referensi', label: 'Daftar Referensi / Sitasi',
+            placeholder: 'Paste daftar pustaka Anda di sini — satu referensi per baris atau dalam format apapun...',
+            isTextarea: true,
+          },
+          {
+            id: 'gaya', label: 'Gaya Sitasi Target',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'APA 7th Edition', label: 'APA 7th Edition (paling umum)' },
+              { value: 'APA 6th Edition', label: 'APA 6th Edition' },
+              { value: 'IEEE', label: 'IEEE (teknik & sains)' },
+              { value: 'Chicago Author-Date', label: 'Chicago Author-Date' },
+              { value: 'Chicago Notes & Bibliography', label: 'Chicago Notes & Bibliography' },
+              { value: 'Vancouver', label: 'Vancouver (kedokteran & kesehatan)' },
+              { value: 'Harvard', label: 'Harvard' },
+              { value: 'MLA 9th Edition', label: 'MLA 9th Edition (sastra & humaniora)' },
+            ]
+          },
+          {
+            id: 'tipe', label: 'Mode Cek',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Validasi + perbaikan lengkap: deteksi semua kesalahan dan hasilkan versi yang benar', label: 'Validasi + Perbaikan' },
+              { value: 'Hanya deteksi kesalahan dan daftar elemen yang hilang', label: 'Hanya Deteksi Masalah' },
+              { value: 'Konversi format: ubah dari satu gaya ke gaya target tanpa diagnosis panjang', label: 'Konversi Format' },
+            ]
+          },
+          {
+            id: 'catatan', label: 'Catatan Khusus (opsional)',
+            placeholder: 'Contoh: "Ada referensi dari website, buku, dan jurnal campuran", "Beberapa tidak ada DOI", "Semua referensi berbahasa Indonesia"...',
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah pakar format sitasi akademik dengan keahlian mendalam di gaya ${i.gaya || 'APA 7th Edition'}.
+
+**MODE:** ${i.tipe || 'Validasi + perbaikan lengkap'}
+**GAYA SITASI TARGET:** ${i.gaya || 'APA 7th Edition'}
+${i.catatan ? `**CATATAN:** ${i.catatan}` : ''}
+
+**DAFTAR REFERENSI YANG INGIN DICEK:**
+${i.referensi || '—'}
+
+Untuk setiap referensi: identifikasi tipe sumber (jurnal, buku, book chapter, website, thesis, dll.), deteksi elemen yang salah atau hilang, dan hasilkan versi yang benar sesuai ${i.gaya || 'APA 7th Edition'}.`}
+        outputFormat={`## 📚 HASIL CEK REFERENSI — [GAYA SITASI]
+
+---
+
+### ⚠️ RINGKASAN MASALAH
+| Jenis Masalah | Jumlah | Contoh |
+|---------------|--------|--------|
+
+---
+
+### ✅ DAFTAR REFERENSI YANG SUDAH DIPERBAIKI
+
+[Nomor]. [Referensi dalam format yang benar — satu per baris, sesuai gaya sitasi]
+
+---
+
+### 🔍 DETAIL KESALAHAN PER REFERENSI
+
+| # | Referensi Asli | Masalah | Versi Benar |
+|---|----------------|---------|-------------|
+
+---
+
+### 💡 TIPS FORMAT [GAYA SITASI]
+[5 aturan paling sering dilanggar dalam gaya sitasi ini + contoh yang benar]`}
+      />;
+    }
+
     // ── GENERATOR RPS & SILABUS OBE ──────────────────────────────────────────
     case 'rps-silabus': {
       return <GenericGenerator

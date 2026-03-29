@@ -92,6 +92,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi — kurangi deteksi AI tanpa mengubah makna.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak, bab, atau bagian skripsi ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang tepat.", type: "standard", badge: "Baru" },
       { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Ubah kejadian sehari-hari menjadi abstrak jurnal ilmiah yang berbobot — bisa serius, absurd, atau total chaos.", type: "standard", badge: "Viral 🔥" },
+      { id: "english-elevator", title: "Elevator Bahasa Inggris Akademis", description: "Upgrade teks bahasa Inggris ke level native academic — dari terjemahan kaku menjadi prosa ilmiah elegan siap jurnal Scopus/WoS.", type: "standard", badge: "Baru" },
       { id: "feedback-dosen", title: "Simulasi Feedback Dosen Pembimbing", description: "Paste draft — AI berperan sebagai dosen pembimbing dan berikan feedback: poin kuat, kelemahan kritis, prioritas revisi, dan pertanyaan yang akan diajukan.", type: "standard", badge: "Baru" },
       { id: "cek-plagiarisme", title: "Cek Plagiarisme & Strategi Originalitas", description: "Identifikasi pola teks berisiko plagiarisme dan dapatkan versi yang lebih original — siap sebelum dicek Turnitin.", type: "standard", badge: "Baru" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
@@ -103,6 +104,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Finalisasi",
     icon: GraduationCap,
     tools: [
+      { id: "cek-referensi", title: "Cek & Format Referensi / Daftar Pustaka", description: "Validasi kelengkapan elemen sitasi, deteksi kesalahan format, dan hasilkan versi benar — APA, IEEE, Chicago, Vancouver, Harvard.", type: "standard", badge: "Baru" },
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah bab skripsi jadi ringkasan terstruktur + flashcard Q&A + simulasi pertanyaan penguji — persiapan sidang terbaik.", type: "standard", badge: "Baru" },
       { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Review kilat teori sebelum sidang — dari ELI5 sampai level penguji. Siap jawab apapun yang ditanyakan.", type: "standard", badge: "Baru" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Sempro", description: "Gabungkan Bab 1–3 ke dalam proposal yang siap dipresentasikan.", type: "standard" },
@@ -126,7 +128,8 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "jurnal-topik", title: "Pencarian Topik Jurnal", description: "Temukan topik dengan novelty dan contribution yang kuat.", type: "standard", badge: "Mulai di sini" },
       { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu.", type: "standard" },
       { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
-      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel perbandingan studi terdahulu otomatis — kolom metode, sampel, temuan, relevansi.", type: "standard", badge: "Baru" }
+      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel perbandingan studi terdahulu otomatis — kolom metode, sampel, temuan, relevansi.", type: "standard", badge: "Baru" },
+      { id: "journal-finder", title: "Journal Finder — Rekomendasi Jurnal Target", description: "Masukkan abstrak → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok, lengkap dengan Impact Factor, Acceptance Rate, dan strategi submit.", type: "standard", badge: "Baru" }
     ]
   },
   {
@@ -156,6 +159,7 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak atau bagian jurnal ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang presisi.", type: "standard", badge: "Baru" },
+      { id: "english-elevator", title: "Elevator Bahasa Inggris Akademis", description: "Upgrade teks bahasa Inggris ke level native academic — dari terjemahan kaku menjadi prosa ilmiah yang elegan dan siap diterima editor Scopus/WoS.", type: "standard", badge: "Baru" },
       { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Break sejenak dari stres revisi — ubah curahan hati jadi abstrak jurnal. Cocok untuk konten media sosial.", type: "standard", badge: "Viral 🔥" },
       { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
     ]
@@ -165,6 +169,8 @@ export const akademikJurnalModes: ModeDef[] = [
     title: "Submission",
     icon: Star,
     tools: [
+      { id: "journal-finder", title: "Journal Finder — Rekomendasi Jurnal Target", description: "Input abstrak → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok + Impact Factor + Acceptance Rate + strategi submit.", type: "standard", badge: "Baru" },
+      { id: "cek-referensi", title: "Cek & Format Referensi / Daftar Pustaka", description: "Validasi kelengkapan elemen sitasi, deteksi kesalahan format, dan hasilkan versi benar — APA, IEEE, Chicago, Vancouver, Harvard.", type: "standard", badge: "Baru" },
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah draft jurnal jadi ringkasan terstruktur + flashcard Q&A — review kilat sebelum submit atau presentasi.", type: "standard", badge: "Baru" },
       { id: "jurnal-cover-letter", title: "Cover Letter Editor", description: "Surat pengantar ke editor jurnal.", type: "standard" },
       { id: "jurnal-checklist", title: "Submission Checklist", description: "Checklist sebelum submit ke jurnal.", type: "standard" }
@@ -220,6 +226,7 @@ export const akademikProposalModes: ModeDef[] = [
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan proposal ke Inggris (atau sebaliknya) untuk keperluan jurnal atau presentasi internasional.", type: "standard", badge: "Baru" },
+      { id: "cek-referensi", title: "Cek & Format Referensi / Daftar Pustaka", description: "Validasi kelengkapan elemen sitasi, deteksi kesalahan format, dan hasilkan versi benar — APA, IEEE, Chicago, Vancouver, Harvard.", type: "standard", badge: "Baru" },
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah proposal jadi ringkasan terstruktur + flashcard Q&A + simulasi pertanyaan penguji sempro.", type: "standard", badge: "Baru" },
       { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Hiburan di tengah stres proposal — ubah curahan hati jadi abstrak jurnal yang berbobot.", type: "standard", badge: "Viral 🔥" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
@@ -341,6 +348,27 @@ export const profesionalModes: ModeDef[] = [
         description: "Buat Rencana Pembelajaran Semester (RPS/RPKPS) lengkap berbasis OBE — CPL, CPMK, materi per pertemuan, metode, penilaian, dan referensi — siap upload ke sistem akademik.",
         type: "standard",
         badge: "Untuk Dosen"
+      },
+      {
+        id: "journal-finder",
+        title: "Journal Finder — Rekomendasi Jurnal Target",
+        description: "Masukkan abstrak riset → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok, lengkap dengan Impact Factor, Acceptance Rate, APC, dan strategi submit terbaik.",
+        type: "standard",
+        badge: "Baru"
+      },
+      {
+        id: "english-elevator",
+        title: "Elevator Bahasa Inggris Akademis",
+        description: "Upgrade teks bahasa Inggris dari terjemahan kaku menjadi prosa ilmiah level native — siap diterima editor jurnal Scopus Q1/Q2 dan WoS.",
+        type: "standard",
+        badge: "Baru"
+      },
+      {
+        id: "cek-referensi",
+        title: "Cek & Format Referensi / Daftar Pustaka",
+        description: "Validasi kelengkapan sitasi, deteksi kesalahan format, dan hasilkan daftar pustaka yang benar — mendukung APA, IEEE, Chicago, Vancouver, Harvard, dan MLA.",
+        type: "standard",
+        badge: "Baru"
       }
     ]
   }
