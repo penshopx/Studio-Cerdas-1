@@ -52,7 +52,10 @@ export const akademikSkripsiModes: ModeDef[] = [
     tools: [
       { id: "rancang-metode", title: "Perancangan Metode", description: "Tentukan pendekatan Kuantitatif / Kualitatif / Mixed.", type: "standard" },
       { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke dalam dimensi dan indikator terukur.", type: "standard" },
-      { id: "kalkulator-sampel", title: "Panduan Sampling", description: "Tentukan teknik dan ukuran sampel yang tepat.", type: "standard" }
+      { id: "kalkulator-sampel", title: "Panduan Sampling", description: "Tentukan teknik dan ukuran sampel yang tepat.", type: "standard" },
+      { id: "kuesioner-builder", title: "Generator Kuesioner Penelitian", description: "Buat kuesioner Likert ilmiah yang siap disebar — lengkap indikator per variabel, petunjuk pengisian, dan panduan uji validitas & reliabilitas (Cronbach Alpha).", type: "standard", badge: "Baru" },
+      { id: "panduan-wawancara", title: "Panduan Wawancara & FGD", description: "Generator panduan wawancara mendalam / FGD untuk penelitian kualitatif — pertanyaan utama, probing questions, panduan etika, dan checklist persiapan.", type: "standard", badge: "Baru" },
+      { id: "penelitian-rnd", title: "Desain Penelitian R&D (ADDIE/4D)", description: "Framework penelitian pengembangan — pilih model ADDIE, 4D, Borg & Gall, Design Thinking. Output: tahapan lengkap + instrumen validasi ahli + draft Bab 3.", type: "standard", badge: "Baru" }
     ]
   },
   {
@@ -75,6 +78,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel penelitian terdahulu otomatis — kolom metode, sampel, temuan, dan relevansi.", type: "standard", badge: "Baru" },
       { id: "draft-bab3", title: "Bab 3 — Metodologi", description: "Prosedur lengkap penelitian subbab 3.1–3.6.", type: "standard" },
       { id: "analisis-data", title: "Analisis Data Penelitian", description: "Interpretasikan output SPSS/SmartPLS/SEM atau hasil coding kualitatif — AI bantu tulis narasi pembahasan Bab 4.", type: "standard", badge: "Baru" },
+      { id: "koding-kualitatif", title: "Koding & Analisis Tematik Kualitatif", description: "Paste transkrip wawancara/FGD — AI lakukan open coding, axial coding, selective coding (Grounded Theory) atau Thematic Analysis (Braun & Clarke). Output: tabel kode, tema, dan narasi Bab 4.", type: "standard", badge: "Baru" },
       { id: "draft-bab4", title: "Bab 4 — Hasil & Pembahasan", description: "Sajikan temuan dan diskusikan berdasarkan teori.", type: "standard" },
       { id: "draft-bab5", title: "Bab 5 — Penutup", description: "Kesimpulan, implikasi, dan saran penelitian.", type: "standard" }
     ]
@@ -112,6 +116,15 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "simulasi-sidang", title: "Simulasi Sidang Akhir", description: "Persiapan mental & materi untuk sidang komprehensif.", type: "standard" },
       { id: "panduan-docx", title: "Panduan Format DOCX", description: "Prompt untuk format A4, TNR12, margin 4/3/3/3.", type: "standard" }
     ]
+  },
+  {
+    id: "m7-lain",
+    title: "Karya Tulis Lain",
+    icon: ScrollText,
+    tools: [
+      { id: "laporan-magang", title: "Laporan Magang / PKL / KKN", description: "Generator laporan magang, PKL, KKN, atau MBKM lengkap — Bab 1–4, deskripsi kegiatan, refleksi diri, dan lampiran. Standar perguruan tinggi Indonesia.", type: "standard", badge: "Baru" },
+      { id: "makalah-tugas", title: "Makalah / Paper Tugas Kuliah", description: "Buat makalah akademis dari outline hingga daftar pustaka — deskriptif, analitis, argumentatif, komparatif, atau literature review. Format standar dosen.", type: "standard", badge: "Baru" }
+    ]
   }
 ];
 
@@ -139,7 +152,10 @@ export const akademikJurnalModes: ModeDef[] = [
     tools: [
       { id: "imrad-intro", title: "Introduction", description: "Background, research gap, dan objective penelitian.", type: "standard" },
       { id: "imrad-methods", title: "Methods", description: "Research design, sampling, dan analisis data.", type: "standard" },
+      { id: "kuesioner-builder", title: "Generator Kuesioner Penelitian", description: "Buat kuesioner Likert siap disebar — indikator per variabel + uji validitas & reliabilitas. Wajib untuk jurnal kuantitatif.", type: "standard", badge: "Baru" },
+      { id: "panduan-wawancara", title: "Panduan Wawancara & FGD", description: "Generator panduan wawancara mendalam atau FGD untuk jurnal kualitatif — probing questions, etika, checklist.", type: "standard", badge: "Baru" },
       { id: "analisis-data", title: "Analisis Data Penelitian", description: "Interpretasikan output SPSS/SmartPLS/SEM atau hasil coding kualitatif — AI bantu tulis narasi Results & Discussion.", type: "standard", badge: "Baru" },
+      { id: "koding-kualitatif", title: "Koding & Analisis Tematik Kualitatif", description: "Paste transkrip → AI lakukan Thematic Analysis / Grounded Theory Coding. Tabel kode, tema, dan kutipan verbatim siap masuk Results.", type: "standard", badge: "Baru" },
       { id: "imrad-results", title: "Results", description: "Penyajian temuan secara objektif dan terstruktur.", type: "standard" },
       { id: "imrad-discussion", title: "Discussion", description: "Interpretasi, komparasi, dan implikasi temuan.", type: "standard" },
       { id: "imrad-conclusion", title: "Conclusion & Abstract", description: "Simpulan kuat dan abstrak bilingual.", type: "standard" }
@@ -201,7 +217,10 @@ export const akademikProposalModes: ModeDef[] = [
     tools: [
       { id: "rancang-metode", title: "Desain Penelitian", description: "Rancang metodologi lengkap yang feasible.", type: "standard" },
       { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke indikator terukur.", type: "standard" },
-      { id: "analisis-data", title: "Analisis Data Penelitian", description: "Rencanakan strategi analisis data yang tepat — kuantitatif (SPSS/SEM) atau kualitatif (tematik/coding).", type: "standard", badge: "Baru" }
+      { id: "analisis-data", title: "Analisis Data Penelitian", description: "Rencanakan strategi analisis data yang tepat — kuantitatif (SPSS/SEM) atau kualitatif (tematik/coding).", type: "standard", badge: "Baru" },
+      { id: "kuesioner-builder", title: "Generator Kuesioner Penelitian", description: "Buat kuesioner Likert siap disebar langsung dari proposal — indikator per variabel + panduan uji validitas.", type: "standard", badge: "Baru" },
+      { id: "panduan-wawancara", title: "Panduan Wawancara & FGD", description: "Generator panduan wawancara mendalam atau FGD — lengkap probing questions, etika, dan checklist persiapan.", type: "standard", badge: "Baru" },
+      { id: "penelitian-rnd", title: "Desain Penelitian R&D (ADDIE/4D)", description: "Framework penelitian pengembangan untuk proposal — pilih model ADDIE, 4D, Borg & Gall. Output: tahapan lengkap + instrumen validasi + draft Bab 3.", type: "standard", badge: "Baru" }
     ]
   },
   {
@@ -346,6 +365,20 @@ export const profesionalModes: ModeDef[] = [
         id: "rps-silabus",
         title: "Generator RPS & Silabus Berbasis OBE",
         description: "Buat Rencana Pembelajaran Semester (RPS/RPKPS) lengkap berbasis OBE — CPL, CPMK, materi per pertemuan, metode, penilaian, dan referensi — siap upload ke sistem akademik.",
+        type: "standard",
+        badge: "Untuk Dosen"
+      },
+      {
+        id: "buku-ajar",
+        title: "Generator Buku Ajar & Modul Perkuliahan",
+        description: "Buat draft buku ajar, modul, atau handout perkuliahan — CPMK + isi materi + latihan soal Bloom's + studi kasus + glosarium. Standar Dikti & BAN-PT. Mendukung Angka Kredit dosen.",
+        type: "standard",
+        badge: "Untuk Dosen"
+      },
+      {
+        id: "makalah-tugas",
+        title: "Generator Makalah / Paper Akademik",
+        description: "Buat template makalah tugas kuliah (untuk disiapkan ke mahasiswa) — atau buat makalah prosiding/seminar. Deskriptif, analitis, argumentatif, komparatif, atau literature review.",
         type: "standard",
         badge: "Untuk Dosen"
       },

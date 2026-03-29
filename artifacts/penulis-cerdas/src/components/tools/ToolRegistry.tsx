@@ -3803,6 +3803,1074 @@ Buat jadwal pertemuan yang REALISTIS dan TERPERINCI — setiap pertemuan harus a
       />;
     }
 
+    // ── KUESIONER BUILDER ────────────────────────────────────────────────────
+    case 'kuesioner-builder': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Kuesioner Penelitian"
+        description="Buat kuesioner penelitian ilmiah yang siap disebar — lengkap dengan skala Likert, indikator per variabel, petunjuk pengisian, dan panduan uji validitas & reliabilitas (Cronbach Alpha)."
+        tip="Terinspirasi dari gap yang ada di BelajarRiset. Sertakan variabel penelitian Anda beserta definisi operasionalnya — semakin detail, semakin relevan indikator yang dihasilkan."
+        fields={[
+          {
+            id: 'topik', label: 'Judul / Topik Penelitian',
+            placeholder: 'Contoh: Pengaruh Motivasi Kerja dan Kepuasan Karyawan terhadap Kinerja di BUMN',
+          },
+          {
+            id: 'variabel', label: 'Daftar Variabel & Definisi Operasional',
+            placeholder: 'Contoh:\n1. Motivasi Kerja (X1): dorongan internal/eksternal karyawan untuk mencapai target\n2. Kepuasan Kerja (X2): tingkat kepuasan karyawan terhadap lingkungan kerja\n3. Kinerja Karyawan (Y): output pekerjaan yang dapat diukur secara objektif',
+            isTextarea: true,
+          },
+          {
+            id: 'skala', label: 'Jenis Skala Pengukuran',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Likert 5 poin (1=Sangat Tidak Setuju sampai 5=Sangat Setuju)', label: 'Likert 5 Poin (paling umum)' },
+              { value: 'Likert 4 poin (1=Sangat Tidak Setuju sampai 4=Sangat Setuju, tanpa netral)', label: 'Likert 4 Poin (tanpa netral)' },
+              { value: 'Likert 7 poin (1=Sangat Tidak Setuju sampai 7=Sangat Setuju)', label: 'Likert 7 Poin (high precision)' },
+              { value: 'Semantic Differential — dua kutub berlawanan (misalnya: Buruk ←→ Baik)', label: 'Semantic Differential' },
+            ]
+          },
+          {
+            id: 'jumlah_item', label: 'Jumlah Item per Variabel',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: '3–5 item per variabel (efisien untuk survei online pendek)', label: '3–5 item (singkat)' },
+              { value: '5–8 item per variabel (standar penelitian S1)', label: '5–8 item (standar S1)' },
+              { value: '8–12 item per variabel (penelitian S2/tesis/disertasi, lebih komprehensif)', label: '8–12 item (tesis/disertasi)' },
+            ]
+          },
+          {
+            id: 'responden', label: 'Profil Responden',
+            placeholder: 'Contoh: "Karyawan tetap PT XYZ usia 25–50 tahun", "Mahasiswa S1 semester 3–6 di kampus X", "Guru SMA negeri di Kota Bandung"',
+          },
+          {
+            id: 'output_tambahan', label: 'Output Tambahan yang Diinginkan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Kuesioner lengkap + panduan uji validitas & reliabilitas', label: 'Kuesioner + Panduan Uji Validitas/Reliabilitas' },
+              { value: 'Kuesioner lengkap + tabel operasionalisasi variabel', label: 'Kuesioner + Tabel Operasionalisasi' },
+              { value: 'Kuesioner lengkap + template entry data SPSS', label: 'Kuesioner + Template Data SPSS' },
+              { value: 'Kuesioner lengkap saja tanpa tambahan lain', label: 'Kuesioner Saja' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah metodolog penelitian kuantitatif berpengalaman yang ahli dalam pengembangan instrumen penelitian (kuesioner).
+
+Buat kuesioner penelitian yang valid, reliabel, dan siap disebar untuk:
+
+**JUDUL PENELITIAN:** ${i.topik || '—'}
+**VARIABEL & DEFINISI OPERASIONAL:**
+${i.variabel || '—'}
+**SKALA:** ${i.skala || 'Likert 5 poin'}
+**JUMLAH ITEM:** ${i.jumlah_item || '5–8 item per variabel'}
+**PROFIL RESPONDEN:** ${i.responden || 'Tidak disebutkan — sesuaikan dengan konteks'}
+**OUTPUT TAMBAHAN:** ${i.output_tambahan || 'Kuesioner + Panduan Uji Validitas/Reliabilitas'}
+
+PANDUAN PEMBUATAN:
+1. Setiap indikator harus DAPAT DIOBSERVASI dan DIUKUR (tidak abstrak)
+2. Hindari double-barreled items (satu item mengandung dua pertanyaan)
+3. Hindari negative items yang membingungkan (kecuali jika disengaja untuk reverse coding)
+4. Bahasa harus sesuai dengan level pendidikan responden
+5. Setiap variabel harus mencakup semua dimensi dari definisi operasionalnya
+6. Berikan nomor urut item yang konsisten`}
+        outputFormat={`# 📋 KUESIONER PENELITIAN
+
+**Judul Penelitian:** [Judul]
+**Petunjuk Pengisian:** Berilah tanda (✓) pada kolom yang paling sesuai dengan kondisi Anda.
+Keterangan skala: [sesuai skala yang dipilih]
+
+---
+
+## BAGIAN I — DATA RESPONDEN
+| No | Pertanyaan | Isian |
+|----|-----------|-------|
+| 1 | Nama (opsional) | |
+| 2 | Usia | |
+| 3 | Jenis Kelamin | |
+| 4 | Jabatan / Status | |
+| 5 | Lama Bekerja/Studi | |
+
+---
+
+## BAGIAN II — PERNYATAAN PENELITIAN
+
+### VARIABEL [NAMA VARIABEL 1] (X1)
+*Definisi: [Definisi operasional]*
+
+| No | Pernyataan | 1 | 2 | 3 | 4 | 5 |
+|----|-----------|---|---|---|---|---|
+| 1 | [Item 1 — spesifik, terukur, tidak ambigu] | | | | | |
+| 2 | [Item 2] | | | | | |
+...
+
+[Ulangi untuk setiap variabel]
+
+---
+
+## TABEL OPERASIONALISASI VARIABEL
+| Variabel | Dimensi | Indikator | No. Item | Skala |
+|----------|---------|-----------|----------|-------|
+
+---
+
+## PANDUAN UJI VALIDITAS & RELIABILITAS
+
+### Uji Validitas (Pearson Correlation / CFA):
+- **Kriteria Valid:** r hitung > r tabel (df = n-2, α = 0.05)
+- **Tools:** SPSS → Analyze → Correlate → Bivariate / atau SmartPLS CFA
+- [Langkah-langkah pengujian validitas untuk kuesioner ini]
+
+### Uji Reliabilitas (Cronbach Alpha):
+- **Kriteria Reliabel:** α > 0.70 (acceptable), > 0.80 (good), > 0.90 (excellent)
+- **Tools:** SPSS → Analyze → Scale → Reliability Analysis
+- [Langkah-langkah pengujian reliabilitas]
+
+### Interpretasi Hasil:
+[Panduan bagaimana menginterpretasikan hasil uji validitas dan reliabilitas untuk kuesioner ini]`}
+      />;
+    }
+
+    // ── PANDUAN WAWANCARA ────────────────────────────────────────────────────
+    case 'panduan-wawancara': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Panduan Wawancara & FGD"
+        description="Buat panduan wawancara mendalam (in-depth interview) atau FGD (Focus Group Discussion) yang terstruktur — lengkap dengan pertanyaan utama, probing questions, panduan etika, dan checklist persiapan untuk penelitian kualitatif."
+        tip="Panduan wawancara yang baik memiliki alur logis: pembukaan → inti → penutup, dengan probing questions di setiap pertanyaan kunci. Sertakan tujuan penelitian agar pertanyaan tetap fokus pada fenomena yang diteliti."
+        fields={[
+          {
+            id: 'topik', label: 'Topik / Fokus Penelitian',
+            placeholder: 'Contoh: Pengalaman mahasiswa difabel dalam mengakses layanan kampus', 
+          },
+          {
+            id: 'pertanyaan_penelitian', label: 'Pertanyaan Penelitian (Research Questions)',
+            placeholder: 'Contoh:\n1. Bagaimana pengalaman mahasiswa difabel dalam menggunakan fasilitas kampus?\n2. Apa hambatan yang dihadapi dalam proses belajar?\n3. Dukungan apa yang dirasakan paling membantu?',
+            isTextarea: true,
+          },
+          {
+            id: 'pendekatan', label: 'Pendekatan Penelitian Kualitatif',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'Fenomenologi — memahami esensi pengalaman subjektif partisipan', label: 'Fenomenologi' },
+              { value: 'Grounded Theory — membangun teori dari data, coding (open/axial/selective)', label: 'Grounded Theory' },
+              { value: 'Studi Kasus — memahami kasus tunggal atau multipel secara mendalam', label: 'Studi Kasus' },
+              { value: 'Etnografi — observasi partisipan dalam konteks budaya', label: 'Etnografi' },
+              { value: 'Naratif / Biografi — memahami pengalaman melalui kisah hidup', label: 'Naratif / Biografi' },
+              { value: 'Deskriptif Kualitatif — eksplorasi fenomena tanpa pendekatan teori spesifik', label: 'Deskriptif Kualitatif (Umum)' },
+            ]
+          },
+          {
+            id: 'format', label: 'Format Pengumpulan Data',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Wawancara Mendalam Individual (In-depth Interview) — 1 informan × 60–90 menit', label: 'In-depth Interview (Individual)' },
+              { value: 'Focus Group Discussion (FGD) — 5–10 peserta × 90–120 menit', label: 'FGD (Kelompok)' },
+              { value: 'Wawancara Semi-Terstruktur — kombinasi pertanyaan terstruktur dan terbuka', label: 'Semi-Terstruktur (Fleksibel)' },
+              { value: 'Panel Expert — wawancara dengan pakar/ahli untuk validasi atau perspektif expert', label: 'Expert Interview / Panel Ahli' },
+            ]
+          },
+          {
+            id: 'informan', label: 'Profil Informan / Partisipan',
+            placeholder: 'Contoh: "3–5 mahasiswa difabel aktif semester 3–8 di Universitas X, usia 18–25 tahun, sudah 1+ tahun di kampus"',
+          },
+          {
+            id: 'jumlah_pertanyaan', label: 'Kedalaman Panduan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Panduan singkat: 5–8 pertanyaan utama + probing — wawancara 30–45 menit', label: 'Singkat (30–45 menit)' },
+              { value: 'Panduan standar: 8–12 pertanyaan utama + probing — wawancara 60–90 menit', label: 'Standar (60–90 menit)' },
+              { value: 'Panduan komprehensif: 12–18 pertanyaan utama + probing mendalam — wawancara 90–120 menit', label: 'Komprehensif (90–120 menit)' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah metodolog penelitian kualitatif berpengalaman yang ahli dalam desain instrumen wawancara untuk berbagai pendekatan: ${i.pendekatan || 'Deskriptif Kualitatif'}.
+
+Buat panduan ${i.format || 'wawancara mendalam'} yang terstruktur, etis, dan menghasilkan data yang kaya untuk:
+
+**TOPIK PENELITIAN:** ${i.topik || '—'}
+**PERTANYAAN PENELITIAN:**
+${i.pertanyaan_penelitian || '—'}
+**PENDEKATAN:** ${i.pendekatan || 'Deskriptif Kualitatif'}
+**FORMAT:** ${i.format || 'In-depth Interview'}
+**PROFIL INFORMAN:** ${i.informan || 'Tidak disebutkan — sesuaikan'}
+**KEDALAMAN:** ${i.jumlah_pertanyaan || 'Panduan standar: 8–12 pertanyaan'}
+
+PANDUAN DESAIN PERTANYAAN:
+1. Pertanyaan utama: open-ended, tidak leading, tidak judgmental
+2. Probing questions: menggali lebih dalam tanpa memimpin jawaban informan
+3. Urutan: dari umum ke spesifik, dari mudah ke sensitif
+4. Bahasa: sederhana, tidak akademik jargon, sesuai level informan
+5. Setiap pertanyaan utama harus link ke setidaknya 1 research question
+6. Hindari: pertanyaan ya/tidak, pertanyaan hipotetikal yang terlalu abstrak, multi-questions dalam 1 kalimat`}
+        outputFormat={`# 🎤 PANDUAN [WAWANCARA MENDALAM / FGD]
+
+**Penelitian:** [Topik]
+**Pendekatan:** [Fenomenologi/Studi Kasus/dll.]
+**Durasi:** [Estimasi]
+**Jumlah Informan:** [Rekomendasi]
+
+---
+
+## A. PERSIAPAN SEBELUM WAWANCARA
+
+### Checklist Peneliti:
+- [ ] Informed consent sudah disiapkan dan dijelaskan
+- [ ] Alat perekam ditest (HP/recorder/Zoom)
+- [ ] Transkrip template sudah siap
+- [ ] Lokasi wawancara nyaman dan kondusif
+- [ ] Identitas dan tujuan penelitian sudah dijelaskan
+- [ ] [Tambahan spesifik sesuai konteks]
+
+### Pernyataan Pembuka (Opening Statement):
+> *"Selamat [pagi/siang/sore], Bapak/Ibu/Kakak [Nama]. Terima kasih sudah bersedia meluangkan waktu. Saya [nama peneliti], mahasiswa [prodi] di [kampus], sedang melakukan penelitian tentang [topik]. Wawancara ini tidak ada jawaban benar atau salah — saya hanya ingin memahami pengalaman Anda secara mendalam. Apakah Anda bersedia jika wawancara ini saya rekam? Rekaman hanya untuk keperluan transkripsi dan kerahasiaan terjaga. Kita mulai ya..."*
+
+---
+
+## B. PERTANYAAN PEMBUKA (Rapport Building — 5–10 menit)
+
+1. [Pertanyaan ringan untuk membangun rapport — terkait dengan topik tapi tidak sensitif]
+   - *Probing:* [Follow-up jika jawaban kurang detail]
+
+---
+
+## C. PERTANYAAN INTI (Sesuai Research Questions)
+
+### Tema 1: [Sesuai RQ 1]
+**Pertanyaan Utama:**
+2. [Pertanyaan utama yang open-ended]
+   - *Probing 1:* "Bisa Anda ceritakan lebih detail tentang...?"
+   - *Probing 2:* "Apa yang dimaksud dengan...?"
+   - *Probing 3:* "Bagaimana perasaan Anda saat itu?"
+
+### Tema 2: [Sesuai RQ 2]
+[dst. untuk setiap research question]
+
+### Pertanyaan Reflektif / Validasi:
+[x]. Sejauh yang saya pahami dari cerita Anda, [parafrase jawaban informan]. Apakah pemahaman saya sudah benar?
+
+---
+
+## D. PERTANYAAN PENUTUP (5–10 menit)
+
+[n-1]. Apakah ada hal lain yang ingin Anda tambahkan atau ceritakan yang mungkin belum saya tanyakan?
+[n]. Jika ada satu hal yang ingin Anda sampaikan kepada [pihak terkait topik], apa itu?
+
+---
+
+## E. PENUTUPAN
+> *"Terima kasih banyak atas waktu dan keterbukaan Anda. Informasi yang Anda berikan sangat berharga untuk penelitian ini. Jika ada pertanyaan atau Anda ingin melihat hasil penelitian nanti, saya bisa dihubungi di [kontak]. Bolehkah saya menghubungi Anda kembali jika ada klarifikasi?"*
+
+---
+
+## F. PANDUAN PENCATATAN LAPANGAN (Field Notes)
+| Aspek | Yang Perlu Dicatat |
+|-------|-------------------|
+| Non-verbal | Ekspresi wajah, gestur, intonasi suara |
+| Setting | Kondisi lingkungan, suasana wawancara |
+| Refleksi Peneliti | Kesan awal, anomali, hal menarik |
+| Follow-up | Pertanyaan yang perlu dikonfirmasi ulang |
+
+---
+
+## G. PANDUAN MEMBER CHECKING
+[Prosedur untuk mengirimkan hasil transkripsi ke informan untuk verifikasi]`}
+      />;
+    }
+
+    // ── KODING KUALITATIF ────────────────────────────────────────────────────
+    case 'koding-kualitatif': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Koding & Analisis Tematik Data Kualitatif"
+        description="Upload atau paste transkrip wawancara/FGD — AI bantu lakukan open coding, axial coding, selective coding (Grounded Theory), atau Thematic Analysis (Braun & Clarke). Output: tabel kode, tema, kategori, dan kutipan pendukung yang siap masuk Bab 4."
+        tip="Tool ini mengintegrasikan tiga pendekatan analisis kualitatif: Grounded Theory Coding, Thematic Analysis, dan Miles & Huberman. Paste transkrip lengkap untuk hasil yang paling kaya — semakin detail transkrip, semakin tajam temuannya."
+        fields={[
+          {
+            id: 'transkrip', label: 'Transkrip Wawancara / FGD / Data Kualitatif',
+            placeholder: 'Paste transkrip wawancara di sini. Format: "P: [pertanyaan] / J: [jawaban informan]" atau paste teks verbatim langsung...',
+            isTextarea: true,
+          },
+          {
+            id: 'topik', label: 'Topik Penelitian & Pertanyaan Penelitian',
+            placeholder: 'Contoh: Penelitian tentang hambatan mahasiswa difabel mengakses layanan kampus. RQ: Apa saja hambatan yang dihadapi? Bagaimana strategi adaptasi mereka?',
+          },
+          {
+            id: 'pendekatan_analisis', label: 'Pendekatan Analisis yang Digunakan',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'Thematic Analysis (Braun & Clarke 6-fase) — identifikasi tema berulang dari data', label: 'Thematic Analysis (Braun & Clarke)' },
+              { value: 'Grounded Theory Coding — open coding, axial coding, selective coding', label: 'Grounded Theory Coding' },
+              { value: 'Miles & Huberman — reduksi data, penyajian data, penarikan kesimpulan', label: 'Miles & Huberman (Interaktif)' },
+              { value: 'Content Analysis — kategorisasi frekuensi tema dan sub-tema secara sistematis', label: 'Content Analysis (Kategorisasi)' },
+              { value: 'IPA (Interpretative Phenomenological Analysis) — makna pengalaman subjektif', label: 'IPA (Fenomenologis)' },
+            ]
+          },
+          {
+            id: 'level_koding', label: 'Level Analisis yang Dibutuhkan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Identifikasi kode dan tema awal saja (untuk memulai analisis)', label: 'Koding Awal (Quick Start)' },
+              { value: 'Analisis lengkap: kode → sub-tema → tema → tema inti beserta kutipan pendukung', label: 'Analisis Lengkap (Full Coding)' },
+              { value: 'Triangulasi: bandingkan tema dari 2+ sumber data (wawancara + observasi + dokumen)', label: 'Triangulasi & Verifikasi' },
+            ]
+          },
+          {
+            id: 'output_format', label: 'Format Output yang Dibutuhkan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Tabel koding + narasi temuan siap masuk Bab 4', label: 'Tabel + Narasi Bab 4' },
+              { value: 'Tabel koding saja (untuk dilanjutkan sendiri)', label: 'Tabel Koding Saja' },
+              { value: 'Draft Bab 4 lengkap: temuan + pembahasan + implikasi teoritis', label: 'Draft Bab 4 Lengkap' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah metodolog penelitian kualitatif ahli dengan keahlian dalam ${i.pendekatan_analisis || 'Thematic Analysis'} dan memahami standar penulisan Bab 4 skripsi/tesis Indonesia.
+
+Lakukan analisis kualitatif terhadap data berikut:
+
+**TOPIK & RQ PENELITIAN:** ${i.topik || '—'}
+**PENDEKATAN ANALISIS:** ${i.pendekatan_analisis || 'Thematic Analysis (Braun & Clarke)'}
+**LEVEL:** ${i.level_koding || 'Analisis Lengkap'}
+**FORMAT OUTPUT:** ${i.output_format || 'Tabel + Narasi Bab 4'}
+
+**TRANSKRIP / DATA KUALITATIF:**
+---
+${i.transkrip || '—'}
+---
+
+PANDUAN ANALISIS:
+
+Jika Thematic Analysis (Braun & Clarke):
+1. Familiarisasi data: baca dan catat kesan awal
+2. Initial coding: beri kode pada setiap unit makna yang relevan dengan RQ
+3. Searching for themes: kelompokkan kode ke dalam tema kandidat
+4. Reviewing themes: evaluasi apakah tema mencerminkan data secara akurat
+5. Defining themes: beri nama yang tepat dan jelaskan esensi setiap tema
+6. Writing up: narasi yang mengintegrasikan tema dengan kutipan verbatim
+
+Jika Grounded Theory:
+- Open Coding: identifikasi semua konsep yang muncul
+- Axial Coding: hubungkan kode ke kategori utama (kondisi, aksi/interaksi, konsekuensi)
+- Selective Coding: temukan tema inti (core category)
+
+PENTING: Selalu sertakan kutipan verbatim dari transkrip sebagai bukti (tuliskan persis kata-kata informan dalam tanda kutip)
+Tandai informan: misalnya [Informan 1/W1], [Informan 2/W2]`}
+        outputFormat={`## 🔍 LAPORAN ANALISIS KUALITATIF — [PENDEKATAN ANALISIS]
+
+---
+
+### FASE 1: RINGKASAN DATA
+**Total segmen data dianalisis:** [n unit makna]
+**Informan:** [Jumlah dan profil singkat]
+**Durasi/panjang data:** [estimasi]
+
+---
+
+### FASE 2: TABEL KODING
+
+| Kode | Definisi Kode | Kutipan Verbatim (sumber) | Sub-Tema | Tema |
+|------|--------------|--------------------------|----------|------|
+| [Kode 1] | [Apa yang dimaksud] | *"[kutipan langsung dari transkrip]"* [W1] | | |
+
+---
+
+### FASE 3: PETA TEMA
+
+**Tema Utama 1: [Nama Tema]**
+- Sub-tema 1.1: [nama]
+- Sub-tema 1.2: [nama]
+
+**Tema Utama 2: [Nama Tema]**
+[dst.]
+
+**Tema Inti (Core Category / Central Theme):** [Tema yang paling dominan]
+
+---
+
+### FASE 4: DESKRIPSI TEMUAN (Siap Masuk Bab 4)
+
+#### Tema 1: [Nama Tema]
+[Narasi 1–2 paragraf yang mendeskripsikan tema ini, diikuti kutipan verbatim dari 2–3 informan berbeda]
+
+> *"[Kutipan verbatim informan 1]"* (W1, Informan 1)
+> *"[Kutipan verbatim informan 2]"* (W2, Informan 2)
+
+[Analisis dan interpretasi: apa makna dari kutipan ini dalam konteks penelitian]
+
+[Ulangi untuk setiap tema]
+
+---
+
+### FASE 5: TRIANGULASI & KREDIBILITAS
+[Konfirmasi temuan dengan sumber data lain jika ada, atau panduan untuk member checking]
+
+---
+
+### FASE 6: IMPLIKASI TEORITIS
+[Bagaimana temuan ini memperkuat, menantang, atau memperluas teori yang ada di Bab 2]`}
+      />;
+    }
+
+    // ── PENELITIAN R&D ───────────────────────────────────────────────────────
+    case 'penelitian-rnd': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Desain Penelitian R&D (Research & Development)"
+        description="Buat framework penelitian pengembangan yang komprehensif — pilih model ADDIE, 4D, ASSURE, Borg & Gall, atau Dick & Carey. Output: tahapan pengembangan lengkap, instrumen validasi ahli, dan prosedur uji coba produk."
+        tip="Penelitian R&D sangat umum di bidang pendidikan, teknologi pembelajaran, dan pengembangan produk. Sertakan produk yang dikembangkan dan konteks penggunaannya agar tahapan menjadi spesifik dan relevan."
+        fields={[
+          {
+            id: 'produk', label: 'Produk / Inovasi yang Dikembangkan',
+            placeholder: 'Contoh: "Media pembelajaran berbasis game untuk materi pecahan kelas 4 SD", "Modul pelatihan kewirausahaan berbasis proyek untuk mahasiswa", "Aplikasi mobile glossary hukum bisnis"',
+          },
+          {
+            id: 'model', label: 'Model Pengembangan yang Digunakan',
+            placeholder: '',
+            type: 'select',
+            options: [
+              { value: 'ADDIE (Analysis-Design-Development-Implementation-Evaluation) — model paling umum di pendidikan', label: 'ADDIE (Paling Umum)' },
+              { value: '4D (Define-Design-Develop-Disseminate) — model Thiagarajan, umum untuk perangkat pembelajaran', label: '4D (Thiagarajan)' },
+              { value: 'Borg & Gall (10 langkah) — model R&D klasik, rigorous, untuk produk besar', label: 'Borg & Gall (10 Langkah)' },
+              { value: 'Dick & Carey — model instruksional berbasis sistem, untuk program pelatihan', label: 'Dick & Carey (Instruksional)' },
+              { value: 'ASSURE — model berbasis media pembelajaran di kelas', label: 'ASSURE (Media Pembelajaran)' },
+              { value: 'Design Thinking (Stanford d.school) — Empathize-Define-Ideate-Prototype-Test', label: 'Design Thinking' },
+              { value: 'Agile Development — iteratif, sprint-based, cocok untuk software/digital product', label: 'Agile / Iteratif' },
+            ]
+          },
+          {
+            id: 'konteks', label: 'Konteks & Sasaran Pengguna',
+            placeholder: 'Contoh: "Siswa SMP kelas 8 yang mengalami kesulitan belajar matematika", "Dosen perguruan tinggi yang membutuhkan media ajar interaktif", "UKM yang membutuhkan sistem pembukuan sederhana"',
+          },
+          {
+            id: 'output_rnd', label: 'Kedalaman Output yang Dibutuhkan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Framework tahapan pengembangan + instrumen validasi ahli saja (untuk perencanaan awal)', label: 'Framework + Instrumen Validasi' },
+              { value: 'Framework lengkap + draft Bab 3 Metodologi R&D (siap masuk naskah)', label: 'Framework + Draft Bab 3' },
+              { value: 'Framework + instrumen validasi + prosedur uji coba + template analisis kelayakan', label: 'Komprehensif (Full Package)' },
+            ]
+          },
+          {
+            id: 'bidang', label: 'Bidang Ilmu / Konteks Studi',
+            placeholder: 'Contoh: Pendidikan Matematika, Teknologi Pendidikan, Ilmu Komputer, Manajemen SDM, Kesehatan Masyarakat...',
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah metodolog penelitian R&D (Research & Development) yang berpengalaman merancang penelitian pengembangan di bidang ${i.bidang || 'pendidikan dan teknologi'}.
+
+Buat framework penelitian R&D menggunakan model **${i.model || 'ADDIE'}** untuk:
+
+**PRODUK YANG DIKEMBANGKAN:** ${i.produk || '—'}
+**KONTEKS & SASARAN:** ${i.konteks || '—'}
+**BIDANG ILMU:** ${i.bidang || 'Tidak disebutkan'}
+**OUTPUT YANG DIBUTUHKAN:** ${i.output_rnd || 'Framework + Draft Bab 3'}
+
+PANDUAN PENYUSUNAN:
+
+Untuk setiap tahap model yang dipilih, jelaskan:
+1. Tujuan tahap
+2. Aktivitas yang dilakukan peneliti
+3. Output/produk yang dihasilkan
+4. Instrumen yang digunakan (lembar validasi, angket, observasi, dll.)
+5. Kriteria keberhasilan / kelayakan
+
+Untuk instrumen validasi ahli:
+- Validasi Materi: kelayakan isi, akurasi, relevansi
+- Validasi Media: tampilan, navigasi, kemudahan penggunaan
+- Validasi Bahasa: keterbacaan, kesesuaian EYD/bahasa baku
+- Uji Coba: uji coba skala kecil (5–10 pengguna) dan skala besar (30+ pengguna)
+
+Gunakan skala Likert 4 poin untuk lembar validasi (1=Tidak Layak, 2=Kurang Layak, 3=Layak, 4=Sangat Layak)
+Kriteria kelayakan: > 75% = Layak, > 85% = Sangat Layak`}
+        outputFormat={`## 🔬 FRAMEWORK PENELITIAN R&D — MODEL [NAMA MODEL]
+
+**Produk:** [Nama produk]
+**Peneliti Acuan:** [Nama tokoh model]
+**Adaptasi untuk:** [Konteks penelitian ini]
+
+---
+
+## DIAGRAM ALUR PENGEMBANGAN
+[Deskripsi alur model secara visual dalam teks]
+[Tahap 1] → [Tahap 2] → [Tahap 3] → [Tahap 4] → [Tahap 5 / Revisi]
+
+---
+
+## TAHAPAN PENGEMBANGAN DETAIL
+
+### TAHAP 1: [NAMA TAHAP — misal: ANALYSIS]
+**Tujuan:** [Apa yang ingin dicapai pada tahap ini]
+**Aktivitas Peneliti:**
+- [ ] [Aktivitas 1 — spesifik]
+- [ ] [Aktivitas 2]
+**Instrumen:** [Lembar analisis kebutuhan / wawancara / observasi]
+**Output Tahap:** [Dokumen/produk yang dihasilkan]
+**Waktu Estimasi:** [X minggu]
+
+[Ulangi untuk setiap tahap]
+
+---
+
+## INSTRUMEN VALIDASI AHLI
+
+### A. Lembar Validasi Ahli Materi
+| No | Aspek | Indikator | 1 | 2 | 3 | 4 |
+|----|-------|-----------|---|---|---|---|
+| 1 | Kelayakan Isi | Kesesuaian materi dengan tujuan pembelajaran | | | | |
+| 2 | Akurasi | Kebenaran konsep dan fakta | | | | |
+[dst.]
+
+**Keterangan:** 1=Tidak Layak, 2=Kurang Layak, 3=Layak, 4=Sangat Layak
+
+**Rumus Persentase Kelayakan:**
+\`P = (Skor Perolehan / Skor Maksimal) × 100%\`
+
+| Persentase | Kategori |
+|-----------|----------|
+| 85–100% | Sangat Layak — dapat digunakan tanpa revisi |
+| 70–84% | Layak — dapat digunakan dengan revisi kecil |
+| 55–69% | Cukup Layak — revisi mayor |
+| < 55% | Tidak Layak — redesign |
+
+---
+
+## DRAFT BAB 3 — METODOLOGI R&D (Siap Copy-Paste)
+
+### 3.1 Jenis Penelitian
+Penelitian ini merupakan penelitian pengembangan (Research and Development / R&D) menggunakan model [nama model]. Menurut [tokoh model (tahun)], penelitian pengembangan adalah...
+
+### 3.2 Model Pengembangan
+[Deskripsi model yang dipilih + bagan tahapan]
+
+### 3.3 Prosedur Pengembangan
+[Penjelasan setiap tahap yang akan dilakukan]
+
+### 3.4 Subjek Coba
+[Deskripsi validator ahli dan subjek uji coba]
+
+### 3.5 Instrumen Pengumpulan Data
+[Daftar instrumen yang digunakan per tahap]
+
+### 3.6 Teknik Analisis Data
+[Rumus persentase kelayakan + kriteria interpretasi]`}
+      />;
+    }
+
+    // ── LAPORAN MAGANG / PKL / KKN ───────────────────────────────────────────
+    case 'laporan-magang': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Laporan Magang / PKL / KKN"
+        description="Buat laporan magang, Praktik Kerja Lapangan (PKL), atau KKN yang lengkap dan terstruktur — dari Bab 1 hingga Bab 4/5, termasuk latar belakang, deskripsi kegiatan, analisis, kesimpulan, dan lampiran."
+        tip="Laporan magang berbeda dari skripsi — fokusnya pada PENGALAMAN dan REFLEKSI, bukan hipotesis dan metodologi. Sertakan nama instansi, divisi/bidang, dan kegiatan utama yang dilakukan selama magang untuk hasil yang paling relevan."
+        fields={[
+          {
+            id: 'jenis', label: 'Jenis Laporan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Laporan Magang / Praktik Kerja Industri (PKL/PRAKERIN) di perusahaan/instansi', label: 'Magang / PKL' },
+              { value: 'Laporan KKN (Kuliah Kerja Nyata) di masyarakat/desa/kelurahan', label: 'KKN (Kuliah Kerja Nyata)' },
+              { value: 'Laporan Kerja Praktik (KP) di industri/laboratorium', label: 'Kerja Praktik (KP)' },
+              { value: 'Laporan MBKM (Magang Merdeka / Studi Independen / Kampus Mengajar)', label: 'MBKM (Merdeka Belajar)' },
+            ]
+          },
+          {
+            id: 'instansi', label: 'Nama Instansi / Tempat Magang',
+            placeholder: 'Contoh: "PT Bank Rakyat Indonesia (BRI), Kantor Cabang Bandung, Divisi Kredit Konsumer"',
+          },
+          {
+            id: 'durasi', label: 'Durasi & Periode Magang',
+            placeholder: 'Contoh: "3 bulan (1 Januari – 31 Maret 2025)" atau "45 hari (4 Februari – 20 Maret 2025)"',
+          },
+          {
+            id: 'kegiatan', label: 'Kegiatan Utama yang Dilakukan',
+            placeholder: 'Contoh:\n- Membantu pengolahan data debitur menggunakan Excel dan SIAP\n- Membuat laporan harian transaksi kredit mikro\n- Melakukan verifikasi dokumen calon debitur\n- Mengikuti rapat koordinasi tim kredit setiap Senin\n- Membuat presentasi performa kredit bulan Februari',
+            isTextarea: true,
+          },
+          {
+            id: 'prodi', label: 'Program Studi & Jenjang',
+            placeholder: 'Contoh: "S1 Manajemen, Universitas Padjadjaran", "D3 Akuntansi, Politeknik Bandung"',
+          },
+          {
+            id: 'bagian_laporan', label: 'Bagian yang Ingin Dibuat',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Outline + struktur lengkap laporan (daftar isi dengan poin per sub-bab)', label: 'Outline Laporan Lengkap' },
+              { value: 'Draft BAB I — Pendahuluan (latar belakang, tujuan, manfaat, profil instansi)', label: 'Bab 1 — Pendahuluan' },
+              { value: 'Draft BAB II — Tinjauan Pustaka / Profil Instansi (teori relevan + company profile)', label: 'Bab 2 — Tinjauan Pustaka/Profil' },
+              { value: 'Draft BAB III — Pelaksanaan Kegiatan (deskripsi kegiatan + analisis)', label: 'Bab 3 — Pelaksanaan Kegiatan' },
+              { value: 'Draft BAB IV — Penutup (kesimpulan, kendala, saran, refleksi)', label: 'Bab 4 — Penutup & Refleksi' },
+              { value: 'Laporan lengkap Bab 1–4 dalam satu output (semua bab)', label: 'Laporan Lengkap (Semua Bab)' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah konsultan penulisan akademik yang ahli dalam laporan ${i.jenis || 'magang/PKL'} standar perguruan tinggi Indonesia.
+
+Buat ${i.bagian_laporan || 'outline laporan lengkap'} untuk:
+
+**JENIS:** ${i.jenis || 'Laporan Magang / PKL'}
+**INSTANSI:** ${i.instansi || '—'}
+**DURASI:** ${i.durasi || '—'}
+**PROGRAM STUDI:** ${i.prodi || '—'}
+**KEGIATAN YANG DILAKUKAN:**
+${i.kegiatan || '—'}
+
+PANDUAN PENULISAN LAPORAN MAGANG:
+- BAB I: Latar belakang (mengapa memilih instansi ini + relevansi dengan program studi), tujuan magang (umum & khusus), manfaat (bagi mahasiswa, instansi, dan kampus), gambaran umum instansi, dan sistematika laporan
+- BAB II: Landasan teori (teori relevan yang berkaitan dengan kegiatan magang) + profil lengkap instansi (sejarah, visi-misi, struktur organisasi, bidang usaha)
+- BAB III: Jadwal & agenda kegiatan (tabel per minggu), deskripsi setiap kegiatan utama, analisis relevansi dengan teori/program studi, hambatan dan solusi
+- BAB IV: Kesimpulan (ringkasan temuan dan pengalaman), saran (kepada instansi dan kampus), refleksi diri (kompetensi yang diperoleh dan sikap profesional)
+
+Gaya bahasa: formal akademis Indonesia, aktif-pasif campuran, sudut pandang orang pertama tunggal untuk narasi pengalaman.`}
+        outputFormat={`# 📋 LAPORAN [MAGANG / PKL / KKN]
+
+**Nama Mahasiswa:** ___________________
+**NIM:** ___________________
+**Program Studi:** [Prodi & Kampus]
+**Instansi/Lokasi:** [Nama Instansi + Divisi]
+**Periode:** [Tanggal Mulai – Tanggal Selesai]
+**Dosen Pembimbing:** ___________________
+**Pembimbing Lapangan:** ___________________
+
+---
+
+## BAB I — PENDAHULUAN
+
+### 1.1 Latar Belakang
+[2–3 paragraf: relevansi program magang, mengapa instansi ini dipilih, konteks program studi]
+
+### 1.2 Tujuan Magang
+**Tujuan Umum:**
+[1 paragraf — tujuan besar yang ingin dicapai]
+
+**Tujuan Khusus:**
+1. [Tujuan spesifik 1]
+2. [Tujuan spesifik 2]
+3. [Tujuan spesifik 3]
+
+### 1.3 Manfaat Magang
+**Bagi Mahasiswa:** [...]
+**Bagi Instansi:** [...]
+**Bagi Program Studi/Kampus:** [...]
+
+### 1.4 Gambaran Umum Instansi
+[Ringkasan profil: nama, jenis usaha, lokasi, bidang kerja divisi tempat magang]
+
+### 1.5 Sistematika Laporan
+[Deskripsi singkat isi setiap bab]
+
+---
+
+## BAB II — TINJAUAN PUSTAKA & PROFIL INSTANSI
+
+### 2.1 Landasan Teori
+[Teori-teori yang relevan dengan kegiatan magang — dikaitkan langsung dengan pekerjaan yang dilakukan]
+
+### 2.2 Profil Instansi
+**2.2.1 Sejarah Singkat**
+**2.2.2 Visi & Misi**
+**2.2.3 Struktur Organisasi**
+**2.2.4 Bidang Usaha / Layanan**
+
+---
+
+## BAB III — PELAKSANAAN KEGIATAN
+
+### 3.1 Jadwal Kegiatan
+| Minggu | Tanggal | Kegiatan | Keterangan |
+|--------|---------|----------|------------|
+| 1 | | | |
+[dst. per minggu]
+
+### 3.2 Deskripsi Kegiatan
+
+#### 3.2.1 [Kegiatan Utama 1]
+**Deskripsi:** [Apa yang dikerjakan, bagaimana caranya, tools yang digunakan]
+**Relevansi dengan Program Studi:** [Hubungan dengan teori/mata kuliah]
+**Hasil yang Dicapai:** [Output konkret]
+
+[Ulangi untuk setiap kegiatan utama]
+
+### 3.3 Hambatan dan Solusi
+| Hambatan | Solusi yang Diterapkan | Hasil |
+|----------|----------------------|-------|
+
+---
+
+## BAB IV — PENUTUP
+
+### 4.1 Kesimpulan
+[3–5 poin kesimpulan konkret dari pengalaman magang]
+
+### 4.2 Saran
+**Saran untuk Instansi:** [...]
+**Saran untuk Program Studi/Kampus:** [...]
+
+### 4.3 Refleksi Diri
+[Kompetensi teknis dan soft skills yang diperoleh, bagaimana pengalaman ini mengubah perspektif]
+
+---
+
+## LAMPIRAN
+- Lampiran 1: Surat Permohonan Magang
+- Lampiran 2: Surat Balasan/Penerimaan dari Instansi
+- Lampiran 3: Daftar Hadir / Absensi
+- Lampiran 4: Logbook / Jurnal Harian
+- Lampiran 5: Dokumentasi Kegiatan (Foto)
+- Lampiran 6: Nilai/Penilaian dari Pembimbing Lapangan`}
+      />;
+    }
+
+    // ── BUKU AJAR & MODUL ───────────────────────────────────────────────────
+    case 'buku-ajar': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Buku Ajar & Modul Perkuliahan"
+        description="Buat draf buku ajar, modul pembelajaran, atau handout perkuliahan yang lengkap: struktur bab, capaian pembelajaran, isi materi, latihan soal, studi kasus, rangkuman, dan daftar istilah — sesuai standar Dikti dan OBE."
+        tip="Buku ajar adalah produk intelektual dosen yang dinilai dalam Angka Kredit (AK) untuk jabatan fungsional. Pastikan setiap bab memiliki keselarasan CPMK → materi → latihan → evaluasi sesuai standar BAN-PT."
+        fields={[
+          {
+            id: 'mata_kuliah', label: 'Nama Mata Kuliah & Bidang Ilmu',
+            placeholder: 'Contoh: "Manajemen Strategi — Bidang Manajemen Bisnis", "Kalkulus Lanjut — Bidang Matematika Teknik", "Hukum Internasional — Bidang Hukum Publik"',
+          },
+          {
+            id: 'jenis_produk', label: 'Jenis Produk yang Dibuat',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Buku Ajar — buku teks utama matakuliah (ISBN, lebih dari 150 halaman, standar Dikti)', label: 'Buku Ajar (Penuh)' },
+              { value: 'Modul Perkuliahan — bagian dari mata kuliah, satu topik/pokok bahasan (30–80 halaman)', label: 'Modul Satu Topik' },
+              { value: 'Handout / Bahan Ajar — ringkasan materi per pertemuan (5–20 halaman)', label: 'Handout / Bahan Ajar' },
+              { value: 'E-Modul — modul digital interaktif dengan elemen multimedia', label: 'E-Modul Interaktif' },
+            ]
+          },
+          {
+            id: 'topik_bab', label: 'Topik / Judul Bab yang Ingin Dibuat',
+            placeholder: 'Contoh: "Bab 3: Analisis SWOT dan Porter Five Forces" atau "Modul: Diferensial dan Integral Fungsi Trigonometri" atau "Bab 1: Pengantar Hukum Internasional"',
+          },
+          {
+            id: 'cpmk', label: 'CPMK / Capaian Pembelajaran Bab',
+            placeholder: 'Contoh:\nSetelah mempelajari bab ini, mahasiswa mampu:\n1. Menjelaskan konsep analisis SWOT dan komponen-komponennya\n2. Mengidentifikasi faktor internal dan eksternal organisasi\n3. Menyusun matriks SWOT untuk kasus nyata perusahaan',
+            isTextarea: true,
+          },
+          {
+            id: 'sasaran', label: 'Sasaran Pembaca & Level',
+            placeholder: 'Contoh: "Mahasiswa S1 Manajemen semester 5, sudah mengambil mata kuliah Manajemen, Akuntansi Dasar, dan Ekonomi Manajerial"',
+          },
+          {
+            id: 'komponen_output', label: 'Komponen yang Ingin Dihasilkan',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Struktur lengkap bab + peta konsep + isi materi utama + rangkuman + latihan soal', label: 'Bab Lengkap (Standar)' },
+              { value: 'Isi materi saja (tanpa latihan) — untuk dilanjutkan sendiri', label: 'Materi Saja' },
+              { value: 'Latihan soal + bank soal + kunci jawaban + rubrik penilaian saja', label: 'Bank Soal & Latihan' },
+              { value: 'Studi kasus + kasus diskusi + pertanyaan analisis saja', label: 'Studi Kasus & Diskusi' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah akademisi dan penulis buku ajar berpengalaman yang memahami standar penulisan buku ajar Dikti, OBE, dan BAN-PT.
+
+Buat ${i.jenis_produk || 'buku ajar'} untuk:
+
+**MATA KULIAH:** ${i.mata_kuliah || '—'}
+**JENIS PRODUK:** ${i.jenis_produk || 'Buku Ajar'}
+**TOPIK / JUDUL BAB:** ${i.topik_bab || '—'}
+**CPMK / CAPAIAN PEMBELAJARAN:**
+${i.cpmk || '—'}
+**SASARAN PEMBACA:** ${i.sasaran || 'Mahasiswa S1'}
+**KOMPONEN:** ${i.komponen_output || 'Bab Lengkap (Standar)'}
+
+PANDUAN PENULISAN BUKU AJAR:
+1. Setiap bab dibuka dengan CPMK yang jelas dan terukur (kata kerja Bloom's)
+2. Struktur penjelasan: definisi → prinsip → contoh → aplikasi → studi kasus
+3. Gunakan bahasa ilmiah yang mudah dipahami — bukan terlalu teknis, bukan terlalu populer
+4. Setiap konsep penting harus ada CONTOH nyata yang relevan dengan konteks Indonesia
+5. Latihan soal mencakup level Bloom's C1–C6 (dari yang mudah ke analitis)
+6. Rangkuman berisi poin kunci yang bisa dijadikan flashcard
+7. Daftar istilah (glosarium) untuk setiap term teknis
+8. Referensi mengacu literatur terkini (maks 10 tahun) dalam format APA 7th`}
+        outputFormat={`# 📚 [BUKU AJAR / MODUL] — [JUDUL BAB/TOPIK]
+
+**Mata Kuliah:** [Nama MK]
+**Penulis:** ___________________
+**CPMK yang Dicapai:** [Kode CPMK]
+
+---
+
+## PETA KONSEP BAB
+[Diagram hierarkis konsep utama → sub-konsep → aplikasi]
+[Visualisasi dalam teks menggunakan indentasi]
+
+---
+
+## [NOMOR BAB]: [JUDUL BAB]
+
+### [X.1] Pendahuluan
+[1–2 paragraf yang menghubungkan materi bab ini dengan bab sebelumnya / konteks nyata]
+
+**CPMK Bab Ini:**
+Setelah mempelajari bab ini, mahasiswa mampu:
+1. [CPMK 1 — Level Bloom's Cx]
+2. [CPMK 2]
+3. [CPMK 3]
+
+---
+
+### [X.2] [Sub-Topik 1 — Konsep Dasar]
+
+**Definisi:**
+[Definisi formal dari literatur — dengan sitasi APA]
+
+**Penjelasan:**
+[2–4 paragraf penjelasan konsep yang progresif dari mudah ke kompleks]
+
+**Contoh:**
+> **Contoh [X.2.a]:** [Judul Contoh]
+> [Ilustrasi konkret dengan konteks Indonesia/Asia Tenggara]
+> [Penjelasan mengapa contoh ini relevan]
+
+---
+
+### [X.3] [Sub-Topik 2]
+[Format serupa]
+
+---
+
+### STUDI KASUS
+**Kasus: [Judul Studi Kasus]**
+> [Narasi kasus nyata atau hipotetikal yang relevan dengan konteks bisnis/pemerintahan Indonesia]
+
+**Pertanyaan Diskusi:**
+1. [Pertanyaan analitis Level C4–C6]
+2. [Pertanyaan evaluatif]
+3. [Pertanyaan kreatif]
+
+---
+
+### RANGKUMAN
+Pada bab ini, kita telah mempelajari:
+1. **[Konsep 1]:** [Satu kalimat ringkasan]
+2. **[Konsep 2]:** [...]
+3. **[Konsep 3]:** [...]
+
+---
+
+### LATIHAN SOAL
+
+**A. Soal Pilihan Ganda (Level C1–C3)**
+1. [Soal] — a) [...] b) [...] c) [...] d) [...]
+
+**B. Soal Essay Analitis (Level C4–C5)**
+1. [Soal analitis]
+2. [Soal evaluatif]
+
+**C. Tugas Proyek (Level C6)**
+[Instruksi tugas yang mengaplikasikan semua materi bab]
+
+**Kunci Jawaban Pilihan Ganda:**
+1. [Jawaban] — [Penjelasan singkat mengapa benar]
+
+---
+
+### GLOSARIUM
+| Istilah | Definisi | Sumber |
+|---------|---------|--------|
+
+---
+
+### DAFTAR REFERENSI
+[Minimal 5 referensi terkini — format APA 7th Edition]`}
+      />;
+    }
+
+    // ── MAKALAH TUGAS KULIAH ─────────────────────────────────────────────────
+    case 'makalah-tugas': {
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Makalah / Paper Tugas Kuliah"
+        description="Buat makalah tugas kuliah yang terstruktur dan akademis — dari cover hingga daftar pustaka. Berbeda dari jurnal (lebih rigid) dan skripsi (lebih panjang), makalah berfokus pada analisis dan argumentasi sistematis sesuai tema yang ditentukan dosen."
+        tip="Makalah tugas kuliah memiliki standar yang berbeda dari jurnal ilmiah. Fokuslah pada kejelasan argumen, penggunaan referensi yang tepat, dan kesesuaian format dengan panduan dosen. Sertakan instruksi dosen jika ada."
+        fields={[
+          {
+            id: 'topik', label: 'Topik / Judul Makalah',
+            placeholder: 'Contoh: "Dampak Revolusi Industri 4.0 terhadap Pola Ketenagakerjaan di Indonesia" atau "Analisis Kebijakan Moneter Bank Indonesia Pascapandemi COVID-19"',
+          },
+          {
+            id: 'mata_kuliah', label: 'Nama Mata Kuliah & Program Studi',
+            placeholder: 'Contoh: "Ekonomi Pembangunan — S1 Ekonomi Pembangunan", "Filsafat Hukum — S1 Hukum"',
+          },
+          {
+            id: 'jenis_makalah', label: 'Jenis / Tujuan Makalah',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Makalah Deskriptif — mendeskripsikan dan menjelaskan fenomena/konsep secara sistematis', label: 'Deskriptif (Menjelaskan)' },
+              { value: 'Makalah Analisis — menganalisis isu/permasalahan dari berbagai perspektif teori', label: 'Analisis (Mengkaji)' },
+              { value: 'Makalah Argumentatif — membangun argumen dan mempertahankan posisi tertentu', label: 'Argumentatif (Mempertahankan Posisi)' },
+              { value: 'Makalah Komparatif — membandingkan dua konsep, kebijakan, atau fenomena', label: 'Komparatif (Membandingkan)' },
+              { value: 'Makalah Literature Review — meringkas dan mensintesis literatur terkini', label: 'Literature Review (Tinjauan Pustaka)' },
+            ]
+          },
+          {
+            id: 'panjang', label: 'Panjang / Target Halaman',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: '5–8 halaman (makalah pendek, biasanya untuk quiz/UTS)', label: '5–8 halaman (Pendek)' },
+              { value: '10–15 halaman (standar makalah tugas kuliah reguler)', label: '10–15 halaman (Standar)' },
+              { value: '15–25 halaman (makalah komprehensif atau paper seminar)', label: '15–25 halaman (Komprehensif)' },
+            ]
+          },
+          {
+            id: 'instruksi_dosen', label: 'Instruksi / Rubrik dari Dosen (opsional)',
+            placeholder: 'Paste instruksi dosen di sini jika ada, misalnya: "Makalah harus mencakup analisis data BPS terbaru", "Gunakan minimal 10 referensi jurnal terindeks", "Sertakan studi kasus dari negara berkembang"',
+            isTextarea: true,
+          },
+          {
+            id: 'bagian', label: 'Bagian yang Ingin Dibuat',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Outline makalah lengkap (daftar isi + poin per sub-bab)', label: 'Outline / Kerangka Makalah' },
+              { value: 'Makalah lengkap dari pendahuluan hingga kesimpulan', label: 'Makalah Lengkap' },
+              { value: 'Hanya Bab Pendahuluan + Tinjauan Pustaka', label: 'Pendahuluan + Tinjauan Pustaka' },
+              { value: 'Hanya Isi / Pembahasan + Kesimpulan', label: 'Pembahasan + Kesimpulan' },
+            ]
+          },
+        ]}
+        taskTemplate={i => `Kamu adalah penulis akademik berpengalaman yang memahami standar penulisan makalah tugas kuliah di perguruan tinggi Indonesia.
+
+Buat ${i.bagian || 'makalah lengkap'} dengan spesifikasi:
+
+**TOPIK:** ${i.topik || '—'}
+**MATA KULIAH:** ${i.mata_kuliah || '—'}
+**JENIS MAKALAH:** ${i.jenis_makalah || 'Analisis'}
+**TARGET PANJANG:** ${i.panjang || '10–15 halaman (Standar)'}
+${i.instruksi_dosen ? `**INSTRUKSI DOSEN:**\n${i.instruksi_dosen}` : ''}
+
+PANDUAN PENULISAN MAKALAH:
+- Pendahuluan: latar belakang (2–3 paragraf konteks + urgensi topik), rumusan masalah (2–4 poin), tujuan penulisan, dan manfaat
+- Tinjauan Pustaka: teori/konsep yang relevan dengan topik (bukan sekadar definisi — sintesis + kaitkan ke topik)
+- Pembahasan: inti makalah — analisis mendalam, gunakan data/fakta/argumen dari literatur, kutip dengan benar
+- Kesimpulan: ringkasan jawaban dari rumusan masalah + implikasi + saran
+- Daftar Pustaka: minimal 8–10 referensi terkini (jurnal, buku, laporan resmi) dalam format APA 7th
+
+Gaya bahasa: formal, ilmiah, impersonal, EYD yang benar. Gunakan kata transisi antar paragraf. Setiap klaim harus didukung sitasi.`}
+        outputFormat={`# MAKALAH
+
+## [JUDUL MAKALAH]
+
+---
+
+**Disusun Oleh:**
+Nama: ___________________
+NIM: ___________________
+Program Studi: ___________________
+
+**Mata Kuliah:** [Nama MK]
+**Dosen Pengampu:** ___________________
+**Institusi:** ___________________
+**Tahun:** [20XX]
+
+---
+
+## DAFTAR ISI
+I. Pendahuluan
+   1.1 Latar Belakang
+   1.2 Rumusan Masalah
+   1.3 Tujuan Penulisan
+   1.4 Manfaat Penulisan
+
+II. Tinjauan Pustaka / Landasan Teori
+   2.1 [Konsep/Teori 1]
+   2.2 [Konsep/Teori 2]
+
+III. Pembahasan
+   3.1 [Sub-topik Pembahasan 1]
+   3.2 [Sub-topik Pembahasan 2]
+   3.3 [Analisis / Implikasi]
+
+IV. Penutup
+   4.1 Kesimpulan
+   4.2 Saran
+
+Daftar Pustaka
+
+---
+
+## BAB I — PENDAHULUAN
+
+### 1.1 Latar Belakang
+[2–3 paragraf: konteks global → konteks Indonesia → urgensi topik ini dibahas sekarang, dengan data/fakta terkini]
+
+### 1.2 Rumusan Masalah
+1. [Pertanyaan 1 yang akan dijawab dalam pembahasan]
+2. [Pertanyaan 2]
+3. [Pertanyaan 3 jika ada]
+
+### 1.3 Tujuan Penulisan
+Penulisan makalah ini bertujuan untuk:
+1. [Tujuan 1 — selaras dengan rumusan masalah 1]
+2. [Tujuan 2]
+
+### 1.4 Manfaat Penulisan
+**Manfaat Teoritis:** [...]
+**Manfaat Praktis:** [...]
+
+---
+
+## BAB II — TINJAUAN PUSTAKA
+
+### 2.1 [Konsep/Teori Utama]
+[Definisi dari referensi + penjelasan mendalam + kaitkan ke topik makalah]
+
+### 2.2 [Konsep/Teori Pendukung]
+[...]
+
+---
+
+## BAB III — PEMBAHASAN
+
+### 3.1 [Sub-topik 1 — menjawab Rumusan Masalah 1]
+[Analisis mendalam: argumentasi + data/fakta + kutipan literatur + contoh konkret]
+
+### 3.2 [Sub-topik 2 — menjawab Rumusan Masalah 2]
+[...]
+
+### 3.3 Analisis Kritis / Implikasi
+[Sintesis dari semua pembahasan — apa artinya secara luas?]
+
+---
+
+## BAB IV — PENUTUP
+
+### 4.1 Kesimpulan
+1. [Kesimpulan 1 — menjawab rumusan masalah 1]
+2. [Kesimpulan 2]
+3. [Kesimpulan 3]
+
+### 4.2 Saran
+[Rekomendasi yang konkret dan relevan — untuk akademisi, praktisi, atau pembuat kebijakan]
+
+---
+
+## DAFTAR PUSTAKA
+[Minimal 8–10 referensi dalam format APA 7th Edition — jurnal, buku, laporan resmi, berita terpercaya]`}
+      />;
+    }
+
     // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
     case 'asisten-profesional':
       return <StudioProfesional />;
