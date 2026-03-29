@@ -2258,6 +2258,179 @@ OUTPUT:
 3. CATATAN PENTING`}
       />;
 
+    // ── TRANSLATE KARYA TULIS AKADEMIK ────────────────────────────────────────
+    case 'translate-akademik':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Translate Karya Tulis Akademik"
+        description="Terjemahkan bagian skripsi, jurnal, atau proposal ke Bahasa Inggris (atau sebaliknya) dengan menjaga gaya akademik, terminologi, dan struktur kalimat ilmiah."
+        tips={[
+          "Cocok untuk abstrak bilingual, Introduction jurnal internasional, atau sitasi berbahasa asing.",
+          "Pilih mode 'ID → EN' untuk submit jurnal Sinta/Scopus. Mode 'EN → ID' untuk review literatur berbahasa Inggris."
+        ]}
+        fields={[
+          {
+            id: 'arah', label: 'Arah Terjemahan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'id_to_en', label: 'Indonesia → Inggris (untuk submit jurnal internasional)' },
+              { value: 'en_to_id', label: 'Inggris → Indonesia (untuk review literatur asing)' },
+            ]
+          },
+          {
+            id: 'jenis_teks', label: 'Jenis Teks',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'abstrak', label: 'Abstrak / Abstract' },
+              { value: 'pendahuluan', label: 'Pendahuluan / Introduction' },
+              { value: 'metodologi', label: 'Metodologi / Methods' },
+              { value: 'hasil_pembahasan', label: 'Hasil & Pembahasan / Results & Discussion' },
+              { value: 'kesimpulan', label: 'Kesimpulan / Conclusion' },
+              { value: 'umum', label: 'Teks Umum / Bagian Lain' },
+            ]
+          },
+          {
+            id: 'bidang', label: 'Bidang Studi / Disiplin Ilmu',
+            placeholder: 'Contoh: Manajemen SDM, Teknik Informatika, Pendidikan Matematika, Hukum Bisnis...',
+          },
+          {
+            id: 'teks_sumber', label: 'Teks yang Ingin Diterjemahkan',
+            placeholder: 'Paste teks di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'istilah_khusus', label: 'Istilah Teknis / Kosakata Khusus (opsional)',
+            placeholder: 'Contoh: "kepemimpinan transformasional" = "transformational leadership", "kinerja karyawan" = "employee performance"',
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Terjemahkan teks akademik berikut dari ${i.arah === 'id_to_en' ? 'Bahasa Indonesia ke Bahasa Inggris' : 'Bahasa Inggris ke Bahasa Indonesia'}.
+
+Jenis teks: ${i.jenis_teks || 'umum'}
+Bidang studi: ${i.bidang || 'akademik umum'}
+${i.istilah_khusus ? `Istilah teknis yang harus dipertahankan/disesuaikan: ${i.istilah_khusus}` : ''}
+
+TEKS SUMBER:
+"""
+${i.teks_sumber || '[teks belum diisi]'}
+"""
+
+Panduan terjemahan akademik:
+- Gunakan register akademik formal yang sesuai standar jurnal internasional (jika ID→EN)
+- Pertahankan semua terminologi teknis bidang studi dengan padanan yang tepat dan konsisten
+- Jangan terjemahkan nama orang, nama institusi, atau singkatan standar internasional (SPSS, APA, dll.)
+- Pertahankan struktur argumen dan logika asli — jangan parafrase atau tambahkan informasi baru
+- Jika ada kutipan/sitasi dalam teks, sesuaikan format tetapi jangan ubah isinya
+- Untuk tenses: metode penelitian = past tense (EN), hasil = past tense, kesimpulan umum = present tense
+
+OUTPUT:
+1. TERJEMAHAN FINAL — teks lengkap hasil terjemahan
+2. CATATAN TERMINOLOGI — 5-10 istilah teknis kunci dan padanan yang digunakan
+3. CATATAN TERJEMAH — hal khusus yang perlu diperhatikan atau diverifikasi penulis`)}
+        outputFormat={`1. TERJEMAHAN FINAL (teks lengkap, siap digunakan)
+2. CATATAN TERMINOLOGI (tabel istilah → padanan)
+3. CATATAN TERJEMAH (flagging potensi ambiguitas)`}
+      />;
+
+    // ── ANALISIS DATA PENELITIAN ───────────────────────────────────────────────
+    case 'analisis-data':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Analisis Data Penelitian"
+        description="Interpretasikan output data kuantitatif (SPSS, SmartPLS, SEM) atau kualitatif (wawancara, triangulasi, coding tematik) dan bantu tulis narasi pembahasan Bab 4 yang akademis."
+        tips={[
+          "Untuk kuantitatif: paste output angka SPSS/SmartPLS (tabel koefisien, nilai p, R², dll.) dan AI akan menjelaskan maknanya.",
+          "Untuk kualitatif: paste tema/kode hasil coding atau transkrip wawancara singkat — AI susun narasi pembahasan yang koheren."
+        ]}
+        fields={[
+          {
+            id: 'jenis_analisis', label: 'Jenis Analisis',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'kuantitatif_regresi', label: 'Kuantitatif — Regresi Linier / Berganda (SPSS)' },
+              { value: 'kuantitatif_sem', label: 'Kuantitatif — SEM / Path Analysis (SmartPLS / AMOS)' },
+              { value: 'kuantitatif_deskriptif', label: 'Kuantitatif — Statistik Deskriptif & Uji Beda (t-test, ANOVA)' },
+              { value: 'kualitatif_tematik', label: 'Kualitatif — Analisis Tematik / Coding' },
+              { value: 'kualitatif_naratif', label: 'Kualitatif — Narasi / Fenomenologi / Studi Kasus' },
+              { value: 'mixed', label: 'Mixed Method — Integrasi Data Kuantitatif & Kualitatif' },
+            ]
+          },
+          {
+            id: 'topik', label: 'Topik / Judul Penelitian',
+            placeholder: 'Contoh: Pengaruh Kepemimpinan Transformasional terhadap Kinerja Karyawan dengan Motivasi sebagai Variabel Mediasi',
+          },
+          {
+            id: 'variabel', label: 'Variabel Penelitian',
+            placeholder: 'Contoh: X1 = Kepemimpinan Transformasional, X2 = Budaya Organisasi, Y = Kinerja Karyawan, Z = Motivasi (mediasi)',
+          },
+          {
+            id: 'data_output', label: 'Output Data / Hasil Analisis',
+            placeholder: `Paste di sini:
+- Kuantitatif: output SPSS/SmartPLS (tabel koefisien, nilai p, t-statistic, R², F-hitung, dll.)
+- Kualitatif: daftar tema/kode hasil coding, atau kutipan kunci dari transkrip wawancara
+- Bisa juga paste tabel hasil yang sudah ada...`,
+            isTextarea: true,
+          },
+          {
+            id: 'hipotesis', label: 'Hipotesis Penelitian (opsional)',
+            placeholder: 'H1: Kepemimpinan Transformasional berpengaruh positif signifikan terhadap Kinerja Karyawan\nH2: Motivasi memediasi pengaruh...',
+            isTextarea: true,
+          },
+          {
+            id: 'output_yang_diinginkan', label: 'Output yang Diinginkan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'interpretasi_naratif', label: 'Interpretasi + narasi pembahasan lengkap (siap masuk Bab 4)' },
+              { value: 'interpretasi_saja', label: 'Interpretasi angka/data saja (saya tulis sendiri narasinya)' },
+              { value: 'verifikasi_hipotesis', label: 'Verifikasi hipotesis (H1, H2, dst.) diterima/ditolak + penjelasan' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Bantu interpretasikan dan analisis data penelitian berikut.
+
+Jenis analisis: ${i.jenis_analisis || 'kuantitatif_regresi'}
+Topik penelitian: ${i.topik || '[topik belum diisi]'}
+Variabel: ${i.variabel || '[variabel belum diisi]'}
+Output yang diinginkan: ${i.output_yang_diinginkan || 'interpretasi_naratif'}
+
+${i.hipotesis ? `HIPOTESIS:\n${i.hipotesis}\n` : ''}
+
+OUTPUT DATA / HASIL ANALISIS:
+"""
+${i.data_output || '[data belum diisi]'}
+"""
+
+${i.jenis_analisis?.startsWith('kuantitatif') ? `Panduan analisis kuantitatif:
+- Interpretasikan setiap koefisien, nilai signifikansi (p-value), dan ukuran efek
+- Gunakan threshold standar: p < 0.05 = signifikan, p < 0.01 = sangat signifikan
+- Jelaskan arah pengaruh (positif/negatif) dan besarnya (kecil/sedang/besar)
+- Bandingkan temuan dengan teori dan penelitian terdahulu yang relevan
+- Jika ada variabel mediasi: jelaskan full mediation vs partial mediation
+- Tulis dalam gaya akademis Bab 4 skripsi/jurnal Indonesia` : `Panduan analisis kualitatif:
+- Identifikasi pola, kategori, dan tema yang muncul dari data
+- Tunjukkan koneksi antar tema dan bagaimana tema-tema membentuk jawaban atas rumusan masalah
+- Sertakan kutipan representatif (jika ada) untuk mendukung setiap tema
+- Lakukan triangulasi jika ada lebih dari satu sumber data
+- Tulis narasi yang mengalir dan mudah dipahami, bukan daftar poin semata`}
+
+OUTPUT FORMAT:
+${i.output_yang_diinginkan === 'interpretasi_saja' ? 
+`1. INTERPRETASI DATA — penjelasan tiap angka/tema secara terperinci
+2. POIN KUNCI — 5 insight terpenting dari data ini
+3. CATATAN METODOLOGIS — keterbatasan dan hal yang perlu dicatat pembaca` :
+i.output_yang_diinginkan === 'verifikasi_hipotesis' ?
+`1. RINGKASAN HASIL PENGUJIAN — tabel H1, H2, dst.: nilai uji, keputusan (Diterima/Ditolak), keterangan
+2. PENJELASAN TIAP HIPOTESIS — narasi singkat mengapa hipotesis diterima/ditolak
+3. IMPLIKASI TEMUAN — apa artinya bagi teori dan praktik` :
+`1. NARASI PEMBAHASAN BAB 4 — teks akademis siap masuk laporan (per sub-pembahasan)
+2. RINGKASAN HASIL PENGUJIAN — tabel ringkas hipotesis + keputusan (jika kuantitatif)
+3. KONEKSI TEORI — pembahasan dikaitkan dengan teori/konsep yang relevan
+4. KETERBATASAN — hal yang perlu disebutkan di bagian keterbatasan penelitian`}`)}
+        outputFormat={`1. NARASI/INTERPRETASI DATA (siap masuk Bab 4)
+2. TABEL RINGKASAN HASIL
+3. KONEKSI TEORI & LITERATUR
+4. CATATAN / KETERBATASAN`}
+      />;
+
     // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
     case 'asisten-profesional':
       return <StudioProfesional />;

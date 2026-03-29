@@ -58,7 +58,7 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - Studio Akademik (Skripsi, Jurnal, Proposal presets) + Studio Fiksi
 - Mode 1–6 navigation per track: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
 - `buildPrompt()` engine — global prompt header with bilingual support (ID/EN), citation styles (APA/IEEE/Chicago/Vancouver), and structured output rules
-- Wizard Ide (5-step), tool modules for each bab/section (65+ tools total)
+- Wizard Ide (5-step), tool modules for each bab/section (67+ tools total)
 - **AI to Human** (humanizer teks AI) and **Parafrase Paragraf** tools added to Editor & Reviewer section
 - **Tabel Sintesis Literatur**: scite.ai-inspired tool — auto-generates "tabel penelitian terdahulu" for Bab 2 with columns (metode, sampel, temuan, relevansi, kebaruan)
 - **Evaluasi Kekuatan Klaim & Hipotesis**: scite.ai fact-check inspired — rates hypothesis strength (KUAT/MODERAT/LEMAH/DIPERDEBATKAN/NOVELTY), shows supporting & contradicting evidence

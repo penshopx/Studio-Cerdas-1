@@ -73,6 +73,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "draft-bab2", title: "Bab 2 — Tinjauan Pustaka", description: "Sintesis literatur, kerangka teori, dan hipotesis.", type: "standard" },
       { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel penelitian terdahulu otomatis — kolom metode, sampel, temuan, dan relevansi.", type: "standard", badge: "Baru" },
       { id: "draft-bab3", title: "Bab 3 — Metodologi", description: "Prosedur lengkap penelitian subbab 3.1–3.6.", type: "standard" },
+      { id: "analisis-data", title: "Analisis Data Penelitian", description: "Interpretasikan output SPSS/SmartPLS/SEM atau hasil coding kualitatif — AI bantu tulis narasi pembahasan Bab 4.", type: "standard", badge: "Baru" },
       { id: "draft-bab4", title: "Bab 4 — Hasil & Pembahasan", description: "Sajikan temuan dan diskusikan berdasarkan teori.", type: "standard" },
       { id: "draft-bab5", title: "Bab 5 — Penutup", description: "Kesimpulan, implikasi, dan saran penelitian.", type: "standard" }
     ]
@@ -88,6 +89,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — efektif untuk menghindari plagiarisme dan menyegarkan tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi — kurangi deteksi AI tanpa mengubah makna.", type: "standard", badge: "Baru" },
+      { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak, bab, atau bagian skripsi ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang tepat.", type: "standard", badge: "Baru" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
       { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
     ]
@@ -127,6 +129,7 @@ export const akademikJurnalModes: ModeDef[] = [
     tools: [
       { id: "imrad-intro", title: "Introduction", description: "Background, research gap, dan objective penelitian.", type: "standard" },
       { id: "imrad-methods", title: "Methods", description: "Research design, sampling, dan analisis data.", type: "standard" },
+      { id: "analisis-data", title: "Analisis Data Penelitian", description: "Interpretasikan output SPSS/SmartPLS/SEM atau hasil coding kualitatif — AI bantu tulis narasi Results & Discussion.", type: "standard", badge: "Baru" },
       { id: "imrad-results", title: "Results", description: "Penyajian temuan secara objektif dan terstruktur.", type: "standard" },
       { id: "imrad-discussion", title: "Discussion", description: "Interpretasi, komparasi, dan implikasi temuan.", type: "standard" },
       { id: "imrad-conclusion", title: "Conclusion & Abstract", description: "Simpulan kuat dan abstrak bilingual.", type: "standard" }
@@ -143,6 +146,7 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
+      { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak atau bagian jurnal ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang presisi.", type: "standard", badge: "Baru" },
       { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
     ]
   },
@@ -178,7 +182,8 @@ export const akademikProposalModes: ModeDef[] = [
     icon: FlaskConical,
     tools: [
       { id: "rancang-metode", title: "Desain Penelitian", description: "Rancang metodologi lengkap yang feasible.", type: "standard" },
-      { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke indikator terukur.", type: "standard" }
+      { id: "operasional-var", title: "Operasionalisasi Variabel", description: "Jabarkan variabel ke indikator terukur.", type: "standard" },
+      { id: "analisis-data", title: "Analisis Data Penelitian", description: "Rencanakan strategi analisis data yang tepat — kuantitatif (SPSS/SEM) atau kualitatif (tematik/coding).", type: "standard", badge: "Baru" }
     ]
   },
   {
@@ -200,6 +205,7 @@ export const akademikProposalModes: ModeDef[] = [
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
+      { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan proposal ke Inggris (atau sebaliknya) untuk keperluan jurnal atau presentasi internasional.", type: "standard", badge: "Baru" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Review Proposal", description: "Evaluasi kekuatan dan kelemahan proposal.", type: "rubric" }
     ]
