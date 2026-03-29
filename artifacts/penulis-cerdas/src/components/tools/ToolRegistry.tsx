@@ -1823,6 +1823,137 @@ Berikan analisis:
     case 'julycia-orkestrasi':
       return <JulyciaOrkestrasi />;
 
+    // ── TABEL SINTESIS LITERATUR ───────────────────────────────────────────────
+    case 'tabel-sintesis':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Tabel Sintesis Literatur — Penelitian Terdahulu"
+        description="Buat tabel perbandingan penelitian terdahulu (seperti tabel di Bab 2) secara otomatis — lengkap dengan kolom metode, sampel, temuan, dan relevansi."
+        tips={[
+          "Masukkan daftar penelitian yang Anda temukan (minimal 5 penelitian). Bisa dari Google Scholar, SINTA, atau referensi lain.",
+          "Semakin detail info yang Anda masukkan (nama penulis, tahun, judul, metode, temuan singkat), semakin akurat tabel yang dihasilkan.",
+          "Hasil tabel siap langsung ditempel ke Bab 2 Tinjauan Pustaka atau dapat dijadikan dasar narasi penelitian terdahulu."
+        ]}
+        fields={[
+          {
+            id: 'topik', label: 'Topik / Variabel Penelitian Anda',
+            placeholder: 'Contoh: Pengaruh Work From Home terhadap Produktivitas Karyawan pada Sektor Perbankan',
+          },
+          {
+            id: 'daftar_studi', label: 'Daftar Penelitian Terdahulu',
+            placeholder: `Masukkan info penelitian yang Anda temukan. Format bebas, contoh:
+1. Santoso (2021) - WFH dan produktivitas di BUMN, kuantitatif, 120 responden, menemukan WFH meningkatkan produktivitas 23%
+2. Pratiwi & Ahmad (2022) - Dampak remote work pada kinerja, mixed method, 80 karyawan + 10 wawancara, WFH efektif dengan syarat infrastruktur memadai
+3. Chen et al. (2020) - WFH during COVID, survei 500 workers, produktivitas turun di awal adaptasi, meningkat setelah 3 bulan
+...dst (bisa juga cukup judul/penulis/tahun jika belum punya detailnya)`,
+            isTextarea: true,
+          },
+          {
+            id: 'kolom_tambahan', label: 'Kolom Tambahan yang Diinginkan (opsional)',
+            placeholder: 'Default: No, Penulis & Tahun, Judul, Metode, Sampel, Temuan Utama, Relevansi. Tambahkan jika perlu kolom lain seperti: Jurnal/Sumber, Keterbatasan, Rekomendasi',
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Buat Tabel Sintesis Literatur / Tabel Penelitian Terdahulu untuk Bab 2 Tinjauan Pustaka.
+
+Topik penelitian saya: ${i.topik || '—'}
+
+Daftar penelitian terdahulu yang saya temukan:
+"""
+${i.daftar_studi || '[daftar belum diisi]'}
+"""
+
+${i.kolom_tambahan ? `Kolom tambahan yang diminta: ${i.kolom_tambahan}` : ''}
+
+INSTRUKSI:
+1. Buat tabel dengan kolom: No | Penulis & Tahun | Judul Singkat | Metode Penelitian | Sampel/Subjek | Temuan Utama | Persamaan dengan Penelitian Saya | Perbedaan / Kebaruan Penelitian Saya
+2. Jika informasi tidak tersedia dari daftar yang diberikan, buat estimasi yang masuk akal berdasarkan konteks yang ada dan tandai dengan *(perlu diverifikasi)*
+3. Setelah tabel, tambahkan:
+   - POLA & KESENJANGAN: Pola umum temuan dari semua penelitian + research gap yang terlihat
+   - POSISI PENELITIAN SAYA: Bagaimana penelitian saya mengisi gap tersebut (2-3 kalimat)
+   - TIPS BAB 2: 3 saran konkret untuk memperkuat Tinjauan Pustaka berdasarkan tabel ini`)}
+        outputFormat={`1. TABEL PENELITIAN TERDAHULU (format tabel lengkap)
+2. POLA & KESENJANGAN LITERATUR
+3. POSISI PENELITIAN SAYA
+4. TIPS PENGUATAN BAB 2`}
+      />;
+
+    // ── EVALUASI KEKUATAN KLAIM ────────────────────────────────────────────────
+    case 'evaluasi-klaim':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Evaluasi Kekuatan Klaim & Hipotesis"
+        description="Analisis seberapa kuat klaim atau hipotesis penelitian Anda — apakah didukung literatur ilmiah, masih diperdebatkan, atau justru menjadi novelty?"
+        tips={[
+          "Terinspirasi dari scite.ai — evaluasi kekuatan empiris sebuah klaim sebelum menjadikannya hipotesis.",
+          "Gunakan tool ini untuk memvalidasi hipotesis sebelum menulis Bab 3, atau untuk memperkuat argumen di Bab 1 & Bab 2.",
+          "Hasil bisa langsung digunakan untuk merumuskan research gap yang lebih tajam dan hipotesis yang lebih defensible."
+        ]}
+        fields={[
+          {
+            id: 'klaim', label: 'Klaim atau Hipotesis yang Ingin Dievaluasi',
+            placeholder: 'Contoh: "Work from home meningkatkan produktivitas karyawan di sektor perbankan Indonesia" atau "Kepemimpinan transformasional berpengaruh positif terhadap komitmen organisasi"',
+            isTextarea: true,
+          },
+          {
+            id: 'bidang', label: 'Bidang / Disiplin Ilmu',
+            placeholder: 'Contoh: Manajemen SDM, Psikologi Organisasi, Pendidikan Matematika, Komunikasi Digital, dll.',
+          },
+          {
+            id: 'konteks', label: 'Konteks Spesifik (opsional)',
+            placeholder: 'Contoh: Konteks Indonesia post-pandemi, sektor UMKM, mahasiswa S1, dll.',
+          },
+          {
+            id: 'tujuan', label: 'Tujuan Evaluasi',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'validasi_hipotesis', label: 'Validasi hipotesis sebelum penelitian' },
+              { value: 'perkuat_latar', label: 'Perkuat argumen di latar belakang' },
+              { value: 'cari_gap', label: 'Identifikasi research gap & novelty' },
+              { value: 'siap_sidang', label: 'Siapkan jawaban pertanyaan sidang' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Evaluasi kekuatan ilmiah dan empiris dari klaim/hipotesis berikut.
+
+KLAIM/HIPOTESIS: "${i.klaim || '[klaim belum diisi]'}"
+BIDANG ILMU: ${i.bidang || 'umum'}
+KONTEKS: ${i.konteks || 'tidak spesifik'}
+TUJUAN EVALUASI: ${i.tujuan || 'validasi_hipotesis'}
+
+Lakukan analisis mendalam meliputi:
+
+1. VERDICT KEKUATAN KLAIM
+   - Status: [KUAT ✅ / MODERAT ⚠️ / LEMAH / DIPERDEBATKAN 🔄 / NOVELTY TINGGI 🌟]
+   - Skor kepercayaan: X/10
+   - Penjelasan singkat (2-3 kalimat)
+
+2. BUKTI PENDUKUNG (dari literatur ilmiah yang diketahui)
+   - Studi/penelitian yang mendukung klaim ini (nama peneliti, tahun, temuan singkat)
+   - Teori utama yang melandasi klaim ini
+   - Seberapa konsisten temuan di berbagai konteks
+
+3. BUKTI YANG BERTENTANGAN / KONTROVERSI
+   - Penelitian atau perspektif yang menantang klaim ini
+   - Kondisi atau moderator yang dapat membalik temuan
+   - Batasan yang sering ditemukan
+
+4. KESENJANGAN & PELUANG NOVELTY
+   - Aspek yang belum diteliti dengan baik
+   - Konteks spesifik yang masih langka diteliti (terutama Indonesia)
+   - Potensi kontribusi penelitian Anda
+
+5. REKOMENDASI UNTUK PENELITIAN ANDA
+   - Cara memposisikan hipotesis ini agar lebih defensible
+   - Rumusan hipotesis yang disarankan (H1, H2 jika relevan)
+   - 3 referensi teoritis yang wajib dikutip untuk memperkuat klaim ini
+   - Pertanyaan penguji sidang yang mungkin muncul + saran jawaban`)}
+        outputFormat={`1. VERDICT KEKUATAN KLAIM (status + skor)
+2. BUKTI PENDUKUNG
+3. BUKTI BERTENTANGAN / KONTROVERSI  
+4. KESENJANGAN & PELUANG NOVELTY
+5. REKOMENDASI UNTUK PENELITIAN ANDA`}
+      />;
+
     // ── AI TO HUMAN ───────────────────────────────────────────────────────────
     case 'ai-to-human':
       return <GenericGenerator

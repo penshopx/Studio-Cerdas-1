@@ -40,7 +40,8 @@ export const akademikSkripsiModes: ModeDef[] = [
     tools: [
       { id: "wizard-ide", title: "Wizard Ide (5 Langkah)", description: "Temukan topik skripsi dari minat Anda secara bertahap.", type: "wizard", badge: "Mulai di sini" },
       { id: "gap-analysis", title: "Problem & Gap Analysis", description: "Rancang rumusan masalah yang tajam (Das Sollen vs Das Sein).", type: "standard" },
-      { id: "rq-builder", title: "Research Question Builder", description: "Susun pertanyaan penelitian yang terstruktur dan terukur.", type: "standard" }
+      { id: "rq-builder", title: "Research Question Builder", description: "Susun pertanyaan penelitian yang terstruktur dan terukur.", type: "standard" },
+      { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim & Hipotesis", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" }
     ]
   },
   {
@@ -69,6 +70,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     tools: [
       { id: "draft-bab1", title: "Bab 1 — Pendahuluan", description: "Draf latar belakang, rumusan masalah, tujuan, manfaat.", type: "standard" },
       { id: "draft-bab2", title: "Bab 2 — Tinjauan Pustaka", description: "Sintesis literatur, kerangka teori, dan hipotesis.", type: "standard" },
+      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel penelitian terdahulu otomatis — kolom metode, sampel, temuan, dan relevansi.", type: "standard", badge: "Baru" },
       { id: "draft-bab3", title: "Bab 3 — Metodologi", description: "Prosedur lengkap penelitian subbab 3.1–3.6.", type: "standard" },
       { id: "draft-bab4", title: "Bab 4 — Hasil & Pembahasan", description: "Sajikan temuan dan diskusikan berdasarkan teori.", type: "standard" },
       { id: "draft-bab5", title: "Bab 5 — Penutup", description: "Kesimpulan, implikasi, dan saran penelitian.", type: "standard" }
@@ -110,7 +112,9 @@ export const akademikJurnalModes: ModeDef[] = [
     icon: Lightbulb,
     tools: [
       { id: "jurnal-topik", title: "Pencarian Topik Jurnal", description: "Temukan topik dengan novelty dan contribution yang kuat.", type: "standard", badge: "Mulai di sini" },
-      { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu.", type: "standard" }
+      { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu.", type: "standard" },
+      { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
+      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel perbandingan studi terdahulu otomatis — kolom metode, sampel, temuan, relevansi.", type: "standard", badge: "Baru" }
     ]
   },
   {
@@ -158,7 +162,9 @@ export const akademikProposalModes: ModeDef[] = [
     icon: Target,
     tools: [
       { id: "proposal-latar", title: "Latar Belakang Urgensi", description: "Bangun argumen mengapa penelitian ini penting dan mendesak.", type: "standard", badge: "Mulai di sini" },
-      { id: "proposal-gap", title: "Research Gap & Novelty", description: "Tunjukkan kebaruan dan gap yang diisi oleh penelitian ini.", type: "standard" }
+      { id: "proposal-gap", title: "Research Gap & Novelty", description: "Tunjukkan kebaruan dan gap yang diisi oleh penelitian ini.", type: "standard" },
+      { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
+      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel perbandingan studi terdahulu otomatis — kolom metode, sampel, temuan, relevansi.", type: "standard", badge: "Baru" }
     ]
   },
   {
