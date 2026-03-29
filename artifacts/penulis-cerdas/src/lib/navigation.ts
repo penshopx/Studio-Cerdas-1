@@ -82,6 +82,8 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "20 persona akademik spesialis × 11 industri. Reviewer, editor, metodolog, dan lebih.", type: "custom", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
+      { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — efektif untuk menghindari plagiarisme dan menyegarkan tulisan.", type: "standard", badge: "Baru" },
+      { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi — kurangi deteksi AI tanpa mengubah makna.", type: "standard", badge: "Baru" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
       { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
     ]
@@ -131,6 +133,8 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Reviewer nasional, internasional, metodolog, dan editor jurnal dalam satu sistem.", type: "custom", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
+      { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
+      { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
     ]
   },
@@ -182,6 +186,8 @@ export const akademikProposalModes: ModeDef[] = [
     icon: ScrollText,
     tools: [
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
+      { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
+      { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Review Proposal", description: "Evaluasi kekuatan dan kelemahan proposal.", type: "rubric" }
     ]

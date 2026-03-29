@@ -58,7 +58,9 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - Studio Akademik (Skripsi, Jurnal, Proposal presets) + Studio Fiksi
 - Mode 1–6 navigation per track: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
 - `buildPrompt()` engine — global prompt header with bilingual support (ID/EN), citation styles (APA/IEEE/Chicago/Vancouver), and structured output rules
-- Wizard Ide (5-step), tool modules for each bab/section (55+ tools total)
+- Wizard Ide (5-step), tool modules for each bab/section (57+ tools total)
+- **AI to Human** (humanizer teks AI) and **Parafrase Paragraf** tools added to Editor & Reviewer section
+- **Comparison table on landing page**: Studio Penulis Cerdas vs ChatGPT/Gemini/Claude — 7-row feature table
 - **Wawasan Ahli** expert curriculum cards per mode (insight, key points, action items, tools)
 - **Stage map**: 4-stage journey labels (Inkubator Ide → Laboratorium → Studio → Arena) shown in breadcrumb
 - **Expert content** per mode in `src/lib/expert-content.ts` (12 modes × full curriculum)

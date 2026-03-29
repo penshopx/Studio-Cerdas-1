@@ -1823,6 +1823,134 @@ Berikan analisis:
     case 'julycia-orkestrasi':
       return <JulyciaOrkestrasi />;
 
+    // ── AI TO HUMAN ───────────────────────────────────────────────────────────
+    case 'ai-to-human':
+      return <GenericGenerator
+        toolId={toolId}
+        title="AI to Human — Humanizer Teks"
+        description="Ubah teks hasil AI agar terasa lebih alami, ekspresif, dan berkarakter seperti ditulis manusia — kurangi deteksi AI tanpa mengubah makna."
+        tips={[
+          "Paste teks hasil AI (dari ChatGPT, Gemini, Claude, dll.) dan pilih gaya yang Anda inginkan.",
+          "Mode 'Akademis Alami' cocok untuk skripsi/jurnal. Mode 'Ekspresif' cocok untuk esai & tulisan fiksi."
+        ]}
+        fields={[
+          {
+            id: 'gaya', label: 'Gaya Penulisan Target',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'akademis_alami', label: 'Akademis Alami (skripsi/jurnal)' },
+              { value: 'ekspresif', label: 'Ekspresif & Berkarakter (esai/blog)' },
+              { value: 'formal_profesional', label: 'Formal Profesional (laporan/proposal)' },
+              { value: 'naratif_fiksi', label: 'Naratif & Fiksi (cerita/novel)' },
+            ]
+          },
+          {
+            id: 'intensitas', label: 'Intensitas Humanisasi',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'ringan', label: 'Ringan — poles halus, struktur asli dipertahankan' },
+              { value: 'sedang', label: 'Sedang — variasi kalimat & kosa kata lebih natural' },
+              { value: 'total', label: 'Total — tulis ulang penuh dengan suara manusiawi' },
+            ]
+          },
+          {
+            id: 'teks_ai', label: 'Teks Hasil AI yang Ingin Dihumanisasi',
+            placeholder: 'Paste teks hasil AI di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'catatan', label: 'Catatan Gaya / Konteks (opsional)',
+            placeholder: 'Contoh: Ini bagian latar belakang skripsi ekonomi, jaga terminologi teknis tapi buat kalimatnya mengalir...',
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Humanisasi teks AI berikut dengan gaya "${i.gaya || 'akademis_alami'}" dan intensitas "${i.intensitas || 'sedang'}".
+${i.catatan ? `Catatan gaya: ${i.catatan}` : ''}
+
+TEKS AI ASLI:
+"""
+${i.teks_ai || '[teks belum diisi]'}
+"""
+
+Panduan humanisasi:
+- Gunakan variasi panjang kalimat (campurkan kalimat pendek dan panjang)
+- Hindari pola kalimat repetitif atau template AI (misalnya "Penting untuk diperhatikan bahwa...", "Hal ini menunjukkan bahwa...")
+- Tambahkan transisi alami dan nuansa manusiawi
+- Jaga makna, fakta, dan terminologi teknis tetap akurat
+- Jangan menambahkan informasi baru yang tidak ada di teks asli
+- Jika gaya akademis: jaga formalitas tetapi hilangkan kekakuan robotik
+
+OUTPUT:
+1. TEKS TERHUMANISASI — versi final yang natural dan manusiawi
+2. PERUBAHAN UTAMA — 3-5 teknik yang digunakan untuk humanisasi
+3. TIPS TAMBAHAN — saran untuk memperkuat tulisan ini lebih lanjut`)}
+        outputFormat={`1. TEKS TERHUMANISASI (full, siap digunakan)
+2. PERUBAHAN UTAMA (teknik yang diterapkan)
+3. TIPS TAMBAHAN`}
+      />;
+
+    // ── PARAFRASE PARAGRAF ─────────────────────────────────────────────────────
+    case 'parafrase':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Parafrase Paragraf"
+        description="Ubah paragraf menjadi versi berbeda dengan makna tetap sama — efektif untuk menghindari plagiarisme dan menyegarkan tulisan."
+        tips={[
+          "Paste paragraf asli dan pilih level parafrase. Level tinggi = perubahan struktur lebih besar.",
+          "Cocok untuk menghindari self-plagiarism, menyesuaikan teks dari sumber referensi, atau menyegarkan tulisan lama."
+        ]}
+        fields={[
+          {
+            id: 'level', label: 'Level Parafrase',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'ringan', label: 'Ringan — ganti beberapa kata & frasa sinonim' },
+              { value: 'sedang', label: 'Sedang — ubah struktur kalimat + kosa kata' },
+              { value: 'total', label: 'Total — tulis ulang sepenuhnya, makna tetap sama' },
+            ]
+          },
+          {
+            id: 'konteks', label: 'Konteks Tulisan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'akademis', label: 'Akademis (skripsi/jurnal/tesis)' },
+              { value: 'umum', label: 'Umum / Semi-formal' },
+              { value: 'fiksi', label: 'Fiksi / Kreatif' },
+            ]
+          },
+          {
+            id: 'teks_asli', label: 'Teks yang Ingin Diparafrase',
+            placeholder: 'Paste paragraf atau kalimat yang ingin diparafrase di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'kata_kunci', label: 'Kata Kunci yang Tidak Boleh Diubah (opsional)',
+            placeholder: 'Contoh: produktivitas kerja, work from home, generasi Z — istilah teknis ini harus dipertahankan',
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Parafrase teks berikut dengan level "${i.level || 'sedang'}" untuk konteks "${i.konteks || 'akademis'}".
+${i.kata_kunci ? `Kata/frasa yang tidak boleh diubah: ${i.kata_kunci}` : ''}
+
+TEKS ASLI:
+"""
+${i.teks_asli || '[teks belum diisi]'}
+"""
+
+Ketentuan:
+- Makna, fakta, dan argumentasi harus identik dengan teks asli
+- Jangan menambah atau menghilangkan informasi
+- Hindari plagiarisme struktural (bukan hanya ganti kata satu-satu)
+- Hasil harus terasa natural dan enak dibaca
+- Pertahankan gaya bahasa formal jika konteks akademis
+
+OUTPUT:
+1. TEKS HASIL PARAFRASE — versi baru yang berbeda strukturnya
+2. TINGKAT PERUBAHAN — estimasi persentase perubahan dari aslinya (misalnya ~70%)
+3. CATATAN — hal penting yang perlu diperhatikan dalam penggunaan hasil ini`)}
+        outputFormat={`1. TEKS HASIL PARAFRASE (full paragraf)
+2. TINGKAT PERUBAHAN (estimasi %)
+3. CATATAN PENTING`}
+      />;
+
     // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
     case 'asisten-profesional':
       return <StudioProfesional />;

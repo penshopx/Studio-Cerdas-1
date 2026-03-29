@@ -767,6 +767,109 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ── COMPARISON TABLE ─────────────────────────────────────────────── */}
+      <section className="py-14 px-4 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
+            <motion.p variants={fadeUp} className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-2">Perbandingan</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold text-gray-900 mb-3">
+              Studio Penulis Cerdas vs AI lainnya
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-gray-500 max-w-xl mx-auto">
+              ChatGPT, Gemini, dan Claude adalah alat hebat — tapi bukan untuk riset akademik Indonesia. Inilah perbedaannya.
+            </motion.p>
+          </motion.div>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="bg-white rounded-2xl border border-gray-100 shadow-md overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100">
+                    <th className="text-left px-5 py-4 font-semibold text-gray-600 w-[38%]">Aspek</th>
+                    <th className="text-center px-4 py-4 font-bold text-teal-700 bg-teal-50 border-l border-teal-100 w-[22%]">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <span className="text-base">✍️</span>
+                        <span>Studio Penulis<br />Cerdas</span>
+                      </div>
+                    </th>
+                    <th className="text-center px-4 py-4 font-semibold text-gray-500 border-l border-gray-100 w-[20%]">ChatGPT /<br />Gemini / Claude</th>
+                    <th className="text-center px-4 py-4 font-semibold text-gray-500 border-l border-gray-100 w-[20%]">Asisten AI<br />Riset Lainnya</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    {
+                      aspek: "Fokus Akademik Indonesia",
+                      kami: { icon: "✅", text: "Dirancang khusus: skripsi, jurnal, proposal, tesis Dikti" },
+                      gpt: { icon: "⚠️", text: "Umum, perlu prompt manual & sering tidak paham konteks lokal" },
+                      lain: { icon: "⚠️", text: "Sebagian ada, tapi tidak mencakup standar Indonesia" },
+                    },
+                    {
+                      aspek: "Input Tanpa Prompting",
+                      kami: { icon: "✅", text: "57+ tools dengan form terstruktur — tinggal isi, langsung jadi" },
+                      gpt: { icon: "❌", text: "Harus menulis prompt sendiri — trial & error berkali-kali" },
+                      lain: { icon: "⚠️", text: "Ada form, tapi terbatas pada beberapa tool saja" },
+                    },
+                    {
+                      aspek: "Konteks Proyek Tersimpan",
+                      kami: { icon: "✅", text: "Topik, gap, metode, dan keputusan tersimpan & dipakai semua tools" },
+                      gpt: { icon: "❌", text: "Lupa konteks setiap sesi baru — harus jelaskan ulang" },
+                      lain: { icon: "❌", text: "Umumnya tidak ada sistem konteks proyek" },
+                    },
+                    {
+                      aspek: "Progress Tracker Visual",
+                      kami: { icon: "✅", text: "Dashboard progress per bab — tahu persis posisi & langkah berikutnya" },
+                      gpt: { icon: "❌", text: "Tidak ada — tidak tahu sudah sampai mana" },
+                      lain: { icon: "❌", text: "Umumnya tidak ada" },
+                    },
+                    {
+                      aspek: "AI Humanizer & Parafrase",
+                      kami: { icon: "✅", text: "AI to Human + Parafrase built-in — teks terasa natural, aman plagiarisme" },
+                      gpt: { icon: "⚠️", text: "Bisa, tapi perlu prompt khusus & hasilnya sering tidak konsisten" },
+                      lain: { icon: "⚠️", text: "Beberapa memiliki, tapi tidak terintegrasi dengan workflow" },
+                    },
+                    {
+                      aspek: "Model AI Multi-pilihan",
+                      kami: { icon: "✅", text: "Claude, Gemini, Llama 3.3, DeepSeek V3, Qwen — bebas pilih" },
+                      gpt: { icon: "⚠️", text: "Terkunci pada satu provider — GPT, Gemini, atau Claude saja" },
+                      lain: { icon: "⚠️", text: "Umumnya satu model AI saja" },
+                    },
+                    {
+                      aspek: "Harga",
+                      kami: { icon: "✅", text: "Gratis tersedia. Pro terjangkau — jauh lebih murah dari ChatGPT Plus" },
+                      gpt: { icon: "❌", text: "ChatGPT Plus ~Rp 300rb/bln. Gemini Advanced ~Rp 320rb/bln" },
+                      lain: { icon: "⚠️", text: "Bervariasi, tapi biasanya berbayar penuh dari awal" },
+                    },
+                  ].map((row, i) => (
+                    <tr key={row.aspek} className={cn("border-b border-gray-50", i % 2 === 0 ? "bg-white" : "bg-gray-50/50")}>
+                      <td className="px-5 py-4 text-gray-700 font-medium text-sm">{row.aspek}</td>
+                      <td className="px-4 py-4 bg-teal-50/60 border-l border-teal-100">
+                        <div className="flex items-start gap-2">
+                          <span className="text-base shrink-0 mt-0.5">{row.kami.icon}</span>
+                          <span className="text-xs text-teal-800 leading-relaxed">{row.kami.text}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-4 border-l border-gray-100">
+                        <div className="flex items-start gap-2">
+                          <span className="text-base shrink-0 mt-0.5">{row.gpt.icon}</span>
+                          <span className="text-xs text-gray-500 leading-relaxed">{row.gpt.text}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-4 border-l border-gray-100">
+                        <div className="flex items-start gap-2">
+                          <span className="text-base shrink-0 mt-0.5">{row.lain.icon}</span>
+                          <span className="text-xs text-gray-500 leading-relaxed">{row.lain.text}</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── TESTIMONIALS ─────────────────────────────────────────────────── */}
       <section className="py-14 px-4 bg-gray-50">
         <div className="max-w-5xl mx-auto">
