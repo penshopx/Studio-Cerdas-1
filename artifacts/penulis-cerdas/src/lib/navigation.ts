@@ -69,6 +69,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Drafting",
     icon: PenTool,
     tools: [
+      { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Pilih kedalaman: ELI5 → Intisari → Deep Dive → Expert. Output siap dikutip di Bab 2 atau disampaikan saat sidang.", type: "standard", badge: "Baru" },
       { id: "draft-bab1", title: "Bab 1 — Pendahuluan", description: "Draf latar belakang, rumusan masalah, tujuan, manfaat.", type: "standard" },
       { id: "draft-bab2", title: "Bab 2 — Tinjauan Pustaka", description: "Sintesis literatur, kerangka teori, dan hipotesis.", type: "standard" },
       { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel penelitian terdahulu otomatis — kolom metode, sampel, temuan, dan relevansi.", type: "standard", badge: "Baru" },
@@ -90,6 +91,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — efektif untuk menghindari plagiarisme dan menyegarkan tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi — kurangi deteksi AI tanpa mengubah makna.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak, bab, atau bagian skripsi ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang tepat.", type: "standard", badge: "Baru" },
+      { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Ubah kejadian sehari-hari menjadi abstrak jurnal ilmiah yang berbobot — bisa serius, absurd, atau total chaos.", type: "standard", badge: "Viral 🔥" },
       { id: "evaluasi-rubrik", title: "Evaluasi Rubrik (1–10)", description: "Nilai kualitas tulisan seperti penguji sidang.", type: "rubric" },
       { id: "checklist-kualitas", title: "Checklist Kualitas", description: "Verifikasi kelengkapan dan standar skripsi.", type: "standard" }
     ]
@@ -99,6 +101,8 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Finalisasi",
     icon: GraduationCap,
     tools: [
+      { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah bab skripsi jadi ringkasan terstruktur + flashcard Q&A + simulasi pertanyaan penguji — persiapan sidang terbaik.", type: "standard", badge: "Baru" },
+      { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Review kilat teori sebelum sidang — dari ELI5 sampai level penguji. Siap jawab apapun yang ditanyakan.", type: "standard", badge: "Baru" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Sempro", description: "Gabungkan Bab 1–3 ke dalam proposal yang siap dipresentasikan.", type: "standard" },
       { id: "simulasi-sempro", title: "Simulasi Sempro", description: "Prediksi 10 pertanyaan penguji seminar proposal.", type: "standard", badge: "Populer" },
       { id: "simulasi-sidang", title: "Simulasi Sidang Akhir", description: "Persiapan mental & materi untuk sidang komprehensif.", type: "standard" },
@@ -116,6 +120,7 @@ export const akademikJurnalModes: ModeDef[] = [
     icon: Lightbulb,
     tools: [
       { id: "brain-dump", title: "Brain Dump → Outline Penelitian", description: "Tuang catatan mentah, diskusi, atau voice note — AI ubah jadi outline penelitian terstruktur.", type: "standard", badge: "Baru" },
+      { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Pilih kedalaman: ELI5 → Deep Dive → Expert. Definisi + dimensi + cara kutip siap masuk Literature Review.", type: "standard", badge: "Baru" },
       { id: "jurnal-topik", title: "Pencarian Topik Jurnal", description: "Temukan topik dengan novelty dan contribution yang kuat.", type: "standard", badge: "Mulai di sini" },
       { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu.", type: "standard" },
       { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
@@ -147,6 +152,7 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak atau bagian jurnal ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang presisi.", type: "standard", badge: "Baru" },
+      { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Break sejenak dari stres revisi — ubah curahan hati jadi abstrak jurnal. Cocok untuk konten media sosial.", type: "standard", badge: "Viral 🔥" },
       { id: "jurnal-abstrak", title: "Perbaikan Abstrak", description: "Poles abstrak agar sesuai standar jurnal internasional.", type: "standard" }
     ]
   },
@@ -155,6 +161,7 @@ export const akademikJurnalModes: ModeDef[] = [
     title: "Submission",
     icon: Star,
     tools: [
+      { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah draft jurnal jadi ringkasan terstruktur + flashcard Q&A — review kilat sebelum submit atau presentasi.", type: "standard", badge: "Baru" },
       { id: "jurnal-cover-letter", title: "Cover Letter Editor", description: "Surat pengantar ke editor jurnal.", type: "standard" },
       { id: "jurnal-checklist", title: "Submission Checklist", description: "Checklist sebelum submit ke jurnal.", type: "standard" }
     ]
@@ -170,6 +177,7 @@ export const akademikProposalModes: ModeDef[] = [
     icon: Target,
     tools: [
       { id: "brain-dump", title: "Brain Dump → Outline Penelitian", description: "Tuang catatan mentah, diskusi, atau voice note — AI ubah jadi outline penelitian terstruktur.", type: "standard", badge: "Baru" },
+      { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Pilih kedalaman: ELI5 → Deep Dive → Expert. Definisi + dimensi + cara kutip siap masuk Tinjauan Pustaka proposal.", type: "standard", badge: "Baru" },
       { id: "proposal-latar", title: "Latar Belakang Urgensi", description: "Bangun argumen mengapa penelitian ini penting dan mendesak.", type: "standard", badge: "Mulai di sini" },
       { id: "proposal-gap", title: "Research Gap & Novelty", description: "Tunjukkan kebaruan dan gap yang diisi oleh penelitian ini.", type: "standard" },
       { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim", description: "Analisis seberapa kuat klaim/hipotesis Anda secara empiris — apakah didukung, diperdebatkan, atau novelty?", type: "standard", badge: "Baru" },
@@ -206,6 +214,8 @@ export const akademikProposalModes: ModeDef[] = [
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan proposal ke Inggris (atau sebaliknya) untuk keperluan jurnal atau presentasi internasional.", type: "standard", badge: "Baru" },
+      { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah proposal jadi ringkasan terstruktur + flashcard Q&A + simulasi pertanyaan penguji sempro.", type: "standard", badge: "Baru" },
+      { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Hiburan di tengah stres proposal — ubah curahan hati jadi abstrak jurnal yang berbobot.", type: "standard", badge: "Viral 🔥" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Review Proposal", description: "Evaluasi kekuatan dan kelemahan proposal.", type: "rubric" }
     ]

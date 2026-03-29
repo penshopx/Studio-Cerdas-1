@@ -2633,6 +2633,338 @@ i.output_yang_diinginkan === 'pembahasan_teori' ?
 5. KETERBATASAN & AGENDA RISET`}
       />;
 
+    // ── AKADEMISASI KEHIDUPAN ─────────────────────────────────────────────────
+    case 'akademisasi-kehidupan':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Akademisasi Kehidupan"
+        description="Ubah kejadian sehari-hari — sekecil apapun — menjadi abstrak jurnal ilmiah yang terstruktur, berbobot, dan siap dipublikasikan. Terinspirasi dari Arxivify (GPAI Labs)."
+        tips={[
+          "Semakin absurd kejadiannya, semakin lucu hasilnya — tapi tetap ditulis dengan gaya akademis yang serius.",
+          "Cocok untuk konten media sosial, caption Twitter/X, atau sekadar hiburan di tengah stres skripsi.",
+          "Coba input: 'Tidur jam 3 pagi karena scroll TikTok', 'Revisian ke-17 dosen pembimbing', atau 'Alasan tidak hadir kuliah pagi'."
+        ]}
+        fields={[
+          {
+            id: 'kejadian', label: 'Kejadian / Pengalaman Sehari-hari',
+            placeholder: 'Tulis apa saja yang baru terjadi atau sering dialami. Contoh:\n- Buka HP mau cari sesuatu, tapi lupa mau cari apa\n- Bilang "sebentar lagi" ke dosen pembimbing sudah 3 minggu\n- Rebahan dulu sebelum belajar, bangun jam 11 malam\n- Revisi bab 1 sudah 12 kali, masih salah semua\n- Sarapan kerupuk karena uang kiriman belum cair',
+            isTextarea: true,
+          },
+          {
+            id: 'bidang', label: 'Bidang Ilmu yang Digunakan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'random', label: 'Acak / Pilihkan yang paling cocok (rekomendasi!)' },
+              { value: 'psikologi', label: 'Psikologi & Perilaku Manusia' },
+              { value: 'manajemen', label: 'Manajemen & Organisasi' },
+              { value: 'sosiologi', label: 'Sosiologi & Antropologi' },
+              { value: 'teknologi', label: 'Ilmu Komputer & Teknologi' },
+              { value: 'kesehatan', label: 'Ilmu Kesehatan & Kedokteran' },
+              { value: 'pendidikan', label: 'Ilmu Pendidikan & Pedagogik' },
+              { value: 'ekonomi', label: 'Ekonomi & Keuangan Perilaku' },
+              { value: 'fisika', label: 'Fisika Kuantum / Astrofisika (paling absurd!)' },
+            ]
+          },
+          {
+            id: 'level_serius', label: 'Level Keseriusan Abstrak',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'sangat_serius', label: 'Sangat Serius — seperti Nature atau Science, tidak ada yang lucu sama sekali' },
+              { value: 'serius_tapi_absurd', label: 'Serius tapi Absurd — judul kaku, isi mulai mencurigakan' },
+              { value: 'total_chaos', label: 'Total Chaos — terminologi benar, konteksnya ngawur parah' },
+            ]
+          },
+          {
+            id: 'bahasa', label: 'Bahasa Output',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'indonesia', label: 'Bahasa Indonesia (cocok untuk meme lokal)' },
+              { value: 'inggris', label: 'English (cocok untuk Twitter/X internasional)' },
+              { value: 'dua_duanya', label: 'Keduanya — bilingual (paling lengkap!)' },
+            ]
+          },
+          {
+            id: 'nama_penulis', label: 'Nama Penulis (opsional — untuk kesan lebih resmi)',
+            placeholder: 'Contoh: Budi Santoso¹, Siti Rahayu², ¹Universitas Tidur Siang, ²Institut Prokrastinasi Internasional',
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Ubah kejadian sehari-hari berikut menjadi abstrak jurnal ilmiah yang terstruktur sempurna — gaya akademis 100%, konteks absurd.
+
+KEJADIAN / PENGALAMAN:
+"""
+${i.kejadian || '[kejadian belum diisi]'}
+"""
+
+Bidang ilmu: ${i.bidang === 'random' ? 'Pilih sendiri bidang ilmu yang paling cocok dan paling lucu untuk fenomena ini' : i.bidang}
+Level keseriusan: ${i.level_serius || 'serius_tapi_absurd'}
+Bahasa output: ${i.bahasa || 'indonesia'}
+${i.nama_penulis ? `Nama penulis: ${i.nama_penulis}` : ''}
+
+═══════════════════════════════════════
+PANDUAN PENULISAN
+═══════════════════════════════════════
+Gaya penulisan: SERIUS TOTAL seperti jurnal Q1 Scopus. Jangan ada nada bercanda eksplisit — kelucuan hanya berasal dari kontrasnya kejadian absurd vs bahasa ilmiah yang sangat formal.
+
+Struktur abstrak yang harus dipenuhi (sesuai standar jurnal akademik):
+1. BACKGROUND/LATAR BELAKANG — kontekstualisasi fenomena dalam literatur akademik (buat terdengar kritis dan penting)
+2. OBJECTIVE/TUJUAN — rumusan masalah & tujuan penelitian yang sangat spesifik
+3. METHODS/METODE — desain penelitian, subjek, instrumen, dan prosedur yang digunakan (bisa mixed method, longitudinal, dll.)
+4. RESULTS/HASIL — temuan utama dengan angka/statistik fiktif yang spesifik (p < 0.05, β = 0.73, n = 247, dll.)
+5. CONCLUSION/KESIMPULAN — implikasi teoritis dan rekomendasi praktis yang serius
+6. KEYWORDS — 5-7 kata kunci akademis
+
+Format judul: Sangat panjang, formal, dan menggunakan kolon (Contoh: "Analisis Faktor-Faktor yang Mempengaruhi Perilaku X pada Populasi Y: Sebuah Kajian Longitudinal Berbasis Pendekatan Z")
+
+${i.nama_penulis ? `Cantumkan afiliasi penulis di bawah judul.` : 'Buat nama penulis & afiliasi fiktif yang terdengar meyakinkan.'}
+
+${i.bahasa === 'dua_duanya' ? `Output: Tulis dua versi — pertama dalam Bahasa Indonesia (untuk jurnal nasional), lalu dalam English (untuk jurnal internasional). Keduanya harus berdiri sendiri sebagai abstrak yang lengkap.` : `Output dalam: ${i.bahasa === 'inggris' ? 'English only' : 'Bahasa Indonesia'}`}
+
+BONUS (jika memungkinkan): Tambahkan "Catatan Editor" 1 kalimat di bagian paling bawah yang sedikit memecah suasana (misal: "Artikel ini telah melalui proses peer review oleh 3 reviewer yang semuanya relate dengan penelitian ini.")`)}
+        outputFormat={`JUDUL ARTIKEL (formal & panjang)
+NAMA PENULIS & AFILIASI
+ABSTRAK (Background → Objective → Methods → Results → Conclusion)
+KEYWORDS (5-7 kata kunci)
+CATATAN EDITOR (bonus)`}
+      />;
+
+    // ── JELASKAN KONSEP & TEORI ───────────────────────────────────────────────
+    case 'jelaskan-konsep':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Jelaskan Konsep & Teori Ini"
+        description="Pilih kedalaman penjelasan yang Anda butuhkan — dari pemahaman dasar hingga analisis ahli yang siap dikutip di Bab 2. Terinspirasi dari Deep Explain (GPAI)."
+        tips={[
+          "Gunakan level 'Deep Dive' untuk membuat Tinjauan Pustaka yang kuat dan siap dikutip.",
+          "Level 'Intisari Cepat' cocok untuk cek pemahaman sebelum presentasi atau sidang.",
+          "Tambahkan nama peneliti/tahun jika ada teori spesifik yang ingin dijelaskan (misal: 'Theory of Planned Behavior Ajzen, 1991')."
+        ]}
+        fields={[
+          {
+            id: 'konsep', label: 'Nama Konsep / Teori / Istilah',
+            placeholder: 'Contoh:\n- Kepemimpinan Transformasional (Bass & Riggio, 2006)\n- Structural Equation Modeling (SEM)\n- Teori Motivasi Herzberg\n- Social Capital (Putnam)\n- Human Capital Theory\n- Expectancy Theory (Vroom)\n- TAM (Technology Acceptance Model)\n- Triangulasi data dalam penelitian kualitatif',
+            isTextarea: true,
+          },
+          {
+            id: 'bidang', label: 'Bidang Studi / Konteks Penelitian',
+            placeholder: 'Contoh: Manajemen SDM untuk skripsi S1 Ekonomi Bisnis tentang pengaruh gaya kepemimpinan terhadap produktivitas...',
+          },
+          {
+            id: 'level', label: 'Level Kedalaman Penjelasan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'mudah', label: 'Mudah — ELI5 (Explain Like I\'m 5): konsep inti dalam bahasa sederhana, tanpa jargon' },
+              { value: 'intisari', label: 'Intisari Cepat — core concept + poin utama + 1 analogi: untuk review kilat sebelum sidang' },
+              { value: 'deep_dive', label: 'Deep Dive Akademis — definisi lengkap + dimensi/indikator + tokoh kunci + implikasi penelitian (untuk Bab 2)' },
+              { value: 'expert', label: 'Expert Mode — kritik & debat teori + posisi berbagai aliran + celah/gap yang bisa dijadikan novelty' },
+            ]
+          },
+          {
+            id: 'tujuan', label: 'Tujuan Penggunaan Penjelasan Ini',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'bab2', label: 'Menulis Bab 2 / Tinjauan Pustaka — butuh definisi formal + dimensi + indikator' },
+              { value: 'sidang', label: 'Persiapan Sempro / Sidang — butuh penjelasan yang bisa disampaikan lisan' },
+              { value: 'pemahaman', label: 'Pemahaman Pribadi — baru dengar istilah ini, mau pahami dulu' },
+              { value: 'operasional', label: 'Operasionalisasi Variabel — butuh dimensi & indikator yang bisa jadi kuesioner' },
+            ]
+          },
+          {
+            id: 'pertanyaan_spesifik', label: 'Pertanyaan Spesifik (opsional)',
+            placeholder: 'Contoh: Apa perbedaan kepemimpinan transformasional dan transaksional? Bagaimana cara mengukurnya? Teori mana yang paling banyak digunakan di jurnal Indonesia?',
+            isTextarea: true,
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Jelaskan konsep/teori berikut dengan kedalaman yang diminta.
+
+KONSEP / TEORI:
+${i.konsep || '[konsep belum diisi]'}
+
+Bidang studi: ${i.bidang || 'umum'}
+Level kedalaman: ${i.level || 'deep_dive'}
+Tujuan: ${i.tujuan || 'bab2'}
+${i.pertanyaan_spesifik ? `\nPertanyaan spesifik dari penulis:\n${i.pertanyaan_spesifik}` : ''}
+
+═══════════════════════════════════════
+PANDUAN PER LEVEL
+═══════════════════════════════════════
+${i.level === 'mudah' ? `LEVEL MUDAH — ELI5:
+- Jelaskan seolah berbicara kepada seseorang yang sama sekali tidak punya latar belakang akademis
+- Gunakan analogi sehari-hari yang relevan dengan kehidupan mahasiswa Indonesia
+- Maksimal 200 kata, tanpa jargon teknis (atau jika terpaksa pakai jargon, langsung jelaskan)
+- Tutup dengan "Intinya:" — satu kalimat yang paling mudah diingat` :
+
+i.level === 'intisari' ? `LEVEL INTISARI CEPAT:
+- Definisi inti dalam 1-2 kalimat (yang bisa langsung dihafalkan)
+- 3-5 poin utama yang harus diketahui
+- 1 analogi kuat yang memperjelas
+- Siapa yang mengembangkan teori ini dan kapan
+- 1 contoh nyata penerapannya dalam penelitian` :
+
+i.level === 'deep_dive' ? `LEVEL DEEP DIVE AKADEMIS:
+- Definisi formal dari minimal 3 sumber/ahli berbeda (beserta tahun)
+- Latar belakang pengembangan teori (konteks historis)
+- Dimensi/aspek/komponen utama teori (bisa dibuat tabel)
+- Indikator yang biasa digunakan untuk mengukurnya (jika bisa dikuantifikasi)
+- Tokoh kunci dan kontribusinya masing-masing
+- Bagaimana teori ini biasa digunakan dalam penelitian akademik Indonesia
+- Contoh penggunaan dalam skripsi/jurnal
+- Format kutipan APA 7 yang siap digunakan` :
+
+`LEVEL EXPERT MODE:
+- Sintesis dari berbagai aliran pemikiran tentang konsep ini
+- Perdebatan dan kritik akademis terhadap teori ini
+- Keterbatasan dan asumsi yang sering dikritik
+- Perkembangan teori ini dari waktu ke waktu (versi awal vs revisi terbaru)
+- Gap/celah yang masih ada dalam literatur (potensi novelty penelitian)
+- Teori alternatif atau komplementer yang perlu diketahui
+- Rekomendasi: kapan sebaiknya menggunakan vs menghindari teori ini`}
+
+${i.tujuan === 'bab2' ? `\nKHUSUS UNTUK BAB 2:\nAkhiri dengan format siap kutip:\n"[Nama Teori] dapat didefinisikan sebagai [definisi] (Nama Ahli, Tahun). Menurut [Ahli lain] ([tahun]), [penjelasan tambahan]. Dalam penelitian ini, [nama teori] dioperasionalisasikan melalui [dimensi/indikator]..."` : ''}
+
+${i.tujuan === 'operasional' ? `\nKHUSUS OPERASIONALISASI:\nSajikan tabel operasionalisasi:\n| Variabel | Dimensi | Indikator | Skala Pengukuran | Sumber |\n— minimal 3-5 dimensi dengan 2-4 indikator per dimensi` : ''}
+
+${i.tujuan === 'sidang' ? `\nKHUSUS PERSIAPAN SIDANG:\n- Tambahkan "Cara menjelaskan ke penguji dalam 60 detik" di bagian akhir\n- Antisipasi 2-3 pertanyaan penguji tentang teori ini + jawaban yang tepat` : ''}`)}
+        outputFormat={`1. DEFINISI & PENJELASAN (sesuai level yang dipilih)
+2. DIMENSI / KOMPONEN KUNCI
+3. CARA MENGUTIP & MENGGUNAKAN DI SKRIPSI/JURNAL
+4. PERTANYAAN YANG MUNGKIN DITANYAKAN PENGUJI`}
+      />;
+
+    // ── RINGKASAN & FLASHCARD ─────────────────────────────────────────────────
+    case 'ringkasan-flashcard':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Ringkasan & Flashcard Akademik"
+        description="Ubah bab skripsi, materi kuliah, atau catatan penelitian menjadi ringkasan terstruktur, flashcard Q&A, dan simulasi pertanyaan sidang — persiapan terbaik sebelum sempro atau sidang akhir."
+        tips={[
+          "Paste seluruh teks Bab 1–5 atau bagian tertentu — semakin lengkap input, semakin tajam flashcard yang dihasilkan.",
+          "Mode 'Persiapan Sidang' menghasilkan pertanyaan yang kemungkinan besar akan muncul dari penguji.",
+          "Flashcard bisa di-copy dan dimasukkan ke Anki atau Quizlet untuk belajar spaced repetition."
+        ]}
+        fields={[
+          {
+            id: 'tujuan', label: 'Tujuan Penggunaan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'sidang', label: 'Persiapan Sidang / Sempro — flashcard + simulasi pertanyaan penguji paling tajam' },
+              { value: 'ujian', label: 'Persiapan Ujian Mata Kuliah — ringkasan konsep + kuis pilihan' },
+              { value: 'review', label: 'Review Cepat Skripsi Sendiri — rekap semua poin penting per bab' },
+              { value: 'presentasi', label: 'Persiapan Presentasi — poin kunci + Q&A yang mungkin ditanya audiens' },
+            ]
+          },
+          {
+            id: 'teks_materi', label: 'Teks / Materi yang Ingin Diringkas',
+            placeholder: 'Paste di sini:\n- Seluruh bab skripsi (Bab 1, 2, 3, 4, atau 5)\n- Catatan kuliah atau slide presentasi\n- Materi penelitian atau review literatur\n- Bisa juga paste rangkuman yang sudah ada untuk diperhalus...',
+            isTextarea: true,
+          },
+          {
+            id: 'konteks', label: 'Konteks Materi',
+            placeholder: 'Contoh: Bab 3 skripsi manajemen SDM tentang pengaruh kepemimpinan transformasional terhadap kinerja karyawan, menggunakan metode regresi berganda, sampel 120 karyawan PT XYZ...',
+          },
+          {
+            id: 'jumlah_flashcard', label: 'Jumlah Flashcard yang Diinginkan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: '10', label: '10 flashcard — ringkas, hanya yang paling krusial' },
+              { value: '20', label: '20 flashcard — standar, cukup untuk review 30 menit' },
+              { value: '30', label: '30 flashcard — komprehensif, untuk persiapan mendalam' },
+              { value: 'semua', label: 'Sebanyak mungkin — ekstrak semua poin penting dari materi' },
+            ]
+          },
+          {
+            id: 'level_kesulitan', label: 'Level Kesulitan Pertanyaan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'pemula', label: 'Dasar — pertanyaan konsep & definisi (cocok untuk review awal)' },
+              { value: 'menengah', label: 'Menengah — pertanyaan analisis & hubungan antar konsep' },
+              { value: 'penguji', label: 'Level Penguji — pertanyaan kritis & sanggahan yang kemungkinan keluar saat sidang' },
+              { value: 'campuran', label: 'Campuran — mix dari dasar sampai level penguji' },
+            ]
+          },
+          {
+            id: 'format_tambahan', label: 'Output Tambahan yang Diinginkan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'ringkasan_saja', label: 'Ringkasan + Flashcard saja' },
+              { value: 'dengan_simulasi', label: 'Ringkasan + Flashcard + Simulasi Pertanyaan Penguji (dengan jawaban ideal)' },
+              { value: 'dengan_mindmap', label: 'Ringkasan + Flashcard + Struktur Mind Map (dalam teks)' },
+              { value: 'lengkap', label: 'Semua: Ringkasan + Flashcard + Simulasi Penguji + Mind Map + Checklist' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`TUGAS: Proses materi berikut menjadi alat belajar akademis yang efektif.
+
+Tujuan: ${i.tujuan || 'sidang'}
+Konteks: ${i.konteks || '[tidak disebutkan]'}
+Jumlah flashcard: ${i.jumlah_flashcard || '20'}
+Level kesulitan: ${i.level_kesulitan || 'campuran'}
+Output tambahan: ${i.format_tambahan || 'dengan_simulasi'}
+
+═══════════════════════════════════════
+MATERI SUMBER
+═══════════════════════════════════════
+${i.teks_materi || '[materi belum diisi]'}
+
+═══════════════════════════════════════
+PANDUAN PEMBUATAN
+═══════════════════════════════════════
+
+## BAGIAN 1: RINGKASAN EKSEKUTIF
+Buat ringkasan terstruktur dari materi di atas:
+- Poin kunci per bagian (bullet points)
+- Konsep utama yang harus dikuasai (bold)
+- Hubungan antar konsep (jika ada)
+- Angka/data/statistik penting yang harus diingat
+Panjang ringkasan: padat, tidak lebih dari 30% dari teks asli
+
+## BAGIAN 2: FLASHCARD Q&A
+Buat ${i.jumlah_flashcard || '20'} flashcard dengan format:
+**Kartu [N]**
+❓ PERTANYAAN: [pertanyaan yang menguji pemahaman]
+✅ JAWABAN: [jawaban lengkap dan tepat]
+💡 TIPS INGAT: [mnemonic, analogi, atau cara mudah mengingat — opsional]
+
+Level pertanyaan: ${i.level_kesulitan === 'pemula' ? 'Fokus pada definisi, konsep dasar, dan hafalan — pertanyaan dimulai dengan "Apa itu...", "Sebutkan...", "Jelaskan..."' :
+i.level_kesulitan === 'menengah' ? 'Fokus pada analisis dan hubungan — pertanyaan dimulai dengan "Mengapa...", "Bagaimana...", "Apa perbedaan antara...", "Jelaskan hubungan antara..."' :
+i.level_kesulitan === 'penguji' ? 'Pertanyaan kritis dan sanggahan yang kemungkinan ditanyakan penguji sidang/sempro: "Mengapa Anda memilih teori X bukan Y?", "Apa kelemahan metodologi Anda?", "Bagaimana jika...?", "Apa kontribusi unik penelitian ini?"' :
+'Campuran: 30% definisi dasar, 40% analisis dan hubungan, 30% pertanyaan kritis level penguji'}
+
+${i.format_tambahan?.includes('simulasi') || i.format_tambahan === 'lengkap' ? `
+## BAGIAN 3: SIMULASI PERTANYAAN PENGUJI
+Buat 10 pertanyaan paling tajam yang kemungkinan ditanyakan penguji/dosen, beserta:
+- Pertanyaan (formulasi persis seperti penguji biasanya bertanya)
+- Jawaban ideal (bagaimana sebaiknya menjawab — singkat, tepat, tidak defensif)
+- Jebakan yang harus dihindari (kesalahan umum dalam menjawab pertanyaan ini)
+
+Format: 
+🎤 PENGUJI: "..."
+✅ JAWABAN IDEAL: "..."
+⚠️ JANGAN: "..."` : ''}
+
+${i.format_tambahan?.includes('mindmap') || i.format_tambahan === 'lengkap' ? `
+## BAGIAN 4: STRUKTUR MIND MAP (Format Teks)
+Sajikan struktur hierarki konsep dalam format outline yang bisa dijadikan mind map:
+TOPIK UTAMA
+├── Subtopik 1
+│   ├── Poin A
+│   ├── Poin B
+│   └── Poin C
+├── Subtopik 2
+...` : ''}
+
+${i.format_tambahan === 'lengkap' ? `
+## BAGIAN 5: CHECKLIST PERSIAPAN
+Buat checklist "Apa yang harus saya kuasai sebelum sidang/ujian":
+☐ [item 1]
+☐ [item 2]
+... dst.` : ''}`)}
+        outputFormat={`1. RINGKASAN EKSEKUTIF (poin kunci terstruktur)
+2. FLASHCARD Q&A (siap dicetak/di-copy ke Anki)
+3. SIMULASI PENGUJI (pertanyaan + jawaban ideal)
+4. MIND MAP (struktur hierarki konsep)
+5. CHECKLIST PERSIAPAN`}
+      />;
+
     // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
     case 'asisten-profesional':
       return <StudioProfesional />;
