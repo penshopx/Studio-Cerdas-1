@@ -2263,72 +2263,141 @@ OUTPUT:
       return <GenericGenerator
         toolId={toolId}
         title="Translate Karya Tulis Akademik"
-        description="Terjemahkan bagian skripsi, jurnal, atau proposal ke Bahasa Inggris (atau sebaliknya) dengan menjaga gaya akademik, terminologi, dan struktur kalimat ilmiah."
+        description="Terjemahkan bagian skripsi, jurnal, atau proposal ke Bahasa Inggris (atau sebaliknya) dengan mempertahankan gaya akademik, terminologi bidang studi, tenses yang tepat, dan struktur argumen ilmiah."
         tips={[
-          "Cocok untuk abstrak bilingual, Introduction jurnal internasional, atau sitasi berbahasa asing.",
-          "Pilih mode 'ID → EN' untuk submit jurnal Sinta/Scopus. Mode 'EN → ID' untuk review literatur berbahasa Inggris."
+          "Untuk submit jurnal Sinta/Scopus: pilih ID → EN + varian American English + gaya formal jurnal.",
+          "Selalu isi 'Bidang Studi' — AI akan menggunakan terminologi teknis yang tepat untuk disiplin ilmu Anda (ekonomi, hukum, teknik, dll.).",
+          "Paste istilah teknis kunci di kolom 'Glosarium' agar terjemahan konsisten di seluruh dokumen.",
+          "Setelah terjemahan diterima, gunakan tool 'Parafrase' atau 'Humanizer' untuk penyesuaian gaya akhir."
         ]}
         fields={[
           {
             id: 'arah', label: 'Arah Terjemahan',
             type: 'radio', placeholder: '',
             options: [
-              { value: 'id_to_en', label: 'Indonesia → Inggris (untuk submit jurnal internasional)' },
-              { value: 'en_to_id', label: 'Inggris → Indonesia (untuk review literatur asing)' },
+              { value: 'id_to_en', label: 'Indonesia → Inggris (submit jurnal internasional / Sinta / Scopus)' },
+              { value: 'en_to_id', label: 'Inggris → Indonesia (review literatur asing / terjemah referensi)' },
             ]
           },
           {
-            id: 'jenis_teks', label: 'Jenis Teks',
+            id: 'varian_bahasa', label: 'Varian Bahasa Inggris Target',
             type: 'radio', placeholder: '',
             options: [
-              { value: 'abstrak', label: 'Abstrak / Abstract' },
-              { value: 'pendahuluan', label: 'Pendahuluan / Introduction' },
-              { value: 'metodologi', label: 'Metodologi / Methods' },
-              { value: 'hasil_pembahasan', label: 'Hasil & Pembahasan / Results & Discussion' },
-              { value: 'kesimpulan', label: 'Kesimpulan / Conclusion' },
+              { value: 'american', label: 'American English — APA, IEEE, Taylor & Francis, Springer' },
+              { value: 'british', label: 'British English — Emerald, Oxford, Cambridge, UK journals' },
+            ]
+          },
+          {
+            id: 'jenis_teks', label: 'Bagian / Jenis Teks',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'abstrak', label: 'Abstrak / Abstract (250 kata, structured atau unstructured)' },
+              { value: 'pendahuluan', label: 'Pendahuluan / Introduction (latar belakang + gap + tujuan)' },
+              { value: 'tinjauan', label: 'Tinjauan Pustaka / Literature Review (sintesis teori & konsep)' },
+              { value: 'metodologi', label: 'Metodologi / Methods (prosedur, sampling, instrumen, analisis)' },
+              { value: 'hasil', label: 'Hasil / Results (penyajian temuan objektif)' },
+              { value: 'pembahasan', label: 'Pembahasan / Discussion (interpretasi & komparasi temuan)' },
+              { value: 'kesimpulan', label: 'Kesimpulan / Conclusion & Implications' },
+              { value: 'cover_letter', label: 'Cover Letter to Editor (surat pengantar ke jurnal)' },
               { value: 'umum', label: 'Teks Umum / Bagian Lain' },
             ]
           },
           {
             id: 'bidang', label: 'Bidang Studi / Disiplin Ilmu',
-            placeholder: 'Contoh: Manajemen SDM, Teknik Informatika, Pendidikan Matematika, Hukum Bisnis...',
+            placeholder: 'Contoh: Manajemen Sumber Daya Manusia, Teknik Informatika, Pendidikan Matematika, Hukum Perdata, Psikologi Klinis, Ilmu Komunikasi...',
+          },
+          {
+            id: 'nama_jurnal', label: 'Target Jurnal / Konferensi (opsional)',
+            placeholder: 'Contoh: Journal of Business Research, Cogent Education, Sinta-2 Jurnal Ekonomi, IEEE Access...',
+            hint: 'Jika diisi, AI akan menyesuaikan gaya sesuai konvensi jurnal tersebut',
           },
           {
             id: 'teks_sumber', label: 'Teks yang Ingin Diterjemahkan',
-            placeholder: 'Paste teks di sini...',
+            placeholder: 'Paste teks sumber di sini — boleh panjang, per-paragraf atau per-bagian...',
             isTextarea: true,
           },
           {
-            id: 'istilah_khusus', label: 'Istilah Teknis / Kosakata Khusus (opsional)',
-            placeholder: 'Contoh: "kepemimpinan transformasional" = "transformational leadership", "kinerja karyawan" = "employee performance"',
+            id: 'glosarium', label: 'Glosarium Istilah Teknis (opsional tapi sangat disarankan)',
+            placeholder: 'Satu baris per istilah. Contoh:\nkepemimpinan transformasional = transformational leadership\nkinerja karyawan = employee performance\ntata kelola perusahaan = corporate governance\npengembangan kapasitas = capacity building',
+            isTextarea: true,
+          },
+          {
+            id: 'instruksi_khusus', label: 'Instruksi / Catatan Khusus (opsional)',
+            placeholder: 'Contoh: Jangan terjemahkan nama lembaga pemerintah Indonesia, pertahankan istilah "gotong royong" dalam italik, gunakan passive voice untuk bagian Methods...',
           }
         ]}
-        taskTemplate={i => t(`TUGAS: Terjemahkan teks akademik berikut dari ${i.arah === 'id_to_en' ? 'Bahasa Indonesia ke Bahasa Inggris' : 'Bahasa Inggris ke Bahasa Indonesia'}.
+        taskTemplate={i => t(`TUGAS: Terjemahkan teks akademik berikut dari ${i.arah === 'id_to_en' ? 'Bahasa Indonesia ke Bahasa Inggris' : 'Bahasa Inggris ke Bahasa Indonesia'} dengan kualitas setara native academic writer.
 
-Jenis teks: ${i.jenis_teks || 'umum'}
-Bidang studi: ${i.bidang || 'akademik umum'}
-${i.istilah_khusus ? `Istilah teknis yang harus dipertahankan/disesuaikan: ${i.istilah_khusus}` : ''}
+═══════════════════════════════════════
+KONTEKS TERJEMAHAN
+═══════════════════════════════════════
+Arah: ${i.arah === 'id_to_en' ? 'Indonesia → English' : 'English → Indonesia'}
+Varian bahasa: ${i.varian_bahasa === 'british' ? 'British English' : 'American English'}
+Bagian dokumen: ${i.jenis_teks || 'Teks Umum'}
+Bidang studi: ${i.bidang || 'Akademik umum'}
+${i.nama_jurnal ? `Target jurnal/konferensi: ${i.nama_jurnal}` : ''}
+${i.instruksi_khusus ? `\nInstruksi khusus dari penulis: ${i.instruksi_khusus}` : ''}
 
-TEKS SUMBER:
-"""
+${i.glosarium ? `═══════════════════════════════════════\nGLOSARIUM WAJIB DIGUNAKAN\n═══════════════════════════════════════\n${i.glosarium}\n\nSeluruh istilah dalam glosarium di atas HARUS diterjemahkan secara konsisten sesuai padanan yang diberikan.` : ''}
+
+═══════════════════════════════════════
+TEKS SUMBER
+═══════════════════════════════════════
 ${i.teks_sumber || '[teks belum diisi]'}
-"""
 
-Panduan terjemahan akademik:
-- Gunakan register akademik formal yang sesuai standar jurnal internasional (jika ID→EN)
-- Pertahankan semua terminologi teknis bidang studi dengan padanan yang tepat dan konsisten
-- Jangan terjemahkan nama orang, nama institusi, atau singkatan standar internasional (SPSS, APA, dll.)
-- Pertahankan struktur argumen dan logika asli — jangan parafrase atau tambahkan informasi baru
-- Jika ada kutipan/sitasi dalam teks, sesuaikan format tetapi jangan ubah isinya
-- Untuk tenses: metode penelitian = past tense (EN), hasil = past tense, kesimpulan umum = present tense
+═══════════════════════════════════════
+PANDUAN TERJEMAHAN AKADEMIK DETAIL
+═══════════════════════════════════════
+${i.arah === 'id_to_en' ? `ATURAN BAHASA INGGRIS AKADEMIK:
+✦ Register: Formal academic register — hindari kata sehari-hari atau semi-formal
+✦ Tenses per bagian:
+  - Abstract: past tense untuk metodologi & hasil; present tense untuk implikasi umum
+  - Introduction: present tense untuk teori umum; past tense untuk penelitian terdahulu
+  - Methods: past tense (we investigated, we collected, participants were)
+  - Results: past tense (the results showed, analysis revealed)
+  - Discussion: mix — present untuk generalisasi, past untuk temuan spesifik
+  - Conclusion: present tense (this study demonstrates, findings suggest)
+✦ Voice: Methods & Results lebih sering passive voice; Discussion bisa active
+✦ Hedging: Gunakan hedging akademik yang tepat (may, might, suggest, indicate, appear to)
+✦ Connectives: Gunakan academic discourse markers (Furthermore, Nevertheless, In contrast, Notably, Critically)
+✦ Sentence variety: Campurkan kalimat panjang-pendek; hindari kalimat majemuk berlebihan
+✦ Jangan terjemahkan: nama orang, nama kota/negara Indonesia, nama institusi, singkatan baku (SPSS, APA, PLS, dll.)
+✦ Italicize: Istilah bahasa Indonesia yang dipertahankan ditulis dalam [italik]` : 
+`ATURAN TERJEMAHAN KE BAHASA INDONESIA:
+✦ Register: Formal akademis sesuai standar jurnal nasional Indonesia (EYD / PUEBI)
+✦ Terminologi: Gunakan istilah baku Bahasa Indonesia jika ada; pertahankan istilah asing dalam kurung jika belum ada padanan resmi
+✦ Kalimat: Struktur kalimat Indonesia yang baku — hindari calque (terjemahan harfiah struktur Inggris)
+✦ Passive voice: Bentuk pasif Indonesia (di- prefix) bukan langsung dari struktur pasif Inggris
+✦ Kata penghubung: Gunakan konjungsi akademis yang tepat (Selain itu, Namun demikian, Oleh karena itu, Dengan demikian)
+✦ Sitasi: Pertahankan format sitasi asli (nama, tahun); jangan terjemahkan kutipan dalam sitasi`}
 
-OUTPUT:
-1. TERJEMAHAN FINAL — teks lengkap hasil terjemahan
-2. CATATAN TERMINOLOGI — 5-10 istilah teknis kunci dan padanan yang digunakan
-3. CATATAN TERJEMAH — hal khusus yang perlu diperhatikan atau diverifikasi penulis`)}
-        outputFormat={`1. TERJEMAHAN FINAL (teks lengkap, siap digunakan)
-2. CATATAN TERMINOLOGI (tabel istilah → padanan)
-3. CATATAN TERJEMAH (flagging potensi ambiguitas)`}
+${i.jenis_teks === 'abstrak' ? `\nKHUSUS ABSTRAK:\n- Pastikan mencakup 5 elemen: latar belakang/tujuan, metode, hasil utama, kesimpulan, implikasi\n- Panjang: 150-250 kata (atau sesuai ketentuan jurnal)\n- Tambahkan Keywords jika ada di teks sumber` : ''}
+${i.jenis_teks === 'cover_letter' ? `\nKHUSUS COVER LETTER:\n- Nada: profesional dan persuasif\n- Struktur: Pembuka (nama jurnal + judul artikel), Kontribusi & Novelty (2-3 paragraf), Pernyataan tidak ada konflik kepentingan, Penutup formal\n- Panjang: maksimal 1 halaman` : ''}
+
+═══════════════════════════════════════
+FORMAT OUTPUT YANG DIHARAPKAN
+═══════════════════════════════════════
+Sajikan dalam format berikut:
+
+## 1. TERJEMAHAN FINAL
+[Teks terjemahan lengkap — siap copy-paste, per-paragraf mengikuti struktur asli]
+
+## 2. GLOSARIUM YANG DIGUNAKAN
+[Tabel: Istilah Sumber | Terjemahan | Catatan — minimum 8-10 istilah teknis terpenting]
+
+## 3. KEPUTUSAN TERJEMAHAN
+[3-5 keputusan terjemahan yang perlu diketahui penulis: mengapa X diterjemahkan jadi Y, bukan Z]
+
+## 4. FLAGGING — PERLU VERIFIKASI PENULIS
+[Frasa/istilah yang ambigu atau bisa diterjemahkan lebih dari satu cara — minta konfirmasi penulis]
+
+## 5. SARAN PERBAIKAN GAYA (jika ada)
+[Jika teks sumber memiliki masalah struktur/gaya yang ikut terbawa dalam terjemahan, sebutkan di sini]`)}
+        outputFormat={`1. TERJEMAHAN FINAL (lengkap, per paragraf)
+2. GLOSARIUM (tabel istilah ↔ padanan)
+3. KEPUTUSAN TERJEMAHAN (reasoning translator)
+4. FLAGGING (perlu verifikasi penulis)
+5. SARAN PERBAIKAN GAYA`}
       />;
 
     // ── ANALISIS DATA PENELITIAN ───────────────────────────────────────────────
@@ -2336,99 +2405,232 @@ OUTPUT:
       return <GenericGenerator
         toolId={toolId}
         title="Analisis Data Penelitian"
-        description="Interpretasikan output data kuantitatif (SPSS, SmartPLS, SEM) atau kualitatif (wawancara, triangulasi, coding tematik) dan bantu tulis narasi pembahasan Bab 4 yang akademis."
+        description="Interpretasikan output data kuantitatif (SPSS, SmartPLS, SEM, AMOS) atau kualitatif (NVivo, ATLAS.ti, coding manual) dan bantu tulis narasi pembahasan Bab 4 yang akademis, lengkap dengan verifikasi hipotesis dan koneksi teori."
         tips={[
-          "Untuk kuantitatif: paste output angka SPSS/SmartPLS (tabel koefisien, nilai p, R², dll.) dan AI akan menjelaskan maknanya.",
-          "Untuk kualitatif: paste tema/kode hasil coding atau transkrip wawancara singkat — AI susun narasi pembahasan yang koheren."
+          "Kuantitatif SPSS: paste output tabel Coefficients, Model Summary, ANOVA Table — termasuk nilai R², F, β, t, dan Sig.",
+          "Kuantitatif SmartPLS/SEM: paste path coefficients, t-statistics, p-values, AVE, CR, VIF, R², Q², dan f².",
+          "Kualitatif: paste daftar tema/kode, matriks coding, atau kutipan kunci dari transkrip informan.",
+          "Isi hipotesis selengkap mungkin (H1, H2, dst.) agar AI bisa membuat tabel Ringkasan Uji Hipotesis yang siap pakai.",
+          "Untuk mediasi: sebutkan variabel mediasi dan metode yang digunakan (Baron & Kenny / bootstrapping Preacher-Hayes)."
         ]}
         fields={[
           {
-            id: 'jenis_analisis', label: 'Jenis Analisis',
+            id: 'jenis_analisis', label: 'Jenis / Metode Analisis',
             type: 'radio', placeholder: '',
             options: [
-              { value: 'kuantitatif_regresi', label: 'Kuantitatif — Regresi Linier / Berganda (SPSS)' },
-              { value: 'kuantitatif_sem', label: 'Kuantitatif — SEM / Path Analysis (SmartPLS / AMOS)' },
-              { value: 'kuantitatif_deskriptif', label: 'Kuantitatif — Statistik Deskriptif & Uji Beda (t-test, ANOVA)' },
-              { value: 'kualitatif_tematik', label: 'Kualitatif — Analisis Tematik / Coding' },
-              { value: 'kualitatif_naratif', label: 'Kualitatif — Narasi / Fenomenologi / Studi Kasus' },
-              { value: 'mixed', label: 'Mixed Method — Integrasi Data Kuantitatif & Kualitatif' },
+              { value: 'spss_regresi', label: 'Regresi Linier Berganda — SPSS (β, t, Sig., R², F)' },
+              { value: 'spss_mediasi', label: 'Analisis Mediasi — SPSS / PROCESS Hayes (Baron & Kenny / Bootstrapping)' },
+              { value: 'spss_anova', label: 'Uji Beda — t-test / ANOVA / MANOVA + Post-Hoc (SPSS)' },
+              { value: 'smartpls_sem', label: 'SEM / PLS-SEM — SmartPLS / AMOS (path coef., AVE, CR, VIF, f², Q²)' },
+              { value: 'deskriptif', label: 'Statistik Deskriptif — Mean, Median, SD, Frekuensi, Distribusi' },
+              { value: 'kualitatif_tematik', label: 'Kualitatif — Analisis Tematik / Grounded Theory / Coding (NVivo/manual)' },
+              { value: 'kualitatif_fenomenologi', label: 'Kualitatif — Fenomenologi / Studi Kasus / Narasi' },
+              { value: 'mixed', label: 'Mixed Method — Sequential / Concurrent / Triangulasi' },
             ]
           },
           {
-            id: 'topik', label: 'Topik / Judul Penelitian',
-            placeholder: 'Contoh: Pengaruh Kepemimpinan Transformasional terhadap Kinerja Karyawan dengan Motivasi sebagai Variabel Mediasi',
+            id: 'topik', label: 'Judul / Topik Penelitian',
+            placeholder: 'Contoh: Pengaruh Kepemimpinan Transformasional dan Budaya Organisasi terhadap Kinerja Karyawan dengan Motivasi Kerja sebagai Variabel Mediasi (Studi pada PT XYZ)',
           },
           {
-            id: 'variabel', label: 'Variabel Penelitian',
-            placeholder: 'Contoh: X1 = Kepemimpinan Transformasional, X2 = Budaya Organisasi, Y = Kinerja Karyawan, Z = Motivasi (mediasi)',
-          },
-          {
-            id: 'data_output', label: 'Output Data / Hasil Analisis',
-            placeholder: `Paste di sini:
-- Kuantitatif: output SPSS/SmartPLS (tabel koefisien, nilai p, t-statistic, R², F-hitung, dll.)
-- Kualitatif: daftar tema/kode hasil coding, atau kutipan kunci dari transkrip wawancara
-- Bisa juga paste tabel hasil yang sudah ada...`,
+            id: 'variabel', label: 'Daftar Variabel + Perannya',
+            placeholder: 'Contoh:\nX1 = Kepemimpinan Transformasional (independen)\nX2 = Budaya Organisasi (independen)\nZ = Motivasi Kerja (mediasi)\nY = Kinerja Karyawan (dependen)',
             isTextarea: true,
           },
           {
-            id: 'hipotesis', label: 'Hipotesis Penelitian (opsional)',
-            placeholder: 'H1: Kepemimpinan Transformasional berpengaruh positif signifikan terhadap Kinerja Karyawan\nH2: Motivasi memediasi pengaruh...',
+            id: 'hipotesis', label: 'Hipotesis Penelitian (H1, H2, dst.)',
+            placeholder: 'H1: Kepemimpinan Transformasional berpengaruh positif dan signifikan terhadap Kinerja Karyawan\nH2: Budaya Organisasi berpengaruh positif dan signifikan terhadap Kinerja Karyawan\nH3: Motivasi Kerja memediasi pengaruh Kepemimpinan Transformasional terhadap Kinerja Karyawan\nH4: ...',
             isTextarea: true,
           },
           {
-            id: 'output_yang_diinginkan', label: 'Output yang Diinginkan',
+            id: 'teori_utama', label: 'Teori / Konsep Utama yang Digunakan',
+            placeholder: 'Contoh: Teori Bass & Riggio (2006) tentang kepemimpinan transformasional, Teori Herzberg tentang motivasi, Konsep Balanced Scorecard Kaplan & Norton...',
+          },
+          {
+            id: 'data_output', label: 'Output Data Mentah / Hasil Analisis',
+            placeholder: `Paste output analisis di sini. Contoh yang bisa di-paste:
+
+▸ SPSS Regresi: Tabel Coefficients (B, Std Error, Beta, t, Sig.), Model Summary (R, R², Adj R², Std Error), ANOVA Table (F, Sig.)
+▸ SmartPLS: Path Coefficients, T-Statistics, P-Values, R², AVE, CR, Outer Loadings, VIF, HTMT
+▸ Mediasi: Direct effect, Indirect effect, Confidence Interval bootstrapping
+▸ ANOVA: F-value, df, Sig., Effect Size (η²), Post-Hoc LSD/Tukey
+▸ Kualitatif: Tema + jumlah referensi/node, kutipan kunci per tema, matriks triangulasi`,
+            isTextarea: true,
+          },
+          {
+            id: 'referensi_pembanding', label: 'Penelitian Terdahulu / Referensi Pembanding (opsional)',
+            placeholder: 'Contoh: Menurut Susanto (2022) yang juga meneliti pengaruh kepemimpinan transformasional, hasilnya signifikan positif (β=0.43, p<0.05). Sementara Nguyen et al. (2021) menemukan hasil berbeda pada konteks ASEAN...',
+            isTextarea: true,
+          },
+          {
+            id: 'output_yang_diinginkan', label: 'Format Output yang Diinginkan',
             type: 'radio', placeholder: '',
             options: [
-              { value: 'interpretasi_naratif', label: 'Interpretasi + narasi pembahasan lengkap (siap masuk Bab 4)' },
-              { value: 'interpretasi_saja', label: 'Interpretasi angka/data saja (saya tulis sendiri narasinya)' },
-              { value: 'verifikasi_hipotesis', label: 'Verifikasi hipotesis (H1, H2, dst.) diterima/ditolak + penjelasan' },
+              { value: 'narasi_lengkap', label: 'Narasi Bab 4 Lengkap — siap copy-paste ke laporan (per sub-pembahasan)' },
+              { value: 'interpretasi_ringkas', label: 'Interpretasi Ringkas — penjelasan tiap angka/temuan + insight kunci' },
+              { value: 'uji_hipotesis', label: 'Fokus Verifikasi Hipotesis — tabel H1-Hn diterima/ditolak + penjelasan' },
+              { value: 'pembahasan_teori', label: 'Pembahasan Teoritis — koneksi temuan dengan teori & penelitian terdahulu' },
             ]
           }
         ]}
-        taskTemplate={i => t(`TUGAS: Bantu interpretasikan dan analisis data penelitian berikut.
+        taskTemplate={i => t(`TUGAS: Analisis dan interpretasikan data penelitian berikut secara mendalam, lalu hasilkan output sesuai format yang diminta.
 
-Jenis analisis: ${i.jenis_analisis || 'kuantitatif_regresi'}
-Topik penelitian: ${i.topik || '[topik belum diisi]'}
-Variabel: ${i.variabel || '[variabel belum diisi]'}
-Output yang diinginkan: ${i.output_yang_diinginkan || 'interpretasi_naratif'}
+═══════════════════════════════════════
+KONTEKS PENELITIAN
+═══════════════════════════════════════
+Metode analisis: ${i.jenis_analisis || 'spss_regresi'}
+Judul penelitian: ${i.topik || '[judul belum diisi]'}
+Format output: ${i.output_yang_diinginkan || 'narasi_lengkap'}
+
+VARIABEL:
+${i.variabel || '[variabel belum diisi]'}
+
+${i.teori_utama ? `TEORI UTAMA:\n${i.teori_utama}\n` : ''}
 
 ${i.hipotesis ? `HIPOTESIS:\n${i.hipotesis}\n` : ''}
 
-OUTPUT DATA / HASIL ANALISIS:
-"""
+${i.referensi_pembanding ? `PENELITIAN TERDAHULU / REFERENSI PEMBANDING:\n${i.referensi_pembanding}\n` : ''}
+
+═══════════════════════════════════════
+OUTPUT DATA MENTAH
+═══════════════════════════════════════
 ${i.data_output || '[data belum diisi]'}
-"""
 
-${i.jenis_analisis?.startsWith('kuantitatif') ? `Panduan analisis kuantitatif:
-- Interpretasikan setiap koefisien, nilai signifikansi (p-value), dan ukuran efek
-- Gunakan threshold standar: p < 0.05 = signifikan, p < 0.01 = sangat signifikan
-- Jelaskan arah pengaruh (positif/negatif) dan besarnya (kecil/sedang/besar)
-- Bandingkan temuan dengan teori dan penelitian terdahulu yang relevan
-- Jika ada variabel mediasi: jelaskan full mediation vs partial mediation
-- Tulis dalam gaya akademis Bab 4 skripsi/jurnal Indonesia` : `Panduan analisis kualitatif:
-- Identifikasi pola, kategori, dan tema yang muncul dari data
-- Tunjukkan koneksi antar tema dan bagaimana tema-tema membentuk jawaban atas rumusan masalah
-- Sertakan kutipan representatif (jika ada) untuk mendukung setiap tema
-- Lakukan triangulasi jika ada lebih dari satu sumber data
-- Tulis narasi yang mengalir dan mudah dipahami, bukan daftar poin semata`}
+═══════════════════════════════════════
+PANDUAN INTERPRETASI SPESIFIK
+═══════════════════════════════════════
+${i.jenis_analisis === 'spss_regresi' ? `INTERPRETASI REGRESI LINIER BERGANDA:
+✦ R² (Koefisien Determinasi): Jelaskan berapa % variasi Y dijelaskan oleh variabel X secara bersama
+✦ Adj R²: Gunakan ini sebagai acara utama jika lebih dari 2 prediktor
+✦ F-hitung & Sig.F: Uji simultan — apakah seluruh variabel X secara bersama berpengaruh signifikan terhadap Y?
+✦ Tiap variabel X: β (arah & magnitude), t-hitung, Sig. → tentukan signifikansi parsial dengan threshold p < 0.05
+✦ Multikolinieritas: Jika ada VIF > 10 atau Tolerance < 0.1, sebutkan masalah multikolinieritas
+✦ Standardized vs Unstandardized Beta: Gunakan Standardized Beta untuk membandingkan kontribusi relatif antar variabel X` :
 
-OUTPUT FORMAT:
-${i.output_yang_diinginkan === 'interpretasi_saja' ? 
-`1. INTERPRETASI DATA — penjelasan tiap angka/tema secara terperinci
-2. POIN KUNCI — 5 insight terpenting dari data ini
-3. CATATAN METODOLOGIS — keterbatasan dan hal yang perlu dicatat pembaca` :
-i.output_yang_diinginkan === 'verifikasi_hipotesis' ?
-`1. RINGKASAN HASIL PENGUJIAN — tabel H1, H2, dst.: nilai uji, keputusan (Diterima/Ditolak), keterangan
-2. PENJELASAN TIAP HIPOTESIS — narasi singkat mengapa hipotesis diterima/ditolak
-3. IMPLIKASI TEMUAN — apa artinya bagi teori dan praktik` :
-`1. NARASI PEMBAHASAN BAB 4 — teks akademis siap masuk laporan (per sub-pembahasan)
-2. RINGKASAN HASIL PENGUJIAN — tabel ringkas hipotesis + keputusan (jika kuantitatif)
-3. KONEKSI TEORI — pembahasan dikaitkan dengan teori/konsep yang relevan
-4. KETERBATASAN — hal yang perlu disebutkan di bagian keterbatasan penelitian`}`)}
-        outputFormat={`1. NARASI/INTERPRETASI DATA (siap masuk Bab 4)
-2. TABEL RINGKASAN HASIL
+i.jenis_analisis === 'spss_mediasi' ? `INTERPRETASI ANALISIS MEDIASI:
+✦ Metode Baron & Kenny: 4 kondisi (X→Y, X→M, M→Y, pengurangan X→Y setelah masukkan M)
+✦ Jenis mediasi: Full mediation (X→Y tidak signifikan saat M dimasukkan) vs Partial mediation (X→Y masih signifikan tapi berkurang)
+✦ Bootstrapping (PROCESS Hayes): Lihat confidence interval indirect effect — jika tidak mencakup angka 0, mediasi signifikan
+✦ Direct effect vs Indirect effect: Bandingkan besarnya dan artinya bagi penelitian
+✦ Sobel test z-value: |z| > 1.96 = mediasi signifikan pada α=0.05` :
+
+i.jenis_analisis === 'spss_anova' ? `INTERPRETASI ANOVA / UJI BEDA:
+✦ F-hitung & Sig.: Apakah ada perbedaan mean yang signifikan antar kelompok?
+✦ Effect size (η²): Small = 0.01, Medium = 0.06, Large = 0.14 — interpretasikan praktisnya
+✦ Post-Hoc Test: Kelompok mana saja yang berbeda signifikan satu sama lain?
+✦ Homogenitas varians: Levene's Test — jika Sig. < 0.05, varians tidak homogen → gunakan Welch atau Games-Howell
+✦ Untuk t-test: independent vs paired, satu arah vs dua arah, effect size Cohen's d` :
+
+i.jenis_analisis === 'smartpls_sem' ? `INTERPRETASI SEM / PLS-SEM (SmartPLS):
+MEASUREMENT MODEL (Outer Model):
+✦ Outer Loadings: > 0.70 = diterima; 0.40-0.70 = pertimbangkan hapus jika AVE dan CR terpenuhi
+✦ AVE (Average Variance Extracted): > 0.50 = convergent validity terpenuhi
+✦ CR (Composite Reliability): > 0.70 = baik; > 0.90 = sangat baik
+✦ Cronbach's Alpha: > 0.70 = reliabel
+✦ Discriminant Validity: HTMT < 0.85 (conservative) atau < 0.90 (liberal)
+✦ VIF (inner model): < 5 = tidak ada masalah multikolinieritas
+STRUCTURAL MODEL (Inner Model):
+✦ Path Coefficients (β): Arah dan kekuatan hubungan antar konstruk
+✦ t-Statistics: > 1.96 = signifikan (p < 0.05); > 2.576 = signifikan (p < 0.01)
+✦ R² (Coefficient of Determination): > 0.75 = substansial; 0.50 = moderate; 0.25 = lemah
+✦ f² (Effect Size): 0.02 = kecil; 0.15 = sedang; 0.35 = besar
+✦ Q² (Predictive Relevance / Stone-Geisser): > 0 = model memiliki predictive relevance` :
+
+i.jenis_analisis === 'deskriptif' ? `INTERPRETASI STATISTIK DESKRIPTIF:
+✦ Mean: Jelaskan makna rata-rata dalam konteks variabel (bukan hanya angka, tapi apa artinya?)
+✦ Standar Deviasi: Tinggi = data tersebar luas (heterogen); Rendah = data terkonsentrasi (homogen)
+✦ Distribusi frekuensi: Identifikasi modus, kategori dominan, dan pola distribusi
+✦ Skewness & Kurtosis: Apakah data mendekati distribusi normal?
+✦ Bandingkan antar kelompok atau antar variabel untuk menemukan pola yang menarik` :
+
+i.jenis_analisis === 'kualitatif_tematik' ? `PANDUAN ANALISIS TEMATIK:
+✦ Susun temuan per tema besar — setiap tema harus menjawab satu aspek dari rumusan masalah
+✦ Per tema: (1) Definisi tema, (2) Jumlah referensi/frekuensi, (3) Kutipan representatif dari informan, (4) Interpretasi makna
+✦ Koneksi antar tema: Tunjukkan bagaimana tema-tema saling berkaitan (bisa dalam format diagram naratif)
+✦ Triangulasi: Apakah temuan dari sumber/metode berbeda konsisten atau kontradiktif? Jelaskan
+✦ Member checking: Sebutkan jika sudah dilakukan validasi ke informan
+✦ Saturation: Kapan data jenuh — apakah tema sudah mencapai saturasi?` :
+
+i.jenis_analisis === 'kualitatif_fenomenologi' ? `PANDUAN FENOMENOLOGI / STUDI KASUS:
+✦ Horizonalization: Identifikasi pernyataan-pernyataan bermakna dari setiap partisipan
+✦ Clusters of meaning: Kelompokkan pernyataan bermakna menjadi tema/unit makna
+✦ Textural description: Deskripsi "apa" yang dialami partisipan (what)
+✦ Structural description: Deskripsi "bagaimana" pengalaman itu terjadi (how)
+✦ Composite description: Gabungkan menjadi esensi pengalaman bersama
+✦ Untuk studi kasus: within-case analysis → cross-case analysis → pattern matching` :
+
+`PANDUAN MIXED METHOD:
+✦ Sequential Explanatory: Kuantitatif dulu → Kualitatif untuk menjelaskan temuan kuantitatif
+✦ Sequential Exploratory: Kualitatif dulu → Kuantitatif untuk mengukur/memvalidasi
+✦ Concurrent Triangulation: Kualitatif dan kuantitatif berjalan bersamaan → dibandingkan hasilnya
+✦ Integration point: Di mana dan bagaimana data dari dua metode diintegrasikan?
+✦ Convergence/Divergence: Apakah temuan kualitatif mendukung atau mengkontradiksi temuan kuantitatif?`}
+
+═══════════════════════════════════════
+FORMAT OUTPUT YANG DIMINTA
+═══════════════════════════════════════
+${i.output_yang_diinginkan === 'interpretasi_ringkas' ?
+`## 1. INTERPRETASI DATA MENTAH
+[Jelaskan setiap nilai/angka/tema secara terperinci — apa artinya, apa implikasinya]
+
+## 2. TABEL RINGKASAN HASIL
+[Tabel terformat: variabel / hipotesis | nilai uji | threshold | keputusan]
+
+## 3. INSIGHT KUNCI (5 Poin)
+[Lima temuan terpenting dari data ini yang harus ditonjolkan dalam laporan]
+
+## 4. CATATAN METODOLOGIS
+[Keterbatasan, asumsi yang harus disebutkan, dan hal yang perlu diverifikasi ulang]` :
+
+i.output_yang_diinginkan === 'uji_hipotesis' ?
+`## 1. TABEL RINGKASAN PENGUJIAN HIPOTESIS
+| Hipotesis | Nilai Uji | Threshold | Sig./p-value | Keputusan | Keterangan |
+[Isi semua hipotesis H1 sampai Hn]
+
+## 2. PENJELASAN PER HIPOTESIS
+[Untuk tiap hipotesis: narasi 2-3 kalimat menjelaskan mengapa hipotesis diterima/ditolak, apa maknanya]
+
+## 3. DISKUSI TEMUAN TAK TERDUGA
+[Jika ada hipotesis yang tidak sesuai prediksi, analisis mengapa itu bisa terjadi]
+
+## 4. IMPLIKASI TEORITIS & PRAKTIS
+[Apa yang bisa disimpulkan dari pola pengujian hipotesis ini bagi teori dan praktik?]` :
+
+i.output_yang_diinginkan === 'pembahasan_teori' ?
+`## 1. KONEKSI TEMUAN DENGAN TEORI UTAMA
+[Per temuan utama: hubungkan secara eksplisit dengan teori/konsep yang disebutkan penulis]
+
+## 2. PERBANDINGAN DENGAN PENELITIAN TERDAHULU
+[Apakah temuan ini sejalan, memperkuat, atau mengkontradiksi penelitian sebelumnya? Jelaskan mengapa]
+
+## 3. KONTRIBUSI TEORETIS (Theoretical Contribution)
+[Apa yang penelitian ini tambahkan pada body of knowledge yang sudah ada?]
+
+## 4. IMPLIKASI PRAKTIS (Managerial/Policy Implications)
+[Rekomendasi konkret bagi praktisi, pengambil kebijakan, atau institusi berdasarkan temuan]
+
+## 5. KETERBATASAN & AGENDA PENELITIAN MASA DEPAN
+[Keterbatasan metodologis & tematis + arah penelitian lanjutan yang disarankan]` :
+
+`## 1. NARASI PEMBAHASAN BAB 4
+[Teks akademis lengkap — per sub-pembahasan sesuai urutan hipotesis/tema. Gaya: formal, koheren, mengalir, siap masuk laporan]
+
+## 2. TABEL RINGKASAN HASIL PENGUJIAN
+[Tabel terformat lengkap: H1-Hn dengan nilai uji, threshold, keputusan, dan keterangan singkat]
+
+## 3. KONEKSI TEORI & LITERATUR
+[Bagian khusus yang menghubungkan temuan dengan teori utama dan penelitian terdahulu]
+
+## 4. IMPLIKASI PENELITIAN
+[Implikasi teoritis (kontribusi pada ilmu) + implikasi praktis (rekomendasi nyata)]
+
+## 5. KETERBATASAN & SARAN PENELITIAN LANJUTAN
+[Keterbatasan penelitian ini + 2-3 arah riset berikutnya yang relevan]`}`)}
+        outputFormat={`1. NARASI BAB 4 (per sub-pembahasan, siap pakai)
+2. TABEL RINGKASAN HIPOTESIS (diterima/ditolak)
 3. KONEKSI TEORI & LITERATUR
-4. CATATAN / KETERBATASAN`}
+4. IMPLIKASI (teoritis + praktis)
+5. KETERBATASAN & AGENDA RISET`}
       />;
 
     // ── STUDIO PROFESIONAL ────────────────────────────────────────────────────
