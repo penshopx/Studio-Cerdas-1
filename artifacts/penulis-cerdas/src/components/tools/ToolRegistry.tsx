@@ -3869,67 +3869,133 @@ ${i.variabel || '—'}
 **PROFIL RESPONDEN:** ${i.responden || 'Tidak disebutkan — sesuaikan dengan konteks'}
 **OUTPUT TAMBAHAN:** ${i.output_tambahan || 'Kuesioner + Panduan Uji Validitas/Reliabilitas'}
 
-PANDUAN PEMBUATAN:
-1. Setiap indikator harus DAPAT DIOBSERVASI dan DIUKUR (tidak abstrak)
-2. Hindari double-barreled items (satu item mengandung dua pertanyaan)
-3. Hindari negative items yang membingungkan (kecuali jika disengaja untuk reverse coding)
-4. Bahasa harus sesuai dengan level pendidikan responden
-5. Setiap variabel harus mencakup semua dimensi dari definisi operasionalnya
-6. Berikan nomor urut item yang konsisten`}
-        outputFormat={`# 📋 KUESIONER PENELITIAN
+PANDUAN PEMBUATAN — STANDAR INSTRUMEN PENELITIAN KUANTITATIF:
 
-**Judul Penelitian:** [Judul]
-**Petunjuk Pengisian:** Berilah tanda (✓) pada kolom yang paling sesuai dengan kondisi Anda.
-Keterangan skala: [sesuai skala yang dipilih]
+A. KISI-KISI INSTRUMEN (Blue-print):
+   - Setiap variabel harus dipecah menjadi DIMENSI terlebih dahulu, baru indikator
+   - Proporsi item per dimensi harus seimbang (tidak ada dimensi yang hanya 1 item)
+   - Sertakan minimal 1–2 REVERSE SCORING item per variabel untuk deteksi acquiescence bias
 
----
+B. KUALITAS ITEM:
+   - Setiap item harus DAPAT DIOBSERVASI dan DIUKUR (tidak abstrak)
+   - Hindari double-barreled items (satu item mengandung dua pertanyaan)
+   - Hindari kata absolut: "selalu", "tidak pernah", "semua", "tidak ada"
+   - Bahasa harus sesuai dengan tingkat pendidikan responden
+   - Panjang ideal: 10–20 kata per item
 
-## BAGIAN I — DATA RESPONDEN
-| No | Pertanyaan | Isian |
-|----|-----------|-------|
-| 1 | Nama (opsional) | |
-| 2 | Usia | |
-| 3 | Jenis Kelamin | |
-| 4 | Jabatan / Status | |
-| 5 | Lama Bekerja/Studi | |
+C. STRUKTUR ITEM:
+   - Nomor item konsisten dan sequential (bukan per variabel)
+   - Item favorable (positif) dan unfavorable (negatif) dicampur
+   - Reverse scoring ditandai dengan (*R) di nomor item
 
----
+D. UJI INSTRUMEN:
+   - Rekomendasikan pilot test dengan 30 responden sebelum survei utama
+   - Hitung Corrected Item-Total Correlation (CITC) — item valid jika > 0.30
+   - Jika menggunakan SEM/SmartPLS: AVE > 0.50 dan CR > 0.70
+   - Jika menggunakan SPSS EFA: factor loading > 0.40
 
-## BAGIAN II — PERNYATAAN PENELITIAN
-
-### VARIABEL [NAMA VARIABEL 1] (X1)
-*Definisi: [Definisi operasional]*
-
-| No | Pernyataan | 1 | 2 | 3 | 4 | 5 |
-|----|-----------|---|---|---|---|---|
-| 1 | [Item 1 — spesifik, terukur, tidak ambigu] | | | | | |
-| 2 | [Item 2] | | | | | |
-...
-
-[Ulangi untuk setiap variabel]
+E. SPESIFIK PER JENIS PENELITIAN:
+   - Skripsi S1: EFA + Cronbach Alpha sudah cukup
+   - Tesis/Disertasi S2/S3: Gunakan CFA (confirmatory), AVE, CR, discriminant validity`}
+        outputFormat={`# 📋 INSTRUMEN PENELITIAN (KUESIONER)
 
 ---
 
-## TABEL OPERASIONALISASI VARIABEL
-| Variabel | Dimensi | Indikator | No. Item | Skala |
-|----------|---------|-----------|----------|-------|
+## A. KISI-KISI INSTRUMEN (BLUE-PRINT)
+
+| Variabel | Dimensi | Indikator | No. Item | Jenis Item | Sumber Teori |
+|----------|---------|-----------|----------|------------|-------------|
+| [X1 — Nama Variabel] | [Dimensi 1] | [Indikator 1] | 1, 2 | Favorable | [Teori/Penulis Tahun] |
+| | | [Indikator 2] | 3(*R) | Unfavorable | |
+| | [Dimensi 2] | [Indikator 3] | 4, 5 | Favorable | |
+| [X2 — Nama Variabel] | [Dimensi 1] | [Indikator 1] | 6, 7 | Favorable | |
+| [Y — Nama Variabel] | [Dimensi 1] | [Indikator 1] | [n], [n+1] | Favorable | |
+
+**Total Item:** [N] item | **Distribusi:** [X1: n item | X2: n item | Y: n item]
+**(*R) = Reverse Scoring:** Skor dibalik saat entry data: 5→1, 4→2, 3→3, 2→4, 1→5
 
 ---
 
-## PANDUAN UJI VALIDITAS & RELIABILITAS
+## B. KUESIONER (Siap Disebar)
 
-### Uji Validitas (Pearson Correlation / CFA):
-- **Kriteria Valid:** r hitung > r tabel (df = n-2, α = 0.05)
-- **Tools:** SPSS → Analyze → Correlate → Bivariate / atau SmartPLS CFA
-- [Langkah-langkah pengujian validitas untuk kuesioner ini]
+**KUESIONER PENELITIAN**
 
-### Uji Reliabilitas (Cronbach Alpha):
-- **Kriteria Reliabel:** α > 0.70 (acceptable), > 0.80 (good), > 0.90 (excellent)
-- **Tools:** SPSS → Analyze → Scale → Reliability Analysis
-- [Langkah-langkah pengujian reliabilitas]
+**Judul:** [Judul Penelitian]
 
-### Interpretasi Hasil:
-[Panduan bagaimana menginterpretasikan hasil uji validitas dan reliabilitas untuk kuesioner ini]`}
+**Petunjuk Pengisian:**
+Berilah tanda centang (✓) pada kolom yang paling sesuai dengan kondisi/pengalaman Anda.
+Tidak ada jawaban benar atau salah. Keterangan:
+> [Skala yang dipilih dengan keterangan lengkap]
+
+**IDENTITAS RESPONDEN** *(boleh dikosongkan)*
+- Usia: _____ tahun
+- Jenis Kelamin: □ Laki-laki  □ Perempuan
+- Pendidikan Terakhir: _______________
+- Lama [Bekerja/Studi/dll.]: _____ tahun
+
+---
+
+### BAGIAN 1: [NAMA VARIABEL X1]
+*"[Definisi operasional singkat yang membantu responden memahami konteks pernyataan]"*
+
+| No | Pernyataan | STS | TS | N | S | SS |
+|----|-----------|-----|----|----|---|---|
+| 1 | [Item positif — spesifik, terukur, tidak ambigu, berkaitan langsung dengan indikator] | | | | | |
+| 2 | [Item positif] | | | | | |
+| 3(*R) | [Item negatif — pernyataan kebalikan untuk mendeteksi bias jawaban] | | | | | |
+[Lanjutkan untuk semua item]
+
+### BAGIAN 2: [NAMA VARIABEL X2]
+[Sama formatnya]
+
+### BAGIAN [N]: [NAMA VARIABEL Y]
+[Sama formatnya]
+
+---
+
+## C. PANDUAN UJI COBA INSTRUMEN (Pilot Test)
+
+**Rekomendasi Sampel Pilot:** 30–50 responden (cukup untuk EFA dan Cronbach Alpha awal)
+
+### Langkah 1: Uji Validitas Item (SPSS)
+\`\`\`
+SPSS: Analyze → Scale → Reliability Analysis
+- Pindahkan semua item ke "Items"
+- Klik "Statistics" → centang "Item", "Scale", "Scale if item deleted"
+- OK → lihat kolom "Corrected Item-Total Correlation"
+\`\`\`
+**Kriteria:** CITC > 0.30 = Valid. Item dengan CITC < 0.30 perlu direvisi/dihapus.
+
+### Langkah 2: Uji Reliabilitas (Cronbach Alpha)
+\`\`\`
+SPSS: Sama dengan di atas → lihat "Reliability Statistics"
+\`\`\`
+| Nilai Alpha | Interpretasi | Rekomendasi |
+|------------|-------------|-------------|
+| ≥ 0.90 | Excellent | Siap digunakan |
+| 0.80–0.89 | Good | Siap digunakan |
+| 0.70–0.79 | Acceptable | Perlu revisi minor |
+| 0.60–0.69 | Questionable | Perlu revisi mayor |
+| < 0.60 | Poor | Rekonstruksi item |
+
+### Langkah 3: Jika Menggunakan SEM/SmartPLS
+| Indikator | Kriteria Terpenuhi | Cara Menghitung |
+|-----------|-------------------|----------------|
+| **Outer Loading** | > 0.70 | SmartPLS → PLS Algorithm |
+| **AVE** | > 0.50 | SmartPLS → Construct Reliability |
+| **CR** | > 0.70 | SmartPLS → Construct Reliability |
+| **Discriminant Validity** | √AVE > korelasi antar konstruk | HTMT < 0.85 |
+
+---
+
+## D. TABEL REKAPITULASI HASIL PILOT TEST (Template Isi Sendiri)
+| No. Item | Variabel | CITC | Status | Keterangan |
+|----------|---------|------|--------|-----------|
+| 1 | X1 | | □ Valid □ Drop | |
+| 2 | X1 | | □ Valid □ Drop | |
+[dst.]
+
+**Keputusan Revisi:** [Setelah pilot test, item yang di-drop dan alasannya]`}
       />;
     }
 
@@ -4001,85 +4067,196 @@ ${i.pertanyaan_penelitian || '—'}
 **PROFIL INFORMAN:** ${i.informan || 'Tidak disebutkan — sesuaikan'}
 **KEDALAMAN:** ${i.jumlah_pertanyaan || 'Panduan standar: 8–12 pertanyaan'}
 
-PANDUAN DESAIN PERTANYAAN:
-1. Pertanyaan utama: open-ended, tidak leading, tidak judgmental
-2. Probing questions: menggali lebih dalam tanpa memimpin jawaban informan
-3. Urutan: dari umum ke spesifik, dari mudah ke sensitif
-4. Bahasa: sederhana, tidak akademik jargon, sesuai level informan
-5. Setiap pertanyaan utama harus link ke setidaknya 1 research question
-6. Hindari: pertanyaan ya/tidak, pertanyaan hipotetikal yang terlalu abstrak, multi-questions dalam 1 kalimat`}
+PANDUAN DESAIN PERTANYAAN — STANDAR PENELITIAN KUALITATIF:
+
+A. TIPOLOGI PERTANYAAN (Grand Tour → Mini Tour → Probing):
+   - Grand Tour Question: "Ceritakan pengalaman Anda dengan [fenomena] secara umum" → jawaban luas dulu
+   - Mini Tour Question: "Dari yang Anda ceritakan, bisa fokus lebih ke [aspek]?" → mengarahkan
+   - Probing Question — 6 tipe:
+     * Clarification Probe: "Apa yang Anda maksud dengan [istilah yang dipakai informan]?"
+     * Elaboration Probe: "Bisa ceritakan lebih detail?"
+     * Example Probe: "Bisa berikan contoh konkret kejadian seperti itu?"
+     * Extension Probe: "Apakah ada hal lain yang terkait dengan...?"
+     * Confrontation Probe (hati-hati): "Sebelumnya Anda menyebut A, tapi sekarang B — bagaimana Anda menjelaskannya?"
+     * Silent Probe: Diam 3–5 detik setelah jawaban informan → dorong elaborasi
+
+B. STRUKTUR ALUR:
+   - Pembukaan (5 menit): rapport + informed consent + klarifikasi tujuan
+   - Pertanyaan pembuka ringan (5–10 menit): Grand Tour tentang konteks hidup informan
+   - Inti (40–70 menit): pertanyaan per RQ dengan probing
+   - Closing (5–10 menit): refleksi + member checking awal + penutupan
+   - Prioritas: jika waktu terbatas, fokus ke RQ paling penting terlebih dahulu
+
+C. SENSITIVITAS DAN ETIKA:
+   - Pertanyaan sensitif ditempatkan di TENGAH wawancara (rapport sudah terbangun)
+   - Jangan paksa jawaban tentang identitas, trauma, atau informasi rahasia
+   - Sediakan "jalan keluar" jika informan tidak nyaman
+   - Untuk FGD: kelola dominasi peserta, pastikan semua mendapat giliran
+
+D. SATURASI DATA:
+   - Catat tema baru yang muncul tiap wawancara
+   - Saturasi tercapai jika 2–3 wawancara berturut-turut tidak ada tema baru
+   - Rekomendasi minimum: 6–8 informan untuk fenomenologi, 8–15 untuk grounded theory
+
+E. UNTUK FGD SPESIFIK:
+   - Komposisi ideal: 6–10 peserta (homogen dalam 1 kelompok)
+   - Durasi: 90–120 menit
+   - Role: Moderator (peneliti) + Co-moderator/Notulis
+   - Atur tempat duduk melingkar/U-shape — hindari hierarki
+   - Rekam video jika memungkinkan untuk analisis non-verbal kelompok`}
         outputFormat={`# 🎤 PANDUAN [WAWANCARA MENDALAM / FGD]
 
 **Penelitian:** [Topik]
 **Pendekatan:** [Fenomenologi/Studi Kasus/dll.]
-**Durasi:** [Estimasi]
-**Jumlah Informan:** [Rekomendasi]
+**Format:** [In-depth Interview / FGD]
+**Durasi Estimasi:** [X menit]
+**Jumlah Informan Rekomendasi:** [n orang, dengan kriteria...]
 
 ---
 
-## A. PERSIAPAN SEBELUM WAWANCARA
+## A. INFORMED CONSENT (Template Bahasa Indonesia)
 
-### Checklist Peneliti:
-- [ ] Informed consent sudah disiapkan dan dijelaskan
-- [ ] Alat perekam ditest (HP/recorder/Zoom)
-- [ ] Transkrip template sudah siap
-- [ ] Lokasi wawancara nyaman dan kondusif
-- [ ] Identitas dan tujuan penelitian sudah dijelaskan
-- [ ] [Tambahan spesifik sesuai konteks]
-
-### Pernyataan Pembuka (Opening Statement):
-> *"Selamat [pagi/siang/sore], Bapak/Ibu/Kakak [Nama]. Terima kasih sudah bersedia meluangkan waktu. Saya [nama peneliti], mahasiswa [prodi] di [kampus], sedang melakukan penelitian tentang [topik]. Wawancara ini tidak ada jawaban benar atau salah — saya hanya ingin memahami pengalaman Anda secara mendalam. Apakah Anda bersedia jika wawancara ini saya rekam? Rekaman hanya untuk keperluan transkripsi dan kerahasiaan terjaga. Kita mulai ya..."*
-
----
-
-## B. PERTANYAAN PEMBUKA (Rapport Building — 5–10 menit)
-
-1. [Pertanyaan ringan untuk membangun rapport — terkait dengan topik tapi tidak sensitif]
-   - *Probing:* [Follow-up jika jawaban kurang detail]
-
----
-
-## C. PERTANYAAN INTI (Sesuai Research Questions)
-
-### Tema 1: [Sesuai RQ 1]
-**Pertanyaan Utama:**
-2. [Pertanyaan utama yang open-ended]
-   - *Probing 1:* "Bisa Anda ceritakan lebih detail tentang...?"
-   - *Probing 2:* "Apa yang dimaksud dengan...?"
-   - *Probing 3:* "Bagaimana perasaan Anda saat itu?"
-
-### Tema 2: [Sesuai RQ 2]
-[dst. untuk setiap research question]
-
-### Pertanyaan Reflektif / Validasi:
-[x]. Sejauh yang saya pahami dari cerita Anda, [parafrase jawaban informan]. Apakah pemahaman saya sudah benar?
+> **LEMBAR PERSETUJUAN INFORMAN**
+>
+> Saya yang bertanda tangan di bawah ini menyatakan:
+>
+> 1. Saya telah mendapat penjelasan tentang penelitian ini dari peneliti dan memahaminya.
+> 2. Saya bersedia berpartisipasi secara SUKARELA sebagai informan dalam penelitian berjudul: **"[Judul Penelitian]"** yang dilakukan oleh **[Nama Peneliti]**, mahasiswa [Prodi], [Kampus].
+> 3. Saya memahami bahwa:
+>    - Partisipasi ini sepenuhnya sukarela dan saya dapat mengundurkan diri kapan saja
+>    - Identitas saya akan **dirahasiakan** dan diganti dengan kode/nama samaran
+>    - Data hanya digunakan untuk keperluan penelitian akademik
+>    - Saya berhak meminta penghapusan data saya dari penelitian
+>    - Wawancara akan direkam dengan persetujuan saya
+> 4. Saya **bersedia / tidak bersedia** *(coret yang tidak perlu)* jika wawancara ini direkam audio/video.
+>
+> Nama Lengkap: ___________________________
+> Tanda Tangan: ___________________________
+> Tanggal: ________________________________
 
 ---
 
-## D. PERTANYAAN PENUTUP (5–10 menit)
+## B. CHECKLIST PERSIAPAN PENELITI
 
-[n-1]. Apakah ada hal lain yang ingin Anda tambahkan atau ceritakan yang mungkin belum saya tanyakan?
-[n]. Jika ada satu hal yang ingin Anda sampaikan kepada [pihak terkait topik], apa itu?
+**Teknis:**
+- [ ] Alat perekam (HP/recorder/Zoom) sudah ditest dan baterai penuh
+- [ ] Lembar informed consent sudah dicetak 2 rangkap (1 untuk informan, 1 untuk peneliti)
+- [ ] Panduan wawancara dicetak atau di HP — mudah diakses
+- [ ] Template field notes sudah siap
+- [ ] Lokasi wawancara: kondusif, minim gangguan, aman untuk informan
 
----
-
-## E. PENUTUPAN
-> *"Terima kasih banyak atas waktu dan keterbukaan Anda. Informasi yang Anda berikan sangat berharga untuk penelitian ini. Jika ada pertanyaan atau Anda ingin melihat hasil penelitian nanti, saya bisa dihubungi di [kontak]. Bolehkah saya menghubungi Anda kembali jika ada klarifikasi?"*
-
----
-
-## F. PANDUAN PENCATATAN LAPANGAN (Field Notes)
-| Aspek | Yang Perlu Dicatat |
-|-------|-------------------|
-| Non-verbal | Ekspresi wajah, gestur, intonasi suara |
-| Setting | Kondisi lingkungan, suasana wawancara |
-| Refleksi Peneliti | Kesan awal, anomali, hal menarik |
-| Follow-up | Pertanyaan yang perlu dikonfirmasi ulang |
+**Kesiapan Peneliti:**
+- [ ] Sudah mempelajari profil informan
+- [ ] Sudah membaca ulang panduan ini minimal 2x sebelum wawancara
+- [ ] Sudah latihan dengan teman (role play) jika ini wawancara pertama
+- [ ] Sudah menyiapkan pertanyaan follow-up alternatif
 
 ---
 
-## G. PANDUAN MEMBER CHECKING
-[Prosedur untuk mengirimkan hasil transkripsi ke informan untuk verifikasi]`}
+## C. PERNYATAAN PEMBUKA (Opening Script)
+
+> *"Selamat [pagi/siang/sore], [Bapak/Ibu/Kakak] [Nama]. Terima kasih sudah menyempatkan waktu bertemu dengan saya. Saya [nama peneliti], mahasiswa [prodi] di [kampus], sedang melakukan penelitian tentang [topik]. Sebelum kita mulai, ada beberapa hal yang perlu saya sampaikan:*
+>
+> *Pertama, wawancara ini untuk keperluan akademik. Tidak ada jawaban yang benar atau salah — saya hanya ingin memahami pengalaman dan perspektif Bapak/Ibu/Kakak secara mendalam.*
+>
+> *Kedua, identitas Anda akan saya rahasiakan. Saya akan menggunakan nama samaran dalam laporan penelitian.*
+>
+> *Ketiga, apakah Anda bersedia jika saya merekam wawancara ini? Rekaman hanya untuk membantu saya membuat transkripsi yang akurat dan tidak akan dibagikan ke pihak lain. Jika tidak berkenan, saya akan mencatat saja.*
+>
+> *[Tunjukkan dan jelaskan informed consent — minta ditandatangani]*
+>
+> Apakah ada pertanyaan sebelum kita mulai?"*
+
+---
+
+## D. PERTANYAAN PEMBUKA — RAPPORT BUILDING (5–10 menit)
+
+> **Tujuan:** Membangun kepercayaan, mengurangi kecemasan informan, mendapat konteks latar belakang
+
+1. **[Pertanyaan Grand Tour — ringan, bukan inti]**
+   *"Bisa Anda ceritakan sedikit tentang [latar belakang relevan dengan penelitian]?"*
+   - *Elaboration Probe:* "Dan sudah berapa lama [situasi tersebut]?"
+   - *Extension Probe:* "Apa yang paling Anda ingat dari awal [pengalaman] tersebut?"
+
+---
+
+## E. PERTANYAAN INTI — SESUAI RESEARCH QUESTIONS
+
+### 🔵 Tema 1: [Sesuai RQ 1 — spesifik]
+> *Tujuan pertanyaan ini: [Apa yang ingin dipahami dari jawaban informan]*
+
+**Pertanyaan Utama (Grand Tour):**
+2. *"[Pertanyaan open-ended yang memberi kebebasan penuh kepada informan untuk bercerita]"*
+   - *Clarification Probe:* "Ketika Anda menyebut '[istilah yang dipakai informan]', apa yang dimaksud?"
+   - *Example Probe:* "Bisa berikan contoh konkret kejadian seperti itu?"
+   - *Elaboration Probe:* "Ceritakan lebih lanjut — apa yang terjadi setelah itu?"
+
+**Pertanyaan Mini Tour (Mendalami aspek tertentu):**
+3. *"Dari yang Anda ceritakan, bagian mana yang paling berkesan/sulit/bermakna bagi Anda?"*
+   - *Silent Probe:* [Diam 3–5 detik setelah jawaban — beri ruang elaborasi]
+
+### 🔵 Tema 2: [Sesuai RQ 2 — spesifik]
+[Format sama]
+
+### 🔵 Tema 3: [Sesuai RQ 3 — jika ada]
+[Format sama]
+
+---
+
+## F. PERTANYAAN VALIDASI / MEMBER CHECKING AWAL
+
+**Sebelum menutup, lakukan parafrase dan minta konfirmasi:**
+
+[n-2]. *"Sejauh yang saya pahami dari cerita Anda, [parafrase poin utama dari jawaban informan]. Apakah saya sudah memahami dengan benar? Adakah yang perlu ditambahkan atau dikoreksi?"*
+
+[n-1]. *"Apakah ada hal lain yang ingin Anda ceritakan terkait [topik] yang belum sempat saya tanyakan?"*
+
+[n]. *"Jika Anda bisa menyampaikan satu pesan kepada [pihak yang relevan dengan penelitian], apa yang ingin Anda sampaikan?"*
+
+---
+
+## G. PENUTUPAN
+
+> *"Terima kasih banyak, [Bapak/Ibu/Kakak] [Nama]. Wawancara hari ini sangat berharga bagi penelitian saya. Apakah saya boleh menghubungi Anda kembali jika ada klarifikasi yang diperlukan?*
+>
+> *Satu hal lagi: nanti setelah saya membuat transkripsi, saya akan mengirimkan ringkasannya kepada Anda untuk dikonfirmasi — apakah saya menangkap cerita Anda dengan benar. Ini namanya member checking, dan ini penting untuk menjaga kualitas penelitian. Anda bisa mengoreksi jika ada yang kurang tepat."*
+
+---
+
+## H. FIELD NOTES TEMPLATE (Diisi Segera Setelah Wawancara)
+
+**Tanggal/Waktu:** _____________ | **Lokasi:** _____________ | **Kode Informan:** [W1/W2/...]
+
+| Dimensi | Catatan |
+|---------|---------|
+| **Non-verbal** | Ekspresi, gestur, intonasi, kontak mata |
+| **Setting & Suasana** | Kondisi lingkungan, kenyamanan, gangguan |
+| **Tema Baru** | Ide/konsep yang belum muncul di wawancara sebelumnya |
+| **Anomali** | Pernyataan yang bertentangan atau mengejutkan |
+| **Kutipan Penting** | Kalimat verbatim yang perlu diingat |
+| **Refleksi Peneliti** | Bias, perasaan, kesan peneliti terhadap wawancara ini |
+| **Follow-up Diperlukan** | Pertanyaan yang perlu dikonfirmasi di wawancara berikutnya |
+
+---
+
+## I. TRACKING SATURASI DATA
+
+| Wawancara | Informan | Tema Baru | Tema Berulang | Status Saturasi |
+|-----------|---------|-----------|--------------|----------------|
+| W1 | [Kode] | [n tema baru] | 0 | Belum — masih banyak tema baru |
+| W2 | | | | |
+| W3 | | | | |
+| ... | | | | |
+| Wn | | 0 | [n tema berulang] | **SATURASI TERCAPAI** ✓ |
+
+> **Kriteria Saturasi:** Jika 2–3 wawancara berturut-turut tidak menghasilkan tema baru, saturasi dapat dinyatakan tercapai.
+
+---
+
+## J. PANDUAN MEMBER CHECKING (Setelah Transkripsi Selesai)
+
+**Template Email/WA untuk Member Checking:**
+> *"[Bapak/Ibu/Kakak] [Nama] yang terhormat, terima kasih atas kesediaan Anda untuk diwawancara. Saya sudah menyelesaikan transkripsi wawancara kita. Saya ingin memastikan bahwa saya memahami cerita Anda dengan tepat. Terlampir ringkasan temuan dari wawancara kita. Mohon Anda membacanya dan memberikan masukan: apakah ada yang kurang tepat, kurang lengkap, atau ingin ditambahkan? Tidak ada batasan waktu, namun respon dalam 1–2 minggu sangat membantu. Terima kasih."*`}
       />;
     }
 
@@ -4162,61 +4339,171 @@ Jika Grounded Theory:
 - Axial Coding: hubungkan kode ke kategori utama (kondisi, aksi/interaksi, konsekuensi)
 - Selective Coding: temukan tema inti (core category)
 
+PANDUAN ANALISIS KUALITATIF — STANDAR RIGORITAS:
+
 PENTING: Selalu sertakan kutipan verbatim dari transkrip sebagai bukti (tuliskan persis kata-kata informan dalam tanda kutip)
-Tandai informan: misalnya [Informan 1/W1], [Informan 2/W2]`}
+Tandai informan: misalnya [Informan 1/W1], [Informan 2/W2]
+
+A. STANDAR KODING:
+   - Unit of Analysis: kalimat atau paragraf yang mengandung satu unit makna
+   - Setiap kode harus punya nama (kata benda/kata kerja singkat, 2–5 kata)
+   - Definisi kode harus jelas dan tidak tumpang tindih
+   - Kode bisa muncul dari DATA (inductive) atau dari TEORI (deductive)
+   - Negative case: aktif cari data yang TIDAK mendukung tema — penting untuk trustworthiness
+
+B. KREDIBILITAS TEMUAN (Lincoln & Guba, 1985):
+   - Credibility (=internal validity): member checking, prolonged engagement, peer debriefing
+   - Transferability (=external validity): thick description — deskripsikan konteks sedetail mungkin
+   - Dependability (=reliability): audit trail — dokumentasi keputusan analitik peneliti
+   - Confirmability (=objectivity): refleksivitas — peneliti menyadari dan mendokumentasikan bias
+
+C. THICK DESCRIPTION:
+   - Deskripsikan konteks penelitian: siapa, dimana, kapan, kondisi sosial-budaya
+   - Bukan hanya "APA yang terjadi" tapi "MENGAPA bermakna dalam konteks tersebut"
+   - Quote verbatim + konteks quote tersebut = thick description yang baik
+
+D. TRIANGULASI WAJIB DICANTUMKAN:
+   - Triangulasi Sumber: konfirmasi dengan informan berbeda
+   - Triangulasi Metode: konfirmasi dengan dokumen/observasi (jika ada)
+   - Triangulasi Peneliti: diskusi dengan pembimbing/peer researcher
+
+E. NEGATIVE CASE ANALYSIS:
+   - Cari secara aktif pengecualian dari tema yang ditemukan
+   - Jika ada negatif case, revisi tema atau tambahkan nuansa penjelasan
+   - Negatif case yang terjelaskan = bukti analisis yang kuat`}
         outputFormat={`## 🔍 LAPORAN ANALISIS KUALITATIF — [PENDEKATAN ANALISIS]
 
----
-
-### FASE 1: RINGKASAN DATA
-**Total segmen data dianalisis:** [n unit makna]
-**Informan:** [Jumlah dan profil singkat]
-**Durasi/panjang data:** [estimasi]
+**Topik:** [Judul Penelitian]
+**Pendekatan:** [Thematic Analysis / Grounded Theory / Miles & Huberman]
+**Total Data:** [Jumlah informan] informan | [total halaman/menit transkrip]
+**Tanggal Analisis:** [Tanggal]
 
 ---
 
-### FASE 2: TABEL KODING
+## FASE 1: OVERVIEW DATA & REFLEKSIVITAS PENELITI
 
-| Kode | Definisi Kode | Kutipan Verbatim (sumber) | Sub-Tema | Tema |
-|------|--------------|--------------------------|----------|------|
-| [Kode 1] | [Apa yang dimaksud] | *"[kutipan langsung dari transkrip]"* [W1] | | |
-
----
-
-### FASE 3: PETA TEMA
-
-**Tema Utama 1: [Nama Tema]**
-- Sub-tema 1.1: [nama]
-- Sub-tema 1.2: [nama]
-
-**Tema Utama 2: [Nama Tema]**
+### 1.1 Profil Informan
+| Kode | Profil Singkat | Durasi Wawancara | Tanggal |
+|------|---------------|-----------------|---------|
+| W1 | [Usia, pekerjaan, relevansi dengan penelitian] | [X menit] | |
+| W2 | | | |
 [dst.]
 
-**Tema Inti (Core Category / Central Theme):** [Tema yang paling dominan]
+### 1.2 Refleksivitas & Posisionalitas Peneliti
+*[1 paragraf: Apa hubungan peneliti dengan topik ini? Ada bias/asumsi awal apa? Bagaimana bias tersebut dikelola selama analisis?]*
+
+> Contoh: *"Sebagai peneliti yang pernah mengalami [situasi relevan], saya menyadari potensi bias emosional dalam menginterpretasikan data ini. Untuk mengatasinya, saya melakukan peer debriefing dengan pembimbing dan aktif mencari negative cases."*
 
 ---
 
-### FASE 4: DESKRIPSI TEMUAN (Siap Masuk Bab 4)
+## FASE 2: OPEN CODING — IDENTIFIKASI UNIT MAKNA
 
-#### Tema 1: [Nama Tema]
-[Narasi 1–2 paragraf yang mendeskripsikan tema ini, diikuti kutipan verbatim dari 2–3 informan berbeda]
+### Tabel Koding Lengkap
+| No | Kutipan Verbatim | Sumber | Kode | Definisi Kode | Memo Analitik |
+|----|-----------------|--------|------|--------------|--------------|
+| 1 | *"[Kutipan persis dari transkrip — jangan dipotong atau diubah]"* | W1, hal. 2 | [Nama Kode] | [Apa yang dimaksud kode ini] | [Catatan interpretatif peneliti] |
+| 2 | *"[Kutipan 2]"* | W2, hal. 5 | | | |
+[dst. — semua unit makna penting dari transkrip]
 
-> *"[Kutipan verbatim informan 1]"* (W1, Informan 1)
-> *"[Kutipan verbatim informan 2]"* (W2, Informan 2)
-
-[Analisis dan interpretasi: apa makna dari kutipan ini dalam konteks penelitian]
-
-[Ulangi untuk setiap tema]
-
----
-
-### FASE 5: TRIANGULASI & KREDIBILITAS
-[Konfirmasi temuan dengan sumber data lain jika ada, atau panduan untuk member checking]
+**Total Kode:** [N kode] | **Kode Unik:** [n kode berbeda]
 
 ---
 
-### FASE 6: IMPLIKASI TEORITIS
-[Bagaimana temuan ini memperkuat, menantang, atau memperluas teori yang ada di Bab 2]`}
+## FASE 3: AXIAL / THEMATIC CODING — PETA TEMA
+
+### Diagram Hierarki Kode → Tema
+
+\`\`\`
+TEMA INTI: [Nama tema utama yang menyatukan semua temuan]
+    │
+    ├── Tema 1: [Nama Tema]
+    │       ├── Sub-tema 1.1: [nama] — [n kode]
+    │       └── Sub-tema 1.2: [nama] — [n kode]
+    │
+    ├── Tema 2: [Nama Tema]
+    │       ├── Sub-tema 2.1: [nama]
+    │       └── Sub-tema 2.2: [nama]
+    │
+    └── Tema 3: [Nama Tema]
+            └── Sub-tema 3.1: [nama]
+\`\`\`
+
+**Frekuensi Kemunculan Tema:**
+| Tema | Kode Terkait | Jumlah Kemunculan | Informan yang Menyebut |
+|------|-------------|-------------------|----------------------|
+| [Tema 1] | [kode, kode] | [n] kali | W1, W2, W3 |
+
+---
+
+## FASE 4: DESKRIPSI TEMUAN TEBAL (Thick Description — Siap Bab 4)
+
+### Tema 1: [Nama Tema]
+
+**Definisi Tema:** [Apa yang dimaksud tema ini — 1–2 kalimat spesifik]
+
+**Konteks:** [Deskripsikan kondisi, situasi, atau setting di mana tema ini muncul — bukan hanya "apa" tapi "mengapa bermakna"]
+
+[Narasi analitis — 2–3 paragraf yang menjelaskan tema dengan mengintegrasikan data:]
+
+[Paragraf 1: Deskripsi umum tema berdasarkan data]
+
+> *"[Kutipan verbatim informan 1 yang representatif]"* (W1)
+
+[Paragraf 2: Elaborasi dengan perspektif informan lain — tunjukkan konsistensi]
+
+> *"[Kutipan verbatim informan 2]"* (W2)
+> *"[Kutipan verbatim informan 3]"* (W3)
+
+[Paragraf 3: Interpretasi teoritis — kaitkan dengan teori di Bab 2]
+
+**Negative Case:** [Adakah informan yang pengalamannya berbeda? Bagaimana perbedaan tersebut dapat dijelaskan?]
+
+### Tema 2: [Nama Tema]
+[Format sama]
+
+### Tema 3: [Nama Tema]
+[Format sama]
+
+---
+
+## FASE 5: PENILAIAN TRUSTWORTHINESS (Lincoln & Guba)
+
+| Kriteria | Strategi yang Digunakan | Status |
+|---------|------------------------|--------|
+| **Credibility** (validitas internal) | Member checking: mengirim ringkasan ke informan untuk verifikasi | □ Sudah / □ Direncanakan |
+| | Prolonged engagement: durasi pengumpulan data [X minggu/bulan] | |
+| | Peer debriefing: diskusi temuan dengan pembimbing/teman sebidang | □ Sudah / □ Direncanakan |
+| **Transferability** (transferabilitas) | Thick description: konteks penelitian dideskripsikan detail di Bab 1 & 3 | □ Sudah |
+| **Dependability** (keajegan) | Audit trail: semua keputusan analitik didokumentasikan di memo | □ Dalam proses |
+| **Confirmability** (konfirmabilitas) | Refleksivitas peneliti: lihat Fase 1.2 | □ Sudah |
+
+### Triangulasi Data:
+| Sumber | Mendukung Tema? | Keterangan |
+|--------|----------------|-----------|
+| Wawancara informan | ✓ | [n] informan |
+| Dokumen/arsip | □ Ada / □ Tidak ada | |
+| Observasi | □ Ada / □ Tidak ada | |
+
+---
+
+## FASE 6: IMPLIKASI TEORITIS & PRAKTIS
+
+### Kontribusi terhadap Teori
+[Bagaimana temuan ini MEMPERKUAT / MENANTANG / MEMPERLUAS teori yang digunakan di Bab 2? Sertakan kutipan teori untuk dibandingkan]
+
+### Implikasi Praktis
+[Apa rekomendasi konkret yang bisa diberikan kepada [stakeholder relevan] berdasarkan temuan ini?]
+
+### Agenda Riset Lanjutan
+[Pertanyaan-pertanyaan baru yang muncul dari penelitian ini — bisa menjadi saran untuk peneliti berikutnya]
+
+---
+
+## LAMPIRAN: AUDIT TRAIL (Memo Analitik)
+
+| Tanggal | Keputusan Analitik | Alasan | Alternatif yang Dipertimbangkan |
+|---------|-------------------|--------|--------------------------------|
+| [Tgl] | [Misalnya: menggabungkan kode A dan B menjadi satu kode baru] | [Karena keduanya merujuk pada konsep yang sama] | [Mempertahankan terpisah, namun diabaikan karena overlap > 80%] |`}
       />;
     }
 
@@ -4274,23 +4561,59 @@ Buat framework penelitian R&D menggunakan model **${i.model || 'ADDIE'}** untuk:
 **BIDANG ILMU:** ${i.bidang || 'Tidak disebutkan'}
 **OUTPUT YANG DIBUTUHKAN:** ${i.output_rnd || 'Framework + Draft Bab 3'}
 
-PANDUAN PENYUSUNAN:
+PANDUAN PENYUSUNAN — STANDAR PENELITIAN R&D AKADEMIK:
 
-Untuk setiap tahap model yang dipilih, jelaskan:
-1. Tujuan tahap
-2. Aktivitas yang dilakukan peneliti
-3. Output/produk yang dihasilkan
-4. Instrumen yang digunakan (lembar validasi, angket, observasi, dll.)
-5. Kriteria keberhasilan / kelayakan
+A. UNTUK SETIAP TAHAP MODEL YANG DIPILIH, JELASKAN:
+   1. Tujuan tahap (apa yang ingin dicapai)
+   2. Aktivitas peneliti (spesifik, terukur)
+   3. Instrumen yang digunakan (lembar analisis kebutuhan, lembar validasi, kuesioner, dll.)
+   4. Output/deliverable yang dihasilkan (dokumen, prototip, laporan, dll.)
+   5. Kriteria keberhasilan tahap ini
+   6. Estimasi waktu (minggu/bulan)
 
-Untuk instrumen validasi ahli:
-- Validasi Materi: kelayakan isi, akurasi, relevansi
-- Validasi Media: tampilan, navigasi, kemudahan penggunaan
-- Validasi Bahasa: keterbacaan, kesesuaian EYD/bahasa baku
-- Uji Coba: uji coba skala kecil (5–10 pengguna) dan skala besar (30+ pengguna)
+B. FORMATIVE vs SUMMATIVE EVALUATION:
+   - Formative Evaluation (selama pengembangan): validasi ahli, uji coba satu-satu, uji coba kelompok kecil
+     → Tujuan: perbaiki produk sebelum digunakan luas
+   - Summative Evaluation (setelah produk final): uji efektivitas, uji lapangan, pengukuran dampak
+     → Tujuan: buktikan produk layak dan efektif untuk tujuannya
 
-Gunakan skala Likert 4 poin untuk lembar validasi (1=Tidak Layak, 2=Kurang Layak, 3=Layak, 4=Sangat Layak)
-Kriteria kelayakan: > 75% = Layak, > 85% = Sangat Layak`}
+C. KOMPOSISI VALIDATOR AHLI:
+   - Ahli Materi: dosen/praktisi yang kompeten di bidang isi produk (minimal 2 orang)
+   - Ahli Media/Desain: dosen teknologi pembelajaran/desainer instruksional (minimal 2 orang)
+   - Ahli Bahasa: dosen bahasa/linguistik atau editor (minimal 1 orang)
+   → Total validator ideal: 3–5 orang untuk S1, 5–7 orang untuk S2/S3
+
+D. VALIDITAS ISI — CONTENT VALIDITY RATIO (CVR):
+   Formula: CVR = (Ne - N/2) / (N/2)
+   - Ne = jumlah validator yang menilai item "esensial"
+   - N = total validator
+   - CVR > 0 = item diterima mayoritas validator
+   - CVR = 0.99 untuk N = 5 validator (Lawshe, 1975)
+
+E. VALIDITAS ISI KESELURUHAN — CONTENT VALIDITY INDEX (CVI):
+   CVI = rata-rata CVR semua item
+   - CVI > 0.80 = instrumen/produk valid secara isi
+
+F. ALTERNATIF: AIKEN'S V (lebih umum di Indonesia untuk produk bukan instrumen):
+   Formula: V = ΣS / [n(c-1)]
+   - S = skor validator - skor minimum
+   - n = jumlah validator
+   - c = jumlah kategori skala
+   - V ≥ 0.75 = valid (Aiken, 1985)
+
+G. SKALA VALIDASI:
+   Gunakan skala Likert 4 poin (1=Tidak Layak, 2=Kurang Layak, 3=Layak, 4=Sangat Layak)
+   ATAU skala 5 poin jika panduan kampus mengharuskan
+
+H. ITERASI REVISI:
+   - Catat setiap saran validator → revisi → konfirmasi ulang (jika perlu)
+   - Gunakan Tabel Revisi: [No] | [Saran Validator] | [Revisi yang Dilakukan] | [Status]
+
+I. UJI COBA PRODUK:
+   - Uji coba satu-satu (One-to-One): 3–5 orang dari populasi sasaran
+   - Uji coba kelompok kecil (Small Group): 10–20 orang
+   - Uji lapangan (Field Test): seluruh kelas/kelompok sasaran
+   - Ukur: efektivitas (pre-post test), efisiensi (waktu), kemenarikan (angket respon)`}
         outputFormat={`## 🔬 FRAMEWORK PENELITIAN R&D — MODEL [NAMA MODEL]
 
 **Produk:** [Nama produk]
@@ -4322,24 +4645,69 @@ Kriteria kelayakan: > 75% = Layak, > 85% = Sangat Layak`}
 
 ## INSTRUMEN VALIDASI AHLI
 
-### A. Lembar Validasi Ahli Materi
-| No | Aspek | Indikator | 1 | 2 | 3 | 4 |
-|----|-------|-----------|---|---|---|---|
-| 1 | Kelayakan Isi | Kesesuaian materi dengan tujuan pembelajaran | | | | |
-| 2 | Akurasi | Kebenaran konsep dan fakta | | | | |
-[dst.]
+### A. Komposisi Panel Validator
+| Jenis Validator | Kualifikasi Minimum | Jumlah | Peran |
+|----------------|--------------------|----|------|
+| Ahli Materi | Doktor/praktisi bidang [bidang], pengalaman ≥ 5 tahun | 2 | Validasi konten, akurasi, relevansi |
+| Ahli Media/Desain | Dosen Teknologi Pembelajaran/Desain Instruksional | 2 | Validasi tampilan, usabilitas, navigasi |
+| Ahli Bahasa | Doktor Linguistik / Editor berpengalaman | 1 | Validasi keterbacaan, EYD, kejelasan |
+
+### B. Lembar Validasi Ahli Materi
+| No | Aspek | Indikator | 1 | 2 | 3 | 4 | Skor V1 | Skor V2 | Rata-rata |
+|----|-------|-----------|---|---|---|---|---------|---------|----------|
+| 1 | **Kelayakan Isi** | Kesesuaian materi dengan tujuan pembelajaran/penggunaan | | | | | | | |
+| 2 | | Kebenaran dan akurasi konsep/informasi | | | | | | | |
+| 3 | | Kedalaman materi sesuai level sasaran | | | | | | | |
+| 4 | **Relevansi** | Materi relevan dengan kebutuhan pengguna | | | | | | | |
+| 5 | | Contoh dan ilustrasi sesuai konteks | | | | | | | |
+| 6 | **Kelengkapan** | Semua komponen utama tersedia | | | | | | | |
+| 7 | | Urutan penyajian logis dan sistematis | | | | | | | |
+| **Total** | | | | | | | | | |
 
 **Keterangan:** 1=Tidak Layak, 2=Kurang Layak, 3=Layak, 4=Sangat Layak
 
-**Rumus Persentase Kelayakan:**
+### C. Lembar Validasi Ahli Media/Desain
+| No | Aspek | Indikator | 1 | 2 | 3 | 4 |
+|----|-------|-----------|---|---|---|---|
+| 1 | **Tampilan Visual** | Desain menarik dan estetis | | | | |
+| 2 | | Konsistensi warna, font, dan layout | | | | |
+| 3 | **Usabilitas** | Kemudahan penggunaan/navigasi | | | | |
+| 4 | | Instruksi penggunaan jelas | | | | |
+| 5 | **Teknis** | Kualitas gambar/video/audio (jika ada) | | | | |
+
+### D. Perhitungan Validitas — Aiken's V
+
+**Rumus Aiken's V:**
+\`V = ΣS / [n × (c-1)]\`
+- S = r - lo (r = skor validator untuk setiap item, lo = skor minimum = 1)
+- n = jumlah validator
+- c = jumlah kategori skala (= 4)
+- **Kriteria:** V ≥ 0.75 = Valid (Aiken, 1985)
+
+**Tabel Rekapitulasi Aiken's V (Template Isi Setelah Validasi):**
+| No Item | V1 | V2 | ΣS | V (Aiken) | Keputusan |
+|---------|----|----|-----|-----------|----------|
+| 1 | | | | | □ Valid □ Revisi |
+| 2 | | | | | |
+[dst.]
+| **Rata-rata CVI** | | | | **[nilai]** | **□ Valid □ Revisi** |
+
+**Persentase Kelayakan (Alternatif):**
 \`P = (Skor Perolehan / Skor Maksimal) × 100%\`
 
-| Persentase | Kategori |
-|-----------|----------|
-| 85–100% | Sangat Layak — dapat digunakan tanpa revisi |
-| 70–84% | Layak — dapat digunakan dengan revisi kecil |
-| 55–69% | Cukup Layak — revisi mayor |
-| < 55% | Tidak Layak — redesign |
+| Persentase | Kategori | Tindak Lanjut |
+|-----------|----------|--------------|
+| 85–100% | Sangat Layak | Dapat digunakan tanpa revisi |
+| 70–84% | Layak | Dapat digunakan dengan revisi kecil |
+| 55–69% | Cukup Layak | Revisi mayor sebelum digunakan |
+| < 55% | Tidak Layak | Redesign produk |
+
+### E. Tabel Revisi Iterasi (Formative Evaluation Log)
+| Validator | No. Item | Saran/Catatan | Revisi yang Dilakukan | Status |
+|-----------|---------|--------------|----------------------|--------|
+| Ahli Materi 1 | | | | □ Selesai □ Ditolak |
+| Ahli Media 1 | | | | |
+[dst.]
 
 ---
 
@@ -4426,13 +4794,41 @@ Buat ${i.bagian_laporan || 'outline laporan lengkap'} untuk:
 **KEGIATAN YANG DILAKUKAN:**
 ${i.kegiatan || '—'}
 
-PANDUAN PENULISAN LAPORAN MAGANG:
-- BAB I: Latar belakang (mengapa memilih instansi ini + relevansi dengan program studi), tujuan magang (umum & khusus), manfaat (bagi mahasiswa, instansi, dan kampus), gambaran umum instansi, dan sistematika laporan
-- BAB II: Landasan teori (teori relevan yang berkaitan dengan kegiatan magang) + profil lengkap instansi (sejarah, visi-misi, struktur organisasi, bidang usaha)
-- BAB III: Jadwal & agenda kegiatan (tabel per minggu), deskripsi setiap kegiatan utama, analisis relevansi dengan teori/program studi, hambatan dan solusi
-- BAB IV: Kesimpulan (ringkasan temuan dan pengalaman), saran (kepada instansi dan kampus), refleksi diri (kompetensi yang diperoleh dan sikap profesional)
+PANDUAN PENULISAN LAPORAN MAGANG — STANDAR PERGURUAN TINGGI INDONESIA:
 
-Gaya bahasa: formal akademis Indonesia, aktif-pasif campuran, sudut pandang orang pertama tunggal untuk narasi pengalaman.`}
+A. FILOSOFI LAPORAN MAGANG:
+   - Laporan magang BUKAN skripsi — tidak butuh hipotesis atau metodologi penelitian
+   - Fokus utama: PENGALAMAN NYATA + REFLEKSI KRITIS + RELEVANSI AKADEMIK
+   - Setiap kegiatan harus dikaitkan dengan mata kuliah atau kompetensi yang sudah dipelajari
+   - Refleksi menggunakan model 3C: Content (apa yang dilakukan) → Connection (kaitan dengan teori) → Challenge (tantangan dan pertumbuhan)
+
+B. KOMPETENSI YANG PERLU DIBUKTIKAN (standar KKNI Level 6 untuk S1):
+   - Kompetensi Teknis: kemampuan yang berkaitan dengan bidang studi (hard skills)
+   - Kompetensi Generik: komunikasi, kerjasama tim, problem solving, time management
+   - Sikap Profesional: etika kerja, kedisiplinan, inisiatif, adaptasi lingkungan baru
+
+C. METODE NARASI KEGIATAN — GUNAKAN POLA STAR:
+   Situation: Apa situasi/kondisi yang dihadapi?
+   Task: Apa tugas/tanggung jawab yang diberikan?
+   Action: Apa yang KONKRET saya lakukan? (detail teknis, tools, langkah)
+   Result: Apa hasilnya? Berhasil? Kenapa? Apa yang bisa diperbaiki?
+
+D. MATRIX RELEVANSI AKADEMIK:
+   Untuk setiap kegiatan utama, tunjukkan:
+   [Nama Kegiatan] ↔ [Mata Kuliah Relevan] ↔ [Teori yang Diaplikasikan] ↔ [Level Kognitif Bloom's]
+
+E. UNTUK KKN:
+   - Program kerja = analog dengan "kegiatan utama" di PKL
+   - Analisis masalah masyarakat menggunakan data desa/kelurahan
+   - Output: program yang terukur (jumlah peserta, lokasi, hasil nyata)
+   - Refleksi sosial: bagaimana KKN mengubah perspektif tentang masyarakat
+
+F. UNTUK MBKM:
+   - Sesuaikan format dengan skema MBKM yang diikuti (Kampus Mengajar, Magang Bersertifikat, dll.)
+   - Cantumkan satuan kredit yang dikonversi
+   - Sertakan capaian kompetensi sesuai panduan MBKM Dikti
+
+Gaya bahasa: formal akademis Indonesia, aktif-pasif campuran, sudut pandang orang pertama untuk narasi pengalaman.`}
         outputFormat={`# 📋 LAPORAN [MAGANG / PKL / KKN]
 
 **Nama Mahasiswa:** ___________________
@@ -4493,32 +4889,77 @@ Gaya bahasa: formal akademis Indonesia, aktif-pasif campuran, sudut pandang oran
 | 1 | | | |
 [dst. per minggu]
 
-### 3.2 Deskripsi Kegiatan
+### 3.2 Matriks Relevansi Akademik (Kompetensi KKNI)
 
-#### 3.2.1 [Kegiatan Utama 1]
-**Deskripsi:** [Apa yang dikerjakan, bagaimana caranya, tools yang digunakan]
-**Relevansi dengan Program Studi:** [Hubungan dengan teori/mata kuliah]
-**Hasil yang Dicapai:** [Output konkret]
+| Kegiatan Utama | Mata Kuliah Relevan | Teori/Konsep yang Diaplikasikan | Kompetensi KKNI yang Dibuktikan | Level Bloom's |
+|---------------|--------------------|---------------------------------|--------------------------------|--------------|
+| [Kegiatan 1] | [Nama MK] | [Teori/Konsep] | [Kompetensi teknis/generik] | C[x] — [Nama Level] |
+| [Kegiatan 2] | | | | |
+[dst.]
 
-[Ulangi untuk setiap kegiatan utama]
+---
 
-### 3.3 Hambatan dan Solusi
-| Hambatan | Solusi yang Diterapkan | Hasil |
-|----------|----------------------|-------|
+### 3.3 Deskripsi Kegiatan (Metode STAR)
+
+#### 3.3.1 [Nama Kegiatan Utama 1]
+
+**🔷 Situation:** [Kondisi/konteks dimana kegiatan ini berlangsung — latar masalah yang dihadapi instansi/tim]
+
+**🔷 Task:** [Apa yang menjadi tanggung jawab saya dalam situasi tersebut — tugas yang diberikan secara spesifik]
+
+**🔷 Action:** [Apa yang KONKRET saya lakukan — langkah demi langkah, tools yang digunakan, keputusan yang diambil, kolaborasi dengan siapa]
+
+**🔷 Result:** [Apa output/dampak yang dihasilkan — angka/data jika ada, feedback dari pembimbing lapangan, lesson learned]
+
+**Relevansi dengan Program Studi:**
+[Hubungan kegiatan ini dengan teori/mata kuliah — kutip teori jika relevan]
+
+---
+
+#### 3.3.2 [Nama Kegiatan Utama 2]
+[Format STAR yang sama]
+
+---
+
+### 3.4 Hambatan dan Solusi
+| Hambatan | Analisis Penyebab | Solusi yang Diterapkan | Hasil | Pembelajaran |
+|----------|------------------|----------------------|-------|-------------|
+| [Hambatan 1] | [Mengapa terjadi] | [Apa yang dilakukan] | [Berhasil/sebagian] | [Apa yang dipelajari] |
 
 ---
 
 ## BAB IV — PENUTUP
 
 ### 4.1 Kesimpulan
-[3–5 poin kesimpulan konkret dari pengalaman magang]
+[3–5 poin kesimpulan konkret — merujuk kembali ke tujuan magang di Bab I]
+
+1. [Tujuan 1 tercapai karena...]
+2. [Tujuan 2 tercapai/tidak tercapai karena...]
+[dst. — satu poin per tujuan]
 
 ### 4.2 Saran
-**Saran untuk Instansi:** [...]
-**Saran untuk Program Studi/Kampus:** [...]
+**Saran untuk Instansi:**
+1. [Saran konstruktif berbasis pengalaman — bukan kritik, tapi masukan profesional]
 
-### 4.3 Refleksi Diri
-[Kompetensi teknis dan soft skills yang diperoleh, bagaimana pengalaman ini mengubah perspektif]
+**Saran untuk Program Studi/Kampus:**
+1. [Saran tentang kesesuaian kurikulum dengan kebutuhan industri]
+2. [Rekomendasi mata kuliah/skill yang perlu diperkuat]
+
+### 4.3 Refleksi Diri (Model 3C)
+
+**Content — Apa yang Saya Pelajari:**
+[Daftar kompetensi teknis dan soft skills baru yang diperoleh selama magang]
+
+| Kompetensi | Sebelum Magang | Setelah Magang | Cara Berkembang |
+|-----------|---------------|----------------|----------------|
+| [Skill teknis] | [Level awal] | [Level akhir] | [Bagaimana berkembang] |
+| [Soft skill] | | | |
+
+**Connection — Kaitan dengan Studi dan Karir:**
+[Bagaimana pengalaman magang ini terhubung dengan mata kuliah, rencana karir, atau visi profesional ke depan]
+
+**Challenge — Tantangan dan Pertumbuhan:**
+[Tantangan terbesar yang dihadapi, bagaimana diatasi, dan bagaimana hal itu membentuk saya sebagai calon profesional]
 
 ---
 
@@ -4526,9 +4967,20 @@ Gaya bahasa: formal akademis Indonesia, aktif-pasif campuran, sudut pandang oran
 - Lampiran 1: Surat Permohonan Magang
 - Lampiran 2: Surat Balasan/Penerimaan dari Instansi
 - Lampiran 3: Daftar Hadir / Absensi
-- Lampiran 4: Logbook / Jurnal Harian
-- Lampiran 5: Dokumentasi Kegiatan (Foto)
-- Lampiran 6: Nilai/Penilaian dari Pembimbing Lapangan`}
+- Lampiran 4: Logbook / Jurnal Harian Kegiatan *(template tabel per hari)*
+- Lampiran 5: Dokumentasi Kegiatan (Foto dengan keterangan)
+- Lampiran 6: Lembar Penilaian / Sertifikat dari Pembimbing Lapangan
+- Lampiran 7: *(Jika ada)* Produk/karya yang dihasilkan selama magang
+
+---
+
+## TEMPLATE LOGBOOK HARIAN (Lampiran 4)
+
+| No | Hari/Tanggal | Kegiatan | Uraian Singkat | Pembimbing | Paraf |
+|----|-------------|---------|---------------|-----------|-------|
+| 1 | Senin, [tgl] | [Kegiatan] | [Uraian] | [Nama PL] | |
+| 2 | | | | | |
+[dst. — satu baris per hari kerja]`}
       />;
     }
 
@@ -4592,15 +5044,44 @@ ${i.cpmk || '—'}
 **SASARAN PEMBACA:** ${i.sasaran || 'Mahasiswa S1'}
 **KOMPONEN:** ${i.komponen_output || 'Bab Lengkap (Standar)'}
 
-PANDUAN PENULISAN BUKU AJAR:
-1. Setiap bab dibuka dengan CPMK yang jelas dan terukur (kata kerja Bloom's)
-2. Struktur penjelasan: definisi → prinsip → contoh → aplikasi → studi kasus
-3. Gunakan bahasa ilmiah yang mudah dipahami — bukan terlalu teknis, bukan terlalu populer
-4. Setiap konsep penting harus ada CONTOH nyata yang relevan dengan konteks Indonesia
-5. Latihan soal mencakup level Bloom's C1–C6 (dari yang mudah ke analitis)
-6. Rangkuman berisi poin kunci yang bisa dijadikan flashcard
-7. Daftar istilah (glosarium) untuk setiap term teknis
-8. Referensi mengacu literatur terkini (maks 10 tahun) dalam format APA 7th`}
+PANDUAN PENULISAN BUKU AJAR — STANDAR OBE DAN DIKTI:
+
+A. ALIGNMENT WAJIB (OBE Chain):
+   CPL Program → CPMK Mata Kuliah → Sub-CPMK Per Bab → Indikator Pencapaian → Materi → Metode → Evaluasi
+   Setiap komponen buku harus dapat dilacak (traceable) ke CPMK yang sudah ditetapkan.
+
+B. BLOOM'S TAXONOMY — KATA KERJA YANG DIANJURKAN PER LEVEL:
+   - C1 Mengingat: mendefinisikan, menyebutkan, mengidentifikasi, menuliskan, mengulang
+   - C2 Memahami: menjelaskan, merangkum, mengklasifikasikan, menafsirkan, membandingkan
+   - C3 Mengaplikasikan: menghitung, menunjukkan, menggunakan, menerapkan, memecahkan
+   - C4 Menganalisis: menguraikan, membedakan, memeriksa, menguji, mengkritisi
+   - C5 Mengevaluasi: memilih, mempertahankan, menilai, membenarkan, mengkritik
+   - C6 Mencipta: merancang, membuat, merumuskan, merencanakan, menghasilkan
+
+C. STRUKTUR MATERI DALAM SETIAP BAB:
+   Pembuka (hook) → Overview bab → Materi utama → Contoh kontekstual Indonesia → Studi kasus → Latihan → Rangkuman → Glosarium
+
+D. ASSESSMENT BLUEPRINT WAJIB:
+   Sertakan tabel blueprint soal yang menunjukkan distribusi item per CPMK dan per level Bloom's
+   Format: | Sub-CPMK | Level Bloom's | Jenis Soal | Jumlah Soal | Bobot |
+
+E. PENULISAN YANG BAIK UNTUK BUKU AJAR:
+   - Hindari jargon tanpa penjelasan — setiap term teknis harus didefinisikan
+   - Gunakan kalimat aktif pendek (maks 25 kata per kalimat)
+   - Gunakan heading dan subheading yang deskriptif (bukan hanya "1.1 Pendahuluan")
+   - Visual: tabel perbandingan dan diagram konsep membantu pemahaman
+   - Contoh SELALU harus kontekstual Indonesia/Asia Tenggara (bukan hanya Apple/Amazon)
+
+F. STANDAR DIKTI UNTUK PENILAIAN ANGKA KREDIT:
+   - Buku Ajar: ISBN, minimal 150 halaman, perlu ISBN dari penerbit
+   - Modul: Bisa tanpa ISBN, untuk kalangan sendiri, disahkan ketua program studi
+   - E-Modul: Perlu platform hosting, ditinjau komite teknologi pembelajaran
+   - Handout: Minimal, hanya untuk referensi kelas
+
+G. REFERENSI:
+   - Cantumkan literatur terkini (maks 10 tahun) dalam format APA 7th
+   - Setiap bab: minimal 5 referensi primer (artikel jurnal peer-reviewed)
+   - Tambahkan "Referensi Pengayaan" untuk mahasiswa yang ingin lebih dalam`}
         outputFormat={`# 📚 [BUKU AJAR / MODUL] — [JUDUL BAB/TOPIK]
 
 **Mata Kuliah:** [Nama MK]
@@ -4667,17 +5148,49 @@ Pada bab ini, kita telah mempelajari:
 
 ---
 
+### OBE ALIGNMENT TABLE — BAB INI
+
+| Sub-CPMK | Indikator Pencapaian | Materi Utama | Metode | Jenis Evaluasi | Bobot |
+|---------|---------------------|-------------|--------|---------------|-------|
+| [Sub-CPMK 1] | [Mahasiswa mampu... + level Bloom's] | [Nama sub-topik] | Ceramah/Diskusi/PBL | [Soal/Proyek/Portofolio] | [%] |
+| [Sub-CPMK 2] | | | | | |
+
+---
+
+### ASSESSMENT BLUEPRINT — SOAL BAB INI
+
+| No. Soal | Sub-CPMK | Level Bloom's | Indikator | Jenis | Kunci/Rubrik |
+|----------|---------|--------------|-----------|-------|-------------|
+| 1 | [Sub-CPMK 1] | C1 — Mengingat | [Indikator spesifik] | PG | [Jawaban] |
+| 2 | | C2 — Memahami | | Essay | [Rubrik: 4/3/2/1] |
+| 3 | [Sub-CPMK 2] | C3 — Mengaplikasikan | | Kasus | |
+| 4 | | C4 — Menganalisis | | Essay | |
+| 5 | | C5 — Mengevaluasi | | Presentasi | |
+
+---
+
 ### LATIHAN SOAL
 
 **A. Soal Pilihan Ganda (Level C1–C3)**
 1. [Soal] — a) [...] b) [...] c) [...] d) [...]
 
+*Kunci:* 1-[x], 2-[x], dst.
+
 **B. Soal Essay Analitis (Level C4–C5)**
-1. [Soal analitis]
-2. [Soal evaluatif]
+1. [Soal analitis — diawali dengan stimulus/konteks, lalu pertanyaan analisis]
+   *Rubrik Penilaian:* Skor 4 (lengkap + analitis), 3 (lengkap), 2 (parsial), 1 (minimal)
+
+2. [Soal evaluatif — "Berdasarkan kasus X, evaluasilah..."]
+   *Rubrik Penilaian:* [Kriteria per skor]
 
 **C. Tugas Proyek (Level C6)**
 [Instruksi tugas yang mengaplikasikan semua materi bab]
+
+*Rubrik Proyek:*
+| Kriteria | Sangat Baik (4) | Baik (3) | Cukup (2) | Perlu Perbaikan (1) |
+|---------|----------------|---------|----------|-------------------|
+| [Kriteria 1] | | | | |
+| [Kriteria 2] | | | | |
 
 **Kunci Jawaban Pilihan Ganda:**
 1. [Jawaban] — [Penjelasan singkat mengapa benar]
@@ -4760,12 +5273,45 @@ Buat ${i.bagian || 'makalah lengkap'} dengan spesifikasi:
 **TARGET PANJANG:** ${i.panjang || '10–15 halaman (Standar)'}
 ${i.instruksi_dosen ? `**INSTRUKSI DOSEN:**\n${i.instruksi_dosen}` : ''}
 
-PANDUAN PENULISAN MAKALAH:
-- Pendahuluan: latar belakang (2–3 paragraf konteks + urgensi topik), rumusan masalah (2–4 poin), tujuan penulisan, dan manfaat
-- Tinjauan Pustaka: teori/konsep yang relevan dengan topik (bukan sekadar definisi — sintesis + kaitkan ke topik)
-- Pembahasan: inti makalah — analisis mendalam, gunakan data/fakta/argumen dari literatur, kutip dengan benar
-- Kesimpulan: ringkasan jawaban dari rumusan masalah + implikasi + saran
-- Daftar Pustaka: minimal 8–10 referensi terkini (jurnal, buku, laporan resmi) dalam format APA 7th
+PANDUAN PENULISAN MAKALAH — STANDAR AKADEMIK RIGOROUS:
+
+A. JENIS MAKALAH DAN STRUKTURNYA:
+   - DESKRIPTIF: Paparan mendalam tentang fenomena/topik → tidak perlu argumen kuat, tapi perlu komprehensif
+   - ANALITIS: Uraikan fenomena → identifikasi komponen/faktor → bahas hubungannya → kesimpulan
+   - ARGUMENTATIF: Klaim utama + bukti + warrant (alasan mengapa bukti mendukung klaim) + counter-argument + rebuttal
+   - KOMPARATIF: Tentukan kriteria perbandingan dulu → bandingkan secara konsisten → evaluasi → kesimpulan
+
+B. MODEL ARGUMEN TOULMIN (untuk makalah argumentatif dan analitis):
+   - Claim (Klaim): Apa yang diklaim/diargumentasikan?
+   - Data (Bukti): Fakta, statistik, atau contoh yang mendukung klaim
+   - Warrant (Alasan): Mengapa data tersebut mendukung klaim? (prinsip/asumsi yang menghubungkan)
+   - Backing (Dukungan): Bukti tambahan untuk memperkuat warrant
+   - Qualifier (Pembatas): Seberapa kuat klaim ini berlaku? (biasanya/sebagian besar/dalam konteks tertentu)
+   - Rebuttal (Bantahan): Kondisi di mana klaim ini TIDAK berlaku — akui keterbatasan secara jujur
+   - Counter-argument: Argumen yang berlawanan dengan klaim, diikuti sanggahan (rebuttal)
+
+C. HIERARKI BUKTI (dari paling kuat ke paling lemah):
+   1. Meta-analisis & systematic review (tertinggi)
+   2. Randomized Controlled Trials / Penelitian eksperimental
+   3. Studi kohort / Penelitian kuantitatif peer-reviewed
+   4. Penelitian kualitatif peer-reviewed
+   5. Laporan resmi pemerintah / organisasi internasional (BPS, WHO, Bank Dunia)
+   6. Buku teks akademik
+   7. Opini ahli yang dikutip dari jurnal
+   8. Berita dari media terpercaya (paling lemah untuk makalah akademik)
+
+D. KUALITAS SITASI:
+   - Minimal 60% referensi dari jurnal peer-reviewed (terkini, maks 10 tahun)
+   - Hindari sitasi Wikipedia sebagai sumber utama
+   - Untuk data Indonesia: gunakan BPS, Kemenkes, Kemendikbud, dll.
+   - Setiap paragraf pembahasan harus ada minimal 1 sitasi
+   - Format: (Penulis, Tahun) dalam teks, daftar lengkap di akhir
+
+E. PANDUAN PER BAGIAN:
+   - Pendahuluan: dari UMUM ke SPESIFIK — konteks global → Indonesia → urgensi topik ini → gap/masalah
+   - Tinjauan Pustaka: BUKAN sekadar definisi — bandingkan pandangan berbeda, temukan sintesis
+   - Pembahasan: BUKAN merangkum pustaka — ANALISIS + ARGUMENTASI + koneksi dengan kasus nyata
+   - Kesimpulan: BUKAN mengulang pembahasan — jawab rumusan masalah + implikasi + agenda riset
 
 Gaya bahasa: formal, ilmiah, impersonal, EYD yang benar. Gunakan kata transisi antar paragraf. Setiap klaim harus didukung sitasi.`}
         outputFormat={`# MAKALAH
@@ -4843,31 +5389,120 @@ Penulisan makalah ini bertujuan untuk:
 
 ## BAB III — PEMBAHASAN
 
+> **Struktur Pembahasan:** Setiap sub-bab pembahasan mengikuti pola Toulmin:
+> Klaim → Bukti → Warrant → Counter-argument → Rebuttal → Kesimpulan sub-bab
+
 ### 3.1 [Sub-topik 1 — menjawab Rumusan Masalah 1]
-[Analisis mendalam: argumentasi + data/fakta + kutipan literatur + contoh konkret]
+
+**Klaim Utama Sub-bab Ini:**
+*[Pernyataan argumentatif 1–2 kalimat tentang apa yang akan dibuktikan dalam sub-bab ini]*
+
+**Argumentasi:**
+[Paragraf 1: Bukti pertama — data/fakta/penelitian yang mendukung klaim, disertai sitasi]
+
+[Paragraf 2: Elaborasi dan analisis — mengapa bukti ini mendukung klaim? Apa implikasinya?]
+
+[Paragraf 3: Contoh konkret Indonesia/konteks lokal yang memperlihatkan klaim ini dalam praktik]
+
+**Counter-argument:**
+> Ada yang berpendapat bahwa [argumen berlawanan yang valid — jujurlah, ini menunjukkan kedalaman analisis]. [Sumber, Tahun] misalnya mengemukakan bahwa [klaim berlawanan].
+
+**Rebuttal (Sanggahan):**
+Namun demikian, [sanggahan terhadap counter-argument — mengapa argumen utama tetap lebih kuat, atau dalam kondisi apa klaim utama tetap berlaku].
+
+**Simpulan Sub-bab:**
+*[1 kalimat yang merangkum posisi argumentatif sub-bab ini]*
+
+---
 
 ### 3.2 [Sub-topik 2 — menjawab Rumusan Masalah 2]
-[...]
 
-### 3.3 Analisis Kritis / Implikasi
-[Sintesis dari semua pembahasan — apa artinya secara luas?]
+[Format sama: Klaim → Argumentasi dengan bukti → Counter-argument → Rebuttal → Simpulan]
+
+---
+
+### 3.3 Sintesis Analitis / Implikasi
+
+[Sintesis dari semua pembahasan — titik temu antara sub-bab 3.1 dan 3.2, apa artinya secara lebih luas, implikasi teoritis, dan implikasi praktis]
+
+**Diagram Argumen Utama Makalah Ini:**
+\`\`\`
+KLAIM UTAMA: [Tesis utama makalah dalam 1 kalimat]
+       │
+       ├── Bukti 1: [dari sub-bab 3.1]
+       │       └── Warrant: [mengapa bukti ini relevan]
+       │
+       ├── Bukti 2: [dari sub-bab 3.2]
+       │       └── Warrant: [mengapa bukti ini relevan]
+       │
+       └── Counter-argument yang sudah disanggah: [rangkuman]
+\`\`\`
 
 ---
 
 ## BAB IV — PENUTUP
 
 ### 4.1 Kesimpulan
-1. [Kesimpulan 1 — menjawab rumusan masalah 1]
-2. [Kesimpulan 2]
-3. [Kesimpulan 3]
+*Menjawab setiap rumusan masalah satu per satu:*
+
+1. **Rumusan Masalah 1:** [Jawaban konkret berbasis temuan di Bab III]
+2. **Rumusan Masalah 2:** [Jawaban konkret berbasis temuan di Bab III]
+3. **Rumusan Masalah 3 (jika ada):** [...]
+
+**Posisi Akhir Penulis:**
+[1 paragraf yang merangkum argumen utama makalah — apa yang telah "dibuktikan" atau "dianalisis" dalam makalah ini dan apa maknanya]
 
 ### 4.2 Saran
-[Rekomendasi yang konkret dan relevan — untuk akademisi, praktisi, atau pembuat kebijakan]
+
+**Bagi Akademisi/Peneliti Selanjutnya:**
+- [Aspek yang belum terkover dan bisa menjadi topik riset berikutnya]
+- [Metode yang lebih kuat untuk menguji klaim dalam makalah ini]
+
+**Bagi Praktisi/Pembuat Kebijakan:**
+- [Rekomendasi konkret yang actionable — bukan hanya "perlu perhatian lebih"]
+
+**Keterbatasan Makalah:**
+*[Jujur tentang keterbatasan: cakupan sumber, kedalaman analisis, konteks yang tidak tercakup]*
 
 ---
 
 ## DAFTAR PUSTAKA
-[Minimal 8–10 referensi dalam format APA 7th Edition — jurnal, buku, laporan resmi, berita terpercaya]`}
+
+**Catatan kualitas sitasi:**
+- [N] dari [total] referensi berasal dari jurnal peer-reviewed
+- Rentang tahun: [tahun awal] – [tahun terkini]
+- [Referensi primer dari sumber data resmi: BPS/Kemenkes/dll jika ada]
+
+[Semua referensi dalam format APA 7th Edition — minimal 8–10 sumber, mayoritas jurnal peer-reviewed]
+
+Contoh format APA:
+- Jurnal: Penulis, A. A., & Penulis, B. B. (Tahun). Judul artikel. *Nama Jurnal, Volume*(Nomor), Halaman–Halaman. https://doi.org/xxxxx
+- Buku: Penulis, A. A. (Tahun). *Judul buku* (Edisi ke-X). Penerbit.
+- Laporan: Nama Lembaga. (Tahun). *Judul laporan*. URL
+
+---
+
+## LAMPIRAN: SELF-ASSESSMENT MAKALAH
+
+Gunakan checklist ini sebelum mengumpulkan:
+
+**Konten & Substansi:**
+- [ ] Setiap klaim dalam pembahasan didukung minimal 1 sitasi
+- [ ] Ada counter-argument dan rebuttal (untuk makalah argumentatif)
+- [ ] Contoh konkret disertakan di setiap sub-bab pembahasan
+- [ ] Kesimpulan menjawab semua rumusan masalah
+
+**Kualitas Referensi:**
+- [ ] Minimal 60% referensi dari jurnal peer-reviewed
+- [ ] Tidak ada Wikipedia sebagai sumber utama
+- [ ] Semua referensi dapat diverifikasi (ada DOI/URL)
+- [ ] Format APA 7th diterapkan konsisten
+
+**Bahasa & Gaya:**
+- [ ] Tidak ada kata ganti orang pertama ("saya", "kami") kecuali di bagian yang diizinkan
+- [ ] Setiap paragraf memiliki kalimat topik yang jelas
+- [ ] Transisi antar paragraf dan bab mengalir logis
+- [ ] Tidak ada kalimat > 40 kata (pecah jika perlu)`}
       />;
     }
 
