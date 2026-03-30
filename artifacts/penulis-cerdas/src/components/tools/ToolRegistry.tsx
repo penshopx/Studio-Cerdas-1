@@ -1075,6 +1075,137 @@ SARAN MANDIRI UNTUK PENULIS
 Informasi, data, atau kutipan yang sebaiknya ditambahkan sendiri oleh penulis — karena AI tidak bisa mengaksesnya (data lapangan, kutipan terbaru, wawancara, dll.)`}
       />;
 
+    case 'ringkas-teks':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Ringkas & Padat Teks Akademis"
+        badge="Baru"
+        description="Kompres teks panjang menjadi abstrak, executive summary, ringkasan bab, atau catatan belajar — tanpa kehilangan argumen utama dan poin kunci."
+        tips={[
+          "Berbeda dari Parafrase: tool ini MEMPERSINGKAT, bukan mengganti kata-kata. Argumen utama dipertahankan, hanya dikompres.",
+          "Cocok untuk: meringkas bab Tinjauan Pustaka menjadi abstrak, mengkompres pembahasan panjang, atau membuat catatan belajar dari bab skripsi.",
+          "Pilih 'Abstrak Jurnal' untuk hasil yang sangat padat (150–250 kata). Pilih 'Ringkasan Bab' untuk versi lebih detail yang tetap manageable.",
+          "Sertakan 'Aspek Prioritas' jika ada poin tertentu yang wajib muncul dalam ringkasan.",
+        ]}
+        fields={[
+          {
+            id: 'tujuan_output', label: 'Tujuan Ringkasan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'abstrak_jurnal', label: 'Abstrak Jurnal / Skripsi (150–250 kata, format IMRAD)' },
+              { value: 'executive_summary', label: 'Executive Summary / Ringkasan Eksekutif Proposal' },
+              { value: 'ringkasan_bab', label: 'Ringkasan Bab (simpan poin penting, kurangi 50–70%)' },
+              { value: 'catatan_belajar', label: 'Catatan Belajar / Flashcard Konsep' },
+              { value: 'poster_presentasi', label: 'Poin Poster / Slide Presentasi' },
+            ]
+          },
+          {
+            id: 'target_panjang', label: 'Target Panjang Hasil',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'sangat_singkat', label: 'Sangat Singkat (100–200 kata)' },
+              { value: 'sedang', label: 'Sedang (250–400 kata)' },
+              { value: 'mendetail', label: 'Mendetail (500–700 kata)' },
+            ]
+          },
+          {
+            id: 'gaya_bahasa', label: 'Gaya Bahasa Output',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'formal_akademis', label: 'Formal Akademis (untuk abstrak, laporan, proposal)' },
+              { value: 'ringkas_poin', label: 'Ringkas Poin-Poin (untuk catatan, slide, poster)' },
+              { value: 'naratif_mengalir', label: 'Naratif Mengalir (untuk executive summary)' },
+            ]
+          },
+          {
+            id: 'teks_sumber', label: 'Teks yang Ingin Diringkas',
+            placeholder: 'Paste teks panjang di sini. Bisa berupa bab, bagian jurnal, paragraf beruntun, atau artikel...',
+            isTextarea: true,
+          },
+          {
+            id: 'aspek_prioritas', label: 'Aspek / Argumen yang Wajib Muncul (opsional)',
+            placeholder: 'Contoh: Pastikan temuan utama (nilai koefisien regresi 0,78) dan implikasi praktis tetap ada dalam ringkasan.',
+          },
+          {
+            id: 'konteks_dokumen', label: 'Konteks Dokumen (opsional)',
+            placeholder: 'Contoh: Ini adalah Bab 4 skripsi Manajemen — Hasil & Pembahasan. Topik: pengaruh kepemimpinan terhadap kinerja karyawan.',
+          },
+        ]}
+        taskTemplate={i => {
+          const tujuanDesc: Record<string, string> = {
+            abstrak_jurnal: 'ABSTRAK JURNAL/SKRIPSI: Format IMRAD — Background singkat (1–2 kalimat), Tujuan, Metode, Hasil utama, Kesimpulan/Implikasi. Target: 150–250 kata, satu paragraf padat tanpa subjudul.',
+            executive_summary: 'EXECUTIVE SUMMARY: Ringkasan eksekutif yang mencakup latar belakang masalah, pendekatan/solusi, hasil utama, dan rekomendasi. Untuk pembaca non-teknis yang perlu keputusan cepat.',
+            ringkasan_bab: 'RINGKASAN BAB: Pertahankan semua argumen utama, definisi kunci, dan temuan penting. Hilangkan elaborasi panjang, pengulangan, dan contoh redundan. Struktur tetap mengikuti alur asli.',
+            catatan_belajar: 'CATATAN BELAJAR: Format terstruktur dengan heading per subtopik, poin-poin bullet untuk konsep kunci, definisi singkat, dan contoh esensial. Cocok untuk review dan persiapan ujian.',
+            poster_presentasi: 'POIN POSTER/SLIDE: Pecah menjadi poin-poin singkat (3–7 kata per poin) yang bisa langsung masuk ke slide atau poster. Setiap poin harus standalone dan mudah dipahami.',
+          };
+          const panjangDesc: Record<string, string> = {
+            sangat_singkat: '100–200 kata',
+            sedang: '250–400 kata',
+            mendetail: '500–700 kata',
+          };
+          return t(`Bertindaklah sebagai Editor Akademis Senior yang ahli dalam kompres dan ekstraksi informasi dari teks ilmiah.
+
+═══════════════════════════════════════════════
+IDENTITAS TUGAS
+═══════════════════════════════════════════════
+Format Output    : ${tujuanDesc[i.tujuan_output || 'ringkasan_bab'] || 'Ringkasan umum'}
+Target Panjang   : ${panjangDesc[i.target_panjang || 'sedang'] || i.target_panjang}
+Gaya Bahasa      : ${i.gaya_bahasa || 'formal_akademis'}
+${i.konteks_dokumen ? `Konteks Dokumen  : ${i.konteks_dokumen}` : ''}
+${i.aspek_prioritas ? `Aspek Wajib Muncul: ${i.aspek_prioritas}` : ''}
+
+═══════════════════════════════════════════════
+TEKS SUMBER
+═══════════════════════════════════════════════
+"""
+${i.teks_sumber || '[Teks belum diisi]'}
+"""
+
+═══════════════════════════════════════════════
+PANDUAN MERINGKAS (wajib ikuti semua)
+═══════════════════════════════════════════════
+A. IDENTIFIKASI DULU:
+   → Tentukan argumen utama (main claim) dan sub-argumen pendukungnya
+   → Identifikasi data/angka/temuan yang tidak boleh hilang
+   → Tandai bagian mana yang elaborasi/pengulangan (bisa dihilangkan)
+   → Tentukan struktur logis: apa yang harus disampaikan pertama, kedua, dst.
+
+B. PRINSIP KOMPRES:
+   → Gabungkan kalimat yang memiliki makna serupa → 1 kalimat padat
+   → Hilangkan frase pembuka panjang dan elaborasi berlebihan
+   → Pertahankan terminologi kunci (jangan ganti dengan sinonim umum)
+   → Setiap kalimat dalam ringkasan harus menambah nilai baru
+
+C. KUALITAS:
+   → Ringkasan harus bisa berdiri sendiri — pembaca tanpa teks asli harus paham
+   → Urutan logis harus terjaga: sebab → akibat → implikasi
+   → Gunakan kata transisi yang efisien: "Temuan menunjukkan...", "Implikasinya...", "Kesimpulannya..."
+   → Hindari copy-paste kalimat asli — reformulasi dengan lebih ringkas
+
+D. LARANGAN:
+   ✗ Jangan tambahkan informasi yang tidak ada di teks asli
+   ✗ Jangan ubah makna, posisi, atau temuan asli
+   ✗ Jangan menghilangkan data numerik penting`);
+        }}
+        outputFormat={`═══════════════════════════════════════════
+HASIL RINGKASAN
+═══════════════════════════════════════════
+[Versi ringkas yang sudah dioptimasi — langsung bisa digunakan]
+
+─────────────────────────────────────────
+CATATAN PENYUNTINGAN
+─────────────────────────────────────────
+• Apa yang dipertahankan dari teks asli (dan mengapa penting)
+• Apa yang dihilangkan (elaborasi/pengulangan)
+• Jumlah kata: [X kata] → [Y kata] (efisiensi: Z%)
+
+─────────────────────────────────────────
+VERSI ALTERNATIF (opsional)
+─────────────────────────────────────────
+Jika ada variasi gaya atau panjang yang mungkin lebih sesuai, sajikan sebagai opsi tambahan.`}
+      />;
+
     case 'revisi-teks':
       return <GenericGenerator
         toolId={toolId}
@@ -4109,6 +4240,354 @@ Untuk setiap referensi: (1) identifikasi tipe sumber, (2) deteksi elemen yang sa
 5. [Aturan + contoh]`}
       />;
     }
+
+    // ── RPP & MODUL AJAR PER PERTEMUAN ───────────────────────────────────────
+    case 'rpp-modul':
+      return <GenericGenerator
+        toolId={toolId}
+        title="RPP & Modul Ajar per Pertemuan"
+        badge="Baru"
+        description="Buat Rencana Pelaksanaan Pembelajaran (RPP) atau Modul Ajar detail untuk satu sesi pertemuan — tujuan, materi, aktivitas (pendahuluan/inti/penutup), penilaian, dan media. Sesuai Kurikulum Merdeka & OBE."
+        tips={[
+          "Berbeda dari RPS: tool ini membuat rencana untuk SATU pertemuan secara detail, bukan keseluruhan semester.",
+          "Sertakan CPMK atau Sub-CPMK yang ingin dicapai — AI akan menyelaraskan seluruh aktivitas ke kompetensi tersebut.",
+          "Metode pembelajaran memengaruhi seluruh struktur: PBL menghasilkan skenario problem, PjBL menghasilkan tahapan proyek, Flipped Classroom menghasilkan tugas pre-class.",
+          "Hasil RPP ini siap diprint, diunggah ke SPADA/SiAkad, atau digunakan langsung di kelas.",
+        ]}
+        fields={[
+          {
+            id: 'matkul', label: 'Nama Mata Kuliah & Kode',
+            placeholder: 'Contoh: Metodologi Penelitian (MK-301) / Kalkulus Lanjut / Hukum Perdata / Pemrograman Web',
+          },
+          {
+            id: 'pertemuan_ke', label: 'Pertemuan ke- / Sesi',
+            placeholder: 'Contoh: Pertemuan ke-7 dari 16 pertemuan. Atau: Sesi 3 dari 8 sesi workshop.',
+          },
+          {
+            id: 'topik_sesi', label: 'Topik / Sub-Topik Sesi Ini',
+            placeholder: 'Contoh: Uji Validitas & Reliabilitas Instrumen Kuesioner Likert / Integral Parsial / Hak Tanggungan / REST API & JSON',
+          },
+          {
+            id: 'cpmk_sesi', label: 'CPMK / Sub-CPMK yang Akan Dicapai',
+            placeholder: 'Contoh: Mahasiswa mampu melakukan uji validitas konstruk menggunakan CFA dan menghitung Cronbach Alpha menggunakan SPSS...',
+            isTextarea: true,
+          },
+          {
+            id: 'metode_pembelajaran', label: 'Metode Pembelajaran',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'ceramah_diskusi', label: 'Ceramah + Diskusi Interaktif (Direct Instruction)' },
+              { value: 'pbl', label: 'Problem-Based Learning (PBL) — kasus nyata + pemecahan masalah' },
+              { value: 'pjbl', label: 'Project-Based Learning (PjBL) — mahasiswa kerjakan proyek' },
+              { value: 'flipped', label: 'Flipped Classroom — belajar mandiri pre-class + diskusi di kelas' },
+              { value: 'discovery', label: 'Discovery/Inquiry Learning — mahasiswa eksplorasi mandiri' },
+            ]
+          },
+          {
+            id: 'durasi', label: 'Durasi Pertemuan',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: '50menit', label: '50 menit (1 SKS)' },
+              { value: '100menit', label: '100 menit (2 SKS)' },
+              { value: '150menit', label: '150 menit (3 SKS)' },
+              { value: '3jam', label: '3–4 jam (Workshop / Laboratorium)' },
+            ]
+          },
+          {
+            id: 'tingkat_mahasiswa', label: 'Tingkat / Semester Mahasiswa',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'dasar', label: 'Semester 1–2 (Dasar — butuh scaffolding dan contoh konkret)' },
+              { value: 'menengah', label: 'Semester 3–4 (Menengah — bisa analisis sederhana)' },
+              { value: 'lanjut', label: 'Semester 5–6 (Lanjut — bisa berpikir kritis & mandiri)' },
+              { value: 'mahir', label: 'Semester 7+ / Pascasarjana (Mahir — siap penelitian & publikasi)' },
+            ]
+          },
+          {
+            id: 'media_tersedia', label: 'Media & Fasilitas Tersedia (opsional)',
+            placeholder: 'Contoh: LMS SPADA, LCD proyektor, laptop mahasiswa, akses internet, software SPSS, Zoom untuk hybrid...',
+          },
+        ]}
+        taskTemplate={i => {
+          const metodeDesc: Record<string, string> = {
+            ceramah_diskusi: `METODE: Ceramah + Diskusi Interaktif.
+Struktur aktivitas:
+- Pendahuluan: Apersepsi, konteks relevansi topik, preview tujuan (10–15% waktu)
+- Inti: Penyampaian konsep → Tanya jawab terarah → Demonstrasi → Latihan terbimbing (70–75% waktu)
+- Penutup: Refleksi, sintesis, tindak lanjut, preview pertemuan berikut (10–15% waktu)`,
+            pbl: `METODE: Problem-Based Learning (PBL).
+Struktur aktivitas:
+- Orientasi Masalah: Sajikan skenario/kasus nyata yang relevan dengan CPMK (10% waktu)
+- Organisasi: Bentuk kelompok, identifikasi apa yang sudah dan belum diketahui (10% waktu)
+- Investigasi Mandiri/Kelompok: Mahasiswa mencari solusi dengan panduan pertanyaan kunci (40% waktu)
+- Presentasi & Diskusi: Kelompok presentasi solusi, kritik, dan alternatif (30% waktu)
+- Refleksi: Sintesis pembelajaran, gap masih ada, dan takeaway (10% waktu)`,
+            pjbl: `METODE: Project-Based Learning (PjBL).
+Struktur aktivitas:
+- Pengantar Proyek: Jelaskan tujuan, deliverable, dan kriteria sukses (10% waktu)
+- Perencanaan: Mahasiswa merancang pendekatan dan membagi peran (15% waktu)
+- Eksekusi Proyek: Mahasiswa mengerjakan dengan monitoring dan coaching dosen (50% waktu)
+- Presentasi/Pameran: Review, feedback, dan diskusi antar kelompok (15% waktu)
+- Evaluasi & Refleksi: Penilaian diri, peer assessment, lesson learned (10% waktu)`,
+            flipped: `METODE: Flipped Classroom.
+Struktur aktivitas:
+- Pre-Class (di luar kelas): Mahasiswa menonton video/membaca materi + mengerjakan quiz pre-class
+- Pembukaan Kelas: Review pemahaman awal, identifikasi miskonsepsi dari quiz (15% waktu)
+- Aktivitas Aktif: Problem set, studi kasus, diskusi, atau simulasi berdasarkan materi pre-class (60% waktu)
+- Debriefing: Klarifikasi konsep sulit, tanya jawab mendalam (15% waktu)
+- Penutup: Konsolidasi, preview tugas post-class (10% waktu)`,
+            discovery: `METODE: Discovery/Inquiry Learning.
+Struktur aktivitas:
+- Stimulasi: Berikan fenomena/pertanyaan pemicu tanpa jawaban langsung (10% waktu)
+- Problem Statement: Mahasiswa merumuskan pertanyaan/hipotesis sendiri (15% waktu)
+- Pengumpulan Data: Eksplorasi, observasi, atau eksperimen terbimbing (35% waktu)
+- Pengolahan & Analisis: Interpretasi data dan penarikan kesimpulan (25% waktu)
+- Generalisasi & Presentasi: Formulasi prinsip umum dan berbagi dengan kelas (15% waktu)`,
+          };
+          return t(`Bertindaklah sebagai Konsultan Pendidikan Tinggi yang ahli dalam desain instruksional berbasis OBE (Outcome-Based Education) dan Kurikulum Merdeka.
+
+═══════════════════════════════════════════════
+IDENTITAS DOKUMEN
+═══════════════════════════════════════════════
+Jenis Dokumen    : RPP / Modul Ajar per Pertemuan
+Mata Kuliah      : ${i.matkul || 'Tidak disebutkan'}
+Pertemuan        : ${i.pertemuan_ke || 'Tidak disebutkan'}
+Topik Sesi       : ${i.topik_sesi || 'Tidak disebutkan'}
+Durasi           : ${i.durasi || '100menit'}
+Tingkat Mahasiswa: ${i.tingkat_mahasiswa || 'menengah'}
+${i.media_tersedia ? `Media Tersedia   : ${i.media_tersedia}` : ''}
+
+CPMK / SUB-CPMK YANG DICAPAI:
+${i.cpmk_sesi || 'Tidak disebutkan'}
+
+${metodeDesc[i.metode_pembelajaran || 'ceramah_diskusi'] || ''}
+
+═══════════════════════════════════════════════
+INSTRUKSI DESAIN RPP
+═══════════════════════════════════════════════
+1. TUJUAN PEMBELAJARAN SPESIFIK — ABCD Format:
+   → Audience (siapa), Behavior (perilaku terukur), Condition (kondisi), Degree (standar keberhasilan)
+   → Gunakan kata kerja Bloom's yang sesuai dengan level CPMK
+   → Minimal 3 tujuan spesifik yang measurable
+
+2. MATERI ESENSIAL:
+   → Identifikasi 3–5 konsep/keterampilan inti yang wajib dikuasai
+   → Bedakan: prior knowledge yang diasumsikan sudah ada vs materi baru
+   → Sertakan misconception umum yang perlu diantisipasi
+
+3. SKENARIO PEMBELAJARAN LENGKAP:
+   → Buat timeline menit per menit atau blok per blok
+   → Setiap aktivitas: nama aktivitas, instruksi detail untuk dosen, instruksi untuk mahasiswa, estimasi waktu
+   → Sertakan pertanyaan-pertanyaan pemantik (trigger questions) yang spesifik
+
+4. ASESMEN & PENILAIAN:
+   → Asesmen formatif dalam pertemuan (cek pemahaman real-time)
+   → Exit ticket atau refleksi penutup yang terukur
+   → Rubrik penilaian sederhana jika ada tugas/aktivitas yang dinilai
+
+5. DIFERENSIASI & INKLUSIVITAS:
+   → Strategi untuk mahasiswa yang lebih cepat paham (enrichment)
+   → Strategi untuk mahasiswa yang mengalami kesulitan (scaffolding)
+   → Pertimbangan aksesibilitas jika relevan
+
+6. TUGAS TINDAK LANJUT:
+   → Tugas mandiri yang spesifik dan terhubung ke CPMK
+   → Preview materi pertemuan berikutnya`);
+        }}
+        outputFormat={`═══════════════════════════════════════════
+RENCANA PELAKSANAAN PEMBELAJARAN (RPP)
+Mata Kuliah: [Nama] | Pertemuan ke-[X] | [Tanggal]
+═══════════════════════════════════════════
+
+A. IDENTITAS & KOMPETENSI
+   • Mata Kuliah, SKS, Program Studi
+   • CPMK/Sub-CPMK yang dicapai
+   • Indikator keberhasilan (measurable)
+
+B. TUJUAN PEMBELAJARAN (format ABCD)
+   1. Tujuan spesifik 1
+   2. Tujuan spesifik 2
+   3. Tujuan spesifik 3
+
+C. MATERI ESENSIAL
+   • Konsep/keterampilan inti (3–5 poin)
+   • Prior knowledge yang diasumsikan
+   • Misconception yang perlu diantisipasi
+
+D. SKENARIO PEMBELAJARAN
+   ┌─ PENDAHULUAN (X menit)
+   │  [Aktivitas + instruksi + waktu]
+   ├─ KEGIATAN INTI (X menit)
+   │  [Aktivitas + instruksi + waktu — blok per blok]
+   └─ PENUTUP (X menit)
+      [Refleksi + exit ticket + tindak lanjut]
+
+E. ASESMEN & PENILAIAN
+   • Formatif dalam kelas: [metode]
+   • Rubrik singkat (jika ada aktivitas dinilai)
+
+F. SUMBER & MEDIA
+   • Bahan ajar, referensi, tools digital
+
+G. TUGAS TINDAK LANJUT
+   • Instruksi tugas mandiri yang spesifik`}
+      />;
+
+    // ── GENERATOR SOAL UJIAN & KUNCI JAWABAN ────────────────────────────────
+    case 'generator-soal':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Soal Ujian & Kunci Jawaban"
+        badge="Baru"
+        description="Buat soal ujian (PG, essay, studi kasus, atau campuran) beserta kunci jawaban lengkap dan rubrik penilaian dari CPMK yang ditetapkan — distribusi Bloom's Taxonomy otomatis."
+        tips={[
+          "Sertakan CPMK dan cakupan materi secara detail — semakin spesifik, semakin kontekstual soal yang dihasilkan.",
+          "Pilih 'HOTS (C5-C6)' untuk UAS atau ujian komprehensif. Pilih 'C3-C4' untuk UTS atau kuis tengah semester.",
+          "Soal 'Campuran' menghasilkan distribusi Bloom's yang seimbang — cocok untuk ujian akhir komprehensif.",
+          "Hasil soal ini dilengkapi kunci jawaban + rubrik penilaian, siap langsung digunakan atau dimodifikasi.",
+        ]}
+        fields={[
+          {
+            id: 'matkul', label: 'Nama Mata Kuliah',
+            placeholder: 'Contoh: Metodologi Penelitian / Akuntansi Biaya / Pemrograman Berorientasi Objek / Hukum Pidana',
+          },
+          {
+            id: 'cpmk_diuji', label: 'CPMK / Materi yang Diujikan',
+            placeholder: 'Contoh: Sub-CPMK 3.1 — Mahasiswa mampu memilih desain penelitian yang tepat (eksperimen, survey, studi kasus) dan memberikan justifikasi ilmiah. Cakupan: Bab 3 Desain Penelitian dan Bab 4 Instrumen...',
+            isTextarea: true,
+          },
+          {
+            id: 'jenis_soal', label: 'Jenis / Format Soal',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'pg', label: 'Pilihan Ganda (PG) — 4 opsi A/B/C/D + kunci' },
+              { value: 'essay', label: 'Essay / Uraian — jawaban terbuka + rubrik analitik' },
+              { value: 'studi_kasus', label: 'Studi Kasus — analisis situasi nyata + panduan jawaban' },
+              { value: 'campuran', label: 'Campuran (50% PG + 50% Essay/Kasus)' },
+            ]
+          },
+          {
+            id: 'tingkat_bloom', label: 'Tingkat Kognitif Bloom\'s Taxonomy',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'lower', label: 'C1–C2: Ingat & Paham (kuis, pre-test, review materi)' },
+              { value: 'middle', label: 'C3–C4: Aplikasi & Analisis (UTS, tugas terstruktur)' },
+              { value: 'hots', label: 'C5–C6: Evaluasi & Kreasi — HOTS (UAS, ujian komprehensif)' },
+              { value: 'campuran', label: 'Campuran semua level (distribusi C1–C6 proporsional)' },
+            ]
+          },
+          {
+            id: 'jumlah_soal', label: 'Jumlah Soal',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: '5', label: '5 soal (kuis singkat / pre-test)' },
+              { value: '10', label: '10 soal (UTS / kuis terstruktur)' },
+              { value: '20', label: '20 soal (UAS / ujian akhir)' },
+              { value: '40', label: '40 soal (Soal PG komprehensif)' },
+            ]
+          },
+          {
+            id: 'kelengkapan', label: 'Kelengkapan Output',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'soal_saja', label: 'Soal saja (untuk persiapan awal)' },
+              { value: 'soal_kunci', label: 'Soal + Kunci Jawaban' },
+              { value: 'soal_kunci_rubrik', label: 'Soal + Kunci Jawaban + Rubrik Penilaian Lengkap' },
+            ]
+          },
+          {
+            id: 'semester_mahasiswa', label: 'Semester / Tingkat Mahasiswa (opsional)',
+            placeholder: 'Contoh: Semester 5 (S1 Manajemen) / Semester 3 (D3 Akuntansi) / Semester 1 Pascasarjana',
+          },
+          {
+            id: 'instruksi_khusus', label: 'Instruksi Tambahan (opsional)',
+            placeholder: 'Contoh: Soal harus kontekstual dengan industri FMCG. Atau: Hindari soal tentang teori XYZ karena belum dibahas. Atau: Satu soal studi kasus menggunakan data perusahaan lokal.',
+          },
+        ]}
+        taskTemplate={i => {
+          const jenisDesc: Record<string, string> = {
+            pg: 'PILIHAN GANDA: Setiap soal memiliki stem (pertanyaan/pernyataan), 4 opsi jawaban (A/B/C/D), satu jawaban benar, dan satu pengecoh (distractor) yang plausible untuk menghindari tebakan acak.',
+            essay: 'ESSAY/URAIAN: Setiap soal berupa pertanyaan terbuka yang membutuhkan analisis, penjelasan, atau argumentasi. Dilengkapi rubrik analitik (kriteria + deskriptor + bobot).',
+            studi_kasus: 'STUDI KASUS: Sajikan skenario/situasi nyata (150–200 kata) yang relevan dengan konteks, lalu ajukan 3–5 pertanyaan analisis berbasis kasus tersebut. Sertakan panduan jawaban kunci.',
+            campuran: 'CAMPURAN: 50% soal Pilihan Ganda (level C1–C4) + 50% Essay/Uraian (level C4–C6). PG untuk mengecek pemahaman konsep dasar, Essay untuk mengukur kemampuan analisis dan sintesis.',
+          };
+          const bloomDesc: Record<string, string> = {
+            lower: 'Level C1 (Ingat): recall definisi, fakta, dan konsep. Level C2 (Paham): jelaskan, klasifikasikan, bandingkan secara sederhana.',
+            middle: 'Level C3 (Aplikasi): terapkan konsep ke situasi baru, hitung, demonstrasikan. Level C4 (Analisis): uraikan, bedakan, identifikasi pola dan hubungan antar konsep.',
+            hots: 'Level C5 (Evaluasi): nilai, kritisi, justifikasi keputusan berdasarkan kriteria. Level C6 (Kreasi): rancang, konstruksikan, formulasikan solusi baru yang orisinal.',
+            campuran: 'Distribusi proporsional: 20% C1–C2 (recall & paham) + 40% C3–C4 (aplikasi & analisis) + 40% C5–C6 (evaluasi & kreasi). Susun dari level rendah ke tinggi.',
+          };
+          return t(`Bertindaklah sebagai Spesialis Asesmen Pendidikan Tinggi yang ahli dalam penyusunan soal ujian berbasis kompetensi (OBE) dan Taksonomi Bloom.
+
+═══════════════════════════════════════════════
+IDENTITAS SOAL
+═══════════════════════════════════════════════
+Mata Kuliah      : ${i.matkul || 'Tidak disebutkan'}
+Format Soal      : ${jenisDesc[i.jenis_soal || 'campuran']}
+Jumlah Soal      : ${i.jumlah_soal || '10'} soal
+Tingkat Bloom's  : ${bloomDesc[i.tingkat_bloom || 'middle']}
+Kelengkapan      : ${i.kelengkapan || 'soal_kunci_rubrik'}
+${i.semester_mahasiswa ? `Tingkat Mahasiswa : ${i.semester_mahasiswa}` : ''}
+${i.instruksi_khusus ? `Instruksi Khusus  : ${i.instruksi_khusus}` : ''}
+
+CPMK / MATERI YANG DIUJIKAN:
+${i.cpmk_diuji || 'Tidak disebutkan'}
+
+═══════════════════════════════════════════════
+PANDUAN PENYUSUNAN SOAL (wajib ikuti)
+═══════════════════════════════════════════════
+1. VALIDITAS KONSTRUK:
+   → Setiap soal harus secara eksplisit mengukur CPMK yang disebutkan
+   → Gunakan kata kerja operasional sesuai level Bloom's (sebutkan level di setiap soal)
+   → Konteks soal harus relevan dengan bidang/profesi mahasiswa
+
+2. KUALITAS SOAL:
+   → Stem soal harus jelas, tidak ambigu, dan mengandung satu pertanyaan utama
+   → Untuk PG: semua distraktor harus plausible (bukan jelas-jelas salah)
+   → Untuk Essay: kriteria penilaian harus observable dan measurable
+   → Hindari "jawaban semua benar" atau "bukan salah satu di atas" dalam PG
+
+3. KOMPLEKSITAS & DIFERENSIASI:
+   → Distribusikan kesulitan: 30% mudah, 50% sedang, 20% sulit
+   → Soal di awal: lebih mudah (membangun kepercayaan diri)
+   → Soal di akhir: lebih kompleks (diferensiasi mahasiswa berkompetensi tinggi)
+
+4. RUBRIK PENILAIAN (untuk soal essay/kasus):
+   → Buat rubrik analitik dengan minimal 3 kriteria
+   → Setiap kriteria: deskriptor 4 level (Sangat Baik/Baik/Cukup/Perlu Perbaikan) + bobot poin
+   → Total poin harus jelas dan dapat diakumulasikan`);
+        }}
+        outputFormat={`═══════════════════════════════════════════
+SOAL UJIAN
+Mata Kuliah: [Nama] | [Jenis Ujian] | Total: [X] Soal
+═══════════════════════════════════════════
+
+[Untuk setiap soal:]
+SOAL [N] — Level Bloom's: [C1/C2/C3/C4/C5/C6] — Bobot: [X] poin
+[Teks soal lengkap]
+[Untuk PG: Opsi A/B/C/D]
+
+─────────────────────────────────────────
+KUNCI JAWABAN & PEMBAHASAN
+─────────────────────────────────────────
+[Untuk setiap soal:]
+Soal [N]: [Jawaban benar]
+Alasan: [Penjelasan mengapa jawaban ini benar + mengapa distraktor lain salah — untuk PG]
+Jawaban Model: [Poin-poin kunci yang harus ada — untuk Essay/Kasus]
+
+─────────────────────────────────────────
+RUBRIK PENILAIAN
+─────────────────────────────────────────
+[Untuk soal Essay/Kasus:]
+Kriteria | Sangat Baik (4) | Baik (3) | Cukup (2) | Perlu Perbaikan (1) | Bobot
+[Tabel rubrik per soal]
+
+─────────────────────────────────────────
+DISTRIBUSI KOMPETENSI
+─────────────────────────────────────────
+• Tabel: Nomor Soal | Level Bloom's | Sub-CPMK | Bobot
+• Total Poin & Konversi Nilai`}
+      />;
 
     // ── GENERATOR RPS & SILABUS OBE ──────────────────────────────────────────
     case 'rps-silabus': {

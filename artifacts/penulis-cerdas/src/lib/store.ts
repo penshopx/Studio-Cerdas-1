@@ -90,6 +90,9 @@ export const TOOL_LOCK_MAP: Record<string, { key: string; label: string; btnLabe
   'analisis-mitra-pkm': [{ key: 'mitra_pkm', label: 'Analisis Mitra PKM',        btnLabel: '🔒 Kunci sebagai Profil Mitra' }],
   // ── DOSEN — PENGAJARAN ────────────────────────────────────────────────────
   'rps-generator':    [{ key: 'mata_kuliah', label: 'Mata Kuliah & RPS',          btnLabel: '🔒 Kunci sebagai Mata Kuliah' }],
+  'rps-silabus':      [{ key: 'mata_kuliah', label: 'Mata Kuliah & RPS',          btnLabel: '🔒 Kunci sebagai Mata Kuliah' }],
+  'rpp-modul':        [{ key: 'mata_kuliah', label: 'Mata Kuliah & RPP',          btnLabel: '🔒 Kunci sebagai Mata Kuliah' }],
+  'generator-soal':   [{ key: 'mata_kuliah', label: 'Mata Kuliah & Soal Ujian',   btnLabel: '🔒 Kunci sebagai Mata Kuliah' }],
   'buku-ajar':        [{ key: 'outline',     label: 'Outline Buku Ajar',          btnLabel: '🔒 Kunci sebagai Outline Buku Ajar' }],
   // ── KREATOR & TRAINER ─────────────────────────────────────────────────────
   'silabus-kelas-online': [{ key: 'topik_kelas', label: 'Topik & Silabus Kelas', btnLabel: '🔒 Kunci sebagai Topik Kelas' }],

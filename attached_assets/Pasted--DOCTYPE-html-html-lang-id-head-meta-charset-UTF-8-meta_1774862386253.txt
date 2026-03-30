@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riset Tulis AI - Platform Penulisan Akademis & Profesional Berbasis AI</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50:  '#eaf3fc',
+              100: '#d1e7fa',
+              200: '#a3cff5',
+              300: '#75b7f0',
+              400: '#479fea',
+              500: '#1a87e5',
+              600: '#156bb7',
+              700: '#105089',
+              800: '#0a355b',
+              900: '#051b2e',
+            },
+            accent: {
+              500: '#fbbf24',
+              600: '#f59e42',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Grid.js CSS -->
+  <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet">
+  <!-- ApexCharts -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <style>
+    .toast {
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .toast-hide {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+    .toast-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .modal-bg {
+      background: rgba(30, 41, 59, 0.5);
+      transition: opacity 0.3s;
+    }
+    .modal {
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .modal-hide {
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+      pointer-events: none;
+    }
+    .modal-show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .tab-active {
+      @apply border-b-2 border-primary-600 text-primary-700 font-semibold bg-primary-50;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-700 font-sans antialiased">
+  <!-- =========================
+       Navbar (Multi-page Navigation)
+  ========================== -->
+  <nav class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-4" aria-label="Navigasi utama">
+      <div class="flex items-center gap-2">
+        <img src="https://fakeimg.pl/48x48" alt="Logo Riset Tulis AI" class="w-10 h-10 rounded-lg">
+        <span class="text-primary-700 text-2xl font-bold tracking-tight">Riset Tulis AI</span>
+      </div>
+      <ul class="hidden md:flex gap-8 text-base font-medium" id="main-navbar">
+        <li><a href="#" data-page="beranda" class="nav-link hover:text-primary-600 transition-colors">Beranda</a></li>
+        <li><a href="#" data-page="asistenai" class="nav-link hover:text-primary-600 transition-colors">Asisten AI</a></li>
+        <li><a href="#" data-page="referensi" class="nav-link hover:text-primary-600 transition-colors">Manajemen Referensi</a></li>
+        <li><a href="#" data-page="konverter" class="nav-link hover:text-primary-600 transition-colors">Konverter Teks</a></li>
+        <li><a href="#" data-page="analisis" class="nav-link hover:text-primary-600 transition-colors">Analisis Teks</a></li>
+        <li><a href="#" data-page="generator" class="nav-link hover:text-primary-600 transition-colors">Generator Dokumen</a></li>
+        <li><a href="#" data-page="harga" class="nav-link hover:text-primary-600 transition-colors">Paket & Harga</a></li>
+      </ul>
+      <a href="#daftar" class="ml-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-md font-semibold focus:outline-none focus:ring-2 focus:ring-primary-400 hidden md:inline-block" aria-label="Daftar Sekarang">
+        Daftar Sekarang
+      </a>
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" class="md:hidden text-primary-700 focus:outline-none ml-2" aria-label="Buka menu">
+        <i class="fas fa-bars fa-lg"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-4 py-2 hidden">
+      <ul class="flex flex-col gap-4 text-base font-medium">
+        <li><a href="#" data-page="beranda" class="nav-link block py-2">Beranda</a></li>
+        <li><a href="#" data-page="asistenai" class="nav-link block py-2">Asisten AI</a></li>
+        <li><a href="#" data-page="referensi" class="nav-link block py-2">Manajemen Referensi</a></li>
+        <li><a href="#" data-page="konverter" class="nav-link block py-2">Konverter Teks</a></li>
+        <li><a href="#" data-page="analisis" class="nav-link block py-2">Analisis Teks</a></li>
+        <li><a href="#" data-page="generator" class="nav-link block py-2">Generator Dokumen</a></li>
+        <li><a href="#" data-page="harga" class="nav-link block py-2">Paket & Harga</a></li>
+        <li><a href="#daftar" class="block py-2 text-primary-600 font-semibold">Daftar Sekarang</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =========================
+       Main Content (Dynamic)
+  ========================== -->
+  <main id="main-content">
+    <!-- Default: Landing Page (Beranda) -->
+    <!-- ... (unchanged, will be replaced by JS) ... -->
+  </main>
+
+  <!-- =========================
+       Toast Notification
+  ========================== -->
+  <div id="toast-container" class="fixed top-6 right-6 z-50"></div>
+
+  <!-- =========================
+       Modal Dialog (for preview)
+  ========================== -->
+  <div id="modal-bg" class="fixed inset-0 flex items-center justify-center modal-bg z-50 hidden" aria-modal="true" role="dialog">
+    <div id="modal-dialog" class="bg-white rounded-lg shadow-lg p-6 w-full max-w-lg modal modal-hide relative">
+      <button id="modal-close" class="absolute top-3 right-3 text-gray-400 hover:text-primary-600 focus:outline-none" aria-label="Tutup dialog">
+        <i class="fas fa-times fa-lg"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- =========================
+       Footer
+  ========================== -->
+  <footer class="bg-primary-900 text-gray-100 py-12 mt-12" aria-labelledby="footer-title">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Logo & Deskripsi -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <img src="https://fakeimg.pl/48x48" alt="Logo Riset Tulis AI" class="w-10 h-10 rounded-lg">
+          <span class="text-xl font-bold text-white">Riset Tulis AI</span>
+        </div>
+        <p class="text-gray-300 text-sm">Platform penulisan akademis & profesional berbasis AI untuk peneliti, mahasiswa, dan profesional di Indonesia.</p>
+      </div>
+      <!-- Navigasi -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-3" id="footer-title">Navigasi</h3>
+        <ul class="space-y-2" aria-label="Navigasi Footer">
+          <li><a href="#" data-page="beranda" class="footer-link hover:text-primary-300 transition-colors">Beranda</a></li>
+          <li><a href="#" data-page="asistenai" class="footer-link hover:text-primary-300 transition-colors">Asisten AI</a></li>
+          <li><a href="#" data-page="referensi" class="footer-link hover:text-primary-300 transition-colors">Manajemen Referensi</a></li>
+          <li><a href="#" data-page="konverter" class="footer-link hover:text-primary-300 transition-colors">Konverter Teks</a></li>
+          <li><a href="#" data-page="analisis" class="footer-link hover:text-primary-300 transition-colors">Analisis Teks</a></li>
+          <li><a href="#" data-page="generator" class="footer-link hover:text-primary-300 transition-colors">Generator Dokumen</a></li>
+          <li><a href="#" data-page="harga" class="footer-link hover:text-primary-300 transition-colors">Paket & Harga</a></li>
+          <li><a href="#daftar" class="hover:text-primary-300 transition-colors">Daftar</a></li>
+        </ul>
+      </div>
+      <!-- Kontak -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-3">Kontak</h3>
+        <ul class="space-y-2" aria-label="Info Kontak">
+          <li><i class="fas fa-envelope mr-2"></i> info@risettulisai.com</li>
+          <li><i class="fas fa-phone mr-2"></i> +62 812-3456-7890</li>
+          <li><i class="fas fa-map-marker-alt mr-2"></i> Jakarta, Indonesia</li>
+        </ul>
+      </div>
+      <!-- Sosial Media -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-3">Ikuti Kami</h3>
+        <div class="flex gap-4 mt-2">
+          <a href="#" class="hover:text-primary-300 transition-colors" aria-label="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="hover:text-primary-300 transition-colors" aria-label="Twitter"><i class="fab fa-twitter fa-lg"></i></a>
+          <a href="#" class="hover:text-primary-300 transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin fa-lg"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-primary-800 pt-6 text-center text-gray-400 text-sm">
+      &copy; 2024 Riset Tulis AI. Seluruh hak cipta dilindungi.
+    </div>
+  </footer>
+
+  <!-- =========================
+       Scripts: Grid.js, ApexCharts, Custom JS
+  ========================== -->
+  <script src="https://unpkg.com/gridjs/dist/gridjs.umd.js"></script>
+  <script>
+    // =========================
+    // Responsive mobile menu
+    // =========================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // =========================
+    // Navigation logic
+    // =========================
+    const mainContent = document.getElementById('main-content');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const footerLinks = document.querySelectorAll('.footer-link');
+    let currentPage = 'beranda';
+
+    function setActiveNav(page) {
+      navLinks.forEach(link => {
+        if (link.dataset.page === page) {
+          link.classList.add('text-primary-600', 'font-bold');
+        } else {
+          link.classList.remove('text-primary-600', 'font-bold');
+        }
+      });
+      footerLinks.forEach(link => {
+        if (link.dataset.page === page) {
+          link.classList.add('text-primary-300', 'font-bold');
+        } else {
+          link.classList.remove('text-primary-300', 'font-bold');
+        }
+      });
+    }
+
+    function closeMobileMenu() {
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+    }
+
+    // =========================
+    // Toast notification
+    // =========================
+    function showToast({type = 'success', message = '', duration = 3000}) {
+      const toastContainer = document.getElementById('toast-container');
+      const icon = type === 'success' ? 'fa-check-circle' : (type === 'error' ? 'fa-times-circle' : 'fa-info-circle');
+      const color = type === 'success' ? 'bg-green-500' : (type === 'error' ? 'bg-red-500' : 'bg-primary-600');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-show ${color} text-white px-5 py-3 rounded shadow-lg flex items-center gap-3 mb-3`;
+      toast.innerHTML = `<i class="fas ${icon} fa-lg"></i><span>${message}</span>`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.remove('toast-show');
+        toast.classList.add('toast-hide');
+        setTimeout(() => toast.remove(), 400);
+      }, duration);
+    }
+    window.showToast = showToast;
+
+    // =========================
+    // Modal dialog
+    // =========================
+    const modalBg = document.getElementById('modal-bg');
+    const modalDialog = document.getElementById('modal-dialog');
+    const modalContent = document.getElementById('modal-content');
+    const modalClose = document.getElementById('modal-close');
+    function showModal(html) {
+      modalContent.innerHTML = html;
+      modalBg.classList.remove('hidden');
+      setTimeout(() => {
+        modalDialog.classList.remove('modal-hide');
+        modalDialog.classList.add('modal-show');
+      }, 10);
+    }
+    function hideModal() {
+      modalDialog.classList.remove('modal-show');
+      modalDialog.classList.add('modal-hide');
+      setTimeout(() => {
+        modalBg.classList.add('hidden');
+        modalContent.innerHTML = '';
+      }, 300);
+    }
+    modalClose.addEventListener('click', hideModal);
+    modalBg.addEventListener('click', (e) => {
+      if (e.target === modalBg) hideModal();
+    });
+
+    // =========================
+    // Tab logic
+    // =========================
+    function activateTab(tabGroup, tabName) {
+      const tabBtns = document.querySelectorAll(`[data-tab-group="${tabGroup}"]`);
+      tabBtns.forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('border-b-2', 'border-primary-600', 'text-primary-700', 'font-semibold', 'bg-primary-50');
+        } else {
+          btn.classList.remove('border-b-2', 'border-primary-600', 'text-primary-700', 'font-semibold', 'bg-primary-50');
+        }
+      });
+      const tabContents = document.querySelectorAll(`[data-tab-content-group="${tabGroup}"]`);
+      tabContents.forEach(content => {
+        if (content.dataset.tabContent === tabName) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================
+    // Dummy data for generator
+    // =========================
+    const generatorCategories = [
+      {
+        key: 'akademisi',
+        label: 'Akademisi',
+        icon: 'fa-graduation-cap',
+        generators: [
+          {
+            id: 'skripsi',
+            name: 'Template Skripsi',
+            icon: 'fa-file-alt',
+            desc: 'Buat kerangka skripsi lengkap dengan struktur bab dan subbab.',
+            fields: [
+              { label: 'Judul Skripsi', name: 'judul', type: 'text', placeholder: 'Contoh: Pengaruh AI dalam Pendidikan' },
+              { label: 'Nama Mahasiswa', name: 'nama', type: 'text', placeholder: 'Nama lengkap' },
+              { label: 'Jurusan', name: 'jurusan', type: 'text', placeholder: 'Contoh: Teknik Informatika' }
+            ]
+          },
+          {
+            id: 'proposal',
+            name: 'Proposal Penelitian',
+            icon: 'fa-lightbulb',
+            desc: 'Buat proposal penelitian akademis dengan format standar.',
+            fields: [
+              { label: 'Judul Proposal', name: 'judul', type: 'text', placeholder: 'Judul proposal' },
+              { label: 'Latar Belakang', name: 'latar', type: 'textarea', placeholder: 'Ringkasan latar belakang' }
+            ]
+          },
+          {
+            id: 'makalah',
+            name: 'Makalah Akademik',
+            icon: 'fa-book',
+            desc: 'Susun makalah akademik dengan struktur sistematis.',
+            fields: [
+              { label: 'Topik Makalah', name: 'topik', type: 'text', placeholder: 'Topik makalah' },
+              { label: 'Nama Penulis', name: 'penulis', type: 'text', placeholder: 'Nama penulis' }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'edukasi',
+        label: 'Edukasi',
+        icon: 'fa-chalkboard-teacher',
+        generators: [
+          {
+            id: 'rpp',
+            name: 'RPP (Rencana Pelaksanaan Pembelajaran)',
+            icon: 'fa-list-alt',
+            desc: 'Buat RPP otomatis untuk guru dan dosen.',
+            fields: [
+              { label: 'Mata Pelajaran', name: 'mapel', type: 'text', placeholder: 'Contoh: Matematika' },
+              { label: 'Kelas', name: 'kelas', type: 'text', placeholder: 'Contoh: X IPA 1' },
+              { label: 'Kompetensi Dasar', name: 'kompetensi', type: 'textarea', placeholder: 'Kompetensi dasar yang ingin dicapai' }
+            ]
+          },
+          {
+            id: 'soal',
+            name: 'Generator Soal',
+            icon: 'fa-question-circle',
+            desc: 'Buat soal latihan atau ujian secara otomatis.',
+            fields: [
+              { label: 'Topik Soal', name: 'topik', type: 'text', placeholder: 'Topik soal' },
+              { label: 'Jumlah Soal', name: 'jumlah', type: 'number', placeholder: 'Contoh: 10' }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'jurnalistik',
+        label: 'Jurnalistik',
+        icon: 'fa-newspaper',
+        generators: [
+          {
+            id: 'artikel',
+            name: 'Artikel Berita',
+            icon: 'fa-newspaper',
+            desc: 'Buat artikel berita dengan gaya jurnalistik.',
+            fields: [
+              { label: 'Judul Berita', name: 'judul', type: 'text', placeholder: 'Judul berita' },
+              { label: 'Lokasi', name: 'lokasi', type: 'text', placeholder: 'Lokasi kejadian' },
+              { label: 'Ringkasan', name: 'ringkasan', type: 'textarea', placeholder: 'Ringkasan berita' }
+            ]
+          },
+          {
+            id: 'pressrelease',
+            name: 'Press Release',
+            icon: 'fa-bullhorn',
+            desc: 'Buat press release profesional untuk publikasi.',
+            fields: [
+              { label: 'Judul Press Release', name: 'judul', type: 'text', placeholder: 'Judul press release' },
+              { label: 'Nama Organisasi', name: 'organisasi', type: 'text', placeholder: 'Nama organisasi' },
+              { label: 'Isi Utama', name: 'isi', type: 'textarea', placeholder: 'Isi utama press release' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================
+    // Generator Dokumen Page (NEW)
+    // =========================
+    function renderGeneratorPage() {
+      mainContent.innerHTML = `
+        <section class="max-w-7xl mx-auto px-4 py-16" aria-labelledby="generator-title">
+          <h2 id="generator-title" class="text-3xl font-bold text-primary-800 mb-8 text-center">Generator Dokumen</h2>
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+            <div class="flex gap-2 justify-center md:justify-start">
+              <button type="button" class="tab-btn px-4 py-2 rounded-t-md border-b-2 border-transparent text-primary-700 font-medium bg-white hover:bg-primary-50 transition-colors duration-200" data-tab-group="generator-cat" data-tab="akademisi">
+                <i class="fas fa-graduation-cap mr-2"></i> Akademisi
+              </button>
+              <button type="button" class="tab-btn px-4 py-2 rounded-t-md border-b-2 border-transparent text-primary-700 font-medium bg-white hover:bg-primary-50 transition-colors duration-200" data-tab-group="generator-cat" data-tab="edukasi">
+                <i class="fas fa-chalkboard-teacher mr-2"></i> Edukasi
+              </button>
+              <button type="button" class="tab-btn px-4 py-2 rounded-t-md border-b-2 border-transparent text-primary-700 font-medium bg-white hover:bg-primary-50 transition-colors duration-200" data-tab-group="generator-cat" data-tab="jurnalistik">
+                <i class="fas fa-newspaper mr-2"></i> Jurnalistik
+              </button>
+            </div>
+            <div class="flex-1 flex justify-center md:justify-end">
+              <input type="text" id="generator-search" class="w-full md:w-80 px-4 py-2 border rounded focus:ring-2 focus:ring-primary-200 transition-all" placeholder="Cari generator dokumen...">
+            </div>
+          </div>
+          <div id="generator-cards-container" class="mt-4">
+            <!-- Kartu generator akan di-render di sini -->
+          </div>
+        </section>
+      `;
+
+      // Tab logic
+      const tabBtns = mainContent.querySelectorAll('.tab-btn');
+      let activeTab = 'akademisi';
+      function setActiveTab(tab) {
+        tabBtns.forEach(btn => {
+          if (btn.dataset.tab === tab) {
+            btn.classList.add('border-primary-600', 'text-primary-700', 'font-semibold', 'bg-primary-50');
+            btn.classList.remove('border-transparent');
+          } else {
+            btn.classList.remove('border-primary-600', 'text-primary-700', 'font-semibold', 'bg-primary-50');
+            btn.classList.add('border-transparent');
+          }
+        });
+        activeTab = tab;
+        renderGeneratorCards();
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+      setActiveTab(activeTab);
+
+      // Search logic
+      const searchInput = mainContent.querySelector('#generator-search');
+      searchInput.addEventListener('input', renderGeneratorCards);
+
+      // Render generator cards
+      function renderGeneratorCards() {
+        const container = mainContent.querySelector('#generator-cards-container');
+        const searchVal = searchInput.value.trim().toLowerCase();
+        const cat = generatorCategories.find(c => c.key === activeTab);
+        let filtered = cat.generators;
+        if (searchVal) {
+          filtered = filtered.filter(gen =>
+            gen.name.toLowerCase().includes(searchVal) ||
+            gen.desc.toLowerCase().includes(searchVal)
+          );
+        }
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="text-center text-gray-500 py-12">Tidak ada generator ditemukan.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            ${filtered.map(gen => `
+              <div class="generator-card bg-white rounded-lg shadow-sm border border-gray-100 p-6 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg duration-200 cursor-pointer group" tabindex="0" data-gen-id="${gen.id}">
+                <div class="w-16 h-16 flex items-center justify-center rounded-full bg-primary-100 mb-4">
+                  <i class="fas ${gen.icon} fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-primary-700 mb-2 text-center">${gen.name}</h3>
+                <p class="text-gray-600 text-center mb-4">${gen.desc}</p>
+                <button class="mt-auto px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded font-semibold flex items-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-200">
+                  <i class="fas fa-magic"></i> Gunakan
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        // Card click logic
+        const cards = container.querySelectorAll('.generator-card');
+        cards.forEach(card => {
+          card.addEventListener('click', function(e) {
+            // Prevent double event if button is clicked
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+              e.preventDefault();
+            }
+            const genId = card.dataset.genId;
+            const gen = cat.generators.find(g => g.id === genId);
+            if (gen) showGeneratorModal(gen, cat.label);
+          });
+          card.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              const genId = card.dataset.genId;
+              const gen = cat.generators.find(g => g.id === genId);
+              if (gen) showGeneratorModal(gen, cat.label);
+            }
+          });
+          // Also allow button click
+          const btn = card.querySelector('button');
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const genId = card.dataset.genId;
+            const gen = cat.generators.find(g => g.id === genId);
+            if (gen) showGeneratorModal(gen, cat.label);
+          });
+        });
+      }
+
+      // Modal for generator form
+      function showGeneratorModal(gen, catLabel) {
+        let formFields = gen.fields.map(field => {
+          if (field.type === 'textarea') {
+            return `
+              <div class="mb-4">
+                <label class="block text-sm font-medium text-primary-700 mb-1">${field.label}</label>
+                <textarea name="${field.name}" rows="3" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-primary-200" placeholder="${field.placeholder || ''}" required></textarea>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="mb-4">
+                <label class="block text-sm font-medium text-primary-700 mb-1">${field.label}</label>
+                <input type="${field.type}" name="${field.name}" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-primary-200" placeholder="${field.placeholder || ''}" required>
+              </div>
+            `;
+          }
+        }).join('');
+        const modalHtml = `
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 flex items-center justify-center rounded-full bg-primary-100">
+                <i class="fas ${gen.icon} fa-lg text-primary-500"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-primary-800">${gen.name}</h3>
+                <div class="text-sm text-gray-500">${catLabel}</div>
+              </div>
+            </div>
+            <form id="generator-modal-form" autocomplete="off">
+              ${formFields}
+              <div class="flex gap-2 mt-6">
+                <button type="submit" class="px-5 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded font-semibold flex items-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-200">
+                  <i class="fas fa-magic"></i> Generate
+                </button>
+                <button type="button" id="modal-cancel-btn" class="px-5 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded font-semibold">Batal</button>
+              </div>
+            </form>
+            <div id="generator-modal-result" class="mt-8 hidden">
+              <h4 class="text-lg font-bold text-primary-700 mb-2">Hasil Template</h4>
+              <div class="bg-primary-50 border border-primary-100 rounded p-4 mb-4">
+                <div id="generator-modal-result-content" class="text-gray-800 font-serif whitespace-pre-line"></div>
+              </div>
+              <div class="flex gap-2">
+                <button id="modal-copy-btn" class="px-4 py-2 bg-accent-500 hover:bg-accent-600 text-white rounded font-semibold flex items-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent-500">
+                  <i class="fas fa-copy"></i> Salin
+                </button>
+                <button id="modal-download-btn" class="px-4 py-2 bg-primary-100 hover:bg-primary-200 text-primary-700 rounded font-semibold flex items-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-100">
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        showModal(modalHtml);
+
+        // Modal form logic
+        const modalForm = document.getElementById('generator-modal-form');
+        const modalResult = document.getElementById('generator-modal-result');
+        const modalResultContent = document.getElementById('generator-modal-result-content');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+        modalCancelBtn.addEventListener('click', hideModal);
+
+        modalForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // Ambil data form
+          const formData = new FormData(modalForm);
+          // Dummy template generator
+          let result = '';
+          if (gen.id === 'skripsi') {
+            result = `SKRIPSI\n\nJudul: ${formData.get('judul')}\nNama: ${formData.get('nama')}\nJurusan: ${formData.get('jurusan')}\n\nBAB I\nPENDAHULUAN\n1.1 Latar Belakang\nTuliskan latar belakang sesuai judul skripsi.\n\n1.2 Rumusan Masalah\nTuliskan rumusan masalah.\n\n1.3 Tujuan Penelitian\nTuliskan tujuan penelitian.`;
+          } else if (gen.id === 'proposal') {
+            result = `PROPOSAL PENELITIAN\n\nJudul: ${formData.get('judul')}\n\nLatar Belakang:\n${formData.get('latar')}\n\nMetode Penelitian:\nTuliskan metode yang akan digunakan.`;
+          } else if (gen.id === 'makalah') {
+            result = `MAKALAH AKADEMIK\n\nTopik: ${formData.get('topik')}\nPenulis: ${formData.get('penulis')}\n\nPendahuluan:\nTuliskan pendahuluan makalah.`;
+          } else if (gen.id === 'rpp') {
+            result = `RPP (Rencana Pelaksanaan Pembelajaran)\n\nMata Pelajaran: ${formData.get('mapel')}\nKelas: ${formData.get('kelas')}\nKompetensi Dasar:\n${formData.get('kompetensi')}\n\nLangkah Pembelajaran:\nTuliskan langkah-langkah pembelajaran.`;
+          } else if (gen.id === 'soal') {
+            result = `GENERATOR SOAL\n\nTopik: ${formData.get('topik')}\nJumlah Soal: ${formData.get('jumlah')}\n\nContoh Soal:\n1. ...\n2. ...\n...`;
+          } else if (gen.id === 'artikel') {
+            result = `ARTIKEL BERITA\n\nJudul: ${formData.get('judul')}\nLokasi: ${formData.get('lokasi')}\nRingkasan:\n${formData.get('ringkasan')}\n\nIsi Berita:\nTuliskan isi berita secara lengkap.`;
+          } else if (gen.id === 'pressrelease') {
+            result = `PRESS RELEASE\n\nJudul: ${formData.get('judul')}\nOrganisasi: ${formData.get('organisasi')}\nIsi Utama:\n${formData.get('isi')}\n\nPenutup:\nTuliskan penutup press release.`;
+          } else {
+            result = 'Template tidak tersedia.';
+          }
+          modalResultContent.textContent = result;
+          modalResult.classList.remove('hidden');
+          showToast({type: 'success', message: 'Template berhasil dibuat!'});
+        });
+
+        // Copy & Download logic
+        setTimeout(() => {
+          const copyBtn = document.getElementById('modal-copy-btn');
+          const downloadBtn = document.getElementById('modal-download-btn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', function() {
+              const text = modalResultContent.textContent;
+              navigator.clipboard.writeText(text).then(() => {
+                showToast({type: 'success', message: 'Template berhasil disalin!'});
+              });
+            });
+          }
+          if (downloadBtn) {
+            downloadBtn.addEventListener('click', function() {
+              const text = modalResultContent.textContent;
+              const blob = new Blob([text], {type: 'text/plain'});
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `${gen.name.replace(/\s+/g, '-').toLowerCase()}.txt`;
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+              }, 100);
+            });
+          }
+        }, 200);
+      }
+    }
+
+    // =========================
+    // Page renderers
+    // =========================
+    function renderPage(page) {
+      currentPage = page;
+      setActiveNav(page);
+      closeMobileMenu();
+
+      if (page === 'generator') {
+        renderGeneratorPage();
+      }
+      // ...other page renderers remain unchanged...
+      else if (page === 'beranda') {
+        mainContent.innerHTML = `
+          <section class="bg-primary-50 py-16" aria-labelledby="hero-title">
+            <div class="max-w-7xl mx-auto px-4 flex flex-col-reverse md:flex-row items-center gap-12">
+              <div class="w-full md:w-1/2">
+                <h1 id="hero-title" class="text-4xl md:text-5xl font-bold text-primary-800 mb-6 leading-tight">
+                  Tingkatkan Kualitas Penulisan Akademis & Profesional Anda dengan <span class="text-primary-600">AI</span>
+                </h1>
+                <p class="text-lg text-gray-700 mb-8">
+                  Riset Tulis AI adalah platform penulisan berbasis AI untuk peneliti, mahasiswa, dan profesional. Dapatkan asisten penulisan cerdas, manajemen referensi, template akademis, analisis teks, dan banyak lagi dalam satu dashboard modern.
+                </p>
+                <a href="#daftar" class="inline-block px-6 py-3 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-md font-semibold shadow focus:outline-none focus:ring-2 focus:ring-primary-400" aria-label="Mulai Sekarang">
+                  <i class="fas fa-rocket mr-2"></i> Mulai Sekarang
+                </a>
+              </div>
+              <div class="w-full md:w-1/2 flex justify-center">
+                <img src="https://fakeimg.pl/600x400" alt="Ilustrasi platform Riset Tulis AI" class="w-full max-w-md rounded-lg shadow-md transition-transform duration-300 hover:scale-105" />
+              </div>
+            </div>
+          </section>
+          <section id="fitur" class="max-w-7xl mx-auto px-4 py-20" aria-labelledby="fitur-title">
+            <h2 id="fitur-title" class="text-3xl font-bold text-primary-800 mb-10 text-center">Fitur Unggulan</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Asisten Penulisan AI">
+                <div class="flex items-center justify-center mb-4">
+                  <i class="fas fa-robot fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-primary-700 mb-2">Asisten Penulisan AI</h3>
+                <p class="text-gray-600">Bantuan AI untuk menyusun, mengembangkan, dan menyempurnakan tulisan akademis & profesional Anda secara instan.</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Manajemen Referensi">
+                <div class="flex items-center justify-center mb-4">
+                  <i class="fas fa-book fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-primary-700 mb-2">Manajemen Referensi</h3>
+                <p class="text-gray-600">Kelola daftar pustaka dan sitasi dengan mudah, dukungan berbagai gaya referensi populer.</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Template Akademis">
+                <div class="flex items-center justify-center mb-4">
+                  <i class="fas fa-file-alt fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-primary-700 mb-2">Template Akademis</h3>
+                <p class="text-gray-600">Pilih dari berbagai template jurnal, skripsi, laporan, dan dokumen profesional siap pakai.</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Analisis Teks">
+                <div class="flex items-center justify-center mb-4">
+                  <i class="fas fa-chart-line fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-primary-700 mb-2">Analisis Teks</h3>
+                <p class="text-gray-600">Analisis orisinalitas, grammar, dan struktur tulisan secara otomatis untuk hasil terbaik.</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Konverter Teks">
+                <div class="flex items-center justify-center mb-4">
+                  <i class="fas fa-exchange-alt fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-primary-700 mb-2">Konverter Teks</h3>
+                <p class="text-gray-600">Konversi format dokumen, ringkas, parafrase, atau terjemahkan teks dengan satu klik.</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Dashboard Analitik">
+                <div class="flex items-center justify-center mb-4">
+                  <i class="fas fa-tachometer-alt fa-2x text-primary-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-primary-700 mb-2">Dashboard Analitik</h3>
+                <p class="text-gray-600">Pantau progres penulisan, statistik penggunaan, dan insight personal secara real-time.</p>
+              </div>
+            </div>
+          </section>
+          <section id="carakerja" class="bg-white py-20 border-t border-b border-gray-100" aria-labelledby="carakerja-title">
+            <div class="max-w-7xl mx-auto px-4">
+              <h2 id="carakerja-title" class="text-3xl font-bold text-primary-800 mb-10 text-center">Cara Kerja Riset Tulis AI</h2>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="flex flex-col items-center text-center">
+                  <div class="w-16 h-16 flex items-center justify-center bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-user-plus fa-lg text-primary-600"></i>
+                  </div>
+                  <h3 class="text-lg font-semibold text-primary-700 mb-2">1. Daftar Akun</h3>
+                  <p class="text-gray-600">Buat akun gratis dan lengkapi profil Anda.</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="w-16 h-16 flex items-center justify-center bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-pen-nib fa-lg text-primary-600"></i>
+                  </div>
+                  <h3 class="text-lg font-semibold text-primary-700 mb-2">2. Mulai Menulis</h3>
+                  <p class="text-gray-600">Pilih template, mulai menulis, dan gunakan asisten AI untuk membantu Anda.</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="w-16 h-16 flex items-center justify-center bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-search fa-lg text-primary-600"></i>
+                  </div>
+                  <h3 class="text-lg font-semibold text-primary-700 mb-2">3. Analisis & Koreksi</h3>
+                  <p class="text-gray-600">Analisis teks, cek plagiarisme, dan perbaiki grammar secara otomatis.</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="w-16 h-16 flex items-center justify-center bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-download fa-lg text-primary-600"></i>
+                  </div>
+                  <h3 class="text-lg font-semibold text-primary-700 mb-2">4. Ekspor & Publikasi</h3>
+                  <p class="text-gray-600">Ekspor dokumen ke berbagai format atau langsung bagikan hasil karya Anda.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="testimoni" class="max-w-7xl mx-auto px-4 py-20" aria-labelledby="testimoni-title">
+            <h2 id="testimoni-title" class="text-3xl font-bold text-primary-800 mb-10 text-center">Apa Kata Pengguna?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Testimoni 1">
+                <img src="https://fakeimg.pl/150x150" alt="Foto pengguna 1" class="w-16 h-16 rounded-full mb-4">
+                <p class="text-gray-700 italic mb-4">"Riset Tulis AI sangat membantu saya dalam menulis skripsi. Fitur AI-nya benar-benar memudahkan proses penulisan dan pengecekan referensi."</p>
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-primary-700">Andi Pratama</span>
+                  <span class="text-gray-500 text-sm">Mahasiswa</span>
+                </div>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Testimoni 2">
+                <img src="https://fakeimg.pl/150x150" alt="Foto pengguna 2" class="w-16 h-16 rounded-full mb-4">
+                <p class="text-gray-700 italic mb-4">"Sebagai peneliti, saya sangat terbantu dengan analisis teks dan dashboard analitik. Sangat direkomendasikan untuk profesional!"</p>
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-primary-700">Dr. Siti Rahma</span>
+                  <span class="text-gray-500 text-sm">Peneliti</span>
+                </div>
+              </div>
+              <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Testimoni 3">
+                <img src="https://fakeimg.pl/150x150" alt="Foto pengguna 3" class="w-16 h-16 rounded-full mb-4">
+                <p class="text-gray-700 italic mb-4">"Template dokumen dan konverter teksnya sangat lengkap. Saya bisa menulis laporan dengan format yang sesuai standar."</p>
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-primary-700">Budi Santoso</span>
+                  <span class="text-gray-500 text-sm">Dosen</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="harga" class="bg-primary-50 py-20 border-t border-primary-100" aria-labelledby="harga-title">
+            <div class="max-w-7xl mx-auto px-4">
+              <h2 id="harga-title" class="text-3xl font-bold text-primary-800 mb-10 text-center">Paket & Harga</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-sm p-8 border border-gray-100 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Paket Gratis">
+                  <h3 class="text-xl font-semibold text-primary-700 mb-2">Gratis</h3>
+                  <p class="text-3xl font-bold text-primary-600 mb-4">Rp0</p>
+                  <ul class="text-gray-600 mb-6 space-y-2 text-center">
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Asisten Penulisan AI (terbatas)</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Template Akademis</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Manajemen Referensi</li>
+                  </ul>
+                  <a href="#daftar" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-md font-semibold focus:outline-none focus:ring-2 focus:ring-primary-400" aria-label="Pilih Paket Gratis">
+                    Pilih Paket
+                  </a>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-8 border-2 border-primary-500 flex flex-col items-center scale-105 z-10 transition-transform hover:-translate-y-1 hover:shadow-2xl duration-200" tabindex="0" aria-label="Paket Pro">
+                  <h3 class="text-xl font-semibold text-primary-700 mb-2">Pro</h3>
+                  <p class="text-3xl font-bold text-primary-600 mb-4">Rp99.000<span class="text-base font-normal text-gray-500">/bulan</span></p>
+                  <ul class="text-gray-600 mb-6 space-y-2 text-center">
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Semua fitur Gratis</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Asisten AI tanpa batas</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Analisis Teks Lanjutan</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Dashboard Analitik</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Konverter Teks Premium</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Dukungan Prioritas</li>
+                  </ul>
+                  <a href="#daftar" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-md font-semibold focus:outline-none focus:ring-2 focus:ring-primary-400" aria-label="Pilih Paket Pro">
+                    Pilih Paket
+                  </a>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-8 border border-gray-100 flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg duration-200" tabindex="0" aria-label="Paket Institusi">
+                  <h3 class="text-xl font-semibold text-primary-700 mb-2">Institusi</h3>
+                  <p class="text-3xl font-bold text-primary-600 mb-4">Custom</p>
+                  <ul class="text-gray-600 mb-6 space-y-2 text-center">
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Semua fitur Pro</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Integrasi SSO</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Manajemen Pengguna</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Pelatihan & Onboarding</li>
+                    <li><i class="fas fa-check text-primary-500 mr-2"></i>Dukungan Khusus</li>
+                  </ul>
+                  <a href="#daftar" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-md font-semibold focus:outline-none focus:ring-2 focus:ring-primary-400" aria-label="Hubungi Kami">
+                    Hubungi Kami
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="daftar" class="py-20 bg-white" aria-labelledby="cta-title">
+            <div class="max-w-3xl mx-auto px-4 text-center">
+              <h2 id="cta-title" class="text-3xl font-bold text-primary-800 mb-6">Siap Meningkatkan Kualitas Tulisan Anda?</h2>
+              <p class="text-lg text-gray-700 mb-8">Daftar sekarang dan rasakan kemudahan menulis dengan bantuan AI. Gratis untuk pengguna baru!</p>
+              <a href="#" class="inline-block px-8 py-4 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-md font-semibold text-lg shadow focus:outline-none focus:ring-2 focus:ring-primary-400" aria-label="Daftar Gratis Sekarang">
+                <i class="fas fa-user-plus mr-2"></i> Daftar Gratis Sekarang
+              </a>
+            </div>
+          </section>
+        `;
+      }
+      // ...other page renderers remain unchanged...
+    }
+
+    // =========================
+    // SPA Navigation
+    // =========================
+    function setupNavigation() {
+      document.querySelectorAll('.nav-link, .footer-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const page = this.dataset.page;
+          if (page) {
+            e.preventDefault();
+            renderPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+    setupNavigation();
+
+    // Initial page load
+    renderPage('beranda');
+  </script>
+</body>
+</html>

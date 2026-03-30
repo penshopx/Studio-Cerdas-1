@@ -93,6 +93,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
       { id: "elaborasi-teks", title: "Elaborasi & Perkaya Teks", description: "Panjangkan draft yang terlalu singkat — elaborasi analitis, jembatan logika, dan konteks teoritis tanpa mengubah substansi.", type: "standard", badge: "Baru" },
+      { id: "ringkas-teks", title: "Ringkas & Padat Teks Akademis", description: "Kompres teks panjang menjadi abstrak, executive summary, ringkasan bab, atau catatan belajar — tanpa kehilangan poin utama.", type: "standard", badge: "Baru" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — efektif untuk menghindari plagiarisme dan menyegarkan tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi — kurangi deteksi AI tanpa mengubah makna.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak, bab, atau bagian skripsi ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang tepat.", type: "standard", badge: "Baru" },
@@ -178,6 +179,8 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "feedback-dosen", title: "Simulasi Feedback Dosen Pembimbing", description: "AI berperan sebagai dosen pembimbing/editor — feedback terstruktur: poin kuat, kelemahan, prioritas revisi, dan pertanyaan bimbingan.", type: "standard", badge: "Baru" },
       { id: "cek-plagiarisme", title: "Cek Plagiarisme & Strategi Originalitas", description: "Identifikasi pola teks berisiko plagiarisme dan dapatkan versi yang lebih original — siap sebelum cek Turnitin/Urkund.", type: "standard", badge: "Baru" },
       { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional.", type: "standard", badge: "Penting" },
+      { id: "elaborasi-teks", title: "Elaborasi & Perkaya Teks", description: "Panjangkan bagian jurnal yang terlalu singkat — elaborasi analitis, jembatan logika, dan konteks teoritis tanpa mengubah substansi.", type: "standard", badge: "Baru" },
+      { id: "ringkas-teks", title: "Ringkas & Padat Teks Akademis", description: "Kompres teks panjang menjadi abstrak, executive summary, atau catatan belajar — tanpa kehilangan poin utama dan argumen kunci.", type: "standard", badge: "Baru" },
       { id: "parafrase", title: "Parafrase Paragraf", description: "Ubah paragraf menjadi versi berbeda — hindari plagiarisme dan segar kembali tulisan.", type: "standard", badge: "Baru" },
       { id: "ai-to-human", title: "AI to Human — Humanizer Teks", description: "Ubah teks hasil AI agar terasa lebih alami dan manusiawi.", type: "standard", badge: "Baru" },
       { id: "translate-akademik", title: "Translate Karya Tulis Akademik", description: "Terjemahkan abstrak atau bagian jurnal ke Inggris (atau sebaliknya) dengan gaya akademis dan terminologi yang presisi.", type: "standard", badge: "Baru" },
@@ -376,6 +379,27 @@ export const profesionalModes: ModeDef[] = [
         description: "Buat Rencana Pembelajaran Semester (RPS/RPKPS) lengkap berbasis OBE — CPL, CPMK, materi per pertemuan, metode, penilaian, dan referensi — siap upload ke sistem akademik.",
         type: "standard",
         badge: "Untuk Dosen"
+      },
+      {
+        id: "rpp-modul",
+        title: "RPP & Modul Ajar per Pertemuan",
+        description: "Buat Rencana Pelaksanaan Pembelajaran (RPP) atau Modul Ajar detail untuk satu pertemuan — tujuan, materi, metode, aktivitas (pendahuluan/inti/penutup), penilaian, dan media. Sesuai Kurikulum Merdeka & OBE.",
+        type: "standard",
+        badge: "Baru"
+      },
+      {
+        id: "generator-soal",
+        title: "Generator Soal Ujian & Kunci Jawaban",
+        description: "Buat soal ujian (PG, essay, studi kasus, atau campuran) + kunci jawaban + rubrik penilaian dari CPMK dan materi yang ditetapkan — distribusi Bloom's Taxonomy otomatis.",
+        type: "standard",
+        badge: "Baru"
+      },
+      {
+        id: "ringkas-teks",
+        title: "Ringkas & Padat Teks Akademis",
+        description: "Kompres teks panjang menjadi abstrak, executive summary, ringkasan bab, atau catatan belajar — tanpa kehilangan poin utama dan argumen kuncinya.",
+        type: "standard",
+        badge: "Baru"
       },
       {
         id: "buku-ajar",
