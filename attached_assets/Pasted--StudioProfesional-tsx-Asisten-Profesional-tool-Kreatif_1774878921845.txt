@@ -1,0 +1,66 @@
+
+StudioProfesional.tsx — "Asisten Profesional" tool
+
+Kreatif & Desain (existing): 2 new roles added
+
+Desainer Komunikasi Visual (DKV) — brand identity, tipografi, grid system, style guide
+Animator & Motion Graphics — 12 prinsip Disney, pipeline 2D/3D, storyboard, motion brief
+Sinematografer & Sutradara — treatment, shot list, lighting plan, post-production workflow
+Perhotelan & F&B (new dept 🏨): Hotel Manager/GM, F&B Manager, MICE & Event Planner, Front Office Manager, Executive Chef
+
+Pariwisata & Destinasi (new dept ✈️): Destination Manager/DMO, Tour Planner, Travel Writer & Content Creator, Pengelola Ekowisata & Wisata Budaya
+
+Pemerintahan & Kebijakan Publik (new dept 🏛️): ASN, Analis Kebijakan Publik, Perangkat Desa & BUMDes, PPID (Komunikasi Publik), Staf Legislatif & Fraksi DPRD
+
+navigation.ts
+
+Badge Asisten Profesional: 20 Departemen → 23 Departemen
+Deskripsi Julycia (2 tempat): × 11 industri/bidang → × 13 industri/bidang
+julycia-personas.ts (Julycia AI — Orkestrasi Persona)
+
+3 industri baru ditambahkan: Pariwisata & Hospitality, Seni, Budaya & Kreatif, Pemerintahan & Kebijakan
+industryContext() diperbarui dengan deskripsi konteks yang kaya untuk ketiga industri baru tersebut
+JulyciaOrkestrasi.tsx
+
+Teks header: × 11 industri → × 13 industri
+ok sekarang perbaiki landing page, sesuaikan dengan pembaharuan fitur yang sudah dilakukan
+
+mungkin kata-kata gratis harus hati-hati... karena semau menggunakan biaya.. jangan sampai bisnis ini merugi.
+
+ok perbaiki sistem registrasi, login, authentifikasi dan menetisasi
+
+stripe belum familiar di indonesia. jadi kita tidak pakai stripe. pergunakan pembayaran manual atua melalui mayar.id
+
+ya.. untuk pembayaran di update nanti saja. ini kita lagi fokus trial. jadi sementara tidak usah di kunci terlebih dahulu. atau kalau mau terkunci.. berikan akses ke Admin. sehingga nanti Admin secara terbatas dapat memberikan akses kepada user yang akan melakukan trial. tapi mungkin lebih baik di free kan terlebih dahulu. nanti diinfokan ketika sudah mau jalan berbayarnya.
+tambahkan perbaiki untuk harga.. untuk corporate Rp. 499 ribu. ganti dari 10 akun menjadi 5 akun saja.
+perbaiki dan sesuaikan chatbot dengan perubahan dan tambahan-tambahan fitur dan perbaikan-perbaikain aplikasi. agar chatbot selalu update terhadap perubahan yang ada.
+
+sebelum dilakukan deploy.. sinkronisasikan dan integrasikan seluruh fitur, landing page, sistem registrasi, monetisasi, dan chatbot. menjadikan aplikasi bisa diakses dengan mudah dan cepat, serta dapat dipergunkan sebagaimana mestinya.
+
+ya lanjut
+
+Want users to get these changes? Republish this App.
+mau daftar .. tapi error
+
+Want users to get these changes? Republish this App.
+masih error
+
+Want users to get these changes? Republish this App.
+untuk pengadaan, OSS adanya dimana ya ?
+
+bukan maksud saya di aplikasi iniposisinya dimana
+
+Maaf salah paham! Mari cek di mana tool OSS/Pengadaan ada dalam navigasi:
+
+Fitur OSS / Pengadaan belum ada di aplikasi sekarang. Ini bukan bagian dari 4 track yang ada (Akademik, Fiksi, Buku, Profesional).
+
+Apakah kamu ingin saya menambahkan tool pengadaan ke track Profesional? Misalnya:
+
+Generator dokumen teknis pengadaan (KAK, HPS, spesifikasi)
+Penyusunan proposal penawaran/tender
+Dokumen OSS / perizinan usaha
+Kontrak/perjanjian kerja sama
+Atau beri tahu lebih spesifik dokumen apa yang kamu butuhkan, nanti saya sesuaikan.
+
+
+Scroll to late
