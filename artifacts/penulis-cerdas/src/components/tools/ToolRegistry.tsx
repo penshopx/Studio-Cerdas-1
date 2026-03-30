@@ -6213,23 +6213,78 @@ Pada bab ini, kita telah mempelajari:
 
     // ── LAPORAN PRAKTIKUM / LAB REPORT ──────────────────────────────────────
     case 'laporan-praktikum': {
+      const bidangGuidance: Record<string, string> = {
+        kimia: `PANDUAN KHUSUS KIMIA:
+- Tuliskan reaksi kimia dalam format persamaan setara (reaktan → produk) beserta kondisi reaksi
+- Sertakan stoikiometri dan perhitungan mol/konsentrasi/massa dengan satuan SI yang benar
+- Analisis error: hitung kesalahan relatif (%) = |nilai terukur - nilai teoritis| / nilai teoritis × 100%
+- Pembahasan: hubungkan hasil dengan prinsip kesetimbangan, kinetika, atau termokimia yang relevan
+- Tabel data: kolom untuk setiap ulangan + rata-rata + simpangan baku (SD)
+- Sertakan pengamatan organoleptik (warna, bau, endapan, perubahan suhu)`,
+        fisika: `PANDUAN KHUSUS FISIKA:
+- Analisis ketidakpastian: ketidakpastian alat (resolusi/2) + ketidakpastian random (simpangan baku/√n)
+- Sajikan data dalam notasi: nilai ± ketidakpastian dengan angka signifikan yang tepat
+- Grafik: labelkan sumbu dengan besaran dan satuan, sertakan persamaan regresi dan R²
+- Bandingkan dengan nilai teori/referensi dan hitung % error
+- Identifikasi sumber kesalahan: sistematis vs. random
+- Sertakan dimensi/analisis dimensional untuk memverifikasi persamaan`,
+        biologi: `PANDUAN KHUSUS BIOLOGI:
+- Deskripsi morfologi/anatomi menggunakan terminologi taksonomi yang tepat
+- Untuk mikrobiologi: sertakan morfologi koloni, pewarnaan, dan identifikasi genus/spesies
+- Tabel pengamatan: kodifikasi sampel, replikasi, dan parameter yang diukur
+- Pembahasan: hubungkan temuan dengan fisiologi/ekologi/genetika yang relevan
+- Foto atau sketsa dengan keterangan (label anatomi, skala, perbesaran)
+- Analisis statistik untuk data kuantitatif (uji-t, ANOVA, chi-square sesuai data)`,
+        farmasi: `PANDUAN KHUSUS FARMASI & KESEHATAN:
+- Spesifikasi bahan: nama generik + nama dagang + grade/kemurnian + nomor CAS
+- Perhitungan dosis: konsentrasi, faktor pengenceran, kadar % (b/v, b/b, v/v)
+- Validasi metode: linieritas (R²), presisi (RSD%), akurasi (% recovery), LOD/LOQ
+- Kepatuhan farmakope: sebutkan referensi (FI VI, USP, BP, Ph.Eur.) jika ada
+- K3: identifikasi MSDS/SDS untuk bahan berbahaya, APD yang digunakan
+- Interpretasi klinis: kadar normal vs. abnormal + implikasi terapeutik`,
+        teknik: `PANDUAN KHUSUS TEKNIK & REKAYASA:
+- Gambar teknik atau diagram skematik alat/rangkaian dengan keterangan komponen
+- Spesifikasi teknis: tegangan, arus, tekanan, temperatur, material dalam satuan SI
+- Kalibrasi alat: catat nomor seri, akurasi, tanggal kalibrasi terakhir
+- Analisis kegagalan/deviasi: bandingkan dengan standar teknis (SNI, ASTM, ISO)
+- Perhitungan rekayasa: factor of safety, efisiensi, rugi-rugi dengan persamaan yang jelas
+- Troubleshooting: identifikasi penyebab teknis jika ada perbedaan dengan spesifikasi`,
+        pertanian: `PANDUAN KHUSUS PERTANIAN & LINGKUNGAN:
+- Parameter tanah/air: pH, EC, kadar air, tekstur, kandungan hara (N, P, K) dengan satuan ppm/mg/kg
+- Kondisi tumbuh: suhu, kelembapan, intensitas cahaya, periode pengamatan
+- Analisis proksimat (untuk pangan): kadar air, abu, lemak, protein, karbohidrat, serat
+- Baku mutu lingkungan: bandingkan hasil dengan PP No. 22/2021 atau Permenkes terkait
+- Foto dokumentasi dengan keterangan: tanggal, lokasi, parameter yang ditampilkan
+- Uji organoleptik (warna, aroma, tekstur, rasa) dengan skala hedonik jika relevan`,
+      };
+
+      const bidangKey = (v: string) => {
+        if (v.includes('Kimia')) return 'kimia';
+        if (v.includes('Fisika')) return 'fisika';
+        if (v.includes('Biologi')) return 'biologi';
+        if (v.includes('Farmasi')) return 'farmasi';
+        if (v.includes('Teknik')) return 'teknik';
+        if (v.includes('Pertanian') || v.includes('Lingkungan')) return 'pertanian';
+        return 'kimia';
+      };
+
       return <GenericGenerator
         toolId={toolId}
         title="Generator Laporan Praktikum / Lab Report"
-        description="Buat laporan praktikum yang lengkap dan terstruktur — dari tujuan dan dasar teori hingga hasil, pembahasan, dan kesimpulan. Cocok untuk mahasiswa sains, teknik, farmasi, dan kesehatan."
-        tip="Sertakan data hasil pengamatan/eksperimen yang kamu peroleh — AI akan membantu menganalisis dan menyusun pembahasan yang logis. Semakin detail data dan prosedur yang kamu berikan, semakin akurat laporan yang dihasilkan."
+        description="Buat laporan praktikum yang lengkap, ilmiah, dan siap dikumpulkan — dari dasar teori, alat-bahan, prosedur, tabel hasil, analisis error, pembahasan mendalam, hingga kesimpulan. Panduan khusus per bidang ilmu (Kimia, Fisika, Biologi, Farmasi, Teknik, Pertanian)."
+        tip="Masukkan data hasil pengamatan seakurat mungkin — termasuk angka, satuan, dan pengamatan kualitatif (perubahan warna, bau, endapan). Jika data belum lengkap, AI akan membuat template tabel dan contoh analisis yang bisa kamu sesuaikan."
         fields={[
           {
             id: 'bidang', label: 'Bidang Ilmu / Mata Kuliah Praktikum',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Kimia (Kimia Dasar / Kimia Analitik / Kimia Organik / Kimia Fisik)', label: 'Kimia' },
-              { value: 'Fisika (Fisika Dasar / Fisika Eksperimen / Fisika Modern)', label: 'Fisika' },
-              { value: 'Biologi (Biologi Sel / Mikrobiologi / Ekologi / Genetika)', label: 'Biologi' },
-              { value: 'Farmasi & Kesehatan (Farmakologi / Biokimia / Analisis Farmasi)', label: 'Farmasi / Kesehatan' },
-              { value: 'Teknik & Rekayasa (Teknik Elektro / Teknik Sipil / Teknik Mesin / Teknik Kimia)', label: 'Teknik & Rekayasa' },
-              { value: 'Pertanian & Lingkungan (Ilmu Tanah / Teknologi Pangan / Lingkungan Hidup)', label: 'Pertanian / Lingkungan' },
+              { value: 'Kimia (Kimia Dasar / Kimia Analitik / Kimia Organik / Kimia Fisik / Kimia Lingkungan)', label: 'Kimia' },
+              { value: 'Fisika (Fisika Dasar / Fisika Eksperimen / Listrik-Magnet / Optika / Mekanika)', label: 'Fisika' },
+              { value: 'Biologi (Biologi Sel / Mikrobiologi / Ekologi / Genetika / Anatomi / Fisiologi)', label: 'Biologi' },
+              { value: 'Farmasi & Kesehatan (Farmakologi / Biokimia Klinik / Analisis Farmasi / Kimia Medisinal)', label: 'Farmasi / Kesehatan' },
+              { value: 'Teknik & Rekayasa (Teknik Elektro / Teknik Sipil / Teknik Mesin / Teknik Kimia / Elektronika)', label: 'Teknik & Rekayasa' },
+              { value: 'Pertanian & Lingkungan (Ilmu Tanah / Teknologi Pangan / Lingkungan Hidup / Agronomi)', label: 'Pertanian / Lingkungan' },
             ]
           },
           {
@@ -6238,22 +6293,32 @@ Pada bab ini, kita telah mempelajari:
           },
           {
             id: 'tujuan', label: 'Tujuan Praktikum',
-            placeholder: 'Contoh:\n1. Menentukan kadar vitamin C dalam sampel buah jeruk\n2. Membandingkan kadar vitamin C antar varietas jeruk\n3. Memahami prinsip titrasi redoks iodometri',
+            placeholder: 'Contoh:\n1. Menentukan kadar vitamin C dalam sampel buah jeruk\n2. Membandingkan kadar vitamin C antar varietas jeruk\n3. Memahami prinsip titrasi redoks iodometri\n\n(Gunakan kata kerja operasional: menentukan, menganalisis, membandingkan, menguji, mengidentifikasi)',
+            isTextarea: true,
+          },
+          {
+            id: 'hipotesis', label: 'Hipotesis / Prediksi Awal (opsional)',
+            placeholder: 'Apa yang kamu prediksi akan terjadi sebelum percobaan?\nContoh:\n• "Diduga jeruk lemon memiliki kadar vitamin C lebih tinggi daripada jeruk siam karena rasanya lebih asam"\n• "Diperkirakan periode bandul akan berbanding lurus dengan akar panjang tali"\n• Atau kosongkan jika tidak diwajibkan',
             isTextarea: true,
           },
           {
             id: 'alat_bahan', label: 'Alat dan Bahan yang Digunakan',
-            placeholder: 'Contoh:\nAlat: Buret 50 mL, Erlenmeyer 250 mL, statif & klem, pipet tetes, timbangan analitik\nBahan: Sampel jeruk (3 varietas), larutan iodium 0.01 N, larutan kanji 1%, aquadest',
+            placeholder: 'Contoh:\nAlat: Buret 50 mL, Erlenmeyer 250 mL, statif & klem, pipet tetes 5 mL, timbangan analitik (ketelitian 0.0001 g)\nBahan: Sampel jeruk (3 varietas, masing-masing 100 g), larutan iodium 0.01 N, larutan kanji 1% (indikator), aquadest\n\nSertakan spesifikasi: ukuran, konsentrasi, grade/kemurnian jika ada',
             isTextarea: true,
           },
           {
             id: 'prosedur', label: 'Prosedur / Langkah Kerja',
-            placeholder: 'Jelaskan langkah-langkah yang kamu lakukan selama praktikum:\n1. Ditimbang 10 gram sampel buah jeruk...\n2. Ditambahkan 50 mL aquadest...\n3. Dititrasi dengan larutan iodium 0.01 N hingga...',
+            placeholder: 'Jelaskan langkah-langkah yang dilakukan:\n1. Ditimbang 10.00 gram sampel buah jeruk siam dengan timbangan analitik\n2. Dimasukkan ke dalam mortar, dihaluskan, ditambahkan 50 mL aquadest\n3. Disaring dengan kertas saring Whatman No. 1 ke dalam Erlenmeyer\n4. Ditambahkan 3 tetes indikator kanji 1%\n5. Dititrasi dengan larutan iodium 0.01 N dari buret hingga terbentuk warna biru permanen\n6. Dicatat volume titrasi (VT)',
             isTextarea: true,
           },
           {
             id: 'data_hasil', label: 'Data Hasil Pengamatan / Eksperimen',
-            placeholder: 'Masukkan data yang kamu peroleh:\nContoh:\n- Jeruk Siam: V titrasi = 12.5 mL, 12.3 mL, 12.6 mL\n- Jeruk Medan: V titrasi = 9.8 mL, 10.1 mL, 9.9 mL\n- Perubahan warna: jernih → biru\n\nAtau deskripsikan pengamatan kualitatif jika tidak ada data numerik.',
+            placeholder: 'Masukkan semua data yang diperoleh:\nContoh KUANTITATIF:\n- Jeruk Siam: V titrasi = 12.5 mL; 12.3 mL; 12.6 mL (3 ulangan)\n- Jeruk Medan: V titrasi = 9.8 mL; 10.1 mL; 9.9 mL\n- Jeruk Lemon: V titrasi = 18.2 mL; 17.9 mL; 18.1 mL\n\nContoh KUALITATIF:\n- Perubahan warna: jernih → biru pekat pada V titrasi 12.5 mL\n- Bau: khas citrus, tidak ada endapan\n\nJika data belum ada, ketik: "Data belum tersedia — buat template tabel dan contoh analisis"',
+            isTextarea: true,
+          },
+          {
+            id: 'kendala', label: 'Kendala / Anomali Selama Praktikum (opsional)',
+            placeholder: 'Contoh:\n• "Titik akhir titrasi sulit ditentukan karena warna biru memudar setelah beberapa menit"\n• "Pembacaan skala buret sulit karena meniskus tidak jelas"\n• "Suhu ruangan berfluktuasi antara 24–28°C selama percobaan"\n\nKendala yang kamu catat akan membantu memperkaya analisis error di pembahasan.',
             isTextarea: true,
           },
           {
@@ -6261,107 +6326,173 @@ Pada bab ini, kita telah mempelajari:
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Laporan lengkap (semua bagian dari Judul hingga Daftar Pustaka)', label: 'Laporan Lengkap' },
-              { value: 'Dasar Teori / Tinjauan Pustaka yang komprehensif', label: 'Dasar Teori Saja' },
-              { value: 'Hasil Pengamatan + Pembahasan + Perhitungan', label: 'Hasil & Pembahasan Saja' },
-              { value: 'Kesimpulan dan Saran berdasarkan data', label: 'Kesimpulan & Saran Saja' },
+              { value: 'Laporan lengkap (semua bagian: Judul, Tujuan, Hipotesis, Dasar Teori, Alat-Bahan, Prosedur, Hasil, Perhitungan, Pembahasan, Kesimpulan, Saran, Daftar Pustaka)', label: 'Laporan Lengkap (semua bagian)' },
+              { value: 'Dasar Teori yang komprehensif dengan referensi terkini (min. 5 sumber)', label: 'Dasar Teori + Referensi' },
+              { value: 'Tabel Hasil + Perhitungan lengkap + Analisis Error', label: 'Hasil + Perhitungan + Error' },
+              { value: 'Pembahasan mendalam yang menghubungkan data dengan teori', label: 'Pembahasan Mendalam' },
+              { value: 'Kesimpulan menjawab tujuan + Saran perbaikan prosedur', label: 'Kesimpulan + Saran' },
             ]
           },
         ]}
-        taskTemplate={i => `Kamu adalah asisten akademik spesialis laporan praktikum untuk bidang ${i.bidang || 'sains dan teknik'}.
+        taskTemplate={i => {
+          const bk = bidangKey(i.bidang || '');
+          const spesifikBidang = bidangGuidance[bk] || bidangGuidance['kimia'];
+          return `Kamu adalah dosen pembimbing praktikum dan ahli penulisan laporan ilmiah untuk bidang ${i.bidang || 'sains dan teknik'}.
 
-Buat ${i.bagian || 'laporan praktikum lengkap'} untuk:
+Buat **${i.bagian || 'laporan praktikum lengkap'}** dengan kualitas akademis tinggi.
 
-**BIDANG:** ${i.bidang || '—'}
-**JUDUL PERCOBAAN:** ${i.judul || '—'}
-**TUJUAN PRAKTIKUM:**
+═══════════════════════════════════════
+DATA PRAKTIKUM
+═══════════════════════════════════════
+• Bidang        : ${i.bidang || '—'}
+• Judul         : ${i.judul || '—'}
+• Hipotesis     : ${i.hipotesis || 'Tidak dicantumkan'}
+• Kendala       : ${i.kendala || 'Tidak ada kendala khusus'}
+
+TUJUAN PRAKTIKUM:
 ${i.tujuan || '—'}
-**ALAT DAN BAHAN:**
+
+ALAT DAN BAHAN:
 ${i.alat_bahan || '—'}
-**PROSEDUR KERJA:**
+
+PROSEDUR KERJA:
 ${i.prosedur || '—'}
-**DATA HASIL PENGAMATAN:**
+
+DATA HASIL PENGAMATAN:
 ${i.data_hasil || '—'}
 
-PANDUAN PENULISAN LAPORAN PRAKTIKUM:
+═══════════════════════════════════════
+STANDAR PENULISAN LAPORAN PRAKTIKUM
+═══════════════════════════════════════
 
-FORMAT UMUM LAPORAN PRAKTIKUM:
-1. **Judul Percobaan** — judul jelas, spesifik, mencerminkan isi
-2. **Tujuan** — pernyataan tujuan terukur (menggunakan kata kerja operasional: menentukan, menganalisis, membandingkan)
-3. **Dasar Teori** — konsep/prinsip ilmiah yang mendasari percobaan, dengan referensi terkini (3–5 sumber)
-4. **Alat dan Bahan** — daftar lengkap dengan spesifikasi/konsentrasi
-5. **Prosedur Kerja** — langkah sistematis, kronologis, passive voice (bukan "saya melakukan...")
-6. **Hasil Pengamatan** — tabel data, grafik, atau deskripsi pengamatan yang jelas dan terorganisir
-7. **Pembahasan** — analisis data menggunakan teori, jelaskan anomali/error jika ada, bandingkan dengan literatur
-8. **Perhitungan** (jika ada) — rumus lengkap, substitusi nilai, satuan jelas
-9. **Kesimpulan** — jawab setiap tujuan secara ringkas berdasarkan data
-10. **Saran** — perbaikan prosedur, sumber error, pengembangan lebih lanjut
-11. **Daftar Pustaka** — format APA 7th, minimal 3 referensi relevan
+FORMAT WAJIB (sesuaikan dengan bagian yang diminta):
+1. **Judul** — spesifik, mencerminkan metode dan sampel (contoh: "Penentuan X dalam Y dengan Metode Z")
+2. **Tujuan** — kata kerja operasional terukur (menentukan, menganalisis, membandingkan, mengidentifikasi)
+3. **Hipotesis** — pernyataan prediktif yang dapat diuji (jika ada)
+4. **Dasar Teori** — konsep ilmiah yang mendasari percobaan + referensi APA 7th (min. 3–5 sumber terkini)
+5. **Alat dan Bahan** — daftar dengan spesifikasi lengkap (ukuran, konsentrasi, kemurnian, merek)
+6. **Prosedur Kerja** — kalimat pasif ("Ditimbang...", "Ditambahkan..."), kronologis, tidak ada "saya/kami"
+7. **Hasil Pengamatan** — tabel terorganisir dengan header, satuan, dan keterangan; pengamatan kualitatif + kuantitatif
+8. **Perhitungan** — cantumkan rumus lengkap → substitusi nilai dengan satuan → hasil + satuan; contoh perhitungan untuk tiap ulangan
+9. **Pembahasan** — DATA ↔ TEORI ↔ LITERATUR: setiap klaim berbasis data harus dikaitkan dengan prinsip ilmiah; jelaskan anomali; bandingkan nilai eksperimen dengan nilai teoritis/literatur
+10. **Analisis Error** — identifikasi sumber kesalahan (alat, prosedur, pereaksi, human error); hitung % error jika ada nilai referensi
+11. **Kesimpulan** — jawab SETIAP tujuan praktikum secara ringkas berdasarkan data yang diperoleh
+12. **Saran** — perbaikan prosedur + cara meminimalisir error + pengembangan percobaan selanjutnya
+13. **Daftar Pustaka** — format APA 7th, minimal 3 referensi relevan (buku teks + jurnal terbaru 5 tahun)
 
-STANDAR PENULISAN:
-- Gunakan kalimat pasif untuk prosedur dan hasil ("Diperoleh...", "Ditimbang...", "Diamati...")
-- Pembahasan harus mengkaitkan data dengan teori secara eksplisit
-- Sertakan analisis error/ketidakpastian jika relevan
-- Untuk data numerik: sertakan rumus perhitungan dan contoh perhitungan
-- Jika data tidak lengkap, buat template tabel yang bisa diisi + contoh analisis untuk data hipotesis yang masuk akal
+${spesifikBidang}
 
-Hasilkan laporan yang akademis, ilmiah, dan siap dikumpulkan dengan format yang rapi.`}
+KUALITAS YANG DIHARAPKAN:
+- Pembahasan TIDAK boleh hanya mengulang data — harus menginterpretasi dan menghubungkan dengan teori
+- Setiap angka harus disertai satuan yang benar
+- Jika data tidak tersedia/tidak lengkap: buat template tabel + contoh analisis dengan data hipotesis yang realistis, tandai dengan "[ISI DENGAN DATA AKTUAL]"
+- Gunakan format Markdown dengan heading (###) untuk setiap bagian laporan
+
+Hasilkan laporan yang ilmiah, kritis, dan mencerminkan pemahaman mendalam terhadap percobaan.`;
+        }}
       />;
     }
 
     // ── ESSAY AKADEMIS & PERSONAL STATEMENT ─────────────────────────────────
     case 'essay-akademis': {
       const jenisEssayDesc: Record<string, string> = {
-        argumentatif: 'mengembangkan argumen yang kuat dan logis, didukung bukti dan counter-argument, dengan posisi penulis yang tegas',
-        reflektif: 'mengeksplorasi pengalaman pribadi secara kritis dan menghubungkannya dengan konsep akademis atau pelajaran hidup',
-        kritis: 'menganalisis teks/isu/kebijakan secara mendalam dari berbagai perspektif, mengidentifikasi kekuatan dan kelemahan',
-        beasiswa: 'memaparkan motivasi, prestasi, dan rencana kontribusi secara persuasif untuk memenangkan seleksi beasiswa',
-        'personal-kerja': 'menceritakan perjalanan profesional, kompetensi, dan aspirasi karier untuk melamar posisi atau program magang',
-        ekspositori: 'menjelaskan suatu topik secara sistematis dan informatif untuk pembaca umum atau akademis',
+        argumentatif: 'membangun dan mempertahankan satu posisi/klaim yang jelas, didukung argumen logis, bukti, dan counter-argument yang direfutasi secara akademis',
+        reflektif: 'mengeksplorasi pengalaman pribadi secara mendalam dan kritis, lalu menghubungkannya dengan konsep akademis, nilai, atau implikasi yang lebih luas',
+        kritis: 'menganalisis teks, isu, kebijakan, atau fenomena dari berbagai perspektif teoretis; mengidentifikasi asumsi tersembunyi, kekuatan, kelemahan, dan implikasi',
+        beasiswa: 'memaparkan motivasi yang tulus, prestasi yang terverifikasi, dan rencana kontribusi yang konkret dan ambisius — dengan "Show, don\'t tell" untuk memenangkan seleksi beasiswa kompetitif',
+        'personal-kerja': 'menceritakan perjalanan profesional, kompetensi inti, dan aspirasi karier yang selaras dengan nilai dan kebutuhan organisasi yang dituju',
+        ekspositori: 'menjelaskan konsep, proses, atau fenomena secara sistematis, terstruktur, dan mudah dipahami untuk pembaca akademis maupun umum',
+        'persuasif': 'membujuk pembaca untuk mengadopsi suatu pandangan atau melakukan tindakan tertentu, menggunakan logos (logika), ethos (kredibilitas), dan pathos (emosi) secara seimbang',
+      };
+
+      const beasiswaGuide: Record<string, string> = {
+        lpdp: `FORMAT KHUSUS LPDP:
+Essay LPDP biasanya terdiri dari 2 komponen terpisah:
+1. **Rencana Studi** (500–700 kata): universitas & program yang dituju + alasan pemilihan + rencana akademis (mata kuliah, penelitian, dosen pembimbing yang ditargetkan) + bagaimana studi ini memperkuat kompetensimu
+2. **Kontribusi untuk Indonesia** (500–700 kata): masalah konkret Indonesia yang ingin kamu selesaikan + rencana aksi post-studi yang spesifik + bagaimana skill baru mu menjadi solusi + timeline 3–5 tahun setelah lulus
+
+STRATEGI LOLOS LPDP:
+- Reviewer LPDP mencari KESELARASAN: latar belakang → studi → kontribusi harus sambung secara logis
+- Hindari kontribusi yang terlalu umum ("memajukan pendidikan Indonesia") — jadikan konkret dan terukur
+- Sebutkan institusi/sektor/program spesifik tempat kamu akan berkontribusi
+- Cantumkan nama profesor/lab/research group yang ingin kamu join`,
+        bca: `FORMAT KHUSUS BEASISWA BCA FINANCE:
+- Fokus pada kepemimpinan, inovasi keuangan, dan komitmen sektor perbankan/keuangan Indonesia
+- Ceritakan pengalaman kepemimpinan yang menghasilkan dampak terukur
+- Hubungkan studi dengan pengembangan sektor keuangan digital Indonesia
+- Tunjukkan awareness terhadap tantangan industri finansial Indonesia (inklusi keuangan, fintech, dll)`,
+        tanoto: `FORMAT KHUSUS TANOTO FOUNDATION:
+- Strong emphasis on leadership, moral integrity, and community impact
+- Share experiences that demonstrate collaborative leadership and service to others
+- Connect academic goals to creating positive change in Indonesia/Southeast Asia
+- Show character strengths through specific behavioral examples (STAR method)`,
+        djarum: `FORMAT KHUSUS BEASISWA DJARUM:
+- Fokus pada kepemimpinan, kontribusi sosial, dan pengembangan diri
+- Essay biasanya pendek (300–500 kata) — setiap kalimat harus berisi
+- Ceritakan 1 pengalaman kepemimpinan yang paling berkesan dengan dampak konkret
+- Tunjukkan rencana kontribusi yang realistis bagi masyarakat/bangsa`,
+        chevening: `FORMAT KHUSUS CHEVENING (UK):
+- 4 essay terpisah: Leadership, Networking, Study in UK, Career Plan
+- Setiap essay ~500 kata; gunakan STAR method (Situation, Task, Action, Result)
+- Leadership essay: fokus pada 1 contoh kepemimpinan spesifik dengan dampak terukur
+- Networking: ceritakan jaringan yang sudah kamu bangun dan rencana menggunakan alumni network
+- Strong link antara UK degree → career goal → contribution to home country`,
+        umum: `PANDUAN GENERAL BEASISWA:
+- Opening hook: mulai dengan anekdot atau momen spesifik (bukan kalimat generik)
+- Story arc: masalah → perjalanan → pelajaran → visi
+- Tunjukkan research mendalam tentang program beasiswa dan institusi yang dituju
+- Akhiri dengan visi yang spesifik, ambisius, dan menggerakkan`,
       };
 
       return <GenericGenerator
         toolId={toolId}
         title="Generator Essay Akademis & Personal Statement"
-        description="Buat essay argumentatif, reflektif, kritis, atau personal statement beasiswa/kerja yang menjual. Dari outline hingga tulisan lengkap yang berkarakter dan berkualitas akademis."
-        tip="Essay yang bagus punya satu 'benang merah' yang jelas dari pembuka hingga penutup. Untuk personal statement, cerita spesifik dan konkret jauh lebih kuat dari pernyataan umum. Berikan detail nyata dari pengalamanmu."
+        description="Buat essay argumentatif, reflektif, kritis, analitis, atau personal statement beasiswa (LPDP, BCA, Djarum, Chevening) dan kerja/magang yang memenangkan seleksi. Dengan panduan spesifik per program beasiswa dan teknik penulisan yang terbukti efektif."
+        tip="Kunci personal statement yang kuat: cerita SPESIFIK dan KONKRET, bukan pernyataan umum. 'Saya memimpin tim 12 orang membangun sistem informasi desa yang digunakan 3.400 penduduk' jauh lebih kuat dari 'Saya adalah pemimpin yang berdedikasi'. Berikan detail nyata dari hidupmu."
         fields={[
           {
             id: 'jenis', label: 'Jenis Essay',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'argumentatif', label: 'Argumentatif (berikan & pertahankan posisi)' },
-              { value: 'reflektif', label: 'Reflektif (refleksi pengalaman + pelajaran)' },
-              { value: 'kritis', label: 'Analitis-Kritis (analisis teks/isu/kebijakan)' },
-              { value: 'beasiswa', label: 'Personal Statement Beasiswa (LPDP, BCA, Unggulan, dll)' },
+              { value: 'argumentatif', label: 'Argumentatif — bangun & pertahankan posisi' },
+              { value: 'reflektif', label: 'Reflektif — refleksi pengalaman mendalam' },
+              { value: 'kritis', label: 'Analitis-Kritis — analisis teks/isu/kebijakan' },
+              { value: 'ekspositori', label: 'Ekspositori — penjelasan sistematis topik' },
+              { value: 'persuasif', label: 'Persuasif — logos + ethos + pathos' },
+              { value: 'beasiswa', label: 'Personal Statement Beasiswa (LPDP / BCA / Djarum / Chevening / dll)' },
               { value: 'personal-kerja', label: 'Personal Statement Kerja / Magang / Exchange' },
-              { value: 'ekspositori', label: 'Ekspositori (penjelasan sistematis suatu topik)' },
             ]
           },
           {
-            id: 'topik', label: 'Topik / Pertanyaan Essay / Program Beasiswa',
-            placeholder: 'Contoh:\n• Argumentatif: "Apakah kebijakan zero waste menjadi solusi krisis sampah Indonesia?"\n• Beasiswa LPDP: "Tuliskan rencana studimu dan kontribusimu untuk Indonesia setelah lulus"\n• Reflektif: "Pengalaman kepemimpinan yang paling membentuk karaktermu"\n• Magang: "Mengapa kamu tertarik bergabung dengan program ini?"',
+            id: 'program_target', label: 'Program Beasiswa / Posisi yang Dituju',
+            placeholder: 'Contoh:\n• LPDP Reguler 2025 — bidang Teknik Informatika, University of Melbourne\n• Beasiswa BCA Finance 2025 — S1 Manajemen / Akuntansi\n• Djarum Plus Scholarship\n• Chevening Scholarship 2025/26 — MSc Development Studies, LSE\n• Magang Google STEP Program 2025\n• Exchange AFS/YFU ke Jepang 2025\n\nAtau kosongkan jika bukan beasiswa/magang tertentu',
             isTextarea: true,
           },
           {
-            id: 'latar_penulis', label: 'Latar Belakang / Poin Penting yang Ingin Disampaikan',
-            placeholder: 'Ceritakan tentang dirimu yang relevan dengan essay ini:\n• Prestasi/pengalaman spesifik yang ingin ditonjolkan\n• Posisi/argumen yang ingin kamu pertahankan\n• Momen kunci yang membentukmu\n• Target program/instansi (untuk beasiswa/kerja)\n\nSemakin spesifik, semakin autentik hasilnya.',
+            id: 'topik_prompt', label: 'Topik Essay / Pertanyaan Resmi dari Program',
+            placeholder: 'Tempel pertanyaan/prompt resmi dari formulir pendaftaran:\n• "Ceritakan pengalaman kepemimpinanmu yang paling berkesan"\n• "Apa rencana studimu dan bagaimana kontribusimu untuk Indonesia?"\n• "Describe a challenge you faced and how you overcame it"\n• "Mengapa kamu layak mendapatkan beasiswa ini?"\n\nAtau untuk essay tugas: "Analisislah dampak revolusi industri 4.0 terhadap ketenagakerjaan Indonesia"',
             isTextarea: true,
           },
           {
-            id: 'target_pembaca', label: 'Target / Tujuan Essay',
-            placeholder: 'Contoh: "Tugas kuliah Bahasa Indonesia untuk dosen Prof. X", "Seleksi beasiswa LPDP 2025 bidang Teknik", "Aplikasi magang Google Indonesia batch 2025"',
+            id: 'prestasi_pengalaman', label: 'Prestasi & Pengalaman Kunci',
+            placeholder: 'Daftarkan poin-poin terkuat yang ingin ditonjolkan:\n• IPK 3.87/4.00, predikat cumlaude\n• Ketua BEM Fakultas 2023–2024, 1.200 anggota, 15 program kerja\n• Juara 1 Kompetisi Riset Nasional PIMNAS 2023, tim 3 orang\n• Magang di Kemendikbud 3 bulan — membantu pengembangan kurikulum Merdeka Belajar\n• Relawan BNPB pasca-gempa Cianjur 2022\n• Penelitian tugas akhir tentang AI untuk deteksi dini kanker payudara\n\nSemakin spesifik (nama program, angka, dampak), semakin kuat essay-nya.',
+            isTextarea: true,
+          },
+          {
+            id: 'visi_kontribusi', label: 'Visi & Rencana Kontribusi (untuk beasiswa/kerja)',
+            placeholder: 'Ceritakan apa yang ingin kamu capai:\n• Rencana studi/karier ke depan\n• Masalah yang ingin kamu selesaikan\n• Kontribusi konkret untuk Indonesia/masyarakat\n• Kenapa program ini (dan bukan yang lain) adalah jalur yang tepat untuk mewujudkannya\n\nContoh: "Setelah lulus S2 di bidang Public Policy dari LSE, saya akan bergabung dengan Bappenas sebagai analis kebijakan pendidikan untuk mereformasi sistem evaluasi guru nasional..."',
+            isTextarea: true,
           },
           {
             id: 'panjang', label: 'Panjang Essay',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: '400–600 kata (essay pendek, 1–2 halaman)', label: '400–600 kata' },
-              { value: '600–900 kata (essay sedang, 2–3 halaman)', label: '600–900 kata' },
-              { value: '900–1200 kata (essay panjang, 3–4 halaman)', label: '900–1.200 kata' },
-              { value: '1200–1800 kata (essay extended, 4–6 halaman)', label: '1.200–1.800 kata' },
+              { value: '300–500 kata (essay pendek/formulir online)', label: '300–500 kata' },
+              { value: '500–700 kata (standar beasiswa nasional)', label: '500–700 kata' },
+              { value: '700–1000 kata (essay kompetitif)', label: '700–1.000 kata' },
+              { value: '1000–1500 kata (essay panjang/tugas kuliah)', label: '1.000–1.500 kata' },
             ]
           },
           {
@@ -6369,166 +6500,366 @@ Hasilkan laporan yang akademis, ilmiah, dan siap dikumpulkan dengan format yang 
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'Outline + kerangka argumen essay yang siap dikembangkan', label: 'Outline & Kerangka Dulu' },
-              { value: 'Essay lengkap dari paragraf pembuka hingga penutup', label: 'Essay Lengkap Langsung' },
-              { value: 'Pembuka (hook) yang kuat + outline sisa essay', label: 'Hook Pembuka + Outline' },
+              { value: 'Essay lengkap siap submit dengan bahasa yang autentik dan mengalir', label: 'Essay Lengkap Siap Submit' },
+              { value: 'Outline + kerangka argumen + poin-poin tiap paragraf sebelum ditulis penuh', label: 'Outline + Kerangka Dulu' },
+              { value: 'Pembuka (hook) yang sangat kuat + outline sisa essay', label: 'Hook Kuat + Outline' },
+              { value: 'Revisi dan perkuat essay yang sudah ada — isi dengan draft di kolom prestasi/pengalaman', label: 'Revisi & Perkuat Essay Existing' },
             ]
           },
         ]}
         taskTemplate={i => {
-          const jenisDesc = jenisEssayDesc[i.jenis] || 'mengembangkan argumen yang terstruktur dan persuasif';
-          return `Kamu adalah penulis akademik dan mentor personal statement berpengalaman yang membantu mahasiswa Indonesia.
+          const jenisDesc = jenisEssayDesc[i.jenis] || jenisEssayDesc['argumentatif'];
+          const isBeasiswa = i.jenis === 'beasiswa';
+          const isPersonalKerja = i.jenis === 'personal-kerja';
 
-Buat ${i.output || 'essay lengkap'} berupa essay ${i.jenis || 'akademis'} dengan pendekatan: ${jenisDesc}.
+          let beasiswaPanduan = '';
+          if (isBeasiswa && i.program_target) {
+            const prog = i.program_target.toLowerCase();
+            if (prog.includes('lpdp')) beasiswaPanduan = beasiswaGuide['lpdp'];
+            else if (prog.includes('bca')) beasiswaPanduan = beasiswaGuide['bca'];
+            else if (prog.includes('tanoto')) beasiswaPanduan = beasiswaGuide['tanoto'];
+            else if (prog.includes('djarum')) beasiswaPanduan = beasiswaGuide['djarum'];
+            else if (prog.includes('chevening')) beasiswaPanduan = beasiswaGuide['chevening'];
+            else beasiswaPanduan = beasiswaGuide['umum'];
+          }
 
-**TOPIK / PERTANYAAN:** ${i.topik || '—'}
-**PANJANG:** ${i.panjang || '600–900 kata'}
-**TARGET PEMBACA / TUJUAN:** ${i.target_pembaca || '—'}
-**LATAR BELAKANG PENULIS / POIN PENTING:**
-${i.latar_penulis || '—'}
+          return `Kamu adalah mentor personal statement dan penulis akademik senior yang telah membantu ratusan mahasiswa Indonesia berhasil mendapatkan beasiswa kompetitif dan posisi impian mereka.
 
-PANDUAN PENULISAN ESSAY BERKUALITAS:
+Buat **${i.output || 'essay lengkap'}** berupa essay ${i.jenis || 'akademis'}.
 
-STRUKTUR ESSAY YANG KUAT:
-1. **Pembuka (Hook)** — kalimat pertama yang langsung menarik perhatian. Hindari kliché seperti "Di era globalisasi ini..." atau "Sejak kecil saya selalu...". Gunakan: anekdot spesifik, statistik mengejutkan, pertanyaan retoris yang tajam, atau pernyataan berani.
-2. **Thesis Statement** — 1–2 kalimat yang menyatakan posisi/argumen utama/inti pesan dengan jelas
-3. **Body Paragraphs** — setiap paragraf punya 1 ide utama (topic sentence) + elaborasi + bukti/contoh + transisi
-4. **Kesimpulan** — bukan sekadar rangkuman, tapi sintesis dan implikasi ke depan; kembali ke hook secara elegan
+PENDEKATAN: ${jenisDesc}
 
-UNTUK ESSAY BEASISWA / PERSONAL STATEMENT:
-- Gunakan "Show, don't tell" — bukan "Saya adalah orang yang berdedikasi" tapi ceritakan momen konkret yang membuktikannya
-- Hubungkan pengalaman → pelajaran → rencana masa depan secara organik
-- Spesifik tentang program/institusi yang dituju (tunjukkan riset)
-- Akhiri dengan visi yang ambisius tapi realistis
+═══════════════════════════════════════
+INPUT DARI PENGGUNA
+═══════════════════════════════════════
+• Program/Tujuan   : ${i.program_target || 'Tidak spesifik'}
+• Panjang Target   : ${i.panjang || '500–700 kata'}
+• Output Diminta   : ${i.output || 'Essay lengkap'}
 
-UNTUK ESSAY ARGUMENTATIF / KRITIS:
-- Sajikan counter-argument dengan jujur, lalu refutasi dengan logis
-- Gunakan transisi yang smooth: "Di sisi lain...", "Meskipun demikian...", "Justru di sinilah..."
-- Bedakan antara fakta, opini, dan inferensi
+TOPIK / PROMPT RESMI:
+${i.topik_prompt || '—'}
 
-GAYA BAHASA:
-- Hindari kalimat terlalu panjang (maks 30 kata per kalimat)
-- Gunakan kata kerja aktif dan spesifik
-- Variasikan panjang kalimat untuk ritme yang dinamis
-- Bahasa Indonesia baku tapi tidak kaku — tetap terasa manusiawi
+PRESTASI & PENGALAMAN KUNCI:
+${i.prestasi_pengalaman || '—'}
 
-Hasilkan essay yang autentik, berkarakter kuat, dan langsung menunjukkan kualitas penulis.`;
+VISI & RENCANA KONTRIBUSI:
+${i.visi_kontribusi || '—'}
+
+═══════════════════════════════════════
+PANDUAN PENULISAN ESSAY BERKUALITAS TINGGI
+═══════════════════════════════════════
+
+STRUKTUR YANG TERBUKTI EFEKTIF:
+
+**PEMBUKA (Hook — 10% dari essay)**
+❌ HINDARI: "Di era globalisasi ini...", "Sejak kecil saya selalu bermimpi...", "Menurut KBBI..."
+✅ GUNAKAN: Anekdot spesifik yang relevan | Statistik/fakta mengejutkan | Pertanyaan retoris yang memicu rasa ingin tahu | Pernyataan paradoksal yang menarik
+
+**THESIS/BENANG MERAH**
+Satu kalimat yang menyatakan inti pesan, posisi, atau tujuan essay secara kristal jelas. Ini adalah "jiwa" essay.
+
+**BODY (70–75% dari essay)**
+Setiap paragraf: Topic Sentence → Elaborasi/Evidence → Analysis/So What? → Transisi
+- Gunakan prinsip "Show, don't tell": bukan "saya adalah pemimpin yang tegas" tapi deskripsikan tindakan konkret + dampak terukur
+- Teknik STAR (untuk personal statement): Situation → Task → Action → Result (sertakan angka/ukuran dampak)
+
+**PENUTUP (15–20% dari essay)**
+- Bukan sekadar rangkuman — tambahkan "So what?" untuk pembaca
+- Kembali ke hook secara elegan ("callback")
+- Akhiri dengan kalimat yang memorable dan forward-looking
+
+${isBeasiswa ? beasiswaPanduan : ''}
+${isPersonalKerja ? `FORMAT PERSONAL STATEMENT KERJA/MAGANG:
+- Research mendalam tentang perusahaan/program (tunjukkan kamu tahu mereka, bukan sekadar "saya tertarik bergabung karena perusahaan ini sangat bergengsi")
+- Alignment: hubungkan pengalaman + skill + nilai-nilaimu dengan kebutuhan/budaya organisasi
+- Contribution mindset: bukan "apa yang bisa saya pelajari" tapi "apa yang bisa saya kontribusikan dari hari pertama"
+- Closing: ekspresikan antusiasme yang genuine dan spesifik, bukan generik` : ''}
+
+PRINSIP BAHASA:
+- Kalimat aktif dan spesifik, maks 25–30 kata per kalimat
+- Variasikan panjang kalimat untuk ritme: panjang → pendek → medium
+- Setiap kata harus earn its place — tidak ada kalimat pengisi
+- Bahasa Indonesia baku tapi tetap bernafas dan manusiawi (bukan kaku seperti surat resmi)
+- Hindari kata-kata klise: "berdedikasi", "kerja keras", "passionate", "mumpuni"
+
+STANDAR KUALITAS:
+- Essay ini harus terasa seperti ditulis oleh manusia nyata dengan kepribadian unik, bukan template AI
+- Setiap klaim harus didukung bukti atau contoh konkret dari input yang diberikan
+- Jika data tidak cukup, tandai dengan [TAMBAHKAN DETAIL SPESIFIK DARI PENGALAMANMU] di bagian yang perlu diperkuat
+
+Hasilkan essay yang autentik, berkarakter kuat, dan secara emosional menggerakkan pembaca — sekaligus memenuhi semua kriteria seleksi yang relevan.`;
         }}
       />;
     }
 
     // ── REVIEW / ULASAN ARTIKEL JURNAL ──────────────────────────────────────
     case 'review-jurnal': {
-      const fokusReviewDesc: Record<string, string> = {
-        metodologi: 'desain penelitian, pemilihan metode, instrumen, sampel, dan ketepatan analisis data',
-        temuan: 'hasil utama penelitian, signifikansi statistik/praktis, interpretasi data, dan kontribusi pengetahuan baru',
-        teoritis: 'landasan teori, kerangka konseptual, relevansi teori yang digunakan, dan kontribusi pada pengembangan teori',
-        komprehensif: 'semua aspek: tujuan, metodologi, temuan, limitasi, dan implikasi secara seimbang',
-        tugas: 'semua komponen yang umumnya diminta dosen: ringkasan, analisis kritis, kelebihan, kekurangan, dan relevansi',
+      const frameworkCriteria: Record<string, string> = {
+        umum: `KRITERIA REVIEW AKADEMIS UMUM:
+□ Relevansi & originalitas: apakah pertanyaan penelitian baru dan penting?
+□ Kejelasan tujuan: apakah tujuan dinyatakan secara eksplisit dan terukur?
+□ Kesesuaian metode: apakah metode yang dipilih tepat untuk menjawab pertanyaan?
+□ Kualitas sampel: ukuran, representativitas, prosedur sampling, kriteria inklusi/eksklusi
+□ Validitas & reliabilitas: bagaimana instrumen divalidasi?
+□ Analisis data: apakah teknik analisis sesuai dengan jenis data dan tujuan?
+□ Interpretasi: apakah kesimpulan didukung oleh data yang disajikan?
+□ Limitasi: apakah penulis mengakui keterbatasan dengan jujur?
+□ Kontribusi: apa yang baru ditambahkan ke body of knowledge?`,
+        casp_kuantitatif: `KRITERIA CASP (Critical Appraisal Skills Programme) — STUDI KUANTITATIF:
+VALIDITAS INTERNAL:
+□ Apakah penelitian membahas pertanyaan yang jelas dan terfokus?
+□ Apakah desain penelitian sesuai (RCT/kohort/kasus-kontrol/cross-sectional)?
+□ Apakah randomisasi dilakukan dengan benar? (untuk RCT)
+□ Apakah semua partisipan yang masuk studi diperhitungkan di akhir?
+□ Apakah blinding/masking diterapkan? (untuk RCT)
+□ Apakah kelompok comparator setara di awal?
+□ Apakah semua hasil yang relevan diukur dengan cara yang sama?
+
+HASIL:
+□ Seberapa besar efek intervensi/hubungan yang ditemukan?
+□ Seberapa presisi estimasi efek? (confidence interval, p-value)
+□ Apakah hasil dapat dipercaya? (bias, confounding)
+
+RELEVANSI:
+□ Apakah hasil bisa digeneralisasi ke populasi lain?
+□ Apakah semua outcome yang penting dipertimbangkan?
+□ Apakah manfaat sepadan dengan risiko dan biaya?`,
+        casp_kualitatif: `KRITERIA CASP — PENELITIAN KUALITATIF:
+□ Apakah ada pernyataan yang jelas tentang tujuan penelitian?
+□ Apakah metode kualitatif sesuai untuk menjawab pertanyaan riset?
+□ Apakah desain penelitian sesuai untuk menjawab tujuan?
+□ Apakah strategi rekrutmen sesuai dengan pertanyaan penelitian?
+□ Apakah data dikumpulkan dengan cara yang menjawab pertanyaan riset?
+□ Apakah hubungan antara peneliti dan partisipan dipertimbangkan secara memadai? (reflexivity)
+□ Apakah pertimbangan etis diperhatikan?
+□ Apakah analisis data cukup ketat? (coding, saturation, member checking)
+□ Apakah ada pernyataan temuan yang jelas?
+□ Seberapa berharga penelitian ini? (transferability, credibility)`,
+        prisma: `KRITERIA PRISMA — SYSTEMATIC LITERATURE REVIEW / META-ANALISIS:
+TITLE & ABSTRACT:
+□ Mengidentifikasi sebagai SLR atau meta-analisis
+
+INTRODUCTION:
+□ Rasional: latar belakang dan relevansi review
+□ Tujuan: pertanyaan riset yang jelas (PICO/SPIDER framework)
+
+METHODS:
+□ Protocol: apakah protokol terdaftar (PROSPERO/OSF)?
+□ Kriteria eligibilitas: jelas dan eksplisit
+□ Sumber informasi: database yang digunakan
+□ Strategi pencarian: lengkap dan reproducible
+□ Seleksi studi: proses skrining, inter-rater reliability
+□ Ekstraksi data: proses yang sistematis
+□ Risk of bias: apakah RoB assessment dilakukan per studi?
+□ Efek summary: ukuran efek yang digunakan
+
+RESULTS:
+□ Seleksi studi: PRISMA flow diagram
+□ Karakteristik studi: tabel ringkasan
+□ Risk of bias per studi
+□ Efek + ukuran ketidakpastian (CI)
+
+DISCUSSION:
+□ Interpretasi hasil dengan konteks bukti
+□ Limitasi review
+□ Implikasi untuk praktik dan penelitian`,
+        grade: `KRITERIA GRADE (Grading of Recommendations, Assessment, Development and Evaluation):
+Evaluasi 4 domain penurunan kualitas bukti:
+□ Risk of bias: apakah ada risiko bias dalam studi-studi yang dimasukkan?
+□ Inconsistency: apakah ada heterogenitas yang tidak dapat dijelaskan?
+□ Indirectness: apakah populasi/intervensi/outcome berbeda dari yang dituju?
+□ Imprecision: apakah confidence interval terlalu lebar?
+□ Publication bias: apakah ada bukti publication bias (funnel plot)?
+
+Tingkat kepercayaan bukti:
+⊕⊕⊕⊕ High — Very confident that true effect is close to estimated effect
+⊕⊕⊕○ Moderate — Moderately confident; true effect likely close to estimate
+⊕⊕○○ Low — Limited confidence; true effect might differ substantially
+⊕○○○ Very Low — Very little confidence in effect estimate
+
+Implikasi untuk rekomendasi (Strong vs Conditional)`,
+        tugas: `FORMAT TUGAS REVIEW JURNAL (STANDAR DOSEN):
+Struktur yang umumnya diminta:
+I. IDENTITAS ARTIKEL (judul, penulis, jurnal, tahun, DOI)
+II. RINGKASAN ARTIKEL (1–2 paragraf, tanpa opini)
+   - Tujuan/RQ penelitian
+   - Metodologi (desain, sampel, instrumen, analisis)
+   - Temuan utama
+   - Kesimpulan penulis
+III. ANALISIS KRITIS
+   - Kelebihan artikel (min. 3 poin + alasan)
+   - Kekurangan/Limitasi (min. 3 poin + alasan)
+IV. RELEVANSI & KONTRIBUSI
+   - Kontribusi terhadap pengembangan ilmu
+   - Implikasi praktis
+   - Relevansi dengan topik tugas/skripsi
+V. KESIMPULAN REVIEWER (bukan kesimpulan artikel)
+VI. DAFTAR PUSTAKA`,
       };
 
       return <GenericGenerator
         toolId={toolId}
         title="Review / Ulasan Artikel Jurnal"
-        description="Analisis dan buat ulasan komprehensif dari satu artikel jurnal — ringkasan terstruktur, identifikasi tujuan/metode/temuan, analisis kritis, evaluasi kualitas penelitian, dan implikasi. Tugas ulasan jurnal jadi mudah dan mendalam."
-        tip="Untuk hasil terbaik, masukkan abstrak atau bagian inti artikel yang ingin kamu review. Jika punya full text, salin bagian metode dan temuan utamanya. Semakin banyak detail artikel yang kamu berikan, semakin tepat dan kritis ulasannya."
+        description="Analisis dan buat ulasan komprehensif dari satu artikel jurnal dengan framework yang tepat — CASP untuk kuantitatif/kualitatif, PRISMA untuk SLR, GRADE untuk meta-analisis, atau format tugas kuliah standar. Output: ringkasan terstruktur, analisis kritis berlapis, evaluasi kualitas, dan skor kelayakan."
+        tip="Paste abstrak + bagian Metode + Hasil dari artikel ke kolom 'Isi Artikel' untuk ulasan yang paling akurat. Semakin banyak teks asli yang kamu berikan, semakin tajam dan spesifik analisis kritisnya."
         fields={[
           {
-            id: 'identitas', label: 'Identitas Artikel (Judul, Penulis, Jurnal, Tahun)',
-            placeholder: 'Contoh:\nJudul: "The Effect of Project-Based Learning on Student Critical Thinking Skills"\nPenulis: Rizki Amalia, Dwi Santoso\nJurnal: Jurnal Pendidikan IPA Indonesia, Vol. 12 No. 2\nTahun: 2023, DOI: 10.15294/jpii.v12i2.xxxxx',
+            id: 'identitas', label: 'Identitas Lengkap Artikel',
+            placeholder: 'Judul: "The Effect of Project-Based Learning on Student Critical Thinking Skills"\nPenulis: Rizki Amalia, Dwi Santoso\nJurnal: Jurnal Pendidikan IPA Indonesia, Vol. 12 No. 2, hlm. 145–157\nTahun: 2023 | DOI: 10.15294/jpii.v12i2.xxxxx\nIndexing: SINTA 2 / Scopus Q3 / Web of Science',
             isTextarea: true,
           },
           {
-            id: 'isi_artikel', label: 'Isi Artikel (Abstrak / Bagian Penting)',
-            placeholder: 'Tempel abstrak artikel di sini, atau ringkasan poin-poin utamanya:\n\nContoh:\nTujuan: Penelitian ini bertujuan menguji pengaruh PBL terhadap kemampuan berpikir kritis...\nMetode: Quasi-eksperimen, 60 mahasiswa, pre-post test design...\nHasil: Kelompok eksperimen menunjukkan peningkatan signifikan (p<0.05)...\nKesimpulan: PBL efektif meningkatkan berpikir kritis...',
-            isTextarea: true,
-          },
-          {
-            id: 'fokus', label: 'Fokus Review',
+            id: 'jenis_artikel', label: 'Jenis / Desain Penelitian',
             placeholder: '',
             type: 'radio',
             options: [
-              { value: 'komprehensif', label: 'Review Komprehensif (semua aspek)' },
+              { value: 'Kuantitatif (eksperimen, quasi-eksperimen, survei, korelasional, kausal-komparatif)', label: 'Kuantitatif' },
+              { value: 'Kualitatif (fenomenologi, grounded theory, studi kasus, etnografi, narrative inquiry)', label: 'Kualitatif' },
+              { value: 'Mixed Methods (kombinasi kuantitatif dan kualitatif secara bersamaan atau sekuensial)', label: 'Mixed Methods' },
+              { value: 'Systematic Literature Review atau Meta-Analisis dari berbagai studi primer', label: 'SLR / Meta-Analisis' },
+              { value: 'Konseptual / Teoretis (tanpa data empiris, pengembangan teori/framework)', label: 'Konseptual / Teoritis' },
+              { value: 'Research & Development / Design-Based Research / Pengembangan Produk', label: 'R&D / Pengembangan' },
+            ]
+          },
+          {
+            id: 'isi_artikel', label: 'Isi Artikel (Abstrak + Metode + Hasil)',
+            placeholder: 'Paste bagian-bagian penting artikel di sini:\n\nABSTRAK:\n[paste abstrak]\n\nMETODE:\n[deskripsi metode: desain, sampel, instrumen, prosedur, analisis]\n\nHASIL/TEMUAN:\n[temuan utama, tabel/angka kunci, signifikansi statistik]\n\nKESIMPULAN PENULIS:\n[apa yang diklaim penulis sebagai kontribusi]\n\nJika tidak punya full text, ringkaskan poin-poin utama dari tiap bagian.',
+            isTextarea: true,
+          },
+          {
+            id: 'framework', label: 'Framework / Pendekatan Review',
+            placeholder: '',
+            type: 'radio',
+            options: [
               { value: 'tugas', label: 'Format Tugas Kuliah (ringkasan + kritis + kelebihan-kekurangan)' },
-              { value: 'metodologi', label: 'Fokus Metodologi Penelitian' },
-              { value: 'temuan', label: 'Fokus Temuan & Kontribusi' },
-              { value: 'teoritis', label: 'Fokus Kerangka Teoritis' },
+              { value: 'umum', label: 'Review Akademis Komprehensif (semua dimensi)' },
+              { value: 'casp_kuantitatif', label: 'CASP Kuantitatif (RCT / eksperimen / survei)' },
+              { value: 'casp_kualitatif', label: 'CASP Kualitatif (fenomenologi / grounded theory / studi kasus)' },
+              { value: 'prisma', label: 'PRISMA (Systematic Review / Meta-Analisis)' },
+              { value: 'grade', label: 'GRADE (evaluasi kekuatan bukti untuk kebijakan/klinis)' },
             ]
           },
           {
             id: 'tujuan_reviewer', label: 'Tujuan Review Ini',
-            placeholder: 'Contoh: "Tugas UTS mata kuliah Metodologi Penelitian", "Bahan tinjauan pustaka untuk skripsi tentang PBL", "Latihan critical thinking untuk seminar jurnal"',
+            placeholder: 'Contoh:\n• "Tugas UAS mata kuliah Metodologi Penelitian Kuantitatif"\n• "Bahan tinjauan pustaka untuk skripsi tentang pengaruh PBL terhadap kemampuan berpikir kritis"\n• "Critical appraisal untuk Jurnal Club Lab Kesehatan Masyarakat"\n• "Mengevaluasi kelayakan artikel untuk dikutip dalam proposal saya"',
           },
           {
-            id: 'posisi_reviewer', label: 'Sudut Pandang Reviewer (opsional)',
-            placeholder: 'Contoh: "Mahasiswa S1 Pendidikan Fisika yang sedang menyusun skripsi tentang model pembelajaran" atau kosongkan jika tidak perlu',
+            id: 'posisi_reviewer', label: 'Posisi & Konteks Reviewer',
+            placeholder: 'Contoh: "Mahasiswa S1 Pendidikan Matematika, sedang menyusun skripsi, butuh artikel ini untuk landasan model pembelajaran" atau "Dosen yang akan mengevaluasi artikel ini untuk referensi buku ajar"',
+          },
+          {
+            id: 'penilaian', label: 'Sertakan Penilaian / Skor Kualitas',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'Ya — berikan skor kualitas artikel (skala 1–5) + kategori kelayakan penggunaan', label: 'Ya, sertakan skor & penilaian' },
+              { value: 'Tidak perlu skor, cukup ulasan deskriptif-analitis', label: 'Tidak perlu skor' },
+            ]
           },
         ]}
         taskTemplate={i => {
-          const fokusDesc = fokusReviewDesc[i.fokus] || fokusReviewDesc['komprehensif'];
-          return `Kamu adalah reviewer akademik berpengalaman yang menulis ulasan artikel jurnal ilmiah dengan standar tinggi.
+          const fw = i.framework || 'umum';
+          const frameworkGuide = frameworkCriteria[fw] || frameworkCriteria['umum'];
+          const isTugas = fw === 'tugas';
+          return `Kamu adalah reviewer jurnal akademik senior dan dosen metodologi penelitian dengan pengalaman mendalam dalam critical appraisal.
 
-Buat review artikel jurnal dengan fokus: **${fokusDesc}**.
+Buat ulasan artikel jurnal menggunakan **${fw === 'tugas' ? 'format tugas kuliah standar' : fw === 'casp_kuantitatif' ? 'CASP Kuantitatif' : fw === 'casp_kualitatif' ? 'CASP Kualitatif' : fw === 'prisma' ? 'PRISMA' : fw === 'grade' ? 'GRADE' : 'review akademis komprehensif'}**.
 
-**IDENTITAS ARTIKEL:**
+═══════════════════════════════════════
+DATA ARTIKEL YANG DIREVIEW
+═══════════════════════════════════════
+IDENTITAS:
 ${i.identitas || '—'}
 
-**ISI ARTIKEL:**
+JENIS PENELITIAN: ${i.jenis_artikel || 'Tidak disebutkan'}
+
+ISI ARTIKEL:
 ${i.isi_artikel || '—'}
 
-**TUJUAN REVIEW:** ${i.tujuan_reviewer || 'Review akademis umum'}
-**POSISI REVIEWER:** ${i.posisi_reviewer || 'Akademisi/mahasiswa yang mengevaluasi penelitian'}
+TUJUAN REVIEW: ${i.tujuan_reviewer || 'Review akademis umum'}
+POSISI REVIEWER: ${i.posisi_reviewer || 'Akademisi/mahasiswa yang mengevaluasi penelitian'}
+SERTAKAN SKOR: ${i.penilaian || 'Tidak perlu skor'}
 
-PANDUAN PENULISAN REVIEW JURNAL AKADEMIS:
+═══════════════════════════════════════
+FRAMEWORK YANG DIGUNAKAN
+═══════════════════════════════════════
+${frameworkGuide}
 
-STRUKTUR REVIEW (sesuaikan dengan fokus yang diminta):
+═══════════════════════════════════════
+STRUKTUR ULASAN YANG HARUS DIHASILKAN
+═══════════════════════════════════════
 
-### 1. IDENTIFIKASI ARTIKEL
-- Judul, penulis, publikasi, tahun, DOI
-- Jenis artikel (empiris/review/konseptual/meta-analisis)
-- Bidang studi dan konteks penelitian
+${isTugas ? `Ikuti format tugas kuliah standar dengan 6 bagian seperti yang tercantum di framework di atas.` : `
+### I. IDENTIFIKASI & KLASIFIKASI ARTIKEL
+- Bibliografi lengkap (APA 7th)
+- Jenis/desain penelitian + paradigma (positivisme/interpretivisme/kritis)
+- Posisi artikel dalam body of knowledge: melanjutkan / mereplikasi / menantang / mengisi gap penelitian sebelumnya
 
-### 2. RINGKASAN TERSTRUKTUR
-- **Tujuan/Pertanyaan Penelitian:** Apa yang ingin dijawab?
-- **Metode:** Desain, sampel/subjek, instrumen, teknik analisis
-- **Temuan Utama:** Hasil kunci dan signifikansinya
-- **Kesimpulan & Rekomendasi:** Apa yang diklaim penulis?
+### II. RINGKASAN TERSTRUKTUR
+**Pertanyaan/Tujuan Penelitian:**
+[Apa yang ingin dijawab — RQ atau hipotesis yang diuji]
 
-### 3. ANALISIS KRITIS
-**Kekuatan:**
-- Kontribusi teoretis/praktis yang signifikan
-- Metodologi yang tepat dan rigor
-- Kejelasan dan koherensi argumen
+**Landasan Teoretis:**
+[Teori/framework yang digunakan + relevansinya]
 
-**Kelemahan / Limitasi:**
-- Gap metodologi (sampel kecil, bias, validitas)
-- Klaim yang melampaui data
-- Kurangnya pertimbangan variabel confounding
-- Limitasi yang diakui vs. yang tidak diakui penulis
+**Metodologi:**
+[Desain | Sampel (n=?, cara sampling) | Instrumen | Teknik Analisis]
 
-### 4. EVALUASI KUALITAS
-- Kesesuaian judul-abstrak-isi
-- Kualitas tinjauan pustaka
-- Ketepatan metode untuk tujuan penelitian
-- Interpretasi hasil: apakah didukung data?
-- Originalitas dan signifikansi kontribusi
+**Temuan Utama:**
+[Hasil kunci — sertakan angka/statistik jika ada]
 
-### 5. RELEVANSI DAN IMPLIKASI
-- Implikasi teoritis (kontribusi ke body of knowledge)
-- Implikasi praktis (aplikasi di lapangan)
-- Agenda penelitian selanjutnya yang disarankan
+**Kesimpulan Penulis:**
+[Klaim utama penulis + rekomendasi]
 
-### 6. KESIMPULAN REVIEW
-- Penilaian keseluruhan kualitas dan kontribusi artikel
-- Rekomendasi penggunaan artikel (sangat direkomendasikan / dengan catatan / terbatas)
+### III. ANALISIS KRITIS (BERLAPIS)
+**Kekuatan Penelitian:**
+- [Kekuatan 1]: [penjelasan mengapa ini kuat]
+- [Kekuatan 2]: [...]
+- [Kekuatan 3]: [...]
+
+**Kelemahan & Limitasi:**
+- [Kelemahan metodologis]: [penjelasan + dampaknya pada kesimpulan]
+- [Kelemahan konseptual/teoretis]: [...]
+- [Limitasi yang diakui vs. tidak diakui penulis]: [...]
+- [Potensi bias]: [jenis bias + estimasi dampak]
+
+**Evaluasi Kesahihan Argumen:**
+- Apakah kesimpulan didukung penuh oleh data? [ya/sebagian/tidak — berikan reasoning]
+- Apakah ada klaim yang melebihi apa yang bisa disimpulkan dari data?
+- Apakah alternatif interpretasi dipertimbangkan?
+
+### IV. EVALUASI KUALITAS PENELITIAN
+[Gunakan checklist dari framework CASP/PRISMA/GRADE yang dipilih, jawab setiap item secara eksplisit]
+
+${i.penilaian?.includes('Ya') ? `### V. SKOR & PENILAIAN KESELURUHAN
+| Dimensi | Skor (1–5) | Catatan |
+|---------|-----------|---------|
+| Orisinalitas & relevansi topik | /5 | |
+| Kualitas metodologi | /5 | |
+| Ketepatan analisis data | /5 | |
+| Kekuatan argumen & kesimpulan | /5 | |
+| Kualitas penulisan & presentasi | /5 | |
+| **TOTAL** | **/25** | |
+
+**Kategori:** □ Sangat Direkomendasikan (21–25) □ Direkomendasikan (16–20) □ Dengan Catatan (11–15) □ Tidak Direkomendasikan (<11)` : ''}
+
+### ${i.penilaian?.includes('Ya') ? 'VI' : 'V'}. IMPLIKASI & RELEVANSI
+- **Implikasi teoretis:** kontribusi pada pengembangan teori/konsep
+- **Implikasi praktis:** aplikasi temuan di lapangan/kebijakan
+- **Relevansi untuk tujuan reviewer:** [seberapa berguna artikel ini untuk tujuan reviewer yang disebutkan]
+- **Agenda penelitian selanjutnya yang disarankan**
+
+### ${i.penilaian?.includes('Ya') ? 'VII' : 'VI'}. KESIMPULAN REVIEWER
+[Penilaian akhir yang synthesizes semua dimensi di atas — BUKAN sekadar mengulang ringkasan]
+`}
 
 GAYA ULASAN:
-- Bersikap kritis tapi konstruktif — evaluasi fakta, bukan menyerang penulis
-- Gunakan hedging akademis: "Penelitian ini tampaknya...", "Perlu dipertimbangkan bahwa..."
-- Bedakan antara kelemahan yang bisa diperbaiki vs. limitasi yang inherent
-- Jika isi artikel tidak lengkap, buat review berdasarkan yang tersedia dan tandai asumsi
+- Kritis konstruktif — evaluasi berdasarkan bukti, bukan preferensi personal
+- Gunakan hedging akademis yang tepat: "Penelitian ini tampaknya...", "Perlu dipertimbangkan bahwa...", "Data yang disajikan menunjukkan..."
+- Bedakan antara: kelemahan yang bisa diperbaiki | limitasi inherent dari desain | pilihan metodologis yang valid tapi perlu diakui
+- Jika isi artikel tidak lengkap yang diberikan, analisis berdasarkan yang tersedia dan tandai asumsi dengan [ASUMSI]
 
-Hasilkan review yang substantif, kritis, dan bermanfaat untuk tujuan akademis yang dimaksud.`;
+Hasilkan review yang tajam, substantif, dan benar-benar membantu pembaca memahami nilai dan keterbatasan artikel ini.`;
         }}
       />;
     }
