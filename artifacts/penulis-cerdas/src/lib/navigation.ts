@@ -590,6 +590,18 @@ export const akademikDosenModes: ModeDef[] = [
       { id: "journal-finder", title: "Journal Finder — Rekomendasi Jurnal Target", description: "Input abstrak → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok + Impact Factor + APC + strategi submit.", type: "standard" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
     ]
+  },
+  {
+    id: "d4-pengajaran",
+    title: "Pengajaran & Administrasi Akademik",
+    icon: BookOpen,
+    tools: [
+      { id: "rps-generator", title: "Generator RPS (Rencana Pembelajaran Semester)", description: "Susun RPS lengkap sesuai KKNI/OBE — CLO/CPMK, minggu per minggu, metode, penilaian, dan daftar pustaka. Siap upload ke SISTER atau SIAKAD.", type: "standard", badge: "Populer" },
+      { id: "buku-ajar", title: "Outline & Draft Buku Ajar ber-ISBN", description: "Rancang buku ajar/buku referensi yang memenuhi syarat ISBN dan insentif DIKTI — outline 10–15 bab, setiap bab dengan CP, materi inti, contoh kasus, dan latihan soal.", type: "standard", badge: "ISBN" },
+      { id: "soal-ujian", title: "Generator Soal Ujian (Taksonomi Bloom)", description: "Generate soal UTS/UAS berbasis taksonomi Bloom (C1–C6) — pilihan ganda, esai, kasus, atau soal HOTS lengkap dengan kunci jawaban dan rubrik penilaian.", type: "standard", badge: "Hemat Waktu" },
+      { id: "bkd-generator", title: "Laporan BKD (Beban Kerja Dosen)", description: "Bantu susun narasi dan dokumentasi BKD triwulanan — tridarma (pendidikan, penelitian, pengabmas) dalam format yang sesuai dengan SISTER dan kebutuhan institusi.", type: "standard" },
+      { id: "pak-angka-kredit", title: "Dokumen PAK & Kenaikan Jabatan Akademik", description: "Panduan dan draft dokumen untuk Penilaian Angka Kredit (PAK) — dari Asisten Ahli hingga Guru Besar. Generate deskripsi bukti tridarma, self-assessment, dan narasi portofolio jabatan.", type: "standard", badge: "Karier" },
+    ]
   }
 ];
 

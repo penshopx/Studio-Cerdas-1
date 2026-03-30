@@ -8795,6 +8795,715 @@ COVER LETTER SINGKAT (untuk editor jurnal, 150 kata)`)}
 COVER LETTER EDITOR`)}
       />;
 
+    // ── DOSEN: PENGAJARAN & ADMINISTRASI AKADEMIK ────────────────────────────
+
+    case 'rps-generator':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator RPS (Rencana Pembelajaran Semester)"
+        description="Susun RPS lengkap sesuai KKNI/OBE — CLO/CPMK, silabus 16 minggu, metode, penilaian, dan daftar pustaka. Siap upload ke SISTER atau SIAKAD."
+        badge="Populer"
+        tips={[
+          "RPS berbasis OBE (Outcome-Based Education): mulai dari CLO (Course Learning Outcome), lalu turunkan ke materi dan aktivitas — bukan sebaliknya.",
+          "CPMK yang baik harus SMART: Specific, Measurable, Achievable, Relevant, Time-bound — dan bisa diverifikasi lewat asesmen.",
+          "Sertakan metode pembelajaran aktif (diskusi, case study, project-based) — ini yang membedakan RPS biasa dengan RPS berkualitas."
+        ]}
+        fields={[
+          {
+            id: 'matkul', label: 'Nama Mata Kuliah & Kode',
+            placeholder: 'Contoh: Metodologi Penelitian (MK-301)',
+            isTextarea: false
+          },
+          {
+            id: 'program_studi', label: 'Program Studi & Jenjang',
+            placeholder: 'Contoh: Manajemen, S1 — Fakultas Ekonomi & Bisnis',
+            isTextarea: false
+          },
+          {
+            id: 'sks', label: 'Jumlah SKS & Semester',
+            placeholder: 'Contoh: 3 SKS — Semester 5',
+            isTextarea: false
+          },
+          {
+            id: 'clo', label: 'Capaian Pembelajaran Lulusan (CPL) yang Didukung',
+            placeholder: 'CPL yang relevan dari profil lulusan prodi:\nCPL-1: Mampu mengidentifikasi masalah penelitian...\nCPL-2: Mampu menyusun proposal penelitian...',
+            isTextarea: true,
+            hint: 'Salin dari dokumen kurikulum prodi Anda. Jika tidak ada, tuliskan kemampuan yang ingin dicapai.'
+          },
+          {
+            id: 'deskripsi', label: 'Deskripsi Singkat Mata Kuliah',
+            placeholder: 'Mata kuliah ini membekali mahasiswa dengan pemahaman tentang...',
+            isTextarea: true
+          },
+          {
+            id: 'topik_utama', label: 'Topik/Materi Utama yang Harus Dicakup',
+            placeholder: 'Contoh:\n1. Pengantar metodologi penelitian\n2. Jenis-jenis penelitian\n3. Formulasi masalah dan RQ\n4. Tinjauan pustaka\n5. Desain penelitian\n6. Populasi dan sampling\n...',
+            isTextarea: true,
+            hint: 'Sebutkan 10–16 topik utama. AI akan menyusunnya menjadi silabus 16 minggu.'
+          },
+          {
+            id: 'metode_preferensi', label: 'Metode Pembelajaran yang Diinginkan',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Kombinasi: ceramah + diskusi + case study + proyek', label: 'Kombinasi: ceramah + diskusi + case study + proyek' },
+              { value: 'Problem-Based Learning (PBL) dominan', label: 'Problem-Based Learning (PBL) dominan' },
+              { value: 'Project-Based Learning (PjBL) dominan', label: 'Project-Based Learning (PjBL) dominan' },
+              { value: 'Flipped Classroom', label: 'Flipped Classroom' },
+              { value: 'Ceramah + diskusi (konvensional)', label: 'Ceramah + diskusi (konvensional)' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`Susun RPS (Rencana Pembelajaran Semester) yang lengkap, modern, dan sesuai standar DIKTI/KKNI/OBE:
+
+MATA KULIAH: ${i.matkul || '—'}
+PROGRAM STUDI / JENJANG: ${i.program_studi || '—'}
+SKS / SEMESTER: ${i.sks || '—'}
+CPL YANG DIDUKUNG: ${i.clo || '—'}
+DESKRIPSI MATKUL: ${i.deskripsi || '—'}
+TOPIK UTAMA: ${i.topik_utama || '—'}
+METODE PEMBELAJARAN: ${i.metode_preferensi || 'Kombinasi'}
+
+Susun RPS lengkap dengan format berikut:
+
+═══════════════════════════════════════════
+RENCANA PEMBELAJARAN SEMESTER (RPS)
+═══════════════════════════════════════════
+
+IDENTITAS MATA KULIAH
+| Nama Mata Kuliah | ${i.matkul || '...'} |
+| Kode MK | ... |
+| SKS | ${i.sks || '...'} |
+| Semester | ... |
+| Program Studi | ${i.program_studi || '...'} |
+| Dosen Pengampu | [Nama Dosen] |
+
+---
+
+CAPAIAN PEMBELAJARAN LULUSAN (CPL) YANG DIBEBANKAN
+
+[Tulis CPL dari data input]
+
+---
+
+CAPAIAN PEMBELAJARAN MATA KULIAH (CPMK)
+
+CPMK-1: [...]
+CPMK-2: [...]
+CPMK-3: [...]
+CPMK-4: [...]
+(4–6 CPMK, berbasis taksonomi Bloom C2–C6, selaras dengan CPL)
+
+---
+
+DESKRIPSI MATA KULIAH (100–150 kata)
+
+---
+
+PENILAIAN
+
+Tabel komponen penilaian:
+| Komponen | Bobot | CPMK yang Diukur | Keterangan |
+| Kehadiran & Partisipasi | 10% | Semua | ... |
+| Tugas/Kuis | 20% | ... | ... |
+| UTS | 30% | CPMK 1–3 | ... |
+| UAS/Proyek Akhir | 40% | CPMK 4–6 | ... |
+
+Skala penilaian:
+A (≥85), AB (80–84), B (75–79), BC (70–74), C (65–69), D (55–64), E (<55)
+
+---
+
+SILABUS 16 MINGGU
+
+| Minggu | CPMK | Sub-CPMK | Bahan Kajian / Materi | Metode Pembelajaran | Aktivitas Mahasiswa | Waktu (menit) | Penilaian | Referensi |
+|--------|------|----------|----------------------|--------------------|--------------------|----------------|-----------|-----------|
+| 1 | ... | ... | Kontrak Kuliah + Pengantar Mata Kuliah | Ceramah + tanya jawab | Diskusi orientasi | 150 | Partisipasi | - |
+| 2 | ... | ... | [materi sesuai topik] | ... | ... | 150 | ... | ... |
+(Isi semua 16 minggu — Minggu 8 = UTS, Minggu 16 = UAS)
+
+---
+
+DAFTAR REFERENSI
+
+Wajib (3–5 buku/artikel terkini):
+1. [Penulis. (Tahun). Judul. Penerbit. — buat realistis sesuai bidang]
+
+Pendukung (3–5 sumber):
+1. [...]
+
+---
+
+SARANA & PRASARANA
+
+Media pembelajaran, software/alat yang dibutuhkan, dll.
+
+---
+
+Catatan: RPS ini disusun mengacu pada Permendikbud No. 3 Tahun 2020 tentang Standar Nasional Pendidikan Tinggi dan kerangka KKNI/OBE.`)}
+        outputFormat={t(`RPS LENGKAP SIAP PAKAI:
+- Identitas mata kuliah
+- CPL & CPMK (Taksonomi Bloom)
+- Sistem penilaian (tabel bobot)
+- Silabus 16 minggu (tabel lengkap)
+- Daftar referensi wajib & pendukung`)}
+      />;
+
+    case 'buku-ajar':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Outline & Draft Buku Ajar ber-ISBN"
+        description="Rancang buku ajar atau buku referensi yang memenuhi syarat ISBN dan insentif DIKTI — outline bab lengkap + draft 2 bab pertama."
+        badge="ISBN"
+        tips={[
+          "Buku ajar berbeda dari handout — harus ada sub-CP per bab, latihan soal, rangkuman, dan daftar pustaka per bab.",
+          "Insentif DIKTI untuk buku ajar ber-ISBN bisa mencapai Rp 10–15 juta — pastikan buku memenuhi kriteria: minimal 49 halaman, diterbitkan penerbit ber-KTA.",
+          "Buku referensi lebih mudah karena tidak perlu sub-CP, tapi nilai angka kreditnya berbeda dengan buku ajar."
+        ]}
+        fields={[
+          {
+            id: 'judul', label: 'Judul Buku',
+            placeholder: 'Contoh: Metodologi Penelitian Sosial: Panduan Praktis untuk Mahasiswa dan Peneliti',
+            isTextarea: false,
+            hint: 'Judul yang jelas mencerminkan isi dan target pembaca.'
+          },
+          {
+            id: 'jenis', label: 'Jenis Buku',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Buku Ajar (textbook — untuk mata kuliah tertentu)', label: 'Buku Ajar (textbook — untuk mata kuliah tertentu)' },
+              { value: 'Buku Referensi (monograf — untuk bidang keilmuan)', label: 'Buku Referensi (monograf — untuk bidang keilmuan)' },
+              { value: 'Buku Teks (umum, multi matkul)', label: 'Buku Teks (umum, multi matkul)' },
+              { value: 'Modul (bagian dari buku ajar, per topik)', label: 'Modul (bagian dari buku ajar, per topik)' },
+            ]
+          },
+          {
+            id: 'target_pembaca', label: 'Target Pembaca & Tingkat',
+            placeholder: 'Contoh: Mahasiswa S1 semester 5–6 dan peneliti pemula di bidang ilmu sosial',
+            isTextarea: false
+          },
+          {
+            id: 'bidang', label: 'Bidang Ilmu & Mata Kuliah Terkait',
+            placeholder: 'Contoh: Ilmu Komunikasi — Mata kuliah: Metodologi Penelitian Komunikasi',
+            isTextarea: false
+          },
+          {
+            id: 'keunggulan', label: 'Keunggulan / Sudut Pandang Unik Buku Ini',
+            placeholder: 'Apa yang membedakan buku ini dari yang sudah ada? Contoh: Pendekatan praktis dengan 50+ studi kasus nyata dari penelitian Indonesia, bukan terjemahan buku Barat.',
+            isTextarea: true
+          },
+          {
+            id: 'topik_bab', label: 'Topik-Topik yang Harus Dicakup (10–15 topik)',
+            placeholder: 'Contoh:\n1. Filsafat ilmu dan paradigma penelitian\n2. Jenis-jenis penelitian\n3. Formulasi masalah penelitian\n4. Tinjauan pustaka dan kerangka teori\n...',
+            isTextarea: true
+          }
+        ]}
+        taskTemplate={i => t(`Rancang outline buku ajar/referensi lengkap dan tulis 2 bab pertama sebagai draf:
+
+JUDUL: ${i.judul || '—'}
+JENIS: ${i.jenis || 'Buku Ajar'}
+TARGET PEMBACA: ${i.target_pembaca || '—'}
+BIDANG / MATKUL: ${i.bidang || '—'}
+KEUNGGULAN BUKU: ${i.keunggulan || '—'}
+TOPIK BAB: ${i.topik_bab || '—'}
+
+Output yang dibutuhkan:
+
+═══════════════════════════════════════════
+BAGIAN 1: OUTLINE BUKU LENGKAP
+═══════════════════════════════════════════
+
+HALAMAN PRELIMINER (sebelum isi):
+- Halaman judul
+- Prakata (200 kata — template yang bisa diedit)
+- Daftar Isi (dengan sub-bab)
+- Cara Menggunakan Buku Ini
+- Tentang Penulis (template placeholder)
+
+OUTLINE BAB (10–15 bab):
+
+BAB 1: [JUDUL]
+  - Sub-CP Bab (kemampuan yang dicapai pembaca setelah bab ini)
+  - 1.1 Sub-bab pertama
+  - 1.2 Sub-bab kedua
+  - 1.3 Sub-bab ketiga
+  - Rangkuman
+  - Pertanyaan Diskusi (3 pertanyaan)
+  - Latihan/Kasus
+  - Daftar Pustaka Bab
+
+BAB 2: [JUDUL]
+  [struktur sama]
+
+[Lanjutkan semua bab dengan struktur serupa]
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 2: DRAF BAB 1 (LENGKAP)
+═══════════════════════════════════════════
+
+[Tulis BAB 1 secara lengkap — 2000–3000 kata:
+- Opening hook (studi kasus/fenomena menarik)
+- Isi sub-bab 1.1, 1.2, 1.3 (dengan penjelasan mendalam, contoh, ilustrasi)
+- Box/Callout: "Tahukah Anda?", "Contoh Nyata", atau "Tips Praktis"
+- Rangkuman bab
+- Pertanyaan diskusi
+- Latihan/studi kasus
+- Daftar pustaka bab (format APA 7th, 5–8 referensi relevan)]
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 3: DRAF BAB 2 (LENGKAP)
+═══════════════════════════════════════════
+
+[Tulis BAB 2 secara lengkap — 2000–3000 kata, struktur sama dengan Bab 1]
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 4: PANDUAN PENERBITAN
+═══════════════════════════════════════════
+
+Panduan praktis (checklist):
+□ Syarat pengajuan ISBN ke Perpustakaan Nasional RI
+□ Rekomendasi penerbit ber-KTA (PT) di Indonesia
+□ Syarat insentif buku ajar dari DIKTI (jumlah halaman, dll.)
+□ Tips: cara mendapatkan peer reviewer untuk buku
+□ Estimasi timeline: mulai menulis → ISBN → terbit → klaim insentif`)}
+        outputFormat={t(`1. OUTLINE BUKU LENGKAP (semua bab dengan sub-bab + struktur per bab)
+2. DRAF BAB 1 LENGKAP (2000–3000 kata)
+3. DRAF BAB 2 LENGKAP (2000–3000 kata)
+4. PANDUAN PENERBITAN & KLAIM INSENTIF DIKTI`)}
+      />;
+
+    case 'soal-ujian':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Soal Ujian (Taksonomi Bloom)"
+        description="Generate soal UTS/UAS berbasis taksonomi Bloom (C1–C6) — pilihan ganda, esai, kasus, atau HOTS — lengkap dengan kunci jawaban dan rubrik penilaian."
+        badge="Hemat Waktu"
+        tips={[
+          "Soal HOTS (Higher-Order Thinking Skills) ada di level C4 (Analisis), C5 (Evaluasi), dan C6 (Mencipta) — bukan sekadar hafalan.",
+          "Variasikan tingkat kesulitan: 30% C1–C2 (dasar), 40% C3–C4 (aplikasi-analisis), 30% C5–C6 (evaluasi-sintesis).",
+          "Untuk soal pilihan ganda yang baik: semua opsi harus plausibel (tidak ada yang jelas salah), dan pengecoh harus berdasarkan miskonsepsi umum."
+        ]}
+        fields={[
+          {
+            id: 'matkul', label: 'Mata Kuliah & Topik yang Diujikan',
+            placeholder: 'Contoh: Metodologi Penelitian — Topik: Desain Penelitian, Sampling, dan Validitas',
+            isTextarea: false
+          },
+          {
+            id: 'jenis_ujian', label: 'Jenis Ujian',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'UTS (Ujian Tengah Semester)', label: 'UTS (Ujian Tengah Semester)' },
+              { value: 'UAS (Ujian Akhir Semester)', label: 'UAS (Ujian Akhir Semester)' },
+              { value: 'Kuis Mingguan', label: 'Kuis Mingguan' },
+              { value: 'Tugas Take-Home', label: 'Tugas Take-Home' },
+            ]
+          },
+          {
+            id: 'format_soal', label: 'Format Soal yang Diinginkan',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Campuran: PG (20) + Esai Pendek (5) + Soal Kasus (1)', label: 'Campuran: PG (20) + Esai Pendek (5) + Soal Kasus (1)' },
+              { value: 'Pilihan Ganda saja (30 soal)', label: 'Pilihan Ganda saja (30 soal)' },
+              { value: 'Esai / Uraian saja (5–10 soal)', label: 'Esai / Uraian saja (5–10 soal)' },
+              { value: 'HOTS dominan (C4–C6, 10 soal analisis + kasus)', label: 'HOTS dominan (C4–C6, 10 soal analisis + kasus)' },
+              { value: 'Soal Kasus (Case-Based, 3–5 skenario)', label: 'Soal Kasus (Case-Based, 3–5 skenario)' },
+            ]
+          },
+          {
+            id: 'cpmk', label: 'CPMK / Kemampuan yang Diukur',
+            placeholder: 'Contoh:\nCPMK-1: Mahasiswa mampu menjelaskan perbedaan pendekatan kuantitatif dan kualitatif\nCPMK-2: Mahasiswa mampu memilih desain penelitian yang tepat untuk pertanyaan tertentu\nCPMK-3: Mahasiswa mampu mengidentifikasi ancaman terhadap validitas penelitian',
+            isTextarea: true,
+            hint: 'CPMK menentukan distribusi soal per level Bloom yang akan di-generate.'
+          },
+          {
+            id: 'materi', label: 'Materi / Konten Spesifik yang Harus Diujikan',
+            placeholder: 'Jelaskan materi yang sudah diajarkan dan harus diujikan:\nContoh:\n- Jenis penelitian (deskriptif, korelasional, eksperimental, kualitatif)\n- Teknik sampling (random, stratified, purposive, snowball)\n- Validitas (internal, eksternal, konstruk, konten)\n- Reliabilitas (Cronbach alpha, test-retest)',
+            isTextarea: true
+          }
+        ]}
+        taskTemplate={i => t(`Generate soal ujian berkualitas tinggi berbasis taksonomi Bloom untuk:
+
+MATA KULIAH / TOPIK: ${i.matkul || '—'}
+JENIS UJIAN: ${i.jenis_ujian || 'UTS'}
+FORMAT SOAL: ${i.format_soal || 'Campuran'}
+CPMK YANG DIUKUR: ${i.cpmk || '—'}
+MATERI YANG DIUJIKAN: ${i.materi || '—'}
+
+Ikuti instruksi format di bawah ini dengan ketat:
+
+═══════════════════════════════════════════
+BANK SOAL ${(i.jenis_ujian || 'UTS').toUpperCase()}
+Mata Kuliah: ${i.matkul || '...'}
+═══════════════════════════════════════════
+
+DISTRIBUSI SOAL BERDASARKAN TAKSONOMI BLOOM:
+| Level Bloom | Deskripsi | Jumlah Soal | % |
+| C1 — Mengingat | Recall fakta, definisi | ... | ... |
+| C2 — Memahami | Menjelaskan, menginterpretasi | ... | ... |
+| C3 — Mengaplikasikan | Menggunakan dalam situasi baru | ... | ... |
+| C4 — Menganalisis | Membedah, membandingkan | ... | ... |
+| C5 — Mengevaluasi | Menilai, membenarkan | ... | ... |
+| C6 — Mencipta | Merancang, membangun | ... | ... |
+
+---
+
+BAGIAN A: SOAL PILIHAN GANDA
+(Jika format mengandung PG)
+
+Untuk setiap soal, gunakan format:
+[Nomor]. [Level Bloom: C?] [CPMK: ?]
+[Teks soal — jelas, tidak ambigu, kontekstual]
+A. [Opsi — plausibel]
+B. [Opsi — plausibel]
+C. [Opsi — JAWABAN BENAR]
+D. [Opsi — pengecoh berbasis miskonsepsi umum]
+
+*Jawaban: C*
+*Pembahasan: [Penjelasan 2–3 kalimat mengapa C benar dan opsi lain salah]*
+
+[Generate semua soal PG sesuai jumlah yang diminta]
+
+---
+
+BAGIAN B: SOAL ESAI / URAIAN
+(Jika format mengandung esai)
+
+[Nomor]. [Level Bloom: C?] [CPMK: ?] [Bobot: ? poin]
+[Teks soal — instruksi yang jelas: jelaskan, analisis, bandingkan, dll.]
+
+*Kunci Jawaban:*
+[Poin-poin jawaban ideal]
+
+*Rubrik Penilaian:*
+| Skor | Kriteria |
+| 90–100 | ... |
+| 75–89 | ... |
+| 60–74 | ... |
+| <60 | ... |
+
+---
+
+BAGIAN C: SOAL KASUS / STUDI KASUS
+(Jika format mengandung kasus)
+
+KASUS [Nomor]:
+[Narasi skenario/kasus 100–200 kata — kontekstual dan realistis untuk bidang ini]
+
+Pertanyaan:
+1. [C4] [Pertanyaan analisis tentang kasus — 20 poin]
+2. [C5] [Pertanyaan evaluasi tentang kasus — 30 poin]
+3. [C6] [Pertanyaan sintesis/solusi — 50 poin]
+
+Panduan Penskoran Kasus:
+[Rubrik per pertanyaan]
+
+---
+
+PEDOMAN PENILAIAN KESELURUHAN
+Tabel konversi skor → nilai akhir dan batas lulus`)}
+        outputFormat={t(`BANK SOAL LENGKAP:
+- Distribusi Bloom (tabel)
+- Soal PG + kunci + pembahasan
+- Soal esai + kunci + rubrik
+- Soal kasus + panduan penskoran
+- Pedoman penilaian keseluruhan`)}
+      />;
+
+    case 'bkd-generator':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Laporan BKD (Beban Kerja Dosen)"
+        description="Bantu susun narasi dan dokumentasi BKD triwulanan — tridarma (pendidikan, penelitian, pengabmas) dalam format sesuai SISTER."
+        tips={[
+          "BKD minimal 12 SKS dan maksimal 16 SKS per semester — pastikan distribusi tridarma proporsional.",
+          "Setiap kegiatan harus punya bukti yang bisa diverifikasi: SK mengajar, sertifikat, surat tugas, karya yang dipublikasikan.",
+          "Dosen dengan jabatan struktural atau fungsional tertentu mendapat pengurangan beban tridarma — pastikan tercatat dengan benar."
+        ]}
+        fields={[
+          {
+            id: 'identitas', label: 'Identitas Dosen',
+            placeholder: 'Nama: [Nama Dosen]\nNIDN: [NIDN]\nJabatan Akademik: Lektor / Lektor Kepala / ...\nInstitusi: Universitas ..., Prodi ...',
+            isTextarea: true
+          },
+          {
+            id: 'periode', label: 'Periode Pelaporan',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Semester Ganjil (Agustus–Januari)', label: 'Semester Ganjil (Agustus–Januari)' },
+              { value: 'Semester Genap (Februari–Juli)', label: 'Semester Genap (Februari–Juli)' },
+            ]
+          },
+          {
+            id: 'pendidikan', label: 'Kegiatan Pendidikan & Pengajaran',
+            placeholder: 'Mata kuliah yang diampu semester ini:\n1. Metodologi Penelitian — 3 SKS — S1 — 35 mhs\n2. Statistika Bisnis — 3 SKS — S1 — 40 mhs\n3. Pembimbing Skripsi — 5 mhs (setara 1 SKS)\n4. Penguji Sidang — 3 kali\n5. Bimbingan akademik — 20 mhs',
+            isTextarea: true,
+            hint: 'Sertakan jumlah mahasiswa dan SKS per mata kuliah.'
+          },
+          {
+            id: 'penelitian', label: 'Kegiatan Penelitian',
+            placeholder: 'Contoh:\n1. Artikel: "Judul" — submitted ke jurnal Scopus Q2 (Maret 2025)\n2. Hibah Penelitian Terapan DIKTI — sedang berjalan (Ketua Tim)\n3. Buku referensi ber-ISBN — dalam proses penerbitan',
+            isTextarea: true
+          },
+          {
+            id: 'pengabmas', label: 'Kegiatan Pengabdian kepada Masyarakat',
+            placeholder: 'Contoh:\n1. PKM DIKTI "Judul" — Anggota Tim — Mitra: UMKM X\n2. Narasumber pelatihan di Dinas Koperasi — 1 hari\n3. Konsultasi gratis UMKM via platform PT',
+            isTextarea: true
+          },
+          {
+            id: 'penunjang', label: 'Kegiatan Penunjang (opsional)',
+            placeholder: 'Contoh:\n- Anggota senat fakultas\n- Reviewer jurnal nasional\n- Panitia seminar internasional\n- Ketua program studi',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Susun laporan BKD (Beban Kerja Dosen) yang lengkap dan sistematis:
+
+IDENTITAS DOSEN: ${i.identitas || '—'}
+PERIODE: ${i.periode || 'Semester Ganjil'}
+KEGIATAN PENDIDIKAN: ${i.pendidikan || '—'}
+KEGIATAN PENELITIAN: ${i.penelitian || '—'}
+KEGIATAN PENGABMAS: ${i.pengabmas || '—'}
+KEGIATAN PENUNJANG: ${i.penunjang || '—'}
+
+Hasilkan laporan BKD dengan format berikut:
+
+═══════════════════════════════════════════
+LAPORAN BEBAN KERJA DOSEN (BKD)
+${i.periode || 'Semester Ganjil'}
+═══════════════════════════════════════════
+
+A. IDENTITAS DOSEN
+[Tabel identitas lengkap: nama, NIDN, jabatan, prodi, institusi]
+
+---
+
+B. REKAP BEBAN KERJA (dalam SKS)
+
+Tabel rekapitulasi:
+| Dharma | Kegiatan | SKS | Keterangan |
+| Pendidikan | ... | ... | ... |
+| Penelitian | ... | ... | ... |
+| Pengabmas | ... | ... | ... |
+| Penunjang | ... | ... | ... |
+| **TOTAL** | | **... SKS** | Min. 12, Maks. 16 |
+
+---
+
+C. RINCIAN KEGIATAN PENDIDIKAN & PENGAJARAN
+
+Tabel per kegiatan:
+| No | Jenis Kegiatan | Detail | SKS | Bukti |
+| 1 | Mengajar [Nama MK] | [Prodi], [Jml Mhs] mhs, [Semester] | [SKS] | SK Mengajar |
+...
+
+Narasi deskriptif (200 kata):
+[Jelaskan kegiatan pengajaran semester ini — matkul yang diampu, inovasi pembelajaran, pencapaian mahasiswa, dll.]
+
+---
+
+D. RINCIAN KEGIATAN PENELITIAN
+
+Tabel per kegiatan:
+| No | Kegiatan | Output/Status | SKS | Bukti |
+...
+
+Narasi deskriptif (150 kata):
+[Jelaskan perkembangan penelitian, capaian, dan rencana ke depan]
+
+---
+
+E. RINCIAN KEGIATAN PENGABDIAN KEPADA MASYARAKAT
+
+Tabel per kegiatan + narasi (150 kata)
+
+---
+
+F. KEGIATAN PENUNJANG TRIDARMA
+
+Tabel per kegiatan
+
+---
+
+G. PERNYATAAN KEASLIAN DAN KEBENARAN DATA
+
+[Template surat pernyataan yang bisa ditandatangani]
+
+---
+
+H. CHECKLIST BUKTI PENDUKUNG
+
+□ SK Mengajar
+□ Daftar hadir/absensi mahasiswa
+□ Sertifikat/surat tugas kegiatan
+□ Bukti submit/publikasi artikel
+□ SK ketua/anggota penelitian
+□ Bukti kegiatan pengabmas
+[Tambahkan sesuai kegiatan yang dilaporkan]`)}
+        outputFormat={t(`LAPORAN BKD LENGKAP:
+- Rekap beban kerja (tabel SKS)
+- Rincian per dharma (tabel + narasi)
+- Template pernyataan keaslian
+- Checklist bukti pendukung`)}
+      />;
+
+    case 'pak-angka-kredit':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Dokumen PAK & Kenaikan Jabatan Akademik"
+        description="Draft dokumen untuk Penilaian Angka Kredit (PAK) — dari Asisten Ahli hingga Guru Besar. Generate self-assessment, narasi portofolio, dan panduan strategis."
+        badge="Karier"
+        tips={[
+          "Pangkat/jabatan dosen: Asisten Ahli (150 AK) → Lektor (200 AK) → Lektor Kepala (400 AK) → Guru Besar/Profesor (850 AK).",
+          "Penelitian & publikasi adalah pos angka kredit terbesar dan terpenting — prioritaskan jurnal SINTA 1–2 atau Scopus untuk efisiensi.",
+          "Jangan menunggu 'cukup' untuk mengajukan PAK — mulai persiapkan dokumen sedini mungkin dan konsultasi dengan tim PAK institusi."
+        ]}
+        fields={[
+          {
+            id: 'jabatan_sekarang', label: 'Jabatan Akademik Saat Ini',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Asisten Ahli (AA) — mengajukan ke Lektor', label: 'Asisten Ahli (AA) — mengajukan ke Lektor' },
+              { value: 'Lektor — mengajukan ke Lektor Kepala', label: 'Lektor — mengajukan ke Lektor Kepala' },
+              { value: 'Lektor Kepala — mengajukan ke Guru Besar', label: 'Lektor Kepala — mengajukan ke Guru Besar' },
+              { value: 'Belum memiliki jabatan — mengajukan AA pertama kali', label: 'Belum memiliki jabatan — mengajukan AA pertama kali' },
+            ]
+          },
+          {
+            id: 'pendidikan', label: 'Latar Belakang Pendidikan',
+            placeholder: 'Contoh:\nS3 (Doktor) — Ilmu Komunikasi, Universitas X, lulus 2021\nS2 — Manajemen Media, Universitas Y, 2017\nS1 — Jurnalistik, Universitas Z, 2014',
+            isTextarea: true
+          },
+          {
+            id: 'ak_pendidikan', label: 'Angka Kredit — Pendidikan & Pengajaran',
+            placeholder: 'Rangkum kegiatan pendidikan yang memiliki nilai AK:\n- Mengajar [MK], [SKS], [Semester/Tahun]\n- Membimbing Skripsi/Tesis: [jumlah mhs]\n- Menguji sidang: [berapa kali]\n- Mengembangkan bahan ajar: [daftar]\n- Buku ajar ISBN: [judul, penerbit, tahun]',
+            isTextarea: true
+          },
+          {
+            id: 'ak_penelitian', label: 'Angka Kredit — Penelitian & Publikasi',
+            placeholder: 'Daftar seluruh karya ilmiah:\n1. Artikel: "Judul" — Jurnal X (SINTA 2/Scopus Q3) — 2023\n2. Artikel: "Judul" — Jurnal Y (SINTA 4) — 2022\n3. Buku: "Judul" — Penerbit Z — ISBN xxx — 2023\n4. Hibah: Penelitian Terapan DIKTI — Ketua — 2022\n5. HKI: Hak Cipta "Judul Modul" — No. xxx',
+            isTextarea: true,
+            hint: 'Urutkan dari yang terbaru. Sertakan ISSN/ISBN dan indeksasi jika ada.'
+          },
+          {
+            id: 'ak_pengabmas', label: 'Angka Kredit — Pengabdian Kepada Masyarakat',
+            placeholder: 'Daftar kegiatan pengabmas:\n1. PKM DIKTI "Judul" — Ketua — Rp 50 juta — 2023\n2. Narasumber pelatihan — Dinas X — 2022\n3. Artikel pengabmas: "Judul" — Jurnal Y (SINTA 5) — 2023',
+            isTextarea: true
+          },
+          {
+            id: 'ak_penunjang', label: 'Angka Kredit — Penunjang',
+            placeholder: 'Contoh:\n- Ketua Prodi (2021–sekarang)\n- Reviewer jurnal nasional terakreditasi\n- Panitia seminar internasional\n- Anggota asosiasi profesi',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Bantu susun dokumen PAK (Penilaian Angka Kredit) dan strategi kenaikan jabatan akademik:
+
+JABATAN SEKARANG / TARGET: ${i.jabatan_sekarang || '—'}
+PENDIDIKAN: ${i.pendidikan || '—'}
+AK PENDIDIKAN: ${i.ak_pendidikan || '—'}
+AK PENELITIAN: ${i.ak_penelitian || '—'}
+AK PENGABMAS: ${i.ak_pengabmas || '—'}
+AK PENUNJANG: ${i.ak_penunjang || '—'}
+
+Hasilkan dokumen PAK komprehensif berikut:
+
+═══════════════════════════════════════════
+BAGIAN 1: ANALISIS KECUKUPAN ANGKA KREDIT
+═══════════════════════════════════════════
+
+Tabel rekap AK per unsur:
+| Unsur | Kegiatan yang Dilaporkan | Estimasi AK | Proporsi (%) |
+| Pendidikan & Pengajaran | ... | ... | ... |
+| Penelitian & Karya Ilmiah | ... | ... | ... |
+| Pengabdian Masyarakat | ... | ... | ... |
+| Penunjang | ... | ... | ... |
+| **TOTAL ESTIMASI AK** | | **...** | |
+
+Target AK untuk jabatan yang dituju: ... AK
+Status: ✅ Sudah mencukupi / ⚠️ Kurang ... AK / ❌ Belum mencukupi
+
+Catatan proporsi (sesuai Permenpan-RB No. 17/2013):
+- Pendidikan: min 45% dari total AK
+- Penelitian: min 35% dari total AK (Lektor Kepala+) / 25% (Lektor)
+- Pengabmas: min 10% dari total AK
+- Penunjang: maks 10% dari total AK
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 2: RINCIAN NILAI AK PER KEGIATAN
+═══════════════════════════════════════════
+
+A. PENDIDIKAN & PENGAJARAN
+Tabel per kegiatan dengan estimasi AK:
+| No | Kegiatan | Detail | AK per Kegiatan | Jumlah | Total AK |
+
+B. PENELITIAN & KARYA ILMIAH
+Tabel per kegiatan dengan estimasi AK berdasarkan jenis:
+| No | Karya/Kegiatan | Kategori | Indeksasi/Penerbit | AK |
+
+(Referensi AK: artikel jurnal internasional Scopus = 40 AK, SINTA 1–2 = 25 AK, SINTA 3–4 = 15 AK, SINTA 5–6 = 10 AK, buku ajar ISBN = 20–40 AK, dll.)
+
+C. PENGABDIAN KEPADA MASYARAKAT
+Tabel per kegiatan
+
+D. PENUNJANG
+Tabel per kegiatan
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 3: NARASI PORTOFOLIO AKADEMIK
+═══════════════════════════════════════════
+
+Tulis narasi self-assessment (500–700 kata) yang menggambarkan:
+- Perjalanan karier akademik (dari mana, ke mana)
+- Kontribusi riset dan bidang keahlian
+- Pengembangan diri dan peningkatan kompetensi
+- Visi ke depan sebagai akademisi
+- Dampak kegiatan tridarma terhadap institusi dan masyarakat
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 4: STRATEGI & ROADMAP KENAIKAN JABATAN
+═══════════════════════════════════════════
+
+Jika AK belum mencukupi, berikan:
+1. Gap analysis: masih kurang berapa AK di unsur mana?
+2. Rekomendasi kegiatan prioritas untuk melengkapi AK:
+   - Publikasi: target jurnal + estimasi waktu + AK yang didapat
+   - Buku ajar: langkah konkret + timeline
+   - PKM: skema yang bisa diajukan
+3. Timeline realistis: "Dengan jalur ini, bisa mengajukan PAK dalam X bulan"
+
+---
+
+═══════════════════════════════════════════
+BAGIAN 5: CHECKLIST DOKUMEN PAK
+═══════════════════════════════════════════
+
+□ Formulir PAK (dari institusi/Kemendikbud)
+□ SK jabatan terakhir
+□ Ijazah pendidikan tertinggi (legalisir)
+□ Bukti setiap karya ilmiah (PDF artikel, halaman hak cipta buku, dll.)
+□ NIDK/NIDN terdaftar aktif
+□ Surat tugas mengajar tiap semester
+□ SK pembimbing/penguji
+□ Bukti hibah penelitian dan PKM
+□ Sertifikat seminar/workshop (penunjang)
+[Centang sesuai yang sudah tersedia]`)}
+        outputFormat={t(`1. ANALISIS KECUKUPAN ANGKA KREDIT (tabel + status)
+2. RINCIAN NILAI AK PER KEGIATAN (4 unsur tridarma)
+3. NARASI PORTOFOLIO AKADEMIK (500–700 kata)
+4. STRATEGI & ROADMAP jika AK belum cukup
+5. CHECKLIST DOKUMEN PAK`)}
+      />;
+
     // ── FALLBACK ─────────────────────────────────────────────────────────────
     default:
       return <GenericGenerator
