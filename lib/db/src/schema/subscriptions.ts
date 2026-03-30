@@ -6,7 +6,7 @@ export const PLAN_VALUES = ["trial", "mahasiswa", "pro", "advance", "corporate"]
 export type Plan = (typeof PLAN_VALUES)[number];
 
 export const PLAN_LABELS: Record<Plan, string> = {
-  trial: "Trial (7 Hari)",
+  trial: "Akses Beta",
   mahasiswa: "Mahasiswa",
   pro: "Pro",
   advance: "Advance",

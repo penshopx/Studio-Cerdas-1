@@ -12,18 +12,6 @@ import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
 
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={LandingPage} />
-      <Route path="/studio" component={HomePage} />
-      <Route path="/prompt-bank" component={PromptBankPage} />
-      <Route path="/studio/:track/:preset/:toolId" component={Dashboard} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
 function AppShell() {
   return (
     <>

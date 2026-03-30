@@ -1211,7 +1211,7 @@ export function LandingPage() {
                 </div>
                 <button
                   onClick={
-                    plan.name === "Trial" ? login
+                    plan.name === "Beta" ? login
                     : plan.name === "Mahasiswa" ? () => setUpgradeModal("Mahasiswa")
                     : plan.name === "Pro" ? () => setUpgradeModal("Pro")
                     : plan.name === "Advance" ? () => setUpgradeModal("Advance")
@@ -1231,7 +1231,7 @@ export function LandingPage() {
               <thead>
                 <tr className="border-b border-gray-100">
                   <th className="text-left px-4 py-3 font-semibold text-gray-700 w-[32%]">Fitur</th>
-                  <th className="text-center px-2 py-3 font-semibold text-gray-400 text-xs">Trial<br/><span className="font-normal text-gray-300 text-[10px]">7 hari</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-teal-500 text-xs">Beta<br/><span className="font-normal text-teal-300 text-[10px]">Gratis</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-blue-600 text-xs">Mahasiswa<br/><span className="font-normal text-blue-400 text-[10px]">Rp 49k/bln</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-teal-600 text-xs bg-teal-50">Pro ⚡<br/><span className="font-normal text-teal-400 text-[10px]">Rp 99k/bln</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-violet-600 text-xs">Advance<br/><span className="font-normal text-violet-400 text-[10px]">Rp 199k/bln</span></th>
@@ -1253,7 +1253,7 @@ export function LandingPage() {
             </table>
           </motion.div>
           <p className="text-center text-xs text-gray-400 mt-4">
-            * Harga dalam Rupiah. Pembayaran via <strong>Mayar.id</strong> (QRIS, VA, Dompet Digital) — segera hadir. Daftar sekarang untuk harga early-bird.
+            * Harga dalam Rupiah. Pembayaran via <strong>Mayar.id</strong> (QRIS, VA, Dompet Digital). Saat ini semua fitur dapat diakses <strong>gratis selama Beta</strong>.
           </p>
         </div>
       </section>

@@ -42,9 +42,8 @@ export function useAuth(): AuthState {
   }, []);
 
   const login = useCallback(() => {
-    const meta = import.meta as { env?: { BASE_URL?: string } };
-    const base = (meta.env?.BASE_URL ?? "").replace(/\/+$/, "") || "";
-    window.location.href = `/api/login?returnTo=${encodeURIComponent(base)}`;
+    const returnTo = window.location.pathname + window.location.search + window.location.hash;
+    window.location.href = `/api/login?returnTo=${encodeURIComponent(returnTo)}`;
   }, []);
 
   const logout = useCallback(() => {
