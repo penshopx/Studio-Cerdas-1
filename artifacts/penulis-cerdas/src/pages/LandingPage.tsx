@@ -183,34 +183,48 @@ const STEPS = [
 ];
 
 // ── PRICING ──────────────────────────────────────────────────────────────────
-const ALL_FEATURES_PRICING = [
-  { label: "Tools akademik per hari", gratis: "10 tools", pro: "Tak terbatas", lifetime: "Tak terbatas" },
-  { label: "Studio Fiksi (33 tools)", gratis: false, pro: true, lifetime: true },
-  { label: "Studio Profesional", gratis: false, pro: true, lifetime: true },
-  { label: "Bank Prompt 474+", gratis: "Baca saja", pro: "Full + Favorit", lifetime: "Full + Favorit" },
-  { label: "Chaesa AI model gratis (6 model)", gratis: true, pro: true, lifetime: true },
-  { label: "Chaesa AI model premium (Claude/Gemini Pro)", gratis: false, pro: true, lifetime: true },
-  { label: "Keputusan terkunci", gratis: true, pro: true, lifetime: true },
-  { label: "Export riwayat output (3 versi/tool)", gratis: false, pro: true, lifetime: true },
-  { label: "Progress tracker lanjutan", gratis: false, pro: true, lifetime: true },
-  { label: "Update fitur baru gratis", gratis: false, pro: true, lifetime: true },
-  { label: "Template naskah premium (bonus)", gratis: false, pro: false, lifetime: true },
-  { label: "Akses beta fitur terbaru", gratis: false, pro: false, lifetime: true },
-  { label: "Priority support", gratis: false, pro: true, lifetime: true },
+const ALL_FEATURES_PRICING: { label: string; gratis: string | boolean; mhs: string | boolean; pro: string | boolean; advance: string | boolean; corp: string | boolean }[] = [
+  { label: "Masa akses",                              gratis: "7 hari trial", mhs: "Per bulan",      pro: "Per bulan",      advance: "Per bulan",    corp: "Per bulan" },
+  { label: "Semua 4 track (Akademik, Dosen, Fiksi, Kreator)", gratis: true,  mhs: true,             pro: true,             advance: true,           corp: true },
+  { label: "Chaesa AI — 6 model gratis",              gratis: true,           mhs: true,             pro: true,             advance: true,           corp: true },
+  { label: "Bank Prompt 474+",                        gratis: "Baca saja",    mhs: "Full + Favorit", pro: "Full + Favorit", advance: "Full + Favorit", corp: "Full + Favorit" },
+  { label: "Keputusan terkunci per proyek",           gratis: true,           mhs: true,             pro: true,             advance: true,           corp: true },
+  { label: "Chaesa AI model premium (Claude/Gemini Pro)", gratis: false,      mhs: false,            pro: true,             advance: true,           corp: true },
+  { label: "Export riwayat output",                   gratis: false,          mhs: "3 versi/tool",   pro: "5 versi/tool",   advance: "Tak terbatas", corp: "Tak terbatas" },
+  { label: "Progress tracker lanjutan",               gratis: false,          mhs: true,             pro: true,             advance: true,           corp: true },
+  { label: "Proyek aktif",                            gratis: "1 proyek",     mhs: "2 proyek",       pro: "5 proyek",       advance: "Tak terbatas", corp: "Tak terbatas" },
+  { label: "Template premium & export .docx",         gratis: false,          mhs: false,            pro: false,            advance: true,           corp: true },
+  { label: "Akses beta fitur baru",                   gratis: false,          mhs: false,            pro: true,             advance: true,           corp: true },
+  { label: "Support",                                 gratis: "Komunitas",    mhs: "Komunitas",      pro: "Prioritas",      advance: "Prioritas",    corp: "Dedicated" },
+  { label: "Multi-user / akun tim",                   gratis: false,          mhs: false,            pro: false,            advance: false,          corp: "Hingga 10 akun" },
+  { label: "Custom branding & workspace",             gratis: false,          mhs: false,            pro: false,            advance: false,          corp: true },
 ];
 
 const PLANS = [
   {
-    name: "Gratis", price: "Rp 0", period: "selamanya", highlight: false, badge: null,
-    cta: "Mulai Gratis", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
+    name: "Gratis", price: "Rp 0", period: "7 hari trial", highlight: false, badge: null,
+    desc: "Coba semua fitur tanpa kartu kredit",
+    cta: "Mulai Trial Gratis", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
   },
   {
-    name: "Pro", price: "Rp 49.000", period: "per bulan", highlight: true, badge: "Terpopuler ⚡",
+    name: "Mahasiswa", price: "Rp 49.000", period: "per bulan", highlight: false, badge: "Khusus Pelajar",
+    desc: "Untuk mahasiswa & pelajar aktif",
+    cta: "Mulai Mahasiswa", ctaStyle: "border-2 border-blue-400 text-blue-700 hover:bg-blue-50",
+  },
+  {
+    name: "Pro", price: "Rp 99.000", period: "per bulan", highlight: true, badge: "Terpopuler ⚡",
+    desc: "Untuk penulis & peneliti serius",
     cta: "Mulai Pro", ctaStyle: "bg-gradient-to-r from-teal-500 to-emerald-500 text-white hover:from-teal-600 hover:to-emerald-600 shadow-lg shadow-teal-200",
   },
   {
-    name: "Lifetime", price: "Rp 299.000", period: "bayar sekali", highlight: false, badge: "Hemat 90%",
-    cta: "Beli Lifetime", ctaStyle: "border-2 border-amber-400 text-amber-700 hover:bg-amber-50",
+    name: "Advance", price: "Rp 199.000", period: "per bulan", highlight: false, badge: null,
+    desc: "Multi-proyek & fitur premium lengkap",
+    cta: "Mulai Advance", ctaStyle: "border-2 border-violet-400 text-violet-700 hover:bg-violet-50",
+  },
+  {
+    name: "Corporate", price: "Rp 299.000", period: "per bulan", highlight: false, badge: "Tim & Institusi",
+    desc: "Untuk tim, kampus & lembaga",
+    cta: "Hubungi Kami", ctaStyle: "border-2 border-amber-400 text-amber-700 hover:bg-amber-50",
   },
 ];
 
@@ -251,32 +265,40 @@ const TESTIMONIALS = [
 // ── FAQ ──────────────────────────────────────────────────────────────────────
 const FAQS = [
   {
-    q: "Apakah Studio Penulis Cerdas menggunakan AI untuk langsung menulis?",
-    a: "Tidak. Studio adalah platform prompt generator — kami membantu kamu membuat prompt yang sangat terstruktur dan kontekstual, lalu kamu paste ke ChatGPT, Gemini, atau Claude (atau gunakan Chaesa AI bawaan). Pendekatan ini lebih baik karena kamu tetap memiliki kendali penuh atas tulisanmu.",
+    q: "Apakah Studio Penulis Cerdas menggunakan AI untuk langsung menulis naskah saya?",
+    a: "Tidak. Studio adalah platform prompt generator — kami membantu kamu membuat prompt yang sangat terstruktur dan kontekstual, lalu kamu paste ke ChatGPT, Gemini, atau Claude (atau gunakan Chaesa AI bawaan). Output Studio adalah prompt siap pakai yang sudah memuat konteks proyekmu, bukan teks jadi. Pendekatan ini lebih baik karena kamu tetap memiliki kendali penuh atas tulisanmu.",
+  },
+  {
+    q: "Jadi output dari Studio itu berupa prompt atau teks jadi?",
+    a: "Output utama Studio adalah prompt terstruktur yang bisa kamu gunakan di ChatGPT, Gemini, Claude, atau Chaesa AI bawaan kami. Namun untuk beberapa tool seperti Chaesa AI dan Audit Naskah, output bisa langsung berupa analisis atau teks respons dari AI. Intinya: Studio adalah jembatan cerdas antara kamu dan AI — bukan pengganti tulisanmu.",
   },
   {
     q: "Apakah saya perlu berlangganan ChatGPT Plus atau Gemini Pro untuk menggunakan ini?",
-    a: "Tidak sama sekali! Studio menyediakan 6 model AI gratis melalui Chaesa, termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral. Kamu juga bisa menggunakan ChatGPT gratis (GPT-4o mini) atau Gemini gratis. Model premium (Claude Sonnet, Gemini Pro) tersedia di paket Pro.",
-  },
-  {
-    q: "Apakah bisa digunakan untuk menulis selain skripsi?",
-    a: "Ya! Studio memiliki 4 track utama: (1) Akademik — Skripsi, Jurnal, Proposal, Tesis/Disertasi; (2) Dosen — Hibah DIKTI/BRIN, PKM, RPS-OBE, Buku Ajar; (3) Fiksi & Buku — Novel, Cerpen, Buku Non-Fiksi; (4) Profesional & Kreator — Ebook siap jual, Silabus Kelas Online, Sales Page, Materi Webinar. Setiap track punya preset dan tools tersendiri.",
+    a: "Tidak sama sekali! Studio menyediakan 6 model AI gratis melalui Chaesa, termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral. Kamu juga bisa menggunakan ChatGPT gratis (GPT-4o mini) atau Gemini gratis. Model premium (Claude Sonnet, Gemini Pro) tersedia mulai paket Pro.",
   },
   {
     q: "Apakah prompt yang dihasilkan bisa lolos deteksi AI (Turnitin, iThenticate)?",
-    a: "Studio menghasilkan prompt untuk membantumu menulis — bukan menghasilkan teks final. Output yang kamu kirim ke AI adalah starting point, bukan tulisan jadi. Kamu tetap harus edit, parafrase, dan padukan dengan pemahamanmu sendiri. Dengan cara ini, tulisan akhirnya adalah milikmu.",
+    a: "Studio menghasilkan prompt untuk membantumu menulis — bukan menghasilkan teks final. Output yang kamu kirim ke AI adalah starting point, bukan tulisan jadi. Kamu tetap harus edit, parafrase, dan padukan dengan pemahamanmu sendiri. Dengan cara ini, tulisan akhirnya adalah milikmu dan mencerminkan pengetahuan serta gaya bahasamu.",
+  },
+  {
+    q: "Apakah bisa digunakan untuk menulis selain skripsi?",
+    a: "Ya! Studio memiliki 4 track utama: (1) Akademik — Skripsi, Jurnal, Proposal, Tesis/Disertasi; (2) Dosen — Hibah DIKTI/BRIN, PKM, RPS-OBE, Buku Ajar; (3) Fiksi & Buku — Novel, Cerpen, Buku Non-Fiksi; (4) Profesional & Kreator — Ebook siap jual, Silabus Kelas Online, Sales Page, Materi Webinar. Setiap track punya preset dan tools tersendiri yang disesuaikan.",
   },
   {
     q: "Bagaimana sistem 'keputusan terkunci' bekerja?",
-    a: "Saat kamu memasukkan topik, research gap, rumusan masalah, metodologi, dan outline di Project Settings — semua informasi ini otomatis disuntikkan ke setiap prompt yang kamu buat. Jadi prompt-mu selalu konsisten dengan konteks proyekmu tanpa perlu ketik ulang.",
+    a: "Saat kamu mengisi Project Settings — topik, research gap, rumusan masalah, metodologi, outline — semua informasi ini otomatis disuntikkan ke setiap prompt yang kamu buat di tool manapun. Hasilnya: prompt-mu selalu konsisten dengan konteks proyekmu tanpa perlu ketik ulang. Ini memastikan tidak ada inkonsistensi antara bab 1, 2, dan seterusnya.",
   },
   {
-    q: "Apakah ada garansi uang kembali?",
-    a: "Paket Gratis tidak memerlukan kartu kredit sama sekali, jadi tidak ada risiko. Untuk paket Pro dan Lifetime yang akan datang, kami akan menyediakan garansi 7 hari uang kembali jika kamu tidak puas.",
+    q: "Apa bedanya paket Mahasiswa, Pro, Advance, dan Corporate?",
+    a: "Paket Mahasiswa (Rp 49.000/bln) khusus pelajar/mahasiswa aktif — akses semua track + Bank Prompt Full. Paket Pro (Rp 99.000/bln) menambahkan model AI premium (Claude/Gemini Pro), 5 proyek aktif, akses beta, dan priority support. Paket Advance (Rp 199.000/bln) menambahkan template premium, export .docx, dan proyek tak terbatas. Paket Corporate (Rp 299.000/bln) untuk tim hingga 10 akun dengan dedicated support dan custom workspace.",
   },
   {
-    q: "Kapan fitur pembayaran Pro dan Lifetime tersedia?",
-    a: "Integrasi pembayaran sedang dalam pengembangan. Kamu bisa daftar sekarang secara gratis — pengguna early access akan mendapat harga spesial saat fitur Pro diluncurkan.",
+    q: "Bagaimana cara mulai menggunakan Studio?",
+    a: "Klik 'Mulai Trial Gratis' — tidak perlu kartu kredit. Pilih track (Akademik/Dosen/Fiksi/Kreator), isi Project Settings dengan konteks proyekmu, lalu mulai jalankan tool dari mode pertama. Chaesa AI siap memandu kapan saja. Trial 7 hari memberikan akses penuh ke semua fitur.",
+  },
+  {
+    q: "Apakah ada garansi jika tidak puas?",
+    a: "Trial 7 hari sepenuhnya gratis tanpa kartu kredit — tidak ada risiko sama sekali. Untuk paket berbayar, kami menyediakan garansi 7 hari uang kembali penuh jika kamu tidak puas. Tidak ada pertanyaan, tidak ada syarat rumit.",
   },
 ];
 
@@ -294,19 +316,48 @@ function PricingCell({ value }: { value: string | boolean }) {
   return <span className="text-xs text-gray-600 font-medium">{value}</span>;
 }
 
-type UpgradePlan = "Pro" | "Lifetime";
+type UpgradePlan = "Mahasiswa" | "Pro" | "Advance" | "Corporate";
+
+const PLAN_META: Record<UpgradePlan, { price: string; color: string; icon: React.ReactNode; highlights: string[] }> = {
+  Mahasiswa: {
+    price: "Rp 49.000/bulan",
+    color: "bg-gradient-to-br from-blue-500 to-indigo-600",
+    icon: <GraduationCap className="w-6 h-6 text-white" />,
+    highlights: ["Akses semua 4 track penulisan", "Bank Prompt 474+ full + favorit", "Progress tracker & 2 proyek aktif", "Verifikasi status pelajar/mahasiswa"],
+  },
+  Pro: {
+    price: "Rp 99.000/bulan",
+    color: "bg-gradient-to-br from-teal-500 to-emerald-600",
+    icon: <Rocket className="w-6 h-6 text-white" />,
+    highlights: ["Chaesa AI model premium (Claude & Gemini Pro)", "5 proyek aktif + export 5 versi/tool", "Akses beta fitur baru lebih awal", "Priority support langsung dari tim"],
+  },
+  Advance: {
+    price: "Rp 199.000/bulan",
+    color: "bg-gradient-to-br from-violet-500 to-purple-600",
+    icon: <Crown className="w-6 h-6 text-white" />,
+    highlights: ["Proyek & export tak terbatas", "Template premium + export .docx langsung", "Semua fitur Pro + onboarding 1-on-1", "Priority support & akses API"],
+  },
+  Corporate: {
+    price: "Rp 299.000/bulan",
+    color: "bg-gradient-to-br from-amber-400 to-orange-500",
+    icon: <Users className="w-6 h-6 text-white" />,
+    highlights: ["Hingga 10 akun untuk tim/institusi", "Custom branding & workspace khusus", "Dedicated support & laporan penggunaan", "Training tim + onboarding prioritas"],
+  },
+};
 
 function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => void }) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const meta = PLAN_META[plan];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
     const key = "upgrade_interest";
-    const existing = JSON.parse(localStorage.getItem(key) || "[]") as string[];
-    if (!existing.includes(email.trim())) {
-      localStorage.setItem(key, JSON.stringify([...existing, email.trim()]));
+    const existing = JSON.parse(localStorage.getItem(key) || "[]") as { email: string; plan: string }[];
+    const alreadyExists = existing.some(e => e.email === email.trim() && e.plan === plan);
+    if (!alreadyExists) {
+      localStorage.setItem(key, JSON.stringify([...existing, { email: email.trim(), plan }]));
     }
     setSubmitted(true);
   };
@@ -326,17 +377,12 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
         </button>
 
         <div className="flex items-center gap-3 mb-5">
-          <div className={cn(
-            "w-12 h-12 rounded-xl flex items-center justify-center",
-            plan === "Pro" ? "bg-gradient-to-br from-teal-500 to-emerald-600" : "bg-gradient-to-br from-amber-400 to-orange-500"
-          )}>
-            {plan === "Pro" ? <Rocket className="w-6 h-6 text-white" /> : <Crown className="w-6 h-6 text-white" />}
+          <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center", meta.color)}>
+            {meta.icon}
           </div>
           <div>
             <p className="font-bold text-gray-900 text-lg">Paket {plan} — Segera Hadir!</p>
-            <p className="text-sm text-gray-500">
-              {plan === "Pro" ? "Rp 49.000/bulan" : "Rp 299.000 — bayar sekali"}
-            </p>
+            <p className="text-sm text-gray-500">{meta.price}</p>
           </div>
         </div>
 
@@ -359,22 +405,20 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
           </div>
         ) : (
           <>
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5">
-              <p className="text-amber-800 text-sm font-semibold mb-1">🎯 Manfaat Early Access:</p>
-              <ul className="space-y-1">
-                <li className="text-amber-700 text-sm flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-                  Harga terkunci lebih murah sebelum harga naik
-                </li>
-                <li className="text-amber-700 text-sm flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-                  Akses beta semua fitur baru sebelum publik
-                </li>
-                <li className="text-amber-700 text-sm flex items-start gap-2">
-                  <Check className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-                  Prioritas support & onboarding langsung dari tim
-                </li>
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-5">
+              <p className="text-gray-700 text-sm font-semibold mb-2">Yang kamu dapatkan di Paket {plan}:</p>
+              <ul className="space-y-1.5">
+                {meta.highlights.map((h, i) => (
+                  <li key={i} className="text-gray-600 text-sm flex items-start gap-2">
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-teal-500" />
+                    {h}
+                  </li>
+                ))}
               </ul>
+            </div>
+
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
+              <p className="text-amber-800 text-xs font-semibold">🎯 Early Access: harga terkunci sebelum naik + akses beta fitur baru</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3">
@@ -396,12 +440,7 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
               </div>
               <button
                 type="submit"
-                className={cn(
-                  "w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg",
-                  plan === "Pro"
-                    ? "bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 shadow-teal-200"
-                    : "bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 shadow-amber-200"
-                )}
+                className={cn("w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg", meta.color)}
               >
                 Daftar Early Access — Gratis
               </button>
@@ -1065,31 +1104,40 @@ export function LandingPage() {
           </motion.div>
 
           {/* Plan cards */}
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
             {PLANS.map((plan) => (
               <motion.div key={plan.name} variants={fadeUp}
-                className={cn("rounded-2xl p-6 border flex flex-col relative",
-                  plan.highlight ? "border-teal-400 bg-gradient-to-b from-teal-50 to-white shadow-xl shadow-teal-100 scale-105" : "border-gray-200 bg-white shadow-sm")}>
+                className={cn("rounded-2xl p-5 border flex flex-col relative",
+                  plan.highlight
+                    ? "border-teal-400 bg-gradient-to-b from-teal-50 to-white shadow-xl shadow-teal-100 lg:scale-105 z-10"
+                    : "border-gray-200 bg-white shadow-sm")}>
                 {plan.badge && (
-                  <span className={cn("absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap",
-                    plan.highlight ? "bg-teal-500 text-white" : "bg-amber-100 text-amber-700 border border-amber-300")}>
+                  <span className={cn(
+                    "absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap",
+                    plan.highlight ? "bg-teal-500 text-white"
+                    : plan.name === "Mahasiswa" ? "bg-blue-100 text-blue-700 border border-blue-200"
+                    : "bg-amber-100 text-amber-700 border border-amber-300")}>
                     {plan.badge}
                   </span>
                 )}
-                <div className="mb-4">
-                  <h3 className="font-bold text-gray-900 text-lg">{plan.name}</h3>
-                  <div className="flex items-baseline gap-1 mt-1">
-                    <span className="text-3xl font-extrabold text-gray-900">{plan.price}</span>
-                    <span className="text-sm text-gray-500">/{plan.period}</span>
+                <div className="mb-3">
+                  <h3 className="font-bold text-gray-900 text-base">{plan.name}</h3>
+                  <p className="text-gray-400 text-[11px] mt-0.5 leading-snug">{plan.desc}</p>
+                  <div className="flex items-baseline gap-1 mt-2">
+                    <span className="text-2xl font-extrabold text-gray-900">{plan.price}</span>
                   </div>
+                  <span className="text-xs text-gray-400">{plan.period}</span>
                 </div>
                 <button
                   onClick={
                     plan.name === "Gratis" ? login
+                    : plan.name === "Mahasiswa" ? () => setUpgradeModal("Mahasiswa")
                     : plan.name === "Pro" ? () => setUpgradeModal("Pro")
-                    : () => setUpgradeModal("Lifetime")
+                    : plan.name === "Advance" ? () => setUpgradeModal("Advance")
+                    : () => setUpgradeModal("Corporate")
                   }
-                  className={cn("w-full py-2.5 rounded-xl font-semibold text-sm transition-all mt-auto", plan.ctaStyle)}>
+                  className={cn("w-full py-2 rounded-xl font-semibold text-xs transition-all mt-auto", plan.ctaStyle)}>
                   {plan.cta}
                 </button>
               </motion.div>
@@ -1098,30 +1146,34 @@ export function LandingPage() {
 
           {/* Comparison table */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-            <table className="w-full text-sm">
+            className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto">
+            <table className="w-full text-sm min-w-[640px]">
               <thead>
                 <tr className="border-b border-gray-100">
-                  <th className="text-left px-5 py-3 font-semibold text-gray-700 w-1/2">Fitur</th>
-                  <th className="text-center px-3 py-3 font-semibold text-gray-500 w-[17%]">Gratis</th>
-                  <th className="text-center px-3 py-3 font-semibold text-teal-600 w-[17%] bg-teal-50">Pro ⚡</th>
-                  <th className="text-center px-3 py-3 font-semibold text-amber-600 w-[17%]">Lifetime</th>
+                  <th className="text-left px-4 py-3 font-semibold text-gray-700 w-[32%]">Fitur</th>
+                  <th className="text-center px-2 py-3 font-semibold text-gray-400 text-xs">Gratis<br/><span className="font-normal text-gray-300 text-[10px]">7 hari</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-blue-600 text-xs">Mahasiswa<br/><span className="font-normal text-blue-400 text-[10px]">Rp 49k/bln</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-teal-600 text-xs bg-teal-50">Pro ⚡<br/><span className="font-normal text-teal-400 text-[10px]">Rp 99k/bln</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-violet-600 text-xs">Advance<br/><span className="font-normal text-violet-400 text-[10px]">Rp 199k/bln</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-amber-600 text-xs">Corporate<br/><span className="font-normal text-amber-400 text-[10px]">Rp 299k/bln</span></th>
                 </tr>
               </thead>
               <tbody>
                 {ALL_FEATURES_PRICING.map((row, i) => (
                   <tr key={row.label} className={cn("border-b border-gray-50", i % 2 === 0 ? "bg-gray-50/50" : "bg-white")}>
-                    <td className="px-5 py-3 text-gray-700">{row.label}</td>
-                    <td className="px-3 py-3 text-center"><PricingCell value={row.gratis} /></td>
-                    <td className="px-3 py-3 text-center bg-teal-50/50"><PricingCell value={row.pro} /></td>
-                    <td className="px-3 py-3 text-center"><PricingCell value={row.lifetime} /></td>
+                    <td className="px-4 py-2.5 text-gray-700 text-xs">{row.label}</td>
+                    <td className="px-2 py-2.5 text-center"><PricingCell value={row.gratis} /></td>
+                    <td className="px-2 py-2.5 text-center"><PricingCell value={row.mhs} /></td>
+                    <td className="px-2 py-2.5 text-center bg-teal-50/50"><PricingCell value={row.pro} /></td>
+                    <td className="px-2 py-2.5 text-center"><PricingCell value={row.advance} /></td>
+                    <td className="px-2 py-2.5 text-center"><PricingCell value={row.corp} /></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </motion.div>
           <p className="text-center text-xs text-gray-400 mt-4">
-            * Harga dalam Rupiah. Integrasi pembayaran segera hadir. Daftar sekarang untuk harga early-bird.
+            * Harga dalam Rupiah. Integrasi pembayaran segera hadir — daftar sekarang untuk harga early-bird.
           </p>
         </div>
       </section>
@@ -1210,9 +1262,11 @@ export function LandingPage() {
             <div>
               <div className="font-semibold text-white text-sm mb-3">Harga</div>
               <div className="space-y-2 text-sm">
-                <a href="#harga" className="block hover:text-white transition-colors">Paket Gratis</a>
+                <a href="#harga" className="block hover:text-white transition-colors">Paket Gratis (Trial)</a>
+                <button onClick={() => setUpgradeModal("Mahasiswa")} className="block text-left hover:text-white transition-colors w-full">Paket Mahasiswa</button>
                 <button onClick={() => setUpgradeModal("Pro")} className="block text-left hover:text-white transition-colors w-full">Paket Pro</button>
-                <button onClick={() => setUpgradeModal("Lifetime")} className="block text-left hover:text-white transition-colors w-full">Paket Lifetime</button>
+                <button onClick={() => setUpgradeModal("Advance")} className="block text-left hover:text-white transition-colors w-full">Paket Advance</button>
+                <button onClick={() => setUpgradeModal("Corporate")} className="block text-left hover:text-white transition-colors w-full">Paket Corporate</button>
                 <a href="#faq" className="block hover:text-white transition-colors">FAQ</a>
               </div>
             </div>
