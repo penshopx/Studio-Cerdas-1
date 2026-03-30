@@ -1,11 +1,13 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronDown, ChevronUp, Copy, Check, Sparkles, ExternalLink } from "lucide-react";
+import { Search, ChevronDown, ChevronUp, Copy, Check, Sparkles, ExternalLink, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { archetypes, archetypeCategories } from "@/lib/archetypes";
 import { buildPrompt } from "@/lib/prompt-engine";
 import { useStudioStore } from "@/lib/store";
 import type { Archetype } from "@/lib/archetypes";
+import { useAIStream } from "@/hooks/use-ai-stream";
+import { AIResultPanel } from "@/components/AIResultPanel";
 
 const colorMap: Record<string, { bg: string; text: string; border: string; badge: string }> = {
   blue:    { bg: "bg-blue-50 dark:bg-blue-950/30",    text: "text-blue-700 dark:text-blue-300",    border: "border-blue-200 dark:border-blue-800",    badge: "bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300" },
@@ -116,6 +118,7 @@ function ArchetypeDetail({ archetype: a, onClose }: ArchetypeDetailProps) {
   const savedOutputs = useStudioStore(s => s.savedOutputs);
   const setSavedOutputs = useStudioStore(s => s.setSavedOutputs);
   const markComplete = useStudioStore(s => s.markToolComplete);
+  const { result: aiResult, phase: aiPhase, error: aiError, agentLabel, run: runAI, reset: resetAI } = useAIStream();
 
   const handleGenerate = () => {
     setGenerating(true);
@@ -254,7 +257,15 @@ function ArchetypeDetail({ archetype: a, onClose }: ArchetypeDetailProps) {
               {prompt}
             </pre>
           </div>
-          <div className="mt-3 flex gap-2 flex-wrap">
+          <div className="mt-3 flex gap-2 flex-wrap items-center">
+            <button
+              onClick={() => prompt && runAI(prompt)}
+              disabled={aiPhase === 'creating' || aiPhase === 'streaming'}
+              className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
+            >
+              <Zap className="w-3 h-3" />
+              {aiPhase === 'creating' || aiPhase === 'streaming' ? 'Berjalan…' : 'Jalankan dengan AI'}
+            </button>
             {[
               { label: "ChatGPT", url: "https://chatgpt.com/" },
               { label: "Gemini", url: "https://gemini.google.com/" },
@@ -271,6 +282,16 @@ function ArchetypeDetail({ archetype: a, onClose }: ArchetypeDetailProps) {
               </a>
             ))}
           </div>
+          {aiPhase !== 'idle' && (
+            <AIResultPanel
+              result={aiResult}
+              phase={aiPhase}
+              error={aiError}
+              agentLabel={agentLabel}
+              onReset={resetAI}
+              toolTitle={`Arketip: ${a.name}`}
+            />
+          )}
         </div>
       )}
     </motion.div>
