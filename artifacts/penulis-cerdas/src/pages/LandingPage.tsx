@@ -265,20 +265,20 @@ const TESTIMONIALS = [
 // ── FAQ ──────────────────────────────────────────────────────────────────────
 const FAQS = [
   {
-    q: "Apakah Studio Penulis Cerdas menggunakan AI untuk langsung menulis naskah saya?",
-    a: "Tidak. Studio adalah platform prompt generator — kami membantu kamu membuat prompt yang sangat terstruktur dan kontekstual, lalu kamu paste ke ChatGPT, Gemini, atau Claude (atau gunakan Chaesa AI bawaan). Output Studio adalah prompt siap pakai yang sudah memuat konteks proyekmu, bukan teks jadi. Pendekatan ini lebih baik karena kamu tetap memiliki kendali penuh atas tulisanmu.",
+    q: "Studio menghasilkan prompt saja, atau bisa langsung menulis?",
+    a: "Studio punya dua mode output yang bisa kamu pilih sesuai kebutuhan. (1) Prompt Generator — sebagian besar tool menghasilkan prompt terstruktur yang sudah otomatis memuat konteks proyekmu (topik, metodologi, outline). Kamu tinggal copy dan paste ke ChatGPT, Gemini, atau Claude. (2) Chaesa AI bawaan — kamu bisa langsung kirim prompt ke Chaesa AI di dalam Studio tanpa keluar ke aplikasi lain, dan teks respons AI keluar langsung di sana. Di kedua mode ini, kamu tetap yang mengedit dan menyempurnakan hasil akhir tulisanmu.",
   },
   {
-    q: "Jadi output dari Studio itu berupa prompt atau teks jadi?",
-    a: "Output utama Studio adalah prompt terstruktur yang bisa kamu gunakan di ChatGPT, Gemini, Claude, atau Chaesa AI bawaan kami. Namun untuk beberapa tool seperti Chaesa AI dan Audit Naskah, output bisa langsung berupa analisis atau teks respons dari AI. Intinya: Studio adalah jembatan cerdas antara kamu dan AI — bukan pengganti tulisanmu.",
+    q: "Apa itu Chaesa AI dan apa bedanya dengan menggunakan ChatGPT biasa?",
+    a: "Chaesa AI adalah asisten AI multi-model yang sudah terintegrasi langsung di dalam Studio. Tersedia 6 model gratis — termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral — tanpa perlu berlangganan ChatGPT Plus. Bedanya dengan ChatGPT biasa: Chaesa sudah 'tahu' konteks proyekmu (topik, metodologi, dll.) karena terintegrasi dengan Project Settings. Paket Pro membuka model premium seperti Claude Sonnet dan Gemini Pro.",
   },
   {
-    q: "Apakah saya perlu berlangganan ChatGPT Plus atau Gemini Pro untuk menggunakan ini?",
-    a: "Tidak sama sekali! Studio menyediakan 6 model AI gratis melalui Chaesa, termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral. Kamu juga bisa menggunakan ChatGPT gratis (GPT-4o mini) atau Gemini gratis. Model premium (Claude Sonnet, Gemini Pro) tersedia mulai paket Pro.",
+    q: "Apakah saya perlu berlangganan ChatGPT Plus atau Gemini Pro untuk menggunakan Studio?",
+    a: "Tidak perlu! Kamu bisa pakai Chaesa AI bawaan Studio dengan 6 model gratis tanpa biaya tambahan. Atau kamu tetap bisa paste prompt ke versi gratis ChatGPT (GPT-4o mini) atau Gemini gratis. Model premium seperti Claude Sonnet dan Gemini Pro tersedia di dalam Chaesa mulai paket Pro.",
   },
   {
-    q: "Apakah prompt yang dihasilkan bisa lolos deteksi AI (Turnitin, iThenticate)?",
-    a: "Studio menghasilkan prompt untuk membantumu menulis — bukan menghasilkan teks final. Output yang kamu kirim ke AI adalah starting point, bukan tulisan jadi. Kamu tetap harus edit, parafrase, dan padukan dengan pemahamanmu sendiri. Dengan cara ini, tulisan akhirnya adalah milikmu dan mencerminkan pengetahuan serta gaya bahasamu.",
+    q: "Apakah output dari Studio bisa lolos deteksi AI (Turnitin, iThenticate)?",
+    a: "Ini tergantung mode yang kamu pakai. Jika pakai mode Prompt Generator, output-nya adalah prompt — bukan teks jadi, jadi tidak ada yang bisa dideteksi. Teks akhir sepenuhnya kamu tulis sendiri berdasarkan arahan dari prompt itu. Jika pakai Chaesa AI, output-nya adalah teks dari AI yang tetap harus kamu edit, parafrase, dan padukan dengan pemahamanmu sendiri sebelum dijadikan naskah final. Studio membantu proses menulis, bukan menggantikanmu.",
   },
   {
     q: "Apakah bisa digunakan untuk menulis selain skripsi?",
