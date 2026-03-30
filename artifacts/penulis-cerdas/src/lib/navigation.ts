@@ -412,6 +412,48 @@ export const profesionalModes: ModeDef[] = [
         badge: "Baru"
       }
     ]
+  },
+  {
+    id: "p-kreator",
+    title: "Kreator & Trainer",
+    icon: Sparkles,
+    tools: [
+      {
+        id: "ebook-populer",
+        title: "Ebook Populer & Panduan Siap Jual",
+        description: "Buat ebook how-to, panduan, atau self-help yang siap dijual di Tokopedia, Gumroad, atau Whop — outline + isi lengkap + intro yang menjual + CTA per bab.",
+        type: "standard",
+        badge: "Populer"
+      },
+      {
+        id: "silabus-kelas-online",
+        title: "Silabus Kelas / Bootcamp / Workshop",
+        description: "Rancang kurikulum kelas online, bootcamp, atau workshop dari nol — breakdown modul, tujuan per sesi, aktivitas, tugas, dan timeline. Siap upload ke platform LMS.",
+        type: "standard",
+        badge: "Kreator"
+      },
+      {
+        id: "materi-webinar",
+        title: "Materi Webinar & Script Presenter",
+        description: "Susun slide deck outline + script presenter lengkap per slide — hook pembuka, isi, transisi, storytelling, dan CTA penutup. Siap untuk webinar berbayar maupun gratis.",
+        type: "standard",
+        badge: "Kreator"
+      },
+      {
+        id: "workbook-latihan",
+        title: "Workbook & Lembar Kerja Peserta",
+        description: "Buat workbook interaktif untuk peserta kelas/workshop — reflection questions, action plan, latihan implementasi, dan template siap isi. Meningkatkan engagement dan completion rate.",
+        type: "standard",
+        badge: "Kreator"
+      },
+      {
+        id: "sales-page-kelas",
+        title: "Sales Page & Copywriting Kelas Online",
+        description: "Tulis halaman penjualan kelas online yang mengkonversi — headline kuat, pain point, manfaat, social proof placeholder, FAQ, dan CTA. Struktur copywriting AIDA + PAS.",
+        type: "standard",
+        badge: "Jualan"
+      }
+    ]
   }
 ];
 

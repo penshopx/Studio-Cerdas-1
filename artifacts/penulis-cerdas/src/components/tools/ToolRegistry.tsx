@@ -9504,6 +9504,798 @@ BAGIAN 5: CHECKLIST DOKUMEN PAK
 5. CHECKLIST DOKUMEN PAK`)}
       />;
 
+    // ── KREATOR & TRAINER ────────────────────────────────────────────────────
+
+    case 'ebook-populer':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Ebook Populer & Panduan Siap Jual"
+        description="Buat ebook how-to, panduan, atau self-help yang siap dijual — outline komprehensif + isi lengkap + intro yang menjual + CTA per bab."
+        badge="Populer"
+        tips={[
+          "Ebook terlaris bukan yang paling tebal, tapi yang paling SPESIFIK. 'Panduan Lengkap Bisnis' kalah dengan 'Cara Dapat 10 Klien Pertama dalam 30 Hari untuk Freelancer Desainer'.",
+          "Setiap bab harus ada satu 'quick win' — pembaca harus bisa langsung mengaplikasikan sesuatu setelah baca satu bab.",
+          "Intro ebook adalah penentu apakah orang akan baca sampai habis. Mulai dengan masalah spesifik yang sangat relatable, bukan perkenalan diri."
+        ]}
+        fields={[
+          {
+            id: 'judul', label: 'Judul / Topik Ebook',
+            placeholder: 'Contoh: Cara Dapat Klien Freelance Pertama Tanpa Portofolio\natau: Panduan Investasi Reksa Dana untuk Karyawan Gaji 5 Juta\natau: 30 Hari Bangun Kebiasaan Pagi yang Mengubah Hidup',
+            isTextarea: false,
+            hint: 'Judul yang kuat: spesifik + target audiens + hasil konkret + batas waktu (jika ada).'
+          },
+          {
+            id: 'target_pembaca', label: 'Target Pembaca (sangat spesifik)',
+            placeholder: 'Contoh: Freelancer desainer grafis pemula usia 20–30 tahun yang frustrasi karena belum dapat klien meski sudah buat portofolio 3 bulan',
+            isTextarea: false,
+            hint: 'Semakin spesifik target, semakin kuat resonansi ebook. Bayangkan satu orang nyata.'
+          },
+          {
+            id: 'masalah_utama', label: 'Masalah Utama yang Dipecahkan',
+            placeholder: 'Apa rasa sakit terbesar target pembaca yang akan diselesaikan ebook ini?\nContoh: Tidak tahu harus mulai dari mana, takut ditolak, tidak percaya diri tanpa portofolio banyak',
+            isTextarea: true
+          },
+          {
+            id: 'transformasi', label: 'Transformasi / Hasil Setelah Baca',
+            placeholder: 'Setelah baca ebook ini, pembaca akan: ...\nContoh: Tahu cara approach klien pertama, punya pitch yang siap dipakai, dan punya sistem follow-up yang tidak terasa pushy',
+            isTextarea: false
+          },
+          {
+            id: 'topik_bab', label: 'Topik / Poin Utama yang Harus Dicakup',
+            placeholder: 'Contoh:\n- Mindset freelancer yang menarik klien vs yang menakuti klien\n- Platform mana yang paling cepat untuk pemula\n- Cara tulis proposal yang langsung di-reply\n- Penetapan harga: rahasia charge lebih mahal tanpa kehilangan klien\n- Follow-up tanpa terasa annoying',
+            isTextarea: true
+          },
+          {
+            id: 'gaya', label: 'Gaya Penulisan',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Santai & conversational (seperti ngobrol sama teman)', label: 'Santai & conversational (seperti ngobrol sama teman)' },
+              { value: 'Profesional & authority (seperti buku bisnis)', label: 'Profesional & authority (seperti buku bisnis)' },
+              { value: 'Motivasional & inspiring (seperti self-help)', label: 'Motivasional & inspiring (seperti self-help)' },
+              { value: 'Praktis & step-by-step (seperti tutorial)', label: 'Praktis & step-by-step (seperti tutorial)' },
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`Buat ebook populer yang siap dijual dengan kualitas konten tinggi:
+
+JUDUL/TOPIK: ${i.judul || '—'}
+TARGET PEMBACA: ${i.target_pembaca || '—'}
+MASALAH YANG DIPECAHKAN: ${i.masalah_utama || '—'}
+TRANSFORMASI: ${i.transformasi || '—'}
+TOPIK UTAMA: ${i.topik_bab || '—'}
+GAYA PENULISAN: ${i.gaya || 'Santai & conversational'}
+
+Susun ebook lengkap dengan struktur berikut:
+
+═══════════════════════════════════════════
+BAGIAN 1: HALAMAN DEPAN & DISCLAIMER
+═══════════════════════════════════════════
+
+HALAMAN JUDUL:
+[Judul utama yang kuat]
+[Subjudul yang memperkuat janji]
+[Nama penulis — placeholder]
+[Tahun terbit]
+
+DISCLAIMER SINGKAT (2–3 kalimat):
+[Template disclaimer standar ebook — hak cipta, hasil tidak dijamin, dll.]
+
+DAFTAR ISI:
+[Daftar bab + sub-bab dengan nomor halaman perkiraan]
+
+═══════════════════════════════════════════
+BAGIAN 2: INTRO YANG MENJUAL (600–800 kata)
+═══════════════════════════════════════════
+
+[Tulis intro yang langsung hook pembaca:]
+- Buka dengan skenario spesifik yang sangat relatable untuk target pembaca (bukan "Halo, perkenalkan saya...")
+- Identifikasi masalah/rasa sakit secara empatis — buat pembaca merasa "ini tentang saya"
+- Agitasi: kenapa masalah ini serius jika dibiarkan
+- Janji transformasi: apa yang akan mereka dapatkan setelah baca
+- Preview konten: roadmap singkat isi ebook
+- CTA untuk lanjut baca
+
+═══════════════════════════════════════════
+BAGIAN 3: ISI EBOOK — SEMUA BAB LENGKAP
+═══════════════════════════════════════════
+
+[Untuk SETIAP bab, gunakan struktur ini:]
+
+---
+BAB [Nomor]: [JUDUL BAB YANG MENARIK — bukan deskriptif tapi engaging]
+
+[Hook pembuka bab — pertanyaan, quote, atau mini-story (1 paragraf)]
+
+[Isi utama bab — 400–600 kata:]
+- Penjelasan konsep/strategi dengan bahasa yang mudah dipahami
+- Contoh konkret / studi kasus mini
+- Box/callout: "💡 Tips Cepat:", "⚠️ Hindari Ini:", atau "✅ Yang Harus Kamu Lakukan:"
+
+[ACTION STEP — di akhir setiap bab:]
+"**Aksi sekarang:** [satu langkah spesifik yang bisa dilakukan dalam 15–30 menit]"
+
+---
+
+[Buat semua bab sesuai topik yang diberikan, masing-masing 400–600 kata]
+
+═══════════════════════════════════════════
+BAGIAN 4: PENUTUP & CTA
+═══════════════════════════════════════════
+
+KESIMPULAN (200–300 kata):
+- Recap transformasi yang sudah dicapai pembaca
+- Motivasi untuk mulai action
+- Pesan perpisahan yang warm
+
+CTA HALAMAN TERAKHIR:
+[Pilihan: ajak join komunitas, follow sosmed, beli produk lanjutan, atau hubungi untuk konsultasi]
+
+"Tentang Penulis" (template placeholder, 100 kata)
+
+═══════════════════════════════════════════
+BAGIAN 5: BONUS — JUDUL ALTERNATIF (5 opsi)
+═══════════════════════════════════════════
+
+Berikan 5 judul alternatif yang bisa dipertimbangkan — variasikan formula:
+1. [Formula: Angka + Cara + Hasil + Waktu]
+2. [Formula: Rahasia + Hasil + Tanpa + Hambatan]
+3. [Formula: Panduan + Siapa + Untuk + Hasil]
+4. [Formula: Dari + Kondisi Buruk + ke + Kondisi Ideal]
+5. [Formula: pertanyaan yang langsung menyentuh pain point]`)}
+        outputFormat={t(`EBOOK LENGKAP SIAP EDIT:
+- Halaman depan + disclaimer + daftar isi
+- Intro yang menjual (600–800 kata)
+- Semua bab lengkap (400–600 kata/bab + action step)
+- Penutup + CTA
+- 5 judul alternatif`)}
+      />;
+
+    case 'silabus-kelas-online':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Silabus Kelas / Bootcamp / Workshop"
+        description="Rancang kurikulum kelas online, bootcamp, atau workshop dari nol — breakdown modul, tujuan per sesi, aktivitas, tugas, dan timeline."
+        badge="Kreator"
+        tips={[
+          "Desain kurikulum mundur (backward design): mulai dari hasil akhir yang diinginkan peserta, lalu rancang jalan untuk mencapainya — bukan sebaliknya.",
+          "Setiap modul harus bisa berdiri sendiri sebagai 'mini win' — peserta yang drop di tengah pun tetap dapat nilai.",
+          "Completion rate kelas online rata-rata hanya 15–20%. Kunci meningkatkannya: tugas kecil per sesi, komunitas aktif, dan checkpoint berkala."
+        ]}
+        fields={[
+          {
+            id: 'nama_kelas', label: 'Nama Kelas / Bootcamp / Workshop',
+            placeholder: 'Contoh: Bootcamp Digital Marketing 30 Hari\natau: Workshop Menulis Konten Instagram yang Viral\natau: Kelas Online Belajar Desain Grafis dari Nol',
+            isTextarea: false
+          },
+          {
+            id: 'format', label: 'Format & Durasi',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Kelas online self-paced (tanpa jadwal tetap)', label: 'Kelas online self-paced (tanpa jadwal tetap)' },
+              { value: 'Bootcamp live 2–4 minggu (ada jadwal sesi)', label: 'Bootcamp live 2–4 minggu (ada jadwal sesi)' },
+              { value: 'Workshop 1 hari (offline/online)', label: 'Workshop 1 hari (offline/online)' },
+              { value: 'Workshop 2–3 hari intensif', label: 'Workshop 2–3 hari intensif' },
+              { value: 'Kelas mingguan (1–3 bulan)', label: 'Kelas mingguan (1–3 bulan)' },
+            ]
+          },
+          {
+            id: 'target_peserta', label: 'Target Peserta',
+            placeholder: 'Contoh: Karyawan kantoran yang ingin side hustle sebagai content creator, tidak punya background desain atau marketing, tapi punya 2–3 jam per hari untuk belajar',
+            isTextarea: false
+          },
+          {
+            id: 'hasil_akhir', label: 'Hasil Akhir yang Dijanjikan ke Peserta',
+            placeholder: 'Setelah selesai kelas ini, peserta akan:\n- Bisa membuat konten Instagram yang konsisten\n- Punya content calendar 30 hari\n- Tahu cara analisis insight dan optimasi konten',
+            isTextarea: true
+          },
+          {
+            id: 'topik_modul', label: 'Topik / Materi yang Harus Dicakup',
+            placeholder: 'Contoh:\n- Mindset kreator konten\n- Cara temukan niche dan personal brand\n- Teknik foto/video dengan HP\n- Menulis caption yang engaging\n- Desain konten di Canva\n- Strategi hashtag dan SEO Instagram\n- Analitik dan pertumbuhan akun',
+            isTextarea: true
+          },
+          {
+            id: 'platform', label: 'Platform / Teknologi yang Digunakan',
+            placeholder: 'Contoh: Video di Zoom → upload ke Teachable. Komunitas di Telegram. Tugas via Google Form.',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Rancang kurikulum kelas/bootcamp/workshop yang lengkap dan terstruktur:
+
+NAMA KELAS: ${i.nama_kelas || '—'}
+FORMAT & DURASI: ${i.format || '—'}
+TARGET PESERTA: ${i.target_peserta || '—'}
+HASIL AKHIR: ${i.hasil_akhir || '—'}
+TOPIK MATERI: ${i.topik_modul || '—'}
+PLATFORM: ${i.platform || '—'}
+
+Hasilkan silabus lengkap:
+
+═══════════════════════════════════════════
+OVERVIEW KELAS
+═══════════════════════════════════════════
+
+NAMA KELAS: ${i.nama_kelas || '...'}
+FORMAT: ${i.format || '...'}
+TAGLINE: [1 kalimat yang menjual kelas — manfaat + target + waktu]
+
+UNTUK SIAPA KELAS INI:
+✅ [Cocok untuk: 3 profil ideal]
+❌ [Bukan untuk: 2 profil yang tidak cocok — ini penting untuk kurangi refund]
+
+YANG AKAN DIPELAJARI (Learning Outcomes):
+Setelah selesai kelas ini, peserta akan mampu:
+1. [Outcome spesifik dan terukur — gunakan kata kerja aktif Bloom]
+2. [...]
+3. [...]
+4. [...]
+
+PRASYARAT:
+[Apa yang harus peserta miliki/ketahui sebelum mulai]
+
+═══════════════════════════════════════════
+STRUKTUR KURIKULUM LENGKAP
+═══════════════════════════════════════════
+
+[Bagi ke dalam MODUL. Setiap modul berisi beberapa sesi/pertemuan]
+
+---
+MODUL [Nomor]: [JUDUL MODUL]
+Tujuan modul: [Apa yang dikuasai peserta setelah modul ini]
+Durasi: [Estimasi waktu]
+
+Sesi [Nomor]: [Judul Sesi]
+- Topik yang dibahas: [poin-poin materi]
+- Format: [video/live/bacaan/latihan]
+- Durasi: [estimasi menit]
+- Tugas/Aktivitas: [apa yang harus peserta lakukan]
+- Quick win peserta: [apa yang bisa langsung diterapkan]
+
+Sesi [Nomor]: [...]
+[...]
+
+---
+[Lanjutkan semua modul]
+
+═══════════════════════════════════════════
+SISTEM PENILAIAN & SERTIFIKASI
+═══════════════════════════════════════════
+
+[Jika ada: cara peserta dinilai, syarat dapat sertifikat, kriteria kelulusan]
+
+═══════════════════════════════════════════
+TIMELINE PESERTA (visualisasi teks)
+═══════════════════════════════════════════
+
+Minggu 1: [Fokus dan milestone]
+Minggu 2: [...]
+[Dst.]
+
+═══════════════════════════════════════════
+PANDUAN FASILITATOR / TRAINER
+═══════════════════════════════════════════
+
+Tips menjalankan kelas ini:
+- Cara keep peserta engaged
+- Antisipasi pertanyaan yang paling sering muncul
+- Cara handle peserta yang ketinggalan materi
+- Strategi build komunitas yang aktif`)}
+        outputFormat={t(`SILABUS KELAS LENGKAP:
+- Overview + untuk siapa kelas ini
+- Learning outcomes (terukur)
+- Kurikulum per modul & sesi (materi + tugas + quick win)
+- Timeline peserta
+- Panduan fasilitator`)}
+      />;
+
+    case 'materi-webinar':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Materi Webinar & Script Presenter"
+        description="Susun slide deck outline + script presenter per slide — hook pembuka, isi, transisi, storytelling, dan CTA penutup yang mengkonversi."
+        badge="Kreator"
+        tips={[
+          "Aturan 10-20-30 Guy Kawasaki: maks 10 slide, 20 menit presentasi, font minimal 30pt. Untuk webinar, sesuaikan: 20–30 slide, 60–90 menit.",
+          "Hook 3 menit pertama adalah penentu segalanya — mulai dengan statistik mengejutkan, pertanyaan provokatif, atau cerita relatable. Jangan mulai dengan 'Selamat datang, nama saya...'",
+          "Slide terbaik adalah yang bisa 'berbicara sendiri' saat presenter tidak hadir — tapi script yang baik membuat presenter tidak perlu membaca slide."
+        ]}
+        fields={[
+          {
+            id: 'judul', label: 'Judul Webinar',
+            placeholder: 'Contoh: Cara Monetisasi Skill Desainmu Jadi Rp10 Juta/Bulan\natau: LinkedIn Mastery: Dari 0 ke 10.000 Followers dalam 90 Hari',
+            isTextarea: false,
+            hint: 'Judul webinar harus spesifik dan mengandung angka/hasil konkret untuk maksimalkan registrasi.'
+          },
+          {
+            id: 'tipe', label: 'Tipe Webinar',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Webinar gratis (lead magnet → jualan di akhir)', label: 'Webinar gratis (lead magnet → jualan di akhir)' },
+              { value: 'Webinar berbayar (pure value, no hard sell)', label: 'Webinar berbayar (pure value, no hard sell)' },
+              { value: 'Workshop intensif 3–4 jam (ada praktik langsung)', label: 'Workshop intensif 3–4 jam (ada praktik langsung)' },
+              { value: 'Webinar korporat / training perusahaan', label: 'Webinar korporat / training perusahaan' },
+            ]
+          },
+          {
+            id: 'durasi', label: 'Durasi Webinar',
+            type: 'select', placeholder: '',
+            options: [
+              { value: '60 menit (45 menit materi + 15 menit Q&A)', label: '60 menit (45 menit materi + 15 menit Q&A)' },
+              { value: '90 menit (60 menit materi + 30 menit Q&A/closing)', label: '90 menit (60 menit materi + 30 menit Q&A/closing)' },
+              { value: '2 jam (90 menit materi + 30 menit Q&A + penawaran)', label: '2 jam (90 menit materi + 30 menit Q&A + penawaran)' },
+              { value: '3–4 jam workshop intensif', label: '3–4 jam workshop intensif' },
+            ]
+          },
+          {
+            id: 'target_peserta', label: 'Target Peserta',
+            placeholder: 'Contoh: Freelancer desainer yang penghasilannya stuck di Rp 3–5 juta/bulan dan tidak tahu cara naik level',
+            isTextarea: false
+          },
+          {
+            id: 'poin_utama', label: 'Poin / Materi Utama yang Akan Dibahas',
+            placeholder: 'Contoh:\n1. Mengapa skill saja tidak cukup — pentingnya positioning\n2. Framework niching untuk desainer\n3. Cara set harga premium tanpa rasa bersalah\n4. Script approaching klien ideal\n5. Case study: dari Rp 500k/logo ke Rp 5jt/project',
+            isTextarea: true
+          },
+          {
+            id: 'produk_cta', label: 'Produk / Penawaran di Akhir (jika ada)',
+            placeholder: 'Contoh: Kelas Freelance Design Academy seharga Rp 997.000 — diskon khusus peserta webinar hari ini Rp 497.000 (hanya 24 jam)',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buat materi webinar + script presenter yang siap dipresentasikan:
+
+JUDUL: ${i.judul || '—'}
+TIPE: ${i.tipe || 'Webinar gratis'}
+DURASI: ${i.durasi || '90 menit'}
+TARGET PESERTA: ${i.target_peserta || '—'}
+POIN MATERI: ${i.poin_utama || '—'}
+PRODUK / CTA: ${i.produk_cta || 'Tidak ada penawaran khusus'}
+
+Hasilkan slide deck outline + script lengkap:
+
+═══════════════════════════════════════════
+SLIDE DECK OUTLINE + SCRIPT PRESENTER
+Total: [sesuaikan dengan durasi]
+═══════════════════════════════════════════
+
+[Untuk SETIAP slide, gunakan format:]
+
+---
+SLIDE [Nomor] — [NAMA SECTION]
+Judul slide: [teks yang muncul di slide]
+Visual yang direkomendasikan: [deskripsi gambar/ilustrasi/data]
+
+🎙️ SCRIPT PRESENTER:
+"[Teks yang diucapkan presenter — natural, conversational, bukan dibaca]"
+
+[Durasi: ~X menit]
+[Transisi ke slide berikutnya: "Nah, sekarang kita masuk ke..."]
+---
+
+Struktur slide yang harus dibuat:
+
+PEMBUKA (Slide 1–4, ~5–8 menit):
+1. TITLE SLIDE — judul + tagline + nama presenter
+   Script: Hook pembuka yang langsung menarik (JANGAN "Selamat datang, nama saya...") — mulai dengan pertanyaan, statistik, atau mini-story yang relatable
+
+2. AGENDA — roadmap materi hari ini + "apa yang akan kamu dapatkan"
+   Script: Set ekspektasi dengan excitement
+
+3. SIAPA KAMU / KREDENSIAL (singkat, maks 1 slide)
+   Script: Kredensial berbasis hasil, bukan gelar
+
+4. "APAKAH INI UNTUKMU?" — identifikasi masalah yang dirasakan peserta
+   Script: Buat peserta merasa "ini tentang saya" — agitasi pain point
+
+KONTEN UTAMA (Slide 5 sampai sebelum penutup, sesuai durasi):
+[Buat slide per poin materi yang diberikan — setiap poin bisa 2–4 slide]
+[Sisipkan: slide storytelling/case study, slide "AHA moment", slide insight mengejutkan]
+
+BRIDGING KE PENAWARAN (jika webinar gratis, slide terakhir sebelum Q&A):
+[SLIDE TRANSISI HALUS — dari materi ke solusi lanjutan]
+Script: "Sekarang kamu sudah tahu [apa yang dipelajari]. Pertanyaannya adalah bagaimana mengimplementasikan ini dengan lebih cepat dan dengan guidance langsung. Ijinkan saya share sesuatu..."
+
+PENAWARAN (jika ada):
+[SLIDE PRODUK — nama, manfaat spesifik, harga normal vs harga spesial, deadline]
+[SLIDE BONUS — apa yang dapat peserta yang daftar hari ini]
+[SLIDE GUARANTEE / JAMINAN — kurangi risiko pembeli]
+[SLIDE CTA — cara daftar yang simpel]
+
+PENUTUP & Q&A:
+[SLIDE Q&A + terima kasih]
+Script penutup yang memorable
+
+═══════════════════════════════════════════
+PANDUAN TEKNIS WEBINAR
+═══════════════════════════════════════════
+
+- Setup audio/video yang optimal
+- Platform yang direkomendasikan
+- Cara handle technical issues
+- Tips engagement: polling, Q&A, chat aktif
+- Checklist H-1 dan H-0 sebelum webinar`)}
+        outputFormat={t(`MATERI WEBINAR LENGKAP:
+- Slide deck outline (semua slide dengan script presenter)
+- Hook pembuka yang kuat
+- Script transisi antar slide
+- Script penawaran (jika webinar gratis)
+- Panduan teknis & checklist`)}
+      />;
+
+    case 'workbook-latihan':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Workbook & Lembar Kerja Peserta"
+        description="Buat workbook interaktif untuk peserta kelas/workshop — reflection questions, action plan, latihan implementasi, dan template siap isi."
+        badge="Kreator"
+        tips={[
+          "Workbook yang baik mengubah pengetahuan pasif menjadi tindakan aktif — setiap halaman harus ada 'ruang untuk mengisi', bukan hanya teks.",
+          "Desain untuk 'completeness bias': buat peserta ingin menyelesaikan setiap bagian karena terasa sayang kalau setengah-setengah.",
+          "Workbook bisa jadi produk tersendiri yang dijual terpisah atau sebagai upsell — desain dengan kualitas premium."
+        ]}
+        fields={[
+          {
+            id: 'nama_kelas', label: 'Nama Kelas / Workshop / Program',
+            placeholder: 'Contoh: Bootcamp Personal Branding di LinkedIn',
+            isTextarea: false
+          },
+          {
+            id: 'durasi_program', label: 'Durasi Program',
+            placeholder: 'Contoh: 4 minggu / 8 sesi / 1 hari workshop',
+            isTextarea: false
+          },
+          {
+            id: 'modul', label: 'Modul / Sesi / Topik yang Harus Ada Workbook-nya',
+            placeholder: 'Contoh:\nModul 1: Temukan Personal Brand Story\nModul 2: Optimalkan Profil LinkedIn\nModul 3: Strategi Konten Mingguan\nModul 4: Networking yang Tidak Awkward',
+            isTextarea: true
+          },
+          {
+            id: 'aktivitas', label: 'Tipe Aktivitas / Latihan yang Diinginkan',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Campuran: refleksi + isian + action plan + checklist', label: 'Campuran: refleksi + isian + action plan + checklist' },
+              { value: 'Fokus latihan praktis (isi langsung, bisa diterapkan)', label: 'Fokus latihan praktis (isi langsung, bisa diterapkan)' },
+              { value: 'Fokus refleksi mendalam (journaling-style)', label: 'Fokus refleksi mendalam (journaling-style)' },
+              { value: 'Template & framework siap isi (canvas, matrix, dll.)', label: 'Template & framework siap isi (canvas, matrix, dll.)' },
+            ]
+          },
+          {
+            id: 'output_peserta', label: 'Output Nyata Peserta Setelah Workbook Selesai',
+            placeholder: 'Contoh: Peserta punya: bio LinkedIn yang kuat, 30 ide konten, jadwal posting 4 minggu, dan 10 orang target networking yang sudah di-approach',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buat workbook peserta yang lengkap dan interaktif untuk program berikut:
+
+NAMA KELAS/WORKSHOP: ${i.nama_kelas || '—'}
+DURASI PROGRAM: ${i.durasi_program || '—'}
+MODUL/SESI: ${i.modul || '—'}
+TIPE AKTIVITAS: ${i.aktivitas || 'Campuran'}
+OUTPUT PESERTA: ${i.output_peserta || '—'}
+
+Hasilkan workbook lengkap dengan format berikut:
+
+═══════════════════════════════════════════
+HALAMAN DEPAN WORKBOOK
+═══════════════════════════════════════════
+
+COVER:
+[NAMA KELAS/WORKSHOP]
+Workbook Peserta
+"[Tagline motivasional]"
+
+Nama Peserta: ___________________________
+Tanggal Mulai: ___________________________
+Komitmen Saya: ___________________________
+[Kotak untuk tanda tangan/commitment statement]
+
+KATA PENGANTAR (150 kata):
+[Pesan dari trainer/instruktur — mengapa workbook ini penting, bagaimana cara terbaik menggunakannya]
+
+PANDUAN PENGGUNAAN WORKBOOK:
+□ Isi setiap bagian segera setelah sesi/modul selesai
+□ Tidak ada jawaban benar atau salah — ini tentang perspektifmu
+□ [3–4 panduan praktis lainnya]
+
+═══════════════════════════════════════════
+ISI WORKBOOK PER MODUL/SESI
+═══════════════════════════════════════════
+
+[Untuk SETIAP modul/sesi, buat halaman workbook dengan struktur:]
+
+---
+◆ MODUL [Nomor]: [JUDUL MODUL]
+
+📌 YANG AKAN KUPELAJARI DI MODUL INI:
+[3 learning outcome — peserta isi ekspektasi mereka]
+1. ___________________________
+2. ___________________________
+3. ___________________________
+
+📖 CATATAN KUNCI SESI:
+[Area kosong bergaris untuk peserta mencatat — buat 10–15 baris kosong dengan panduan pertanyaan di tepi]
+Insight terpenting: ___________________________
+Konsep baru yang saya pelajari: ___________________________
+
+🔍 REFLEKSI MENDALAM:
+[3–5 pertanyaan refleksi yang thought-provoking — bukan "apa yang kamu pelajari?" tapi lebih dalam]
+1. [Pertanyaan refleksi spesifik untuk modul ini]
+   Jawabanku: ___________________________
+
+2. [...]
+
+✏️ LATIHAN / PRAKTIK:
+[1–2 latihan konkret yang bisa diselesaikan dalam 15–30 menit]
+[Template/framework siap isi jika relevan: tabel, canvas, matrix, dll.]
+
+✅ ACTION PLAN:
+"Dari modul ini, saya akan melakukan:"
+| Tindakan | Deadline | Ukuran Keberhasilan | Status |
+| ________ | ________ | ___________________ | □ |
+| ________ | ________ | ___________________ | □ |
+| ________ | ________ | ___________________ | □ |
+
+📊 SELF-CHECK:
+Skala 1–5, seberapa yakin kamu dengan materi modul ini?
+☐ 1  ☐ 2  ☐ 3  ☐ 4  ☐ 5
+Apa yang masih perlu aku perjelas? ___________________________
+
+---
+
+[Ulangi untuk semua modul]
+
+═══════════════════════════════════════════
+HALAMAN TERAKHIR: BLUEPRINT AKHIR
+═══════════════════════════════════════════
+
+REKAP OUTPUT AKHIRKU:
+[Tabel/framework untuk merangkum semua output nyata yang sudah dibuat]
+[Sesuaikan dengan output peserta yang dijanjikan program ini]
+
+KOMITMEN 30 HARI KE DEPAN:
+[Template action plan pasca program — apa yang akan terus dilakukan]
+
+TESTIMONIAL & FEEDBACK:
+"Perubahan terbesar yang saya alami setelah program ini:"
+___________________________
+
+Rating program (1–10): ___
+Yang paling bermanfaat: ___________________________
+Yang bisa ditingkatkan: ___________________________`)}
+        outputFormat={t(`WORKBOOK PESERTA LENGKAP:
+- Halaman cover + kata pengantar + panduan
+- Halaman per modul (catatan + refleksi + latihan + action plan)
+- Blueprint akhir + komitmen 30 hari
+- Halaman feedback`)}
+      />;
+
+    case 'sales-page-kelas':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Sales Page & Copywriting Kelas Online"
+        description="Tulis halaman penjualan kelas online yang mengkonversi — headline kuat, pain point, manfaat, social proof, FAQ, dan CTA. Struktur AIDA + PAS."
+        badge="Jualan"
+        tips={[
+          "Sales page yang konversi bukan yang paling panjang, tapi yang paling relevan. Setiap kalimat harus menjawab: 'So what? Apa untungnya untuk saya?'",
+          "Testimonial adalah senjata paling kuat — bukan 'kelas bagus', tapi 'Setelah kelas ini saya dapat klien pertama dalam 2 minggu dan bayar Rp 3 juta.'",
+          "Jangan sembunyikan harga — calon pembeli yang cocok tidak akan kabur karena harga. Yang kabur bukan target pasar kamu."
+        ]}
+        fields={[
+          {
+            id: 'nama_produk', label: 'Nama Kelas / Produk',
+            placeholder: 'Contoh: Freelance Design Academy\natau: Bootcamp LinkedIn Personal Branding',
+            isTextarea: false
+          },
+          {
+            id: 'tagline', label: 'Tagline / Janji Utama',
+            placeholder: 'Contoh: Dari 0 ke Klien Pertama dalam 30 Hari — Dijamin atau Uang Kembali',
+            isTextarea: false,
+            hint: 'Janji yang spesifik, terukur, dan berani selalu lebih kuat dari yang generik.'
+          },
+          {
+            id: 'target', label: 'Target Pembeli (sangat spesifik)',
+            placeholder: 'Contoh: Desainer grafis yang sudah bisa desain tapi belum tahu cara dapat klien — bukan yang masih belajar software.',
+            isTextarea: false
+          },
+          {
+            id: 'masalah', label: 'Masalah / Pain Point Terbesar Target',
+            placeholder: 'Contoh:\n- Sudah buat portofolio tapi tidak ada yang hubungi\n- Takut charge mahal, akhirnya dibayar murah\n- Bingung harus cari klien di mana\n- Sudah coba apply tapi selalu di-ghosting',
+            isTextarea: true
+          },
+          {
+            id: 'manfaat', label: 'Manfaat Konkret yang Didapat (bukan fitur)',
+            placeholder: 'Contoh:\n- Tahu persis cara pitch ke klien tanpa terasa desperate\n- Punya sistem follow-up yang tidak awkward\n- Bisa set harga 3x lipat dengan percaya diri\n- Dapat framework screening klien yang cocok',
+            isTextarea: true
+          },
+          {
+            id: 'isi_produk', label: 'Isi / Kurikulum Produk (ringkas)',
+            placeholder: 'Contoh:\n- 8 modul video on-demand\n- Komunitas Discord eksklusif\n- Template pitch deck siap pakai\n- Live Q&A mingguan 4 minggu',
+            isTextarea: true
+          },
+          {
+            id: 'harga', label: 'Harga Normal & Harga Spesial (jika ada)',
+            placeholder: 'Contoh: Normal Rp 1.500.000 — Promo Rp 797.000 (hanya sampai [tanggal])',
+            isTextarea: false
+          },
+          {
+            id: 'garansi', label: 'Garansi (jika ada)',
+            placeholder: 'Contoh: Garansi uang kembali 7 hari tanpa syarat\natau: Garansi hasil: dapat klien dalam 30 hari atau kami bantu 1-on-1 sampai berhasil',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Tulis sales page kelas online yang profesional dan mengkonversi dengan struktur copywriting AIDA + PAS:
+
+NAMA PRODUK: ${i.nama_produk || '—'}
+TAGLINE: ${i.tagline || '—'}
+TARGET: ${i.target || '—'}
+MASALAH/PAIN POINT: ${i.masalah || '—'}
+MANFAAT: ${i.manfaat || '—'}
+ISI PRODUK: ${i.isi_produk || '—'}
+HARGA: ${i.harga || '—'}
+GARANSI: ${i.garansi || '—'}
+
+Tulis sales page lengkap dengan urutan berikut:
+
+═══════════════════════════════════════════
+SALES PAGE: ${(i.nama_produk || 'NAMA KELAS').toUpperCase()}
+═══════════════════════════════════════════
+
+[HEADLINE UTAMA — H1]
+[Satu kalimat yang langsung menyentuh pain point atau janji besar. Variasikan 3 opsi:]
+Opsi 1: [Formula: Hasil Konkret + Waktu + Tanpa/Meski + Hambatan]
+Opsi 2: [Formula: Pertanyaan yang langsung relevan]
+Opsi 3: [Formula: Bold statement / Kontradiksi]
+
+[SUBHEADLINE — H2]
+[Perjelas siapa ini untuk, apa yang didapat, dan mengapa sekarang]
+
+---
+
+[SECTION 1: AGITASI MASALAH — "Apakah kamu relate?"]
+
+[Buka dengan skenario sangat spesifik yang relatable untuk target pembeli:]
+"Bayangkan situasi ini: ..."
+
+[Daftar pain point dengan bullet bergaya empatis — bukan menghakimi:]
+Kamu mungkin sedang di sini:
+• [Pain point 1 — sangat spesifik]
+• [Pain point 2]
+• [Pain point 3]
+• [Pain point 4]
+
+"Kalau kamu angguk-angguk baca ini, kamu di tempat yang tepat."
+
+---
+
+[SECTION 2: MEMPERKENALKAN SOLUSI]
+
+[Transisi dari masalah ke solusi — jangan langsung jualan produk]
+"Masalahnya bukan karena kamu kurang berbakat atau kurang kerja keras. Masalahnya adalah..."
+
+[Perkenalkan produk dengan positioning yang kuat:]
+"Memperkenalkan: **[NAMA PRODUK]**"
+[Deskripsi 2–3 kalimat yang fokus pada transformation, bukan fitur]
+
+---
+
+[SECTION 3: MANFAAT (BUKAN FITUR)]
+
+Di dalam [NAMA PRODUK], kamu akan:
+✅ [Manfaat 1 — spesifik, terukur, berorientasi hasil]
+✅ [Manfaat 2]
+✅ [Manfaat 3]
+✅ [Manfaat 4]
+✅ [Manfaat 5]
+
+---
+
+[SECTION 4: APA YANG KAMU DAPATKAN (Isi Produk)]
+
+[Breakdown isi produk dengan framing value — bukan sekadar daftar:]
+
+📦 [NAMA KOMPONEN 1]
+[Deskripsi 1–2 kalimat yang menonjolkan nilai/manfaat, bukan hanya deskripsi]
+
+📦 [NAMA KOMPONEN 2]
+[...]
+
+[BONUS — jika ada]
+🎁 BONUS #1: [Nama bonus]
+[Nilai bonus: senilai Rp X — gratis untuk yang daftar sebelum [tanggal]]
+
+---
+
+[SECTION 5: UNTUK SIAPA & BUKAN UNTUK SIAPA]
+
+Kelas ini TEPAT untukmu jika:
+✅ [Kriteria 1]
+✅ [Kriteria 2]
+✅ [Kriteria 3]
+
+Kelas ini BUKAN untukmu jika:
+❌ [Kriteria eksklusi 1 — jujur, ini membangun kepercayaan]
+❌ [Kriteria eksklusi 2]
+
+---
+
+[SECTION 6: SOCIAL PROOF]
+
+[Template testimoni — 3 format berbeda:]
+
+FORMAT A — HASIL KONKRET:
+⭐⭐⭐⭐⭐
+"[Testimoni yang menyebut hasil spesifik, angka, waktu]"
+— [Nama, profesi/kota]
+
+FORMAT B — PERUBAHAN MINDSET:
+"[Testimoni tentang perubahan cara pikir, bukan hanya hasil]"
+— [...]
+
+FORMAT C — UNTUK YANG SKEPTIS:
+"[Testimoni dari orang yang tadinya ragu/skeptis]"
+— [...]
+
+---
+
+[SECTION 7: TENTANG INSTRUKTUR — singkat, berbasis hasil]
+
+[Bukan daftar gelar panjang, tapi track record dan relevansi:]
+"[Nama Instruktur] adalah [jabatan] yang telah [hasil konkret yang relevan]..."
+
+---
+
+[SECTION 8: HARGA & PENAWARAN]
+
+💰 INVESTASI
+
+[Framing harga dengan perbandingan nilai:]
+"Kalau kamu hiring konsultan untuk hal yang sama, bisa habis Rp X. Kalau kamu trial and error sendiri, berapa waktu dan biaya yang terbuang?"
+
+~~Harga normal: Rp [harga normal]~~
+Harga spesial hari ini: **Rp [harga promo]**
+[Jika ada deadline: "Harga ini berlaku sampai [tanggal/jam]"]
+
+[Breakdown cicilan jika ada]
+
+---
+
+[SECTION 9: GARANSI]
+
+🛡️ [NAMA GARANSI]
+[Jelaskan garansi dengan detail dan tunjukkan keyakinan:]
+"Kami sangat yakin dengan kualitas program ini sehingga..."
+
+---
+
+[SECTION 10: FAQ — 6–8 pertanyaan yang paling sering]
+
+❓ [Pertanyaan yang muncul dari keberatan terbesar]
+[Jawaban yang meyakinkan — 2–4 kalimat]
+
+[Lanjutkan 6–8 FAQ]
+
+---
+
+[SECTION 11: FINAL CTA]
+
+🚀 SIAP MULAI?
+
+[Reminder manfaat utama dalam 3 bullet]
+[Reminder scarcity/deadline jika ada]
+
+[TOMBOL CTA — teks yang action-oriented, bukan "Beli Sekarang" yang generik:]
+→ "YA, SAYA MAU [HASIL YANG DIJANJIKAN]!"
+→ atau: "DAFTARKAN SAYA SEKARANG"
+
+[Reassurance di bawah tombol: ikon keamanan, garansi singkat, metode bayar]`)}
+        outputFormat={t(`SALES PAGE LENGKAP (11 section):
+- Headline (3 variasi) + subheadline
+- Agitasi masalah → solusi → manfaat
+- Isi produk + bonus
+- Social proof templates
+- Harga + garansi framing
+- FAQ (6–8 pertanyaan) + Final CTA`)}
+      />;
+
     // ── FALLBACK ─────────────────────────────────────────────────────────────
     default:
       return <GenericGenerator
