@@ -3,7 +3,7 @@ import { useStudioStore } from "@/lib/store";
 import { getModesForTrack } from "@/lib/navigation";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { stageMap } from "@/lib/expert-content";
-import { ArrowRight, CheckCircle2, TrendingUp, BookOpen, Zap, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2, TrendingUp, BookOpen, Zap, Target, Crown, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { OrchestratorPanel } from "@/components/OrchestratorPanel";
@@ -307,6 +307,28 @@ export function HomePage() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Upgrade nudge */}
+        <div className="relative rounded-2xl overflow-hidden border border-amber-200/60 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 p-5">
+          <div className="absolute top-0 right-0 w-40 h-40 bg-amber-200/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
+          <div className="flex items-center justify-between gap-4 flex-wrap relative">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md shrink-0">
+                <Crown className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="font-bold text-amber-900 text-sm">Dapatkan akses penuh dengan Paket Pro</p>
+                <p className="text-amber-700/80 text-xs mt-0.5">Model Claude & Gemini Pro · Studio Fiksi/Buku/Kreator · Export riwayat · Tak terbatas</p>
+              </div>
+            </div>
+            <Link href="/#harga">
+              <button className="shrink-0 flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl text-sm font-semibold hover:from-amber-600 hover:to-orange-600 transition-all shadow-md shadow-amber-200">
+                <Sparkles className="w-3.5 h-3.5" />
+                Lihat Paket
+              </button>
+            </Link>
           </div>
         </div>
 

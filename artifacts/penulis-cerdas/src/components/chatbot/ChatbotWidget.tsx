@@ -44,14 +44,14 @@ const AGENT_CONFIG: Record<AgentType, { label: string; icon: React.ReactNode; co
 };
 
 const STARTER_PROMPTS = [
-  "Apa yang bisa Chaesa bantu untuk saya?",
   "Bagaimana cara mulai skripsi dari awal?",
   "Bantu saya pilih metode penelitian yang tepat",
-  "Cara menulis bab 1 skripsi yang baik?",
-  "Tools apa yang tersedia di Studio Fiksi?",
-  "Apa itu Bank Prompt dan cara pakainya?",
-  "Saya bingung mau mulai dari mana untuk jurnal",
-  "Bantu saya generate topik skripsi",
+  "Tools apa yang tersedia untuk Dosen di Studio ini?",
+  "Cara membuat proposal hibah DIKTI yang lolos reviewer?",
+  "Saya mau nulis novel, dari mana mulai?",
+  "Bagaimana cara buat outline buku non-fiksi yang menarik?",
+  "Apa bedanya Studio Kreator dengan Studio Profesional?",
+  "Cara buat silabus kelas online yang menjual?",
 ];
 
 const CAPABILITIES = [

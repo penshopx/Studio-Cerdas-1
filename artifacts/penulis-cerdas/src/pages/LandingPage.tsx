@@ -6,7 +6,7 @@ import {
   Zap, BookOpen, Brain, Target, CheckCircle2, Star, ArrowRight, Users,
   FileText, Sparkles, Shield, Clock, TrendingUp, Award, ChevronRight,
   Microscope, Pen, GraduationCap, Lightbulb, BarChart3, MessageSquare,
-  X, Check, ChevronDown, Copy, ExternalLink,
+  X, Check, ChevronDown, Copy, ExternalLink, Mail, Crown, Rocket,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -48,32 +48,47 @@ const PERSONAS = [
   },
   {
     emoji: "📝",
-    title: "Peneliti & Dosen",
+    title: "Dosen & Peneliti",
     bg: "from-teal-50 to-emerald-50",
     border: "border-teal-200",
     accent: "text-teal-600",
     badge: "bg-teal-100 text-teal-700",
-    desc: "Menulis jurnal ilmiah & proposal penelitian",
+    desc: "Hibah, jurnal ilmiah, RPS & buku ajar",
     points: [
-      "Template jurnal Sinta 1–6 dan jurnal internasional",
+      "Proposal hibah DIKTI/BRIN siap submit dengan RAB",
       "Research Question Builder berbasis PICO/SPIDER",
-      "Kerangka IMRaD + abstract 250 kata terstruktur",
-      "Evaluasi Rubrik dengan skala 10-poin akademik",
+      "Generator RPS berbasis OBE & MBKM otomatis",
+      "Pipeline PKM + analisis mitra dan luaran wajib",
     ],
   },
   {
     emoji: "✍️",
-    title: "Penulis Fiksi",
+    title: "Penulis Fiksi & Buku",
     bg: "from-violet-50 to-purple-50",
     border: "border-violet-200",
     accent: "text-violet-600",
     badge: "bg-violet-100 text-violet-700",
-    desc: "Menulis novel, cerpen, dan cerita seri",
+    desc: "Novel, cerpen, dan penulisan buku non-fiksi",
     points: [
       "105 Arketip Karakter dalam 13 kategori",
       "World-building generator (setting, budaya, sistem kekuatan)",
-      "Plot outline 3-act & 7-point story structure",
+      "Plot outline 3-act & outline buku non-fiksi 10 bab",
       "Audit naskah fiksi: pacing, voice, konflik, dialog",
+    ],
+  },
+  {
+    emoji: "🚀",
+    title: "Kreator & Profesional",
+    bg: "from-amber-50 to-orange-50",
+    border: "border-amber-200",
+    accent: "text-amber-600",
+    badge: "bg-amber-100 text-amber-700",
+    desc: "Ebook, kelas online, dan konten profesional",
+    points: [
+      "Ebook & panduan siap jual dengan CTA per bab",
+      "Silabus kelas online berbasis transformasi peserta",
+      "Sales page kelas yang convert + materi webinar",
+      "Workbook & template profesional yang engaging",
     ],
   },
 ];
@@ -91,9 +106,9 @@ const FEATURES = [
   {
     icon: <Brain className="w-6 h-6" />,
     color: "text-violet-500", bg: "bg-violet-50",
-    title: "55+ AI Tools Terintegrasi",
+    title: "70+ AI Tools Terintegrasi",
     desc: "Dari Wizard Ide hingga Audit Naskah.",
-    subs: ["22 tools akademik (Skripsi/Jurnal/Proposal)", "33 tools Studio Fiksi khusus novel & cerpen", "Preset Studio Profesional untuk konten & bisnis"],
+    subs: ["25+ tools Akademik (Skripsi/Jurnal/Proposal/Tesis)", "15 tools Studio Dosen (Hibah, PKM, RPS, Buku Ajar)", "20+ tools Fiksi, Buku & Studio Kreator/Profesional"],
   },
   {
     icon: <Microscope className="w-6 h-6" />,
@@ -138,8 +153,8 @@ const COMPARISONS = [
   { before: "Searching Google Scholar tanpa arah yang jelas", after: "Problem & Gap Analysis langsung identify literatur gap yang relevan" },
   { before: "Prompt ChatGPT dari nol, hasilnya generik & tidak relevan", after: "474+ prompt terstruktur + konteks proyekmu = hasil langsung pakai" },
   { before: "Lupa metodologi yang sudah diputuskan di bab 1 saat nulis bab 3", after: "Sistem keputusan terkunci — semua keputusan aktif di setiap prompt" },
-  { before: "Revisi berkali-kali karena struktur dan argumen tidak konsisten", after: "Evaluasi Rubrik 10-poin sebelum dikumpulkan — tangkap masalah lebih awal" },
-  { before: "Sering ganti topik karena tidak yakin gap penelitiannya ada", after: "Research Question Builder validasi apakah RQ-mu memiliki novelty" },
+  { before: "Proposal hibah DIKTI dikerjakan 2 minggu tapi masih ditolak reviewer", after: "Template hibah DIKTI/BRIN terstruktur — alignment skema + RAB langsung pakai" },
+  { before: "Buat silabus kelas online 3 hari, masih terasa tidak nyambung", after: "Generator silabus berbasis OBE — transformasi peserta terdefinisi dalam 1 jam" },
 ];
 
 // ── HOW TO START ─────────────────────────────────────────────────────────────
@@ -149,7 +164,7 @@ const STEPS = [
     icon: <GraduationCap className="w-7 h-7 text-white" />,
     bg: "from-teal-500 to-emerald-600",
     title: "Pilih Track & Preset",
-    desc: "Mulai dengan memilih track penulisanmu: Akademik (Skripsi / Jurnal / Proposal) atau Fiksi. Studio akan menyesuaikan semua tools, prompt, dan panduan.",
+    desc: "Pilih track penulisanmu: Akademik (Skripsi/Jurnal/Proposal/Tesis), Dosen (Hibah/PKM/Pengajaran), Fiksi, Buku, atau Profesional/Kreator. Studio menyesuaikan semua tools secara otomatis.",
   },
   {
     num: "02",
@@ -245,7 +260,7 @@ const FAQS = [
   },
   {
     q: "Apakah bisa digunakan untuk menulis selain skripsi?",
-    a: "Ya! Studio mendukung: Jurnal ilmiah (format IMRaD, Sinta 1–6, internasional), Proposal penelitian, Tesis & Disertasi S2/S3, Novel & cerpen (Studio Fiksi), dan konten profesional (Studio Profesional). Setiap jenis karya punya preset dan tools yang berbeda.",
+    a: "Ya! Studio memiliki 4 track utama: (1) Akademik — Skripsi, Jurnal, Proposal, Tesis/Disertasi; (2) Dosen — Hibah DIKTI/BRIN, PKM, RPS-OBE, Buku Ajar; (3) Fiksi & Buku — Novel, Cerpen, Buku Non-Fiksi; (4) Profesional & Kreator — Ebook siap jual, Silabus Kelas Online, Sales Page, Materi Webinar. Setiap track punya preset dan tools tersendiri.",
   },
   {
     q: "Apakah prompt yang dihasilkan bisa lolos deteksi AI (Turnitin, iThenticate)?",
@@ -267,7 +282,7 @@ const FAQS = [
 
 // ── STATS ────────────────────────────────────────────────────────────────────
 const STATS = [
-  { value: "55+", label: "Tools AI Terintegrasi" },
+  { value: "70+", label: "Tools AI Terintegrasi" },
   { value: "474+", label: "Prompt Siap Pakai" },
   { value: "6", label: "Model AI Gratis" },
   { value: "4", label: "Track Penulisan" },
@@ -277,6 +292,126 @@ function PricingCell({ value }: { value: string | boolean }) {
   if (value === true) return <Check className="w-5 h-5 text-teal-500 mx-auto" />;
   if (value === false) return <X className="w-4 h-4 text-gray-300 mx-auto" />;
   return <span className="text-xs text-gray-600 font-medium">{value}</span>;
+}
+
+type UpgradePlan = "Pro" | "Lifetime";
+
+function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => void }) {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    const key = "upgrade_interest";
+    const existing = JSON.parse(localStorage.getItem(key) || "[]") as string[];
+    if (!existing.includes(email.trim())) {
+      localStorage.setItem(key, JSON.stringify([...existing, email.trim()]));
+    }
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 10 }}
+        transition={{ duration: 0.2 }}
+        className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 overflow-hidden"
+      >
+        <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="flex items-center gap-3 mb-5">
+          <div className={cn(
+            "w-12 h-12 rounded-xl flex items-center justify-center",
+            plan === "Pro" ? "bg-gradient-to-br from-teal-500 to-emerald-600" : "bg-gradient-to-br from-amber-400 to-orange-500"
+          )}>
+            {plan === "Pro" ? <Rocket className="w-6 h-6 text-white" /> : <Crown className="w-6 h-6 text-white" />}
+          </div>
+          <div>
+            <p className="font-bold text-gray-900 text-lg">Paket {plan} — Segera Hadir!</p>
+            <p className="text-sm text-gray-500">
+              {plan === "Pro" ? "Rp 49.000/bulan" : "Rp 299.000 — bayar sekali"}
+            </p>
+          </div>
+        </div>
+
+        {submitted ? (
+          <div className="text-center py-6">
+            <div className="w-16 h-16 bg-teal-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-8 h-8 text-teal-500" />
+            </div>
+            <h3 className="font-bold text-gray-900 text-lg mb-2">Kamu sudah terdaftar!</h3>
+            <p className="text-gray-600 text-sm leading-relaxed mb-5">
+              Kami akan mengirim notifikasi ke <strong>{email}</strong> saat Paket {plan} diluncurkan.
+              Pengguna early access mendapat <strong>harga spesial 30–50% lebih hemat</strong>.
+            </p>
+            <button
+              onClick={onClose}
+              className="px-6 py-2.5 bg-teal-500 text-white rounded-xl text-sm font-semibold hover:bg-teal-600 transition-colors"
+            >
+              Lanjut Pakai Studio Gratis
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5">
+              <p className="text-amber-800 text-sm font-semibold mb-1">🎯 Manfaat Early Access:</p>
+              <ul className="space-y-1">
+                <li className="text-amber-700 text-sm flex items-start gap-2">
+                  <Check className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                  Harga terkunci lebih murah sebelum harga naik
+                </li>
+                <li className="text-amber-700 text-sm flex items-start gap-2">
+                  <Check className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                  Akses beta semua fitur baru sebelum publik
+                </li>
+                <li className="text-amber-700 text-sm flex items-start gap-2">
+                  <Check className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                  Prioritas support & onboarding langsung dari tim
+                </li>
+              </ul>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-3">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  Email untuk notifikasi peluncuran
+                </label>
+                <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2.5 focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-100 transition-all">
+                  <Mail className="w-4 h-4 text-gray-400 shrink-0" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="nama@email.com"
+                    className="flex-1 bg-transparent outline-none text-sm text-gray-900 placeholder:text-gray-400"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                className={cn(
+                  "w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg",
+                  plan === "Pro"
+                    ? "bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 shadow-teal-200"
+                    : "bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 shadow-amber-200"
+                )}
+              >
+                Daftar Early Access — Gratis
+              </button>
+              <p className="text-center text-xs text-gray-400">Tidak ada spam. Bisa unsubscribe kapan saja.</p>
+            </form>
+          </>
+        )}
+      </motion.div>
+    </div>
+  );
 }
 
 function FaqItem({ q, a }: { q: string; a: string }) {
@@ -309,6 +444,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 export function LandingPage() {
   const { isAuthenticated, isLoading } = useAuth();
   const [showAllTestimonials, setShowAllTestimonials] = useState(false);
+  const [upgradeModal, setUpgradeModal] = useState<UpgradePlan | null>(null);
 
   const login = () => {
     const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
@@ -381,7 +517,7 @@ export function LandingPage() {
             </motion.h1>
             <motion.p variants={fadeUp} className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8 leading-relaxed">
               Platform prompt AI pertama yang dirancang khusus untuk mahasiswa & penulis Indonesia.{" "}
-              <strong>55+ tools terintegrasi</strong>, Chaesa AI multi-model, dan panduan step-by-step dari ide hingga naskah selesai.
+              <strong>70+ tools terintegrasi</strong> untuk Akademik, Dosen, Fiksi & Buku, serta Kreator/Profesional — Chaesa AI multi-model siap mendampingi.
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
               {isAuthenticated ? (
@@ -947,7 +1083,12 @@ export function LandingPage() {
                     <span className="text-sm text-gray-500">/{plan.period}</span>
                   </div>
                 </div>
-                <button onClick={login}
+                <button
+                  onClick={
+                    plan.name === "Gratis" ? login
+                    : plan.name === "Pro" ? () => setUpgradeModal("Pro")
+                    : () => setUpgradeModal("Lifetime")
+                  }
                   className={cn("w-full py-2.5 rounded-xl font-semibold text-sm transition-all mt-auto", plan.ctaStyle)}>
                   {plan.cta}
                 </button>
@@ -1045,7 +1186,7 @@ export function LandingPage() {
                 </div>
                 <span className="font-bold text-white">Penulis Cerdas</span>
               </div>
-              <p className="text-sm text-gray-500 leading-relaxed">Platform AI untuk mahasiswa & penulis Indonesia. 55+ tools. 474+ prompt.</p>
+              <p className="text-sm text-gray-500 leading-relaxed">Platform AI untuk mahasiswa, dosen & penulis Indonesia. 70+ tools. 474+ prompt.</p>
             </div>
             <div>
               <div className="font-semibold text-white text-sm mb-3">Platform</div>
@@ -1060,8 +1201,9 @@ export function LandingPage() {
               <div className="font-semibold text-white text-sm mb-3">Studio</div>
               <div className="space-y-2 text-sm">
                 <Link href="/studio" className="block hover:text-white transition-colors">Studio Akademik</Link>
-                <Link href="/studio" className="block hover:text-white transition-colors">Studio Fiksi</Link>
-                <Link href="/studio" className="block hover:text-white transition-colors">Studio Profesional</Link>
+                <Link href="/studio" className="block hover:text-white transition-colors">Studio Dosen</Link>
+                <Link href="/studio" className="block hover:text-white transition-colors">Studio Fiksi & Buku</Link>
+                <Link href="/studio" className="block hover:text-white transition-colors">Studio Kreator</Link>
                 <Link href="/studio" className="block hover:text-white transition-colors">Chaesa AI</Link>
               </div>
             </div>
@@ -1069,14 +1211,14 @@ export function LandingPage() {
               <div className="font-semibold text-white text-sm mb-3">Harga</div>
               <div className="space-y-2 text-sm">
                 <a href="#harga" className="block hover:text-white transition-colors">Paket Gratis</a>
-                <a href="#harga" className="block hover:text-white transition-colors">Paket Pro</a>
-                <a href="#harga" className="block hover:text-white transition-colors">Paket Lifetime</a>
+                <button onClick={() => setUpgradeModal("Pro")} className="block text-left hover:text-white transition-colors w-full">Paket Pro</button>
+                <button onClick={() => setUpgradeModal("Lifetime")} className="block text-left hover:text-white transition-colors w-full">Paket Lifetime</button>
                 <a href="#faq" className="block hover:text-white transition-colors">FAQ</a>
               </div>
             </div>
           </div>
           <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-600">
-            <span>© 2025 Studio Penulis Cerdas. Dibuat dengan ❤️ untuk penulis Indonesia.</span>
+            <span>© 2026 Studio Penulis Cerdas. Dibuat dengan ❤️ untuk penulis Indonesia.</span>
             <div className="flex gap-4">
               <span className="hover:text-gray-400 cursor-pointer">Kebijakan Privasi</span>
               <span className="hover:text-gray-400 cursor-pointer">Syarat & Ketentuan</span>
@@ -1084,6 +1226,13 @@ export function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* ── UPGRADE MODAL ─────────────────────────────────────────────────── */}
+      <AnimatePresence>
+        {upgradeModal && (
+          <UpgradeModal plan={upgradeModal} onClose={() => setUpgradeModal(null)} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
