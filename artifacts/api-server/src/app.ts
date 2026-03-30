@@ -8,6 +8,9 @@ import { authMiddleware } from "./middlewares/authMiddleware";
 
 const app: Express = express();
 
+// Stripe webhook needs raw body — must be before express.json()
+app.use("/api/payments/webhook", express.raw({ type: "application/json" }));
+
 app.use(
   pinoHttp({
     logger,

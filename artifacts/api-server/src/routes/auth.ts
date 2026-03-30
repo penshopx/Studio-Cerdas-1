@@ -2,6 +2,7 @@ import * as oidc from "openid-client";
 import { Router, type IRouter, type Request, type Response } from "express";
 import { GetCurrentAuthUserResponse } from "@workspace/api-zod";
 import { db, usersTable } from "@workspace/db";
+import { ensureTrialSubscription } from "./payments.js";
 import {
   clearSession,
   getOidcConfig,
@@ -159,6 +160,8 @@ router.get("/callback", async (req: Request, res: Response) => {
   }
 
   const dbUser = await upsertUser(claims as unknown as Record<string, unknown>);
+
+  await ensureTrialSubscription(dbUser.id);
 
   const now = Math.floor(Date.now() / 1000);
   const sessionData: SessionData = {

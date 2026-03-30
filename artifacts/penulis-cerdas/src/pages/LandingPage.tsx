@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth, createCheckoutSession } from "@workspace/replit-auth-web";
 import { Link } from "wouter";
 import {
   Zap, BookOpen, Brain, Target, CheckCircle2, Star, ArrowRight, Users,
@@ -356,16 +356,41 @@ const PLAN_META: Record<UpgradePlan, { price: string; color: string; icon: React
 };
 
 function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => void }) {
+  const { isAuthenticated, login } = useAuth();
   const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [showEarlyAccess, setShowEarlyAccess] = useState(false);
   const meta = PLAN_META[plan];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCheckout = async () => {
+    if (!isAuthenticated) {
+      login();
+      return;
+    }
+    setLoading(true);
+    setError("");
+    const result = await createCheckoutSession(plan.toLowerCase());
+    if ("url" in result && result.url) {
+      window.location.href = result.url;
+      return;
+    }
+    const err = "error" in result ? result.error : "Terjadi kesalahan";
+    if (err.toLowerCase().includes("not configured") || err.toLowerCase().includes("price")) {
+      setShowEarlyAccess(true);
+    } else {
+      setError(err);
+    }
+    setLoading(false);
+  };
+
+  const handleEarlyAccessSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
     const key = "upgrade_interest";
     const existing = JSON.parse(localStorage.getItem(key) || "[]") as { email: string; plan: string }[];
-    const alreadyExists = existing.some(e => e.email === email.trim() && e.plan === plan);
+    const alreadyExists = existing.some((x) => x.email === email.trim() && x.plan === plan);
     if (!alreadyExists) {
       localStorage.setItem(key, JSON.stringify([...existing, { email: email.trim(), plan }]));
     }
@@ -391,7 +416,7 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
             {meta.icon}
           </div>
           <div>
-            <p className="font-bold text-gray-900 text-lg">Paket {plan} — Segera Hadir!</p>
+            <p className="font-bold text-gray-900 text-lg">Paket {plan}</p>
             <p className="text-sm text-gray-500">{meta.price}</p>
           </div>
         </div>
@@ -403,16 +428,39 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
             </div>
             <h3 className="font-bold text-gray-900 text-lg mb-2">Kamu sudah terdaftar!</h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-5">
-              Kami akan mengirim notifikasi ke <strong>{email}</strong> saat Paket {plan} diluncurkan.
+              Kami akan mengirim notifikasi ke <strong>{email}</strong> saat pembayaran diluncurkan.
               Pengguna early access mendapat <strong>harga spesial 30–50% lebih hemat</strong>.
             </p>
-            <button
-              onClick={onClose}
-              className="px-6 py-2.5 bg-teal-500 text-white rounded-xl text-sm font-semibold hover:bg-teal-600 transition-colors"
-            >
+            <button onClick={onClose} className="px-6 py-2.5 bg-teal-500 text-white rounded-xl text-sm font-semibold hover:bg-teal-600 transition-colors">
               Lanjut ke Studio
             </button>
           </div>
+        ) : showEarlyAccess ? (
+          <>
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
+              <p className="text-amber-800 text-xs font-semibold">🎯 Pembayaran segera hadir — daftar untuk harga early access terkunci</p>
+            </div>
+            <form onSubmit={handleEarlyAccessSubmit} className="space-y-3">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Email untuk notifikasi</label>
+                <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2.5 focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-100 transition-all">
+                  <Mail className="w-4 h-4 text-gray-400 shrink-0" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="nama@email.com"
+                    className="flex-1 bg-transparent outline-none text-sm text-gray-900 placeholder:text-gray-400"
+                  />
+                </div>
+              </div>
+              <button type="submit" className={cn("w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg", meta.color)}>
+                Daftar Early Access
+              </button>
+              <p className="text-center text-xs text-gray-400">Tidak ada spam. Kami hanya mengirim notifikasi peluncuran.</p>
+            </form>
+          </>
         ) : (
           <>
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-5">
@@ -427,35 +475,34 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
               </ul>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
-              <p className="text-amber-800 text-xs font-semibold">🎯 Early Access: harga terkunci sebelum naik + akses beta fitur baru</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-3">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Email untuk notifikasi peluncuran
-                </label>
-                <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2.5 focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-100 transition-all">
-                  <Mail className="w-4 h-4 text-gray-400 shrink-0" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nama@email.com"
-                    className="flex-1 bg-transparent outline-none text-sm text-gray-900 placeholder:text-gray-400"
-                  />
-                </div>
+            {error && (
+              <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-3">
+                <p className="text-red-700 text-xs">{error}</p>
               </div>
-              <button
-                type="submit"
-                className={cn("w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg", meta.color)}
-              >
-                Daftar Early Access — Gratis
-              </button>
-              <p className="text-center text-xs text-gray-400">Tidak ada spam. Pembayaran nanti via Mayar.id (QRIS/VA/e-wallet).</p>
-            </form>
+            )}
+
+            <button
+              onClick={handleCheckout}
+              disabled={loading}
+              className={cn(
+                "w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg flex items-center justify-center gap-2",
+                meta.color,
+                loading && "opacity-70 cursor-not-allowed"
+              )}
+            >
+              {loading ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                  Menyiapkan pembayaran...
+                </>
+              ) : (
+                <>
+                  <CreditCard className="w-4 h-4" />
+                  {isAuthenticated ? `Berlangganan Paket ${plan}` : "Masuk untuk Berlangganan"}
+                </>
+              )}
+            </button>
+            <p className="text-center text-xs text-gray-400 mt-2">Pembayaran aman via Stripe · Kartu debit/kredit · Batalkan kapan saja</p>
           </>
         )}
       </motion.div>

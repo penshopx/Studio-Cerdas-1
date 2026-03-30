@@ -1,12 +1,14 @@
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { useStudioStore } from "@/lib/store";
 import { getModesForTrack } from "@/lib/navigation";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { stageMap } from "@/lib/expert-content";
-import { ArrowRight, CheckCircle2, TrendingUp, BookOpen, Zap, Target, Crown, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, TrendingUp, BookOpen, Zap, Target, Crown, Sparkles, PartyPopper } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { OrchestratorPanel } from "@/components/OrchestratorPanel";
+import { useSubscription } from "@workspace/replit-auth-web";
+import { useState, useEffect } from "react";
 
 const STAGE_COLORS: Record<string, { bg: string; border: string; ring: string; text: string; icon: string }> = {
   inkubator: { bg: "bg-blue-50 dark:bg-blue-950/30",    border: "border-blue-200 dark:border-blue-800/50",   ring: "bg-blue-500",    text: "text-blue-700 dark:text-blue-300",   icon: "💡" },
@@ -60,6 +62,21 @@ const TRACK_QUICK_TIPS: Record<string, { icon: string; tip: string }[]> = {
 
 export function HomePage() {
   const { studioTrack, presetAkademik, completedTools, projectContext } = useStudioStore();
+  const search = useSearch();
+  const { subscription, refetch: refetchSub } = useSubscription();
+  const [showPaymentSuccess, setShowPaymentSuccess] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.get("payment") === "success") {
+      setShowPaymentSuccess(true);
+      refetchSub();
+      window.history.replaceState({}, "", window.location.pathname);
+      const t = setTimeout(() => setShowPaymentSuccess(false), 8000);
+      return () => clearTimeout(t);
+    }
+  }, [search, refetchSub]);
+
   const activePreset = studioTrack === 'fiksi' ? 'fiksi'
     : studioTrack === 'profesional' ? 'profesional'
     : studioTrack === 'buku' ? 'buku'
@@ -115,6 +132,25 @@ export function HomePage() {
   return (
     <AppLayout>
       <div className="space-y-8 pb-8">
+
+        {/* Payment success banner */}
+        <AnimatePresence>
+          {showPaymentSuccess && (
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              className="mx-1 mt-4 flex items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-5 py-4 shadow-sm"
+            >
+              <PartyPopper className="w-5 h-5 text-teal-600 shrink-0" />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-teal-800">Pembayaran berhasil!</p>
+                <p className="text-xs text-teal-600">Paket <strong>{subscription?.planLabel ?? "baru"}</strong> kamu sudah aktif. Selamat menggunakan semua fitur!</p>
+              </div>
+              <button onClick={() => setShowPaymentSuccess(false)} className="text-teal-400 hover:text-teal-600 text-lg leading-none">&times;</button>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Hero welcome */}
         <motion.div
