@@ -17,7 +17,7 @@ export const PLAN_AMOUNTS: Record<string, number> = {
   mahasiswa: 49000,
   pro: 99000,
   advance: 199000,
-  corporate: 299000,
+  corporate: 499000,
 };
 
 export const SUBSCRIPTION_STATUS_VALUES = [

@@ -196,15 +196,15 @@ const ALL_FEATURES_PRICING: { label: string; gratis: string | boolean; mhs: stri
   { label: "Template premium & export .docx",         gratis: false,          mhs: false,            pro: false,            advance: true,           corp: true },
   { label: "Akses beta fitur baru",                   gratis: false,          mhs: false,            pro: true,             advance: true,           corp: true },
   { label: "Support",                                 gratis: "Komunitas",    mhs: "Komunitas",      pro: "Prioritas",      advance: "Prioritas",    corp: "Dedicated" },
-  { label: "Multi-user / akun tim",                   gratis: false,          mhs: false,            pro: false,            advance: false,          corp: "Hingga 10 akun" },
+  { label: "Multi-user / akun tim",                   gratis: false,          mhs: false,            pro: false,            advance: false,          corp: "Hingga 5 akun" },
   { label: "Custom branding & workspace",             gratis: false,          mhs: false,            pro: false,            advance: false,          corp: true },
 ];
 
 const PLANS = [
   {
-    name: "Trial", price: "Rp 0", period: "7 hari", highlight: false, badge: null,
-    desc: "Coba Studio 7 hari, tanpa kartu kredit. Kuota AI terbatas.",
-    cta: "Mulai Trial 7 Hari", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
+    name: "Beta", price: "Gratis", period: "akses penuh", highlight: false, badge: "Sekarang Gratis",
+    desc: "Akses semua fitur Studio tanpa batas selama periode Beta. Tidak perlu kartu kredit.",
+    cta: "Mulai Sekarang (Gratis)", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
   },
   {
     name: "Mahasiswa", price: "Rp 49.000", period: "per bulan", highlight: false, badge: "Khusus Pelajar",
@@ -222,7 +222,7 @@ const PLANS = [
     cta: "Mulai Advance", ctaStyle: "border-2 border-violet-400 text-violet-700 hover:bg-violet-50",
   },
   {
-    name: "Corporate", price: "Rp 299.000", period: "per bulan", highlight: false, badge: "Tim & Institusi",
+    name: "Corporate", price: "Rp 499.000", period: "per bulan", highlight: false, badge: "Tim & Institusi",
     desc: "Untuk tim, kampus & lembaga",
     cta: "Hubungi Kami", ctaStyle: "border-2 border-amber-400 text-amber-700 hover:bg-amber-50",
   },
@@ -300,15 +300,15 @@ const FAQS = [
   },
   {
     q: "Apa bedanya paket Mahasiswa, Pro, Advance, dan Corporate?",
-    a: "Paket Mahasiswa (Rp 49.000/bln) khusus pelajar/mahasiswa aktif — akses semua track + Bank Prompt Full. Paket Pro (Rp 99.000/bln) menambahkan model AI premium (Claude/Gemini Pro), 5 proyek aktif, akses beta, dan priority support. Paket Advance (Rp 199.000/bln) menambahkan template premium, export .docx, dan proyek tak terbatas. Paket Corporate (Rp 299.000/bln) untuk tim hingga 10 akun dengan dedicated support dan custom workspace.",
+    a: "Paket Mahasiswa (Rp 49.000/bln) khusus pelajar/mahasiswa aktif — akses semua track + Bank Prompt Full. Paket Pro (Rp 99.000/bln) menambahkan model AI premium (Claude/Gemini Pro), 5 proyek aktif, akses beta, dan priority support. Paket Advance (Rp 199.000/bln) menambahkan template premium, export .docx, dan proyek tak terbatas. Paket Corporate (Rp 499.000/bln) untuk tim hingga 5 akun dengan dedicated support dan custom workspace.",
   },
   {
     q: "Bagaimana cara mulai menggunakan Studio?",
-    a: "Klik 'Mulai Trial 7 Hari' — tidak perlu kartu kredit. Pilih track (Akademik/Dosen/Fiksi/Kreator), isi Project Settings dengan konteks proyekmu, lalu mulai jalankan tool dari mode pertama. Chaesa AI siap memandu kapan saja. Trial 7 hari membuka akses ke semua track dengan kuota AI terbatas.",
+    a: "Klik 'Mulai Sekarang' — tidak perlu kartu kredit, langsung akses semua fitur secara gratis. Pilih track (Akademik/Fiksi/Buku/Profesional), isi Project Settings dengan konteks proyekmu, lalu mulai jalankan tool dari mode pertama. Chaesa AI siap memandu kapan saja.",
   },
   {
     q: "Apakah ada garansi jika tidak puas?",
-    a: "Trial 7 hari tersedia tanpa kartu kredit — tidak ada risiko sama sekali. Untuk paket berbayar, kami menyediakan garansi 7 hari uang kembali penuh jika kamu tidak puas. Tidak ada pertanyaan, tidak ada syarat rumit.",
+    a: "Akses Beta saat ini sepenuhnya gratis — tidak perlu kartu kredit, tidak ada risiko sama sekali. Gunakan semua fitur sepuasnya. Kami akan mengumumkan jadwal berbayar terlebih dahulu sebelum ada perubahan.",
   },
 ];
 
@@ -348,10 +348,10 @@ const PLAN_META: Record<UpgradePlan, { price: string; color: string; icon: React
     highlights: ["Proyek & export tak terbatas", "Template premium + export .docx langsung", "Semua fitur Pro + onboarding 1-on-1", "Priority support & akses API"],
   },
   Corporate: {
-    price: "Rp 299.000/bulan",
+    price: "Rp 499.000/bulan",
     color: "bg-gradient-to-br from-amber-400 to-orange-500",
     icon: <Users className="w-6 h-6 text-white" />,
-    highlights: ["Hingga 10 akun untuk tim/institusi", "Custom branding & workspace khusus", "Dedicated support & laporan penggunaan", "Training tim + onboarding prioritas"],
+    highlights: ["Hingga 5 akun untuk tim/institusi", "Custom branding & workspace khusus", "Dedicated support & laporan penggunaan", "Training tim + onboarding prioritas"],
   },
 };
 
@@ -648,7 +648,7 @@ export function LandingPage() {
               ) : (
                 <>
                   <button onClick={login} className="flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-xl font-semibold text-lg hover:from-teal-600 hover:to-emerald-600 transition-all shadow-lg shadow-teal-200 hover:shadow-xl hover:-translate-y-0.5">
-                    Mulai Trial Sekarang <ArrowRight className="w-5 h-5" />
+                    Mulai Gratis Sekarang <ArrowRight className="w-5 h-5" />
                   </button>
                   <Link href="/studio">
                     <button className="flex items-center gap-2 px-8 py-3.5 border-2 border-gray-200 text-gray-700 rounded-xl font-semibold text-lg hover:border-teal-300 hover:text-teal-600 transition-all">
@@ -1091,7 +1091,7 @@ export function LandingPage() {
                     },
                     {
                       aspek: "Harga",
-                      kami: { icon: "✅", text: "Trial 7 hari tersedia. Pro terjangkau — jauh lebih murah dari ChatGPT Plus" },
+                      kami: { icon: "✅", text: "Akses Beta gratis sekarang. Paket berbayar terjangkau — jauh lebih murah dari ChatGPT Plus" },
                       gpt: { icon: "❌", text: "ChatGPT Plus ~Rp 300rb/bln. Gemini Advanced ~Rp 320rb/bln" },
                       lain: { icon: "⚠️", text: "Bervariasi, tapi biasanya berbayar penuh dari awal" },
                     },
@@ -1180,7 +1180,7 @@ export function LandingPage() {
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-sm font-semibold text-emerald-600 uppercase tracking-wide mb-2">Harga Transparan</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Pilih paket yang sesuai</motion.h2>
-            <motion.p variants={fadeUp} className="text-gray-500">Mulai dengan trial 7 hari, upgrade kapan saja. Tidak ada biaya tersembunyi.</motion.p>
+            <motion.p variants={fadeUp} className="text-gray-500">Akses Beta gratis — gunakan semua fitur tanpa batas. Upgrade ke paket berbayar kapan saja.</motion.p>
           </motion.div>
 
           {/* Plan cards */}
@@ -1235,7 +1235,7 @@ export function LandingPage() {
                   <th className="text-center px-2 py-3 font-semibold text-blue-600 text-xs">Mahasiswa<br/><span className="font-normal text-blue-400 text-[10px]">Rp 49k/bln</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-teal-600 text-xs bg-teal-50">Pro ⚡<br/><span className="font-normal text-teal-400 text-[10px]">Rp 99k/bln</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-violet-600 text-xs">Advance<br/><span className="font-normal text-violet-400 text-[10px]">Rp 199k/bln</span></th>
-                  <th className="text-center px-2 py-3 font-semibold text-amber-600 text-xs">Corporate<br/><span className="font-normal text-amber-400 text-[10px]">Rp 299k/bln</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-amber-600 text-xs">Corporate<br/><span className="font-normal text-amber-400 text-[10px]">Rp 499k/bln</span></th>
                 </tr>
               </thead>
               <tbody>

@@ -66,19 +66,10 @@ router.get("/subscription", async (req: Request, res: Response) => {
     return;
   }
 
-  const now = new Date();
-  let effectivePlan = sub.plan;
-  let effectiveStatus = sub.status;
-
-  if (sub.plan === "trial" && sub.trialEndsAt && sub.trialEndsAt < now) {
-    effectivePlan = "trial";
-    effectiveStatus = "inactive" as any;
-  }
-
   res.json({
-    plan: effectivePlan,
-    status: effectiveStatus,
-    planLabel: PLAN_LABELS[effectivePlan] ?? effectivePlan,
+    plan: sub.plan,
+    status: sub.status,
+    planLabel: PLAN_LABELS[sub.plan] ?? sub.plan,
     trialEndsAt: sub.trialEndsAt?.toISOString() ?? null,
     currentPeriodEnd: sub.currentPeriodEnd?.toISOString() ?? null,
     cancelAtPeriodEnd: sub.cancelAtPeriodEnd,

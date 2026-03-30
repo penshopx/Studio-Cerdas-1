@@ -36,27 +36,11 @@ function TrialBadge() {
   }
 
   if (plan === "trial") {
-    if (isTrialExpired) {
-      return (
-        <Link href="/#harga">
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full border bg-red-100 text-red-700 border-red-200 cursor-pointer hover:bg-red-200 transition-colors uppercase tracking-wide">
-            Trial Habis · Upgrade
-          </span>
-        </Link>
-      );
-    }
-
-    const trialEndsAt = subscription.trialEndsAt ? new Date(subscription.trialEndsAt) : null;
-    if (trialEndsAt) {
-      const daysLeft = Math.max(0, Math.ceil((trialEndsAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
-      return (
-        <Link href="/#harga">
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full border bg-amber-100 text-amber-700 border-amber-200 cursor-pointer hover:bg-amber-200 transition-colors uppercase tracking-wide">
-            Trial · {daysLeft} hari lagi
-          </span>
-        </Link>
-      );
-    }
+    return (
+      <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full border bg-teal-100 text-teal-700 border-teal-200 uppercase tracking-wide">
+        Akses Beta
+      </span>
+    );
   }
 
   return null;
