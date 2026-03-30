@@ -7,7 +7,7 @@ import { WawasanAhli } from "@/components/WawasanAhli";
 import { KonsultasiKilat } from "@/components/KonsultasiKilat";
 import { expertContent } from "@/lib/expert-content";
 import { faqContent } from "@/lib/faq-content";
-import { ChevronRight, ArrowRight, PartyPopper } from "lucide-react";
+import { ChevronRight, ArrowRight, PartyPopper, GraduationCap, BookOpen, Briefcase, BookMarked, Zap, Lock, TrendingUp, Star } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -160,20 +160,175 @@ export function Dashboard() {
 }
 
 function WelcomeScreen() {
+  const completedTools = useStudioStore((s) => s.completedTools);
+  const lockedDecisions = useStudioStore((s) => s.lockedDecisions);
+
+  const totalCompleted = Object.values(completedTools).filter(Boolean).length;
+  const totalLocked = Object.keys(lockedDecisions).length;
+
+  const tracks = [
+    {
+      id: "akademik",
+      label: "Akademik",
+      emoji: "🎓",
+      icon: GraduationCap,
+      color: "from-blue-500/10 to-indigo-500/10 border-blue-200 dark:border-blue-900/50",
+      iconColor: "text-blue-600 dark:text-blue-400",
+      badgeColor: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+      desc: "Skripsi, Jurnal, Tesis, Proposal & Dosen",
+      presets: [
+        { label: "Skripsi", href: "/studio/akademik/skripsi/brain-dump" },
+        { label: "Jurnal", href: "/studio/akademik/jurnal/jurnal-topik" },
+        { label: "Dosen", href: "/studio/akademik/dosen/proposal-hibah" },
+      ],
+      toolCount: "60+ tool",
+    },
+    {
+      id: "fiksi",
+      label: "Fiksi",
+      emoji: "✨",
+      icon: BookOpen,
+      color: "from-violet-500/10 to-purple-500/10 border-violet-200 dark:border-violet-900/50",
+      iconColor: "text-violet-600 dark:text-violet-400",
+      badgeColor: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
+      desc: "Novel, cerpen, genre, world-building & karakter",
+      presets: [
+        { label: "Mulai Menulis", href: "/studio/fiksi/fiksi/generator-premis" },
+        { label: "Karakter", href: "/studio/fiksi/fiksi/profil-tokoh" },
+        { label: "Outline", href: "/studio/fiksi/fiksi/struktur-3babak" },
+      ],
+      toolCount: "20+ tool",
+    },
+    {
+      id: "profesional",
+      label: "Profesional",
+      emoji: "💼",
+      icon: Briefcase,
+      color: "from-emerald-500/10 to-teal-500/10 border-emerald-200 dark:border-emerald-900/50",
+      iconColor: "text-emerald-600 dark:text-emerald-400",
+      badgeColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+      desc: "Asisten profesional, konten & kreator digital",
+      presets: [
+        { label: "Kreator & Trainer", href: "/studio/profesional/profesional/ebook-populer" },
+        { label: "Asisten Profesional", href: "/studio/profesional/profesional/asisten-profesional" },
+        { label: "Dosen & Pengampu", href: "/studio/profesional/profesional/rps-silabus" },
+      ],
+      toolCount: "15+ tool",
+    },
+    {
+      id: "buku",
+      label: "Buku",
+      emoji: "📚",
+      icon: BookMarked,
+      color: "from-amber-500/10 to-orange-500/10 border-amber-200 dark:border-amber-900/50",
+      iconColor: "text-amber-600 dark:text-amber-400",
+      badgeColor: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+      desc: "Buku non-fiksi, memoir, panduan & penerbitan",
+      presets: [
+        { label: "Konsep Buku", href: "/studio/buku/buku/konsep-buku" },
+        { label: "Outline Buku", href: "/studio/buku/buku/outline-buku" },
+        { label: "Draf Bab", href: "/studio/buku/buku/draft-bab-lengkap" },
+      ],
+      toolCount: "15+ tool",
+    },
+  ];
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-      <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
-        <span className="text-4xl">✍️</span>
+    <div className="max-w-4xl mx-auto px-2 py-4 space-y-8">
+      {/* Header */}
+      <div className="text-center space-y-3 pt-2">
+        <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-semibold">
+          <Zap className="w-3 h-3" /> Studio AI Penulisan Terlengkap
+        </div>
+        <h1 className="text-3xl font-bold text-foreground">Selamat Datang di Penulis Cerdas</h1>
+        <p className="text-muted-foreground max-w-lg mx-auto text-sm leading-relaxed">
+          Pilih track di bawah untuk mulai, atau klik langsung ke modul yang Anda butuhkan.
+        </p>
       </div>
-      <h2 className="text-2xl font-bold text-foreground mb-2">Selamat Datang di Penulis Cerdas</h2>
-      <p className="text-muted-foreground max-w-md mb-6">
-        Pilih modul dari menu di sebelah kiri untuk mulai menghasilkan prompt berkualitas tinggi.
-      </p>
-      <Link href="/studio">
-        <button className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
-          Ke Dashboard <ArrowRight className="w-4 h-4" />
-        </button>
-      </Link>
+
+      {/* Stats Row */}
+      {(totalCompleted > 0 || totalLocked > 0) && (
+        <div className="grid grid-cols-3 gap-3">
+          <div className="rounded-xl border border-border bg-card p-3 text-center">
+            <p className="text-2xl font-bold text-primary">{totalCompleted}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Tool Selesai</p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-3 text-center">
+            <p className="text-2xl font-bold text-amber-500">{totalLocked}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Keputusan Dikunci</p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-3 text-center">
+            <p className="text-2xl font-bold text-emerald-500">90+</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Tool Tersedia</p>
+          </div>
+        </div>
+      )}
+
+      {/* Track Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {tracks.map((track) => {
+          const Icon = track.icon;
+          return (
+            <div
+              key={track.id}
+              className={`rounded-2xl border bg-gradient-to-br ${track.color} p-5 space-y-4 hover:shadow-md transition-all`}
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-xl bg-white/80 dark:bg-black/20 flex items-center justify-center shadow-sm`}>
+                    <Icon className={`w-5 h-5 ${track.iconColor}`} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-foreground text-base">{track.emoji} {track.label}</h3>
+                    <p className="text-xs text-muted-foreground mt-0.5">{track.desc}</p>
+                  </div>
+                </div>
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${track.badgeColor}`}>
+                  {track.toolCount}
+                </span>
+              </div>
+
+              {/* Quick Links */}
+              <div className="flex flex-wrap gap-2">
+                {track.presets.map((p) => (
+                  <a
+                    key={p.label}
+                    href={p.href}
+                    className="text-xs px-3 py-1.5 rounded-lg bg-white/70 dark:bg-black/20 border border-white/50 dark:border-white/10 text-foreground font-medium hover:bg-white dark:hover:bg-black/40 transition-all shadow-sm"
+                  >
+                    {p.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Tips Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="rounded-xl border border-border bg-card/50 p-4 flex gap-3">
+          <Lock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-semibold text-foreground">Kunci Keputusan</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Lock topik, RQ, atau metodologi agar konteks terbawa otomatis ke tool berikutnya.</p>
+          </div>
+        </div>
+        <div className="rounded-xl border border-border bg-card/50 p-4 flex gap-3">
+          <TrendingUp className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-semibold text-foreground">Alur Kerja Cerdas</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Setiap tool punya rekomendasi "Langkah Selanjutnya" yang memandu Anda dari awal hingga selesai.</p>
+          </div>
+        </div>
+        <div className="rounded-xl border border-border bg-card/50 p-4 flex gap-3">
+          <Star className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-semibold text-foreground">Bank Prompt 474+</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Simpan dan akses kembali semua prompt yang pernah Anda hasilkan dari Bank Prompt.</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

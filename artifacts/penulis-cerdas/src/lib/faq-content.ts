@@ -238,5 +238,92 @@ export const faqContent: Record<string, FaqItem[]> = {
       q: "Beta reader saya bilang cerita saya membosankan di bagian tengah. Bagaimana memperbaikinya?",
       a: "'Sagging middle' adalah masalah paling umum. Solusi: (1) naikkan stakes di midpoint — sesuatu yang irreversible terjadi, (2) tambahkan plot twist atau revelation baru yang memaksa karakter mengubah pendekatan, (3) potong scene yang tidak mengubah apa-apa. The golden rule: setiap scene harus mengubah sesuatu — status karakter, informasi, atau dunia."
     }
+  ],
+
+  // ── DOSEN — HIBAH ────────────────────────────────────────────────────────
+
+  "d1-hibah": [
+    {
+      q: "Skema hibah mana yang paling realistis untuk dosen baru (asisten ahli)?",
+      a: "Untuk dosen baru: mulai dari hibah internal kampus atau Penelitian Dosen Pemula (PDP) dari DRTPM. Syaratnya lebih ringan dan persaingannya lebih sedikit. Hindari skema kompetitif nasional (Penelitian Dasar/Terapan) sebelum punya minimal 2–3 publikasi Sinta 2 dan pengalaman hibah sebelumnya."
+    },
+    {
+      q: "Berapa lama waktu yang dibutuhkan untuk menulis satu proposal hibah yang kompetitif?",
+      a: "Proposal hibah yang serius membutuhkan 4–8 minggu kerja intensif, bukan 3 hari sebelum deadline. Breakdown: minggu 1 (riset skema + studi literatur), minggu 2–3 (penulisan konten utama), minggu 4 (anggaran + lampiran), minggu 5–6 (review kolega + revisi), minggu 7–8 (finalisasi + submit). Proposal yang dikebut sering terlihat dari kualitasnya."
+    },
+    {
+      q: "Apakah boleh memasukkan mahasiswa sebagai anggota tim hibah?",
+      a: "Boleh dan bahkan dianjurkan untuk hibah yang melibatkan komponen pengembangan SDM. Namun pastikan peran mahasiswa jelas dan justified — misalnya sebagai enumerator, asisten laboratorium, atau co-author laporan. Honorarium mahasiswa juga harus sesuai standar SBU (Standar Biaya Umum) yang berlaku."
+    },
+    {
+      q: "Apa perbedaan laporan kemajuan dan laporan akhir hibah?",
+      a: "Laporan kemajuan (biasanya di pertengahan tahun) melaporkan progres vs timeline: apa yang sudah tercapai, apa yang belum, dan mengapa. Laporan akhir adalah dokumentasi lengkap seluruh kegiatan, realisasi anggaran 100%, dan capaian luaran. Keduanya wajib — keterlambatan bisa memengaruhi kesempatan hibah berikutnya."
+    }
+  ],
+
+  "d2-pkm": [
+    {
+      q: "Bagaimana cara menemukan mitra PKM yang tepat?",
+      a: "Mitra yang baik punya tiga syarat: (1) masalah yang spesifik dan terukur (bukan 'kurang pengetahuan'), (2) antusiasme dan komitmen untuk berpartisipasi aktif, (3) kapasitas untuk melanjutkan program secara mandiri. Cari di lingkungan terdekat: desa binaan kampus, UMKM lokal, atau lembaga sosial yang sudah punya hubungan dengan institusi Anda."
+    },
+    {
+      q: "Seberapa penting Surat Kesediaan Mitra dan apa isinya?",
+      a: "Sangat penting — ini bukti mitra nyata dan berkomitmen, bukan fiktif. Isinya minimal: identitas mitra (nama, alamat, bidang usaha/kegiatan), masalah yang diakui dan ingin dipecahkan, bentuk dukungan mitra (tempat, waktu, dana pendamping jika ada), dan tanda tangan pimpinan dengan stempel resmi."
+    },
+    {
+      q: "Apa luaran yang paling dinilai untuk PKM?",
+      a: "Luaran prioritas (dari tertinggi): (1) Publikasi di jurnal pengabdian terindeks Sinta, (2) HKI (Hak Kekayaan Intelektual) — paten sederhana, merek, atau hak cipta, (3) Buku/modul ber-ISBN, (4) Video dokumentasi program (YouTube dengan views signifikan). Kombinasi minimal 2 jenis luaran akan memperkuat laporan akhir."
+    }
+  ],
+
+  "d3-publikasi": [
+    {
+      q: "Berapa lama proses review di jurnal Sinta 1 atau Scopus Q2–Q3?",
+      a: "Rata-rata 3–6 bulan dari submit hingga keputusan pertama. Jurnal top bisa 6–12 bulan. Strategi: jangan submit satu jurnal, tunggu, baru submit lagi jika ditolak — tapi manajemen pipeline: kirim paper A ke jurnal X, sambil kerjakan paper B. Jika tidak ada kabar > 3 bulan, kirim email follow-up sopan ke editor."
+    },
+    {
+      q: "Bolehkah satu data penelitian dipecah menjadi dua paper (salami slicing)?",
+      a: "Boleh jika setiap paper punya pertanyaan penelitian dan kontribusi yang benar-benar berbeda. Namun yang tidak boleh: memecah satu paper menjadi dua hanya karena word count — ini disebut 'salami slicing' dan bisa berujung retraksi. Selalu disclosure ke editor jika ada paper terkait yang sedang diproses di tempat lain."
+    },
+    {
+      q: "Bagaimana cara merespons major revision dari reviewer dengan efektif?",
+      a: "Gunakan format tabel: kolom 1 (komentar reviewer lengkap), kolom 2 (respons Anda), kolom 3 (perubahan di manuskrip beserta nomor halaman/baris). Untuk setiap komentar: akui → jelaskan → tunjukkan perubahan. Jika tidak setuju, tetap akui perspektif reviewer dulu, baru berikan counter-argument berbasis data. Deadline major revision biasanya 60–90 hari."
+    }
+  ],
+
+  "d4-pengajaran": [
+    {
+      q: "Apa perbedaan RPS yang OBE vs RPS tradisional?",
+      a: "RPS tradisional berfokus pada 'apa yang diajarkan dosen' (teacher-centered). RPS OBE (Outcome Based Education) berfokus pada 'apa yang bisa dilakukan mahasiswa setelah belajar' (student-centered). Perbedaan kunci: CPMK harus menggunakan kata kerja Bloom's Taxonomy yang terukur (misalnya 'mahasiswa mampu menganalisis...' bukan 'mahasiswa mengerti...'). Setiap kegiatan dan penilaian harus aligned dengan CPMK."
+    },
+    {
+      q: "Berapa poin angka kredit untuk menulis buku ajar?",
+      a: "Berdasarkan BKD: Buku Ajar ber-ISBN = 3 poin angka kredit per buku (sebagai penulis pertama). Buku referensi = 3 poin. Modul/diktat = 1,5 poin. Angka kredit ini dihitung dalam komponen Penelitian/Pengembangan, bukan Pengajaran. Pastikan ISBN sudah diperoleh sebelum diklaim di SISTER."
+    },
+    {
+      q: "Bagaimana cara menyusun soal ujian yang baik dan sesuai CPMK?",
+      a: "Soal yang baik harus aligned dengan CPMK yang diukur — ini disebut constructive alignment. Gunakan taksonomi Bloom: C1 (Ingat/Remember) untuk soal hafalan, C2 (Pahami) untuk pemahaman konsep, C3 (Terapkan) untuk kasus, C4–C6 (Analisis/Evaluasi/Mencipta) untuk level tinggi. Distribusi ideal untuk S1: 20% C1–C2, 50% C3–C4, 30% C5–C6."
+    }
+  ],
+
+  // ── KREATOR & TRAINER ─────────────────────────────────────────────────────
+
+  "p-kreator": [
+    {
+      q: "Berapa panjang ideal ebook yang bisa dijual dengan harga Rp 100–300 ribu?",
+      a: "Panjang bukan penentu harga — spesifisitas dan hasil yang dijanjikan yang menentukan. Ebook 30–50 halaman yang sangat actionable bisa dijual lebih mahal dari ebook 200 halaman yang generik. Rule of thumb: setiap halaman harus ada 'quick win' yang bisa langsung dipraktikkan pembaca. Mulai dengan Minimum Viable Ebook: 20–30 halaman, validasi, baru perluas."
+    },
+    {
+      q: "Haruskah saya buat kelas online dulu atau ebook dulu?",
+      a: "Mulai dengan ebook: lebih cepat dibuat (1–2 minggu), lebih murah diproduksi, dan bisa jadi 'validator' apakah ada yang mau bayar untuk topik ini. Jika ebook laku, maka kelas online adalah natural upsell. Urutan ideal: ebook → kelas basic → kelas advanced/mentorship. Jangan loncat langsung ke kelas tanpa validasi pasar."
+    },
+    {
+      q: "Bagaimana cara menetapkan harga ebook atau kelas online?",
+      a: "Jangan hitung dari biaya produksi — hitung dari nilai yang diterima pembeli. Jika ebook Anda membantu seseorang dapat klien pertama senilai Rp 5 juta, harga Rp 150 ribu sangat wajar. Strategi: riset 5 kompetitor, ambil harga median mereka, lalu diferensiasi berdasarkan spesifisitas dan hasil yang dijanjikan. Underpricing merusak persepsi nilai — jangan takut pasang harga fair."
+    },
+    {
+      q: "Apa platform terbaik untuk jual ebook atau kelas online di Indonesia?",
+      a: "Untuk ebook: Gumroad (internasional, mudah setup), Lynks.id atau Sociabuzz (lokal, bayar via transfer lokal), atau Tokopedia Digital. Untuk kelas: Teachable / Kajabi (internasional, fitur lengkap), Skill.id atau Whello (lokal). Mulai dari yang paling sederhana — kelebihan fitur tidak sepenting mulai lebih cepat dan validasi pasar."
+    }
   ]
 };

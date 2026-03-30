@@ -332,23 +332,26 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
         </div>
       )}
 
-      {/* Next step banner */}
-      {nextStep && copied && (
+      {/* Next step banner — tampil setelah prompt ada */}
+      {nextStep && prompt && (
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl px-4 py-3"
+          transition={{ delay: 0.3 }}
+          className="flex items-center justify-between bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl px-4 py-3.5 shadow-sm"
         >
-          <div className="flex items-center gap-2.5">
-            <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center shrink-0">
+              <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            </div>
             <div>
-              <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Langkah selanjutnya yang disarankan:</p>
+              <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">Langkah Selanjutnya</p>
               <p className="text-sm font-bold text-emerald-800 dark:text-emerald-200">{nextStep.title}</p>
             </div>
           </div>
           <a href={nextStep.href}>
-            <Button size="sm" variant="outline" className="h-7 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-100">
-              Lanjut →
+            <Button size="sm" className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 shadow-sm">
+              Lanjut <ArrowRight className="w-3 h-3" />
             </Button>
           </a>
         </motion.div>

@@ -375,6 +375,100 @@ export const expertContent: Record<string, ExpertContent> = {
       "Lakukan 'reverse outline': buat outline DARI draft—lihat apakah sesuai rencana."
     ],
     tools: ["Pro Writing Aid", "Hemingway App", "BetaBooks (beta reader platform)"]
+  },
+
+  // ── DOSEN — HIBAH ────────────────────────────────────────────────────────
+
+  "d1-hibah": {
+    stageLabel: "Track Hibah — Perolehan Dana Penelitian",
+    insight: "Proposal hibah yang lolos bukan hanya yang 'bagus ilmiahnya'—tapi yang paling mampu meyakinkan reviewer dalam 30 detik pertama. Kunci utama: (1) alignment sempurna dengan prioritas skema, (2) track record tim yang terbukti, (3) luaran yang realistis dan terukur. Reviewer membaca puluhan proposal—bedakan Anda dengan urgensi data dan positioning yang kuat.",
+    keyPoints: [
+      "Baca TOR skema secara word-by-word—kata kunci prioritas funder harus muncul di proposal.",
+      "Roadmap penelitian yang logis: dari RQ → luaran → dampak → keberlanjutan.",
+      "Anggaran yang wajar: terlalu besar = boros, terlalu kecil = tidak credible.",
+      "Luaran wajib realistis: jangan janjikan 3 paper Scopus Q1 dalam 1 tahun."
+    ],
+    actionItems: [
+      "Cek skema hibah yang sesuai: DRTPM Dikti, BRIN, internal kampus, atau industri.",
+      "Kumpulkan track record tim: ID SINTA, h-index, jumlah publikasi 5 tahun terakhir.",
+      "Siapkan Surat Pernyataan tidak sedang menerima hibah ganda.",
+      "Konsultasikan rencana anggaran dengan bagian keuangan kampus sebelum submit."
+    ],
+    tools: ["SIMLITABMAS / BIMA", "SINTA (sinta.kemdikbud.go.id)", "Scopus Author Search", "GanttPRO"]
+  },
+
+  "d2-pkm": {
+    stageLabel: "Track PKM — Pemberdayaan Masyarakat",
+    insight: "PKM yang berhasil adalah yang menjawab masalah nyata mitra dengan solusi yang bisa dilanjutkan secara mandiri setelah program selesai. Kesalahan umum: PKM yang 'hanya melatih' tanpa transfer kapasitas berkelanjutan. Reviewer menilai: seberapa besar dampak nyata bagi mitra, bukan seberapa canggih teknologinya.",
+    keyPoints: [
+      "Mitra harus punya masalah yang spesifik dan terukur—bukan 'kurang pengetahuan umum'.",
+      "Solusi harus applicable oleh mitra tanpa ketergantungan pada tim peneliti.",
+      "Luaran PKM: artikel di jurnal pengabdian (Sinta 2–4), buku ISBN, HKI, atau video.",
+      "Dana pendamping dari mitra (in-kind atau cash) memperkuat kredibilitas proposal."
+    ],
+    actionItems: [
+      "Kunjungi dan wawancarai mitra sebelum menulis proposal—data primer lebih kuat.",
+      "Siapkan Surat Kesediaan Mitra dengan stempel dan tanda tangan resmi.",
+      "Dokumentasikan kondisi awal mitra (foto, data baseline) untuk laporan akhir.",
+      "Rencanakan monitoring pascaprogram minimal 3–6 bulan."
+    ],
+    tools: ["Portal Simbelmawa", "SINTA PKM", "Google Forms (survei mitra)", "Canva (media sosialisasi)"]
+  },
+
+  "d3-publikasi": {
+    stageLabel: "Track Publikasi — Output Ilmiah Dosen",
+    insight: "Dosen dengan H-index tinggi bukan yang paling pintar—tapi yang paling konsisten dan strategis dalam memilih jurnal, menulis, dan merespons reviewer. Bangun 'publication pipeline': 3–5 naskah dalam berbagai tahap sekaligus, bukan satu per satu. Kolaborasi lintas institusi secara signifikan meningkatkan citation.",
+    keyPoints: [
+      "Pilih jurnal target SEBELUM menulis—bukan setelah. Scope, word limit, dan style guide menentukan cara menulis.",
+      "Cover letter yang kuat bisa menyelamatkan paper dari desk rejection.",
+      "Co-authorship strategis: cari kolaborator yang melengkapi kelemahan metodologi Anda.",
+      "Preprint di ResearchGate / SSRN meningkatkan visibilitas sebelum terbit."
+    ],
+    actionItems: [
+      "Buat daftar jurnal target (3 pilihan per paper: target utama, backup, last resort).",
+      "Cek similarity index < 20% sebelum submit ke jurnal manapun.",
+      "Set Google Scholar Alert untuk topik Anda—pantau literature baru tiap minggu.",
+      "Bergabung di komunitas akademik (ResearchGate, Academia.edu) untuk networking."
+    ],
+    tools: ["Scopus / Web of Science", "SCImago Journal Rank", "Mendeley / Zotero", "iThenticate"]
+  },
+
+  "d4-pengajaran": {
+    stageLabel: "Track Pengajaran — Kualitas Pembelajaran",
+    insight: "RPS yang baik bukan hanya formalitas administratif—ini kontrak antara dosen dan mahasiswa tentang apa yang akan dipelajari dan bagaimana. RPS berbasis OBE (Outcome Based Education) memastikan setiap kegiatan pembelajaran terhubung langsung ke capaian kompetensi yang terukur.",
+    keyPoints: [
+      "CPMK (Capaian Pembelajaran Mata Kuliah) harus measurable dengan kata kerja Bloom's Taxonomy.",
+      "Assessment yang baik: aligned dengan CPMK—ujian tidak boleh menguji hal yang tidak diajarkan.",
+      "Buku Ajar yang baik: bukan ringkasan PowerPoint—tapi narasi yang mengajarkan cara berpikir.",
+      "BKD (Beban Kerja Dosen): pahami poin angka kredit untuk jenjang jabatan Anda."
+    ],
+    actionItems: [
+      "Review RPS setiap semester—sesuaikan dengan perkembangan industri dan regulasi terbaru.",
+      "Kumpulkan feedback mahasiswa setiap akhir semester untuk evaluasi proses.",
+      "Daftarkan Buku Ajar ke ISBN melalui Perpustakaan Nasional untuk angka kredit.",
+      "Hitung angka kredit PAK secara berkala—jangan tunggu saat mau naik pangkat."
+    ],
+    tools: ["SISTER (DIKTI)", "Spada Indonesia", "Google Classroom / LMS", "Mendeley (referensi ajar)"]
+  },
+
+  // ── KREATOR & TRAINER ─────────────────────────────────────────────────────
+
+  "p-kreator": {
+    stageLabel: "Track Kreator — Digital Product & Online Education",
+    insight: "Ebook dan kelas online terlaris bukan yang paling tebal atau paling lengkap—tapi yang paling SPESIFIK. 'Cara Dapat Klien Freelance Pertama Tanpa Portofolio dalam 30 Hari' mengalahkan 'Panduan Lengkap Freelancing'. Semakin sempit niche + semakin spesifik hasil yang dijanjikan = semakin tinggi konversi. Konten kreator yang berhasil menjual produk digital memahami bahwa 80% sukses ada di marketing dan copywriting, bukan di kualitas konten.",
+    keyPoints: [
+      "Validasi sebelum produksi: pre-order atau waitlist sebelum buat ebook/kelas penuh.",
+      "Price anchor: selalu tampilkan versi 'lebih mahal' agar harga utama terasa wajar.",
+      "Testimonial dan social proof lebih powerful dari fitur produk—kumpulkan sejak awal.",
+      "Sales page yang convert: headline kuat + agitasi masalah + social proof + CTA yang clear."
+    ],
+    actionItems: [
+      "Riset 10 kompetitor di niche Anda: lihat harga, konten, dan review mereka.",
+      "Buat 'minimal viable ebook': 20–30 halaman dulu, validasi, baru perluas.",
+      "Bangun email list sebelum launch—konversi email 10× lebih baik dari media sosial.",
+      "Tetapkan harga dengan percaya diri: underpricing merusak persepsi nilai."
+    ],
+    tools: ["Gumroad / Teachable / Kajabi", "Canva (desain ebook)", "Carrd / Notion (sales page)", "Mailchimp / ConvertKit"]
   }
 };
 

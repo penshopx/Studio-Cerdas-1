@@ -31,16 +31,39 @@ const TRACK_QUICK_TIPS: Record<string, { icon: string; tip: string }[]> = {
     { icon: "📊", tip: "Reviewer ingin tahu: relevance + feasibility + significance." },
     { icon: "✅", tip: "Submit sehari sebelum deadline — jangan menit-menit terakhir." },
   ],
+  tesis: [
+    { icon: "🔬", tip: "SLR berbasis PRISMA wajib untuk tesis S2 — mulai dari PICO Framework." },
+    { icon: "📊", tip: "Novelty statement harus bisa dijelaskan dalam 2 kalimat yang kuat." },
+    { icon: "🧪", tip: "Kunci Keputusan topik & metode agar konteks terbawa ke semua tool." },
+  ],
+  dosen: [
+    { icon: "📝", tip: "Baca TOR skema hibah sebelum menulis — kata kunci funder harus ada di proposal." },
+    { icon: "🎓", tip: "Track record tim (SINTA, h-index) adalah faktor kunci lolosnya proposal hibah." },
+    { icon: "📋", tip: "Kunci Judul Hibah setelah proposal dibuat — otomatis terisi di justifikasi & laporan." },
+  ],
   fiksi: [
     { icon: "🎭", tip: "Premis kuat = built-in conflict. Tanpa stakes, tidak ada ketegangan." },
     { icon: "🧠", tip: "Karakter dengan wound + want + need + flaw lebih berkesan." },
     { icon: "🗺️", tip: "Outline cukup longgar agar kejutan organik bisa tetap muncul." },
   ],
+  profesional: [
+    { icon: "🎯", tip: "Validasi pasar dulu: pre-order atau waitlist sebelum buat ebook/kelas penuh." },
+    { icon: "💡", tip: "Ebook terlaris bukan yang paling tebal — tapi yang paling SPESIFIK." },
+    { icon: "📣", tip: "80% sukses produk digital ada di copywriting & marketing, bukan kualitas konten." },
+  ],
+  buku: [
+    { icon: "📖", tip: "Tentukan target pembaca spesifik sebelum menulis — satu orang konkret, bukan segmen." },
+    { icon: "🗂️", tip: "Kunci Outline Buku setelah selesai — semua tool penulisan bab akan mengikutinya." },
+    { icon: "📬", tip: "Blurb back cover adalah sales copy — tulis terakhir setelah naskah selesai." },
+  ],
 };
 
 export function HomePage() {
   const { studioTrack, presetAkademik, completedTools, projectContext } = useStudioStore();
-  const activePreset = studioTrack === 'fiksi' ? 'fiksi' : presetAkademik;
+  const activePreset = studioTrack === 'fiksi' ? 'fiksi'
+    : studioTrack === 'profesional' ? 'profesional'
+    : studioTrack === 'buku' ? 'buku'
+    : presetAkademik;
   const modes = getModesForTrack(studioTrack, activePreset);
 
   // Total progress
@@ -54,7 +77,10 @@ export function HomePage() {
 
   // First tool path
   const getBasePath = () =>
-    studioTrack === 'fiksi' ? `/studio/fiksi/fiksi` : `/studio/akademik/${presetAkademik}`;
+    studioTrack === 'fiksi' ? `/studio/fiksi/fiksi`
+    : studioTrack === 'profesional' ? `/studio/profesional/profesional`
+    : studioTrack === 'buku' ? `/studio/buku/buku`
+    : `/studio/akademik/${presetAkademik}`;
   const firstTool = modes[0]?.tools[0];
   const firstToolPath = firstTool ? `${getBasePath()}/${firstTool.id}` : '/';
 
@@ -101,7 +127,12 @@ export function HomePage() {
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-primary/60 mb-1">
-                  Studio {studioTrack === 'fiksi' ? 'Fiksi' : `Akademik — ${presetAkademik.charAt(0).toUpperCase() + presetAkademik.slice(1)}`}
+                  Studio {
+                    studioTrack === 'fiksi' ? 'Fiksi'
+                    : studioTrack === 'profesional' ? 'Profesional'
+                    : studioTrack === 'buku' ? 'Buku'
+                    : `Akademik — ${presetAkademik.charAt(0).toUpperCase() + presetAkademik.slice(1)}`
+                  }
                 </p>
                 <h1 className="text-2xl font-bold text-foreground">
                   {hasContext && projectContext.nama
