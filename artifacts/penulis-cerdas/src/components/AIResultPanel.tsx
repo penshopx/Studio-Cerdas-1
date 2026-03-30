@@ -2,12 +2,15 @@ import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles, Copy, Check, Download, RotateCcw, Square,
-  Loader2, AlertCircle, Bot
+  Loader2, AlertCircle, Bot, FileText
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import type { AIStreamPhase } from "@/hooks/use-ai-stream";
+import {
+  Document, Paragraph, TextRun, HeadingLevel, Packer, AlignmentType
+} from "docx";
 
 function renderMarkdown(raw: string): string {
   const lines = raw.split("\n");
@@ -131,6 +134,86 @@ function wordCount(text: string) {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
+function parseInlineRuns(text: string): TextRun[] {
+  const runs: TextRun[] = [];
+  const re = /(\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`|(.+?)(?=\*\*\*|\*\*|\*|`|$))/g;
+  let m: RegExpExecArray | null;
+  let lastIndex = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m[2]) runs.push(new TextRun({ text: m[2], bold: true, italics: true }));
+    else if (m[3]) runs.push(new TextRun({ text: m[3], bold: true }));
+    else if (m[4]) runs.push(new TextRun({ text: m[4], italics: true }));
+    else if (m[5]) runs.push(new TextRun({ text: m[5], font: "Courier New", size: 18 }));
+    else if (m[6]) runs.push(new TextRun({ text: m[6] }));
+    lastIndex = re.lastIndex;
+  }
+  const remainder = text.slice(lastIndex);
+  if (remainder) runs.push(new TextRun({ text: remainder }));
+  if (runs.length === 0) runs.push(new TextRun({ text }));
+  return runs;
+}
+
+async function markdownToDocx(markdown: string, title?: string): Promise<Blob> {
+  const lines = markdown.split("\n");
+  const children: (Paragraph | Table)[] = [];
+
+  if (title) {
+    children.push(new Paragraph({
+      text: title,
+      heading: HeadingLevel.TITLE,
+      spacing: { after: 240 },
+    }));
+  }
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (trimmed.startsWith("# ")) {
+      children.push(new Paragraph({ text: trimmed.slice(2), heading: HeadingLevel.HEADING_1, spacing: { before: 320, after: 120 } }));
+    } else if (trimmed.startsWith("## ")) {
+      children.push(new Paragraph({ text: trimmed.slice(3), heading: HeadingLevel.HEADING_2, spacing: { before: 280, after: 100 } }));
+    } else if (trimmed.startsWith("### ")) {
+      children.push(new Paragraph({ text: trimmed.slice(4), heading: HeadingLevel.HEADING_3, spacing: { before: 200, after: 80 } }));
+    } else if (trimmed.startsWith("#### ")) {
+      children.push(new Paragraph({ children: [new TextRun({ text: trimmed.slice(5), bold: true })], spacing: { before: 160, after: 60 } }));
+    } else if (trimmed.match(/^[-*+]\s+/)) {
+      children.push(new Paragraph({
+        children: parseInlineRuns(trimmed.replace(/^[-*+]\s+/, "")),
+        bullet: { level: 0 },
+        spacing: { after: 60 },
+      }));
+    } else if (trimmed.match(/^\d+[.)]\s+/)) {
+      children.push(new Paragraph({
+        children: parseInlineRuns(trimmed.replace(/^\d+[.)]\s+/, "")),
+        numbering: { reference: "default-numbering", level: 0 },
+        spacing: { after: 60 },
+      }));
+    } else if (trimmed === "" || /^[-*_]{3,}$/.test(trimmed)) {
+      children.push(new Paragraph({ text: "", spacing: { after: 120 } }));
+    } else {
+      children.push(new Paragraph({
+        children: parseInlineRuns(trimmed),
+        spacing: { after: 100 },
+      }));
+    }
+    i++;
+  }
+
+  const doc = new Document({
+    numbering: {
+      config: [{
+        reference: "default-numbering",
+        levels: [{ level: 0, format: "decimal", text: "%1.", alignment: AlignmentType.LEFT }],
+      }],
+    },
+    sections: [{ children }],
+  });
+
+  return await Packer.toBlob(doc);
+}
+
 function readingTime(words: number) {
   const mins = Math.ceil(words / 200);
   return mins <= 1 ? "< 1 menit" : `~${mins} menit`;
@@ -168,18 +251,28 @@ export function AIResultPanel({
     } catch { /* ignore */ }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!result) return;
-    const filename = toolTitle
-      ? `${toolTitle.toLowerCase().replace(/\s+/g, '-')}-hasil.txt`
-      : "hasil-ai.txt";
-    const blob = new Blob([result], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
+    const slug = toolTitle
+      ? toolTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+      : "hasil-ai";
+    try {
+      const blob = await markdownToDocx(result, toolTitle);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug}.docx`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      const blob = new Blob([result], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
   };
 
   if (phase === 'idle') return null;
@@ -250,7 +343,7 @@ export function AIResultPanel({
                   className="h-7 text-xs gap-1.5 text-muted-foreground hover:text-foreground"
                   onClick={handleDownload}
                 >
-                  <Download className="w-3 h-3" /> Unduh
+                  <FileText className="w-3 h-3" /> Unduh .docx
                 </Button>
                 <Button
                   size="sm"

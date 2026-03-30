@@ -487,11 +487,69 @@ export const akademikTesisModes: ModeDef[] = [
   }
 ];
 
+// ─── BUKU ────────────────────────────────────────────────────────────────────
+
+export const bukuModes: ModeDef[] = [
+  {
+    id: "b-perancangan",
+    title: "Perancangan Buku",
+    icon: Lightbulb,
+    tools: [
+      { id: "konsep-buku", title: "Konsep & Ide Buku", description: "Kembangkan ide mentah menjadi konsep buku yang matang — tema utama, benang merah, sudut pandang unik, dan relevansi pembaca.", type: "standard", badge: "Mulai di sini" },
+      { id: "target-pembaca", title: "Analisis Target Pembaca", description: "Definisikan persona pembaca ideal — profil demografis, kebutuhan, pain point, dan ekspektasi — agar setiap bab berbicara tepat sasaran.", type: "standard" },
+      { id: "judul-buku", title: "Generator Judul & Subjudul Buku", description: "Generate 10+ alternatif judul + subjudul yang menarik, memorable, dan SEO-friendly — lengkap dengan analisis keunggulan tiap judul.", type: "standard", badge: "Populer" },
+      { id: "positioning-buku", title: "Positioning & Keunikan Buku", description: "Tentukan posisi buku di pasar — analisis kompetitor, proposisi nilai unik, dan argumen mengapa buku ini harus ada.", type: "standard" },
+    ]
+  },
+  {
+    id: "b-outline",
+    title: "Outline & Struktur",
+    icon: LayoutList,
+    tools: [
+      { id: "outline-buku", title: "Outline Lengkap Buku", description: "Susun kerangka buku menyeluruh — daftar bab, subbab, pokok bahasan, dan alur argumen dari bab 1 hingga penutup.", type: "standard", badge: "Inti" },
+      { id: "sinopsis-bab", title: "Sinopsis per Bab", description: "Buat sinopsis detail untuk setiap bab — isi, tujuan, poin utama, dan kaitannya dengan bab sebelum/sesudahnya.", type: "standard" },
+      { id: "flow-bab", title: "Alur Logis & Keterhubungan Bab", description: "Audit dan perkuat logical flow antar bab — pastikan narasi mengalir mulus dari pendahuluan hingga kesimpulan tanpa lompatan logika.", type: "standard" },
+    ]
+  },
+  {
+    id: "b-penulisan",
+    title: "Penulisan Bab",
+    icon: PenTool,
+    tools: [
+      { id: "draft-bab-lengkap", title: "Draft Bab Lengkap", description: "Generate draft bab lengkap dengan pembuka, isi terstruktur per subbab, dan penutup — siap diedit dan disempurnakan.", type: "standard", badge: "Inti" },
+      { id: "pembuka-penutup", title: "Pembuka & Penutup Bab", description: "Tulis kalimat/paragraf pembuka yang memancing rasa ingin tahu dan penutup yang mengikat serta memotivasi pembaca lanjut.", type: "standard" },
+      { id: "contoh-studi-kasus", title: "Contoh, Studi Kasus & Latihan Soal", description: "Perkaya bab dengan contoh konkret, studi kasus nyata/hipotetis, dan soal latihan berbasis Taksonomi Bloom — cocok untuk buku ajar.", type: "standard", badge: "Buku Ajar" },
+    ]
+  },
+  {
+    id: "b-elemen",
+    title: "Elemen Pendukung",
+    icon: BookOpen,
+    tools: [
+      { id: "prakata-buku", title: "Prakata & Kata Pengantar", description: "Tulis prakata penulis yang autentik dan kata pengantar dari perspektif akademis — membangun kredibilitas dan koneksi emosional.", type: "standard" },
+      { id: "blurb-buku", title: "Blurb & Sinopsis Penerbit", description: "Generate blurb back cover yang menjual + sinopsis 200 kata untuk proposal ke penerbit — formula HOOK → PROBLEM → PROMISE → CTA.", type: "standard", badge: "Penting" },
+      { id: "glosarium-buku", title: "Generator Glosarium", description: "Buat glosarium istilah kunci buku secara otomatis — definisi ringkas, konteks penggunaan, dan referensi silang antar istilah.", type: "standard" },
+      { id: "daftar-pustaka-buku", title: "Format Daftar Pustaka Buku", description: "Susun dan format daftar referensi buku sesuai standar APA, Chicago, atau Turabian — lengkap dengan catatan kaki dan endnote.", type: "standard" },
+    ]
+  },
+  {
+    id: "b-finalisasi",
+    title: "Review & Finalisasi",
+    icon: CheckSquare,
+    tools: [
+      { id: "audit-keterbacaan", title: "Audit Keterbacaan & Konsistensi", description: "Audit seluruh naskah — skor Flesch-Kincaid, konsistensi terminologi, keseimbangan antar bab, dan rekomendasi perbaikan spesifik.", type: "standard", badge: "Canggih" },
+      { id: "koherensi-buku", title: "Koherensi & Kelengkapan Buku", description: "Evaluasi apakah setiap bab memenuhi janjinya di outline — cek gap konten, redundansi, dan keselarasan dengan tujuan buku.", type: "standard" },
+      { id: "pitch-penerbit", title: "Pitch & Proposal ke Penerbit", description: "Susun proposal lengkap untuk penerbit — sinopsis, target pasar, analisis kompetitor, profil penulis, dan jadwal penyelesaian naskah.", type: "standard", badge: "Eksklusif" },
+    ]
+  },
+];
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 export function getModesForTrack(track: string, preset: string): ModeDef[] {
   if (track === 'fiksi') return fiksiModes;
   if (track === 'profesional') return profesionalModes;
+  if (track === 'buku') return bukuModes;
   if (preset === 'jurnal') return akademikJurnalModes;
   if (preset === 'proposal') return akademikProposalModes;
   if (preset === 'tesis') return akademikTesisModes;

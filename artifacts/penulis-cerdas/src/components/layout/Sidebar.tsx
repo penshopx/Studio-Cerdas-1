@@ -18,6 +18,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
   const getBasePath = (track: string, preset: string) => {
     if (track === 'fiksi') return `/studio/fiksi/fiksi`;
     if (track === 'profesional') return `/studio/profesional/profesional`;
+    if (track === 'buku') return `/studio/buku/buku`;
     return `/studio/akademik/${preset}`;
   };
 
@@ -35,8 +36,8 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
   const basePath = getBasePath(studioTrack, presetAkademik);
   const isHome = location === '/';
 
-  const handleTrackSwitch = (track: 'akademik' | 'fiksi' | 'profesional') => {
-    setStudioTrack(track);
+  const handleTrackSwitch = (track: 'akademik' | 'fiksi' | 'profesional' | 'buku') => {
+    setStudioTrack(track as any);
     if (track === 'fiksi') {
       const modes = getModesForTrack('fiksi', '');
       const first = modes[0]?.tools[0];
@@ -45,6 +46,10 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
       const modes = getModesForTrack('profesional', '');
       const first = modes[0]?.tools[0];
       if (first) window.location.href = `/studio/profesional/profesional/${first.id}`;
+    } else if (track === 'buku') {
+      const modes = getModesForTrack('buku', '');
+      const first = modes[0]?.tools[0];
+      if (first) window.location.href = `/studio/buku/buku/${first.id}`;
     } else {
       const modes = getModesForTrack('akademik', presetAkademik);
       const first = modes[0]?.tools[0];
@@ -135,17 +140,30 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
               </button>
             ))}
           </div>
-          <button
-            onClick={() => handleTrackSwitch('profesional')}
-            className={cn(
-              "w-full py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200",
-              studioTrack === 'profesional'
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
-            )}
-          >
-            💼 Profesional
-          </button>
+          <div className="flex gap-1">
+            <button
+              onClick={() => handleTrackSwitch('profesional')}
+              className={cn(
+                "flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200",
+                studioTrack === 'profesional'
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
+              )}
+            >
+              💼 Profesional
+            </button>
+            <button
+              onClick={() => handleTrackSwitch('buku')}
+              className={cn(
+                "flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200",
+                studioTrack === 'buku'
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
+              )}
+            >
+              📚 Buku
+            </button>
+          </div>
         </div>
       </div>
 

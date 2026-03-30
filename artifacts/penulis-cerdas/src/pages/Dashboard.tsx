@@ -28,10 +28,10 @@ export function Dashboard() {
   useEffect(() => {
     if (!match || syncedRef.current) return;
     syncedRef.current = true;
-    if (urlTrack === "akademik" || urlTrack === "fiksi" || urlTrack === "profesional") {
+    if (urlTrack === "akademik" || urlTrack === "fiksi" || urlTrack === "profesional" || urlTrack === "buku") {
       setStudioTrack(urlTrack as any);
     }
-    if (urlPreset && urlPreset !== "fiksi" && urlPreset !== "profesional") {
+    if (urlPreset && urlPreset !== "fiksi" && urlPreset !== "profesional" && urlPreset !== "buku") {
       setPresetAkademik(urlPreset as any);
     }
   }, [match, urlTrack, urlPreset, setStudioTrack, setPresetAkademik]);
@@ -91,6 +91,7 @@ export function Dashboard() {
   if (currentMode) {
     const basePath = urlTrack === 'fiksi' ? `/studio/fiksi/fiksi`
       : urlTrack === 'profesional' ? `/studio/profesional/profesional`
+      : urlTrack === 'buku' ? `/studio/buku/buku`
       : `/studio/akademik/${urlPreset}`;
     if (toolIndex < currentMode.tools.length - 1) {
       const nt = currentMode.tools[toolIndex + 1];
@@ -121,7 +122,7 @@ export function Dashboard() {
         <div className="flex items-center text-xs text-muted-foreground mb-5 font-medium gap-1 flex-wrap">
           <span className="uppercase tracking-wider text-muted-foreground/60">{urlTrack}</span>
           <ChevronRight className="w-3 h-3 opacity-40" />
-          {urlTrack !== 'profesional' && (
+          {urlTrack !== 'profesional' && urlTrack !== 'buku' && (
             <>
               <span className="capitalize">{urlPreset !== urlTrack ? urlPreset : 'Fiksi'}</span>
               <ChevronRight className="w-3 h-3 opacity-40" />

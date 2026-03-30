@@ -124,7 +124,7 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - `src/components/layout/` — Sidebar, Header, AppLayout
 - `src/components/tools/` — WizardIde, GenericGenerator, EvaluasiRubrik, ArketipKarakter, AuditNaskahAkademik, AuditNaskahFiksi, JulyciaOrkestrasi, StudioProfesional, ToolRegistry
 - `src/hooks/use-ai-stream.ts` — SSE streaming hook: creates conversation via `/api/anthropic/conversations`, streams response, tracks phases (idle/creating/streaming/done/error), exposes `agentLabel` for orchestrator → specialist labeling
-- `src/components/AIResultPanel.tsx` — full markdown result panel with word count, reading time, copy & download buttons, streaming cursor animation; used in all tools
+- `src/components/AIResultPanel.tsx` — full markdown result panel with word count, reading time, copy button, "Unduh .docx" button (uses `docx` library for proper Word export with headings/bullets/formatting), streaming cursor animation; used in all tools
 - `src/components/WawasanAhli.tsx` — collapsible expert insight panel
 - `src/components/KonsultasiKilat.tsx` — collapsible amber FAQ panel per mode
 - `src/components/SettingsModal.tsx`, `PromptOutput.tsx` (with history + next-step + "Jalankan dengan AI" button)

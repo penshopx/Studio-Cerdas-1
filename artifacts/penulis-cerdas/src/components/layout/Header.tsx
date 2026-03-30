@@ -19,6 +19,7 @@ export function Header({ onMenuClick, onSettingsClick }: HeaderProps) {
     let base = `/studio/akademik/${preset}`;
     if (track === 'fiksi') base = `/studio/fiksi/fiksi`;
     if (track === 'profesional') base = `/studio/profesional/profesional`;
+    if (track === 'buku') base = `/studio/buku/buku`;
     window.location.href = first ? `${base}/${first.id}` : '/';
   };
 
@@ -74,6 +75,19 @@ export function Header({ onMenuClick, onSettingsClick }: HeaderProps) {
             }`}
           >
             💼 Profesional
+          </button>
+          <button
+            onClick={() => {
+              setStudioTrack('buku' as any);
+              navigateTo('buku', '');
+            }}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
+              studioTrack === 'buku'
+                ? 'bg-background text-foreground shadow-sm border border-border/50'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            📚 Buku
           </button>
         </div>
 

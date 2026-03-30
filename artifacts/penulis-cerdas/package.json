@@ -76,6 +76,7 @@
   },
   "dependencies": {
     "@workspace/replit-auth-web": "workspace:*",
+    "docx": "^9.6.1",
     "vite-plugin-pwa": "^1.2.0",
     "workbox-window": "^7.4.0",
     "zustand": "^5.0.12"

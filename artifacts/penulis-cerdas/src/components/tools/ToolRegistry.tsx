@@ -6856,6 +6856,672 @@ Buat rancangan slide lengkap dengan format berikut:`
     case 'asisten-profesional':
       return <StudioProfesional />;
 
+    // ── TRACK BUKU ───────────────────────────────────────────────────────────
+
+    case 'konsep-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Konsep & Ide Buku"
+        description="Kembangkan ide mentah menjadi konsep buku yang matang dan koheren."
+        badge="Mulai di sini"
+        tips={[
+          "Ide buku terbaik lahir dari masalah nyata yang dialami pembaca target Anda.",
+          "Benang merah = satu kalimat yang merangkum isi seluruh buku.",
+          "Satu buku, satu transformasi — apa yang berubah dari pembaca setelah membaca buku ini?"
+        ]}
+        fields={[
+          { id: 'ide', label: 'Ide / Topik Buku', placeholder: 'Contoh: Panduan praktis manajemen keuangan untuk UMKM di era digital', isTextarea: false },
+          { id: 'latar', label: 'Latar Belakang & Motivasi Menulis', placeholder: 'Mengapa Anda ingin menulis buku ini? Apa yang melatarbelakangi?', isTextarea: true },
+          { id: 'jenis', label: 'Jenis Buku', placeholder: '', type: 'radio', options: [
+            { value: 'Buku Ajar / Modul', label: 'Buku Ajar / Modul' },
+            { value: 'Buku Ilmiah Populer', label: 'Buku Ilmiah Populer' },
+            { value: 'Monograf', label: 'Monograf' },
+            { value: 'Buku Panduan Praktis', label: 'Buku Panduan Praktis' },
+            { value: 'Buku Personal Branding', label: 'Buku Personal Branding' },
+          ]},
+          { id: 'transformasi', label: 'Transformasi Pembaca (opsional)', placeholder: 'Apa yang pembaca bisa lakukan / rasakan SETELAH membaca buku ini?', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Saya ingin mengembangkan konsep buku berikut:
+IDE / TOPIK: ${i.ide || '—'}
+JENIS BUKU: ${i.jenis || '—'}
+LATAR BELAKANG: ${i.latar || '—'}
+TRANSFORMASI PEMBACA: ${i.transformasi || '—'}
+
+Bantu saya mengembangkan konsep buku ini secara menyeluruh:
+1. KONSEP BUKU — rumuskan konsep inti dalam 2–3 kalimat tajam
+2. BENANG MERAH — satu kalimat yang mengikat seluruh isi buku
+3. TEMA & SUB-TEMA — 3–5 tema utama yang diangkat
+4. PROPOSISI NILAI — apa yang membuat buku ini unik dan dibutuhkan
+5. TRANSFORMASI PEMBACA — perubahan konkret yang dialami pembaca
+6. TONE & GAYA PENULISAN — rekomendasi gaya bahasa yang sesuai
+7. POTENSI & PELUANG — penilaian singkat potensi pasar buku ini`)}
+        outputFormat={t(`1. KONSEP BUKU
+2. BENANG MERAH
+3. TEMA & SUB-TEMA
+4. PROPOSISI NILAI UNIK
+5. TRANSFORMASI PEMBACA
+6. TONE & GAYA PENULISAN
+7. POTENSI & PELUANG PASAR`)}
+      />;
+
+    case 'target-pembaca':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Analisis Target Pembaca"
+        description="Definisikan persona pembaca ideal agar setiap bab berbicara tepat sasaran."
+        tips={[
+          "Semakin spesifik target pembaca, semakin kuat daya tarik buku.",
+          "Tulis seolah Anda berbicara kepada satu orang, bukan jutaan orang.",
+          "Pain point pembaca = alasan mereka membeli buku Anda."
+        ]}
+        fields={[
+          { id: 'judul', label: 'Judul / Topik Buku', placeholder: 'Judul atau deskripsi singkat buku Anda', isTextarea: false },
+          { id: 'perkiraan', label: 'Perkiraan Pembaca (intuisi awal)', placeholder: 'Contoh: Dosen muda yang ingin menulis buku ajar pertamanya', isTextarea: false },
+          { id: 'konteks', label: 'Konteks / Industri', placeholder: 'Contoh: Pendidikan tinggi, UMKM, Teknologi, Kesehatan, dst.', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Bantu saya mendefinisikan target pembaca ideal untuk buku berikut:
+BUKU: ${i.judul || '—'}
+PERKIRAAN PEMBACA: ${i.perkiraan || '—'}
+KONTEKS / INDUSTRI: ${i.konteks || '—'}
+
+Buatkan analisis target pembaca yang komprehensif:
+1. PERSONA PRIMER — profil 1 pembaca ideal (nama fiktif, usia, profesi, pendidikan, situasi hidup)
+2. PERSONA SEKUNDER — profil pembaca kedua yang juga relevan
+3. PAIN POINTS — 5 masalah utama yang dirasakan pembaca dan ingin diselesaikan buku ini
+4. GOALS & ASPIRASI — apa yang ingin dicapai pembaca
+5. KEBIASAAN MEMBACA — jenis buku yang biasa dibaca, platform, waktu membaca
+6. BAHASA & TONE — gaya komunikasi yang paling efektif untuk mereka
+7. TRIGGER PEMBELIAN — alasan utama mereka membeli buku ini`)}
+        outputFormat={t(`1. PERSONA PRIMER
+2. PERSONA SEKUNDER
+3. PAIN POINTS PEMBACA
+4. GOALS & ASPIRASI
+5. KEBIASAAN MEMBACA
+6. BAHASA & TONE YANG EFEKTIF
+7. TRIGGER PEMBELIAN`)}
+      />;
+
+    case 'judul-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Judul & Subjudul Buku"
+        description="Generate 10+ alternatif judul + subjudul yang menarik, memorable, dan SEO-friendly."
+        badge="Populer"
+        tips={[
+          "Judul terbaik: singkat, kuat, dan langsung menggambarkan manfaat.",
+          "Subjudul bertugas menjelaskan apa yang judul janjikan.",
+          "Uji judul: apakah orang ingin tahu isinya setelah membaca judul?"
+        ]}
+        fields={[
+          { id: 'konsep', label: 'Konsep / Ide Buku', placeholder: 'Deskripsikan isi dan manfaat utama buku Anda', isTextarea: true },
+          { id: 'jenis', label: 'Jenis Buku', placeholder: '', type: 'radio', options: [
+            { value: 'Buku Ajar / Modul', label: 'Buku Ajar / Modul' },
+            { value: 'Buku Ilmiah Populer', label: 'Buku Ilmiah Populer' },
+            { value: 'Panduan Praktis', label: 'Panduan Praktis' },
+            { value: 'Monograf', label: 'Monograf' },
+            { value: 'Personal Branding', label: 'Personal Branding' },
+          ]},
+          { id: 'kata_kunci', label: 'Kata Kunci Utama (opsional)', placeholder: 'Kata kunci yang HARUS ada di judul, mis: "digital", "produktivitas", "AI"', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Buatkan 12 alternatif judul + subjudul untuk buku berikut:
+KONSEP BUKU: ${i.konsep || '—'}
+JENIS: ${i.jenis || '—'}
+KATA KUNCI: ${i.kata_kunci || '—'}
+
+Format output:
+1. [JUDUL] — [Subjudul]
+   💡 Alasan: [mengapa judul ini efektif]
+   🎯 Cocok untuk: [jenis pembaca/situasi]
+
+Buat 12 pilihan dengan variasi:
+- 3 judul akademis/formal
+- 3 judul populer/catchy  
+- 3 judul berbasis manfaat (how-to)
+- 3 judul berbasis pertanyaan/tantangan
+
+Setelah itu, rekomendasikan TOP 3 dan alasannya.`)}
+        outputFormat={t(`12 ALTERNATIF JUDUL + SUBJUDUL (dengan analisis)
+TOP 3 REKOMENDASI + ALASAN`)}
+      />;
+
+    case 'positioning-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Positioning & Keunikan Buku"
+        description="Tentukan posisi buku di pasar — kompetitor, proposisi nilai unik, dan argumen mengapa buku ini harus ada."
+        tips={[
+          "Positioning bukan tentang lebih baik, tapi tentang berbeda.",
+          "Analisis 3–5 buku kompetitor — apa yang kurang dari mereka?",
+          "USP terkuat: celah nyata di pasar yang buku Anda isi."
+        ]}
+        fields={[
+          { id: 'judul', label: 'Judul / Konsep Buku', placeholder: 'Judul atau konsep buku Anda', isTextarea: false },
+          { id: 'kompetitor', label: 'Buku Kompetitor / Serupa (opsional)', placeholder: 'Contoh: "Buku X oleh Y", "Panduan Z", dst.', isTextarea: true },
+          { id: 'keunggulan', label: 'Keunggulan yang Anda Rasakan', placeholder: 'Apa yang menurut Anda membuat buku ini lebih dari yang lain?', isTextarea: true },
+        ]}
+        taskTemplate={i => t(`Bantu saya menetapkan positioning buku berikut di pasar:
+BUKU: ${i.judul || '—'}
+KOMPETITOR: ${i.kompetitor || 'belum diidentifikasi'}
+KEUNGGULAN YANG SAYA RASAKAN: ${i.keunggulan || '—'}
+
+Buatkan analisis positioning lengkap:
+1. ANALISIS KOMPETITOR — kekuatan dan kelemahan buku serupa di pasar
+2. GAP DI PASAR — apa yang belum ada atau kurang dari buku-buku yang ada
+3. UNIQUE SELLING PROPOSITION (USP) — 3 alasan kuat mengapa buku ini berbeda
+4. POSITIONING STATEMENT — 1 kalimat tajam yang menempatkan buku ini di pasar
+5. ARGUMEN RELEVANSI — mengapa buku ini HARUS ada sekarang (timing)
+6. STRATEGI DIFERENSIASI — cara memperkuat perbedaan lewat konten & penyajian`)}
+        outputFormat={t(`1. ANALISIS KOMPETITOR
+2. GAP DI PASAR
+3. UNIQUE SELLING PROPOSITION
+4. POSITIONING STATEMENT
+5. ARGUMEN RELEVANSI
+6. STRATEGI DIFERENSIASI`)}
+      />;
+
+    case 'outline-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Outline Lengkap Buku"
+        description="Susun kerangka buku menyeluruh — bab, subbab, pokok bahasan, dan alur argumen."
+        badge="Inti"
+        tips={[
+          "Outline yang kuat = 50% naskah sudah selesai.",
+          "Setiap bab harus punya satu tujuan spesifik yang clear.",
+          "Cek: apakah urutan bab sudah logis dan saling memperkuat?"
+        ]}
+        fields={[
+          { id: 'konsep', label: 'Konsep & Tujuan Buku', placeholder: 'Jelaskan isi, tujuan, dan pembaca target buku Anda', isTextarea: true },
+          { id: 'jenis', label: 'Jenis Buku', placeholder: '', type: 'radio', options: [
+            { value: 'Buku Ajar / Modul', label: 'Buku Ajar / Modul' },
+            { value: 'Buku Ilmiah Populer', label: 'Buku Ilmiah Populer' },
+            { value: 'Panduan Praktis', label: 'Panduan Praktis' },
+            { value: 'Monograf', label: 'Monograf' },
+            { value: 'Buku Personal Branding', label: 'Buku Personal Branding' },
+          ]},
+          { id: 'jumlah_bab', label: 'Jumlah Bab Target', placeholder: 'Contoh: 8 bab, 10 bab, 12 bab', isTextarea: false },
+          { id: 'poin_wajib', label: 'Topik / Poin yang Wajib Ada (opsional)', placeholder: 'Topik atau poin yang harus masuk ke dalam buku', isTextarea: true },
+        ]}
+        taskTemplate={i => t(`Buatkan outline lengkap untuk buku berikut:
+KONSEP & TUJUAN: ${i.konsep || '—'}
+JENIS BUKU: ${i.jenis || '—'}
+JUMLAH BAB TARGET: ${i.jumlah_bab || '8–12 bab'}
+TOPIK WAJIB: ${i.poin_wajib || '—'}
+
+Format outline:
+BAB 1: [JUDUL BAB]
+Tujuan Bab: [apa yang pembaca pahami/bisa lakukan setelah bab ini]
+1.1 [Subbab]
+1.2 [Subbab]
+1.3 [Subbab]
+Pesan Kunci: [1 kalimat inti bab ini]
+
+[lanjutkan untuk semua bab]
+
+PENDAHULUAN:
+PENUTUP / KESIMPULAN:
+LAMPIRAN (jika relevan):
+
+Setelah outline, tambahkan:
+- Logical Flow Analysis: apakah urutan bab sudah optimal?
+- Gap Check: adakah topik penting yang terlewat?
+- Estimasi Halaman per Bab`)}
+        outputFormat={t(`OUTLINE LENGKAP (semua bab + subbab)
+LOGICAL FLOW ANALYSIS
+GAP CHECK
+ESTIMASI HALAMAN PER BAB`)}
+      />;
+
+    case 'sinopsis-bab':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Sinopsis per Bab"
+        description="Buat sinopsis detail untuk setiap bab — isi, tujuan, poin utama, dan keterhubungan."
+        tips={[
+          "Sinopsis per bab = blueprint sebelum mulai menulis.",
+          "Setiap bab harus terkoneksi: apa yang dijanjikan bab sebelumnya dan apa yang disiapkan untuk bab berikutnya.",
+          "Satu bab, satu transformasi kecil — apa yang berubah dari pembaca setelah bab ini?"
+        ]}
+        fields={[
+          { id: 'judul_buku', label: 'Judul & Konsep Buku', placeholder: 'Judul buku dan gambaran umum isinya', isTextarea: false },
+          { id: 'bab', label: 'Bab yang Ingin Dibuatkan Sinopsis', placeholder: 'Contoh: Bab 3 — Strategi Digital Marketing untuk UMKM, atau semua bab (cantumkan outline)', isTextarea: true },
+        ]}
+        taskTemplate={i => t(`Buatkan sinopsis detail untuk bab berikut dari buku "${i.judul_buku || 'tidak disebutkan'}":
+
+BAB / OUTLINE: ${i.bab || '—'}
+
+Untuk setiap bab, buat sinopsis dengan format:
+🔷 BAB [X]: [JUDUL]
+📌 Tujuan Bab: [apa yang pembaca capai/pahami]
+📖 Ringkasan Isi: [2–3 paragraf narasi isi bab]
+🔑 3 Poin Utama:
+  1. ...
+  2. ...
+  3. ...
+🔗 Koneksi ke Bab Sebelumnya: [...]
+🔗 Jembatan ke Bab Berikutnya: [...]
+💡 Contoh / Studi Kasus yang Bisa Digunakan: [...]
+📏 Estimasi Panjang: [...] halaman`)}
+        outputFormat={t(`SINOPSIS LENGKAP PER BAB (dengan semua komponen)`)}
+      />;
+
+    case 'flow-bab':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Alur Logis & Keterhubungan Bab"
+        description="Audit dan perkuat logical flow antar bab — pastikan narasi mengalir mulus tanpa lompatan logika."
+        tips={[
+          "Red thread test: cabut satu bab — apakah buku masih masuk akal? Jika ya, bab itu mungkin tidak perlu.",
+          "Setiap bab harus menjawab janji dari bab sebelumnya.",
+          "Cek: apakah pembaca bisa 'mengikuti perjalanan' tanpa kebingungan?"
+        ]}
+        fields={[
+          { id: 'outline', label: 'Outline / Daftar Bab Buku', placeholder: 'Paste outline atau daftar judul bab beserta deskripsi singkatnya', isTextarea: true },
+          { id: 'tujuan_buku', label: 'Tujuan Utama Buku', placeholder: 'Apa transformasi yang ingin dicapai pembaca?', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Audit dan analisis logical flow dari outline buku berikut:
+OUTLINE: ${i.outline || '—'}
+TUJUAN BUKU: ${i.tujuan_buku || '—'}
+
+Lakukan analisis menyeluruh:
+1. PETA ALUR — visualisasikan perjalanan narasi dari bab 1 hingga akhir
+2. LOGICAL FLOW SCORE — nilai 1–10 untuk keterhubungan antar bab
+3. GAP ANALYSIS — bagian yang terasa "loncat" atau kurang transisi
+4. REDUNDANSI — topik yang diulang tanpa nilai tambah
+5. URUTAN OPTIMAL — apakah ada bab yang perlu dipindah?
+6. REKOMENDASI PERBAIKAN — langkah konkret per masalah yang ditemukan
+7. CHECKLIST KETERHUBUNGAN — verifikasi setiap bab terhubung ke berikutnya`)}
+        outputFormat={t(`1. PETA ALUR NARASI
+2. LOGICAL FLOW SCORE + PENJELASAN
+3. GAP ANALYSIS
+4. REDUNDANSI
+5. URUTAN OPTIMAL
+6. REKOMENDASI PERBAIKAN
+7. CHECKLIST KETERHUBUNGAN`)}
+      />;
+
+    case 'draft-bab-lengkap':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Draft Bab Lengkap"
+        description="Generate draft bab lengkap dengan pembuka, isi terstruktur per subbab, dan penutup."
+        badge="Inti"
+        tips={[
+          "Beri sinopsis bab + outline subbab untuk hasil paling optimal.",
+          "Draft adalah titik awal — tugas Anda adalah memperkaya dengan pengalaman dan data nyata.",
+          "Tentukan tone: akademis, populer, percakapan, atau naratif."
+        ]}
+        fields={[
+          { id: 'judul_buku', label: 'Judul Buku', placeholder: 'Judul buku Anda', isTextarea: false },
+          { id: 'judul_bab', label: 'Judul Bab & Nomor Bab', placeholder: 'Contoh: Bab 3 — Strategi Pemasaran Digital', isTextarea: false },
+          { id: 'subbab', label: 'Daftar Subbab', placeholder: '3.1 Konsep Digital Marketing\n3.2 Platform yang Efektif\n3.3 Pengukuran ROI', isTextarea: true },
+          { id: 'tone', label: 'Tone Penulisan', placeholder: '', type: 'radio', options: [
+            { value: 'Akademis formal', label: 'Akademis formal' },
+            { value: 'Ilmiah populer', label: 'Ilmiah populer' },
+            { value: 'Panduan praktis', label: 'Panduan praktis' },
+            { value: 'Naratif / storytelling', label: 'Naratif / storytelling' },
+          ]},
+          { id: 'poin_kunci', label: 'Poin Kunci yang Harus Ada', placeholder: 'Konsep, data, contoh, atau argumen yang wajib masuk ke bab ini', isTextarea: true },
+        ]}
+        taskTemplate={i => t(`Tulis draft bab lengkap untuk buku "${i.judul_buku || '—'}":
+
+BAB: ${i.judul_bab || '—'}
+SUBBAB: ${i.subbab || '—'}
+TONE: ${i.tone || 'Ilmiah populer'}
+POIN KUNCI: ${i.poin_kunci || '—'}
+
+Tulis draft bab lengkap dengan struktur:
+- PEMBUKA BAB (1 paragraf hook yang menarik)
+- ISI per subbab (masing-masing 3–5 paragraf)
+  * Penjelasan konsep
+  * Contoh konkret / ilustrasi
+  * Implikasi / penerapan praktis
+- PENUTUP BAB (rangkuman + bridge ke bab berikutnya)
+- BOX INSIGHT (1 insight penting dalam kotak highlight)
+
+Total target: 1.500–2.500 kata.`)}
+        outputFormat={t(`DRAFT BAB LENGKAP (pembuka + isi subbab + penutup + box insight)`)}
+      />;
+
+    case 'pembuka-penutup':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Pembuka & Penutup Bab"
+        description="Tulis pembuka yang memancing rasa ingin tahu dan penutup yang mengikat pembaca untuk lanjut."
+        tips={[
+          "Pembuka terbaik: pertanyaan, statistik mengejutkan, atau anekdot singkat.",
+          "Penutup bukan ringkasan — tapi jembatan emosional ke bab berikutnya.",
+          "Tes pembuka: apakah Anda sendiri ingin terus membaca setelah kalimat pertama?"
+        ]}
+        fields={[
+          { id: 'judul_bab', label: 'Judul & Deskripsi Bab', placeholder: 'Contoh: Bab 4 — Membangun Tim yang Produktif di Era Remote Work', isTextarea: false },
+          { id: 'isi_singkat', label: 'Isi Singkat Bab', placeholder: 'Ringkasan 2–3 kalimat tentang isi dan tujuan bab ini', isTextarea: true },
+          { id: 'bab_berikutnya', label: 'Bab Berikutnya (opsional)', placeholder: 'Judul bab berikutnya untuk membuat jembatan yang mulus', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Tulis pembuka dan penutup bab berikut:
+BAB: ${i.judul_bab || '—'}
+ISI SINGKAT: ${i.isi_singkat || '—'}
+BAB BERIKUTNYA: ${i.bab_berikutnya || '—'}
+
+Buatkan:
+A. 3 ALTERNATIF PEMBUKA BAB (masing-masing 1–2 paragraf):
+   - Alternatif 1: Berbasis pertanyaan provokatif
+   - Alternatif 2: Berbasis statistik / fakta mengejutkan
+   - Alternatif 3: Berbasis anekdot / mini-story
+
+B. 3 ALTERNATIF PENUTUP BAB:
+   - Alternatif 1: Ringkasan + refleksi
+   - Alternatif 2: Challenge / ajakan tindakan
+   - Alternatif 3: Bridge ke bab berikutnya (emosional)
+
+Tandai rekomendasi terbaik dengan ⭐.`)}
+        outputFormat={t(`3 ALTERNATIF PEMBUKA BAB (dengan rekomendasi terbaik)
+3 ALTERNATIF PENUTUP BAB (dengan rekomendasi terbaik)`)}
+      />;
+
+    case 'contoh-studi-kasus':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Contoh, Studi Kasus & Latihan Soal"
+        description="Perkaya bab dengan contoh konkret, studi kasus, dan soal latihan berbasis Taksonomi Bloom."
+        badge="Buku Ajar"
+        tips={[
+          "Studi kasus nyata > hipotetis, tapi pastikan tidak melanggar privasi.",
+          "Latihan soal Bloom: dari C1 (mengingat) hingga C6 (mencipta).",
+          "Satu contoh konkret lebih bernilai dari tiga paragraf teori."
+        ]}
+        fields={[
+          { id: 'topik_bab', label: 'Topik / Konsep Bab', placeholder: 'Contoh: Manajemen risiko keuangan UMKM', isTextarea: false },
+          { id: 'konteks', label: 'Konteks / Industri', placeholder: 'Contoh: UMKM makanan, startup teknologi, lembaga pendidikan', isTextarea: false },
+          { id: 'level_pembaca', label: 'Level Pembaca', placeholder: '', type: 'radio', options: [
+            { value: 'Mahasiswa S1', label: 'Mahasiswa S1' },
+            { value: 'Mahasiswa S2/S3', label: 'Mahasiswa S2/S3' },
+            { value: 'Praktisi / Profesional', label: 'Praktisi / Profesional' },
+            { value: 'Umum / Populer', label: 'Umum / Populer' },
+          ]},
+        ]}
+        taskTemplate={i => t(`Buatkan materi pengayaan untuk bab tentang: ${i.topik_bab || '—'}
+KONTEKS: ${i.konteks || '—'}
+LEVEL PEMBACA: ${i.level_pembaca || '—'}
+
+Hasilkan:
+1. CONTOH KONKRET (3 contoh nyata / ilustrasi mudah dipahami)
+2. STUDI KASUS (1 studi kasus lengkap dengan format):
+   - Latar Belakang
+   - Tantangan / Masalah
+   - Solusi & Proses
+   - Hasil & Pelajaran
+   - Pertanyaan Diskusi (3 pertanyaan)
+3. LATIHAN SOAL BLOOM (10 soal dengan distribusi):
+   - C1 Mengingat: 2 soal
+   - C2 Memahami: 2 soal
+   - C3 Menerapkan: 2 soal
+   - C4 Menganalisis: 2 soal
+   - C5-C6 Mengevaluasi/Mencipta: 2 soal
+   (Sertakan kunci jawaban singkat)`)}
+        outputFormat={t(`1. 3 CONTOH KONKRET
+2. 1 STUDI KASUS LENGKAP + PERTANYAAN DISKUSI
+3. 10 LATIHAN SOAL BLOOM + KUNCI JAWABAN`)}
+      />;
+
+    case 'prakata-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Prakata & Kata Pengantar"
+        description="Tulis prakata penulis yang autentik dan kata pengantar akademis — membangun kredibilitas dan koneksi emosional."
+        tips={[
+          "Prakata = suara penulis — jadilah otentik, jangan terlalu formal.",
+          "Kata Pengantar oleh orang lain (misal: pakar) — fokus pada kredibilitas konten.",
+          "Jangan ungkap terlalu banyak isi buku di prakata."
+        ]}
+        fields={[
+          { id: 'judul_buku', label: 'Judul Buku', placeholder: 'Judul buku Anda', isTextarea: false },
+          { id: 'profil_penulis', label: 'Profil Singkat Penulis', placeholder: 'Jabatan, pengalaman, atau latar belakang relevan penulis', isTextarea: false },
+          { id: 'motivasi', label: 'Motivasi Menulis Buku Ini', placeholder: 'Ceritakan mengapa buku ini ditulis, proses di baliknya, atau momen inspirasi', isTextarea: true },
+          { id: 'jenis', label: 'Jenis yang Dibutuhkan', placeholder: '', type: 'radio', options: [
+            { value: 'Prakata Penulis', label: 'Prakata Penulis' },
+            { value: 'Kata Pengantar (oleh tokoh lain)', label: 'Kata Pengantar (oleh tokoh lain)' },
+            { value: 'Keduanya', label: 'Keduanya' },
+          ]},
+        ]}
+        taskTemplate={i => t(`Tulis ${i.jenis || 'Prakata Penulis'} untuk buku berikut:
+JUDUL BUKU: ${i.judul_buku || '—'}
+PROFIL PENULIS: ${i.profil_penulis || '—'}
+MOTIVASI: ${i.motivasi || '—'}
+
+${i.jenis === 'Keduanya' ? `Buatkan KEDUANYA:
+
+A. PRAKATA PENULIS (300–500 kata):
+- Pembuka personal yang hangat
+- Motivasi dan perjalanan menulis buku ini  
+- Siapa pembaca yang akan mendapat manfaat
+- Ucapan terima kasih
+- Harapan penulis
+
+B. KATA PENGANTAR (dari tokoh/pakar, 250–400 kata):
+- Konteks akademis/profesional buku ini
+- Relevansi dan urgensi topik
+- Endorsement terhadap penulis
+- Ajakan kepada pembaca` : `Buatkan ${i.jenis || 'Prakata Penulis'} (350–500 kata) yang autentik dan memikat.`}`)}
+        outputFormat={t(`PRAKATA / KATA PENGANTAR (siap diedit dan dipersonalisasi)`)}
+      />;
+
+    case 'blurb-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Blurb & Sinopsis Penerbit"
+        description="Generate blurb back cover yang menjual + sinopsis 200 kata untuk proposal ke penerbit."
+        badge="Penting"
+        tips={[
+          "Blurb = teks back cover — 100–150 kata yang membuat orang HARUS beli.",
+          "Formula: HOOK → PROBLEM → PROMISE → CALL TO ACTION.",
+          "Sinopsis penerbit: objektif, formal, 150–200 kata."
+        ]}
+        fields={[
+          { id: 'judul', label: 'Judul Buku', placeholder: 'Judul buku Anda', isTextarea: false },
+          { id: 'konsep', label: 'Konsep & Isi Buku', placeholder: 'Deskripsi komprehensif isi, tujuan, dan keunikan buku', isTextarea: true },
+          { id: 'target', label: 'Target Pembaca', placeholder: 'Siapa yang paling diuntungkan dari buku ini?', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Buatkan materi promosi untuk buku berikut:
+JUDUL: ${i.judul || '—'}
+KONSEP & ISI: ${i.konsep || '—'}
+TARGET PEMBACA: ${i.target || '—'}
+
+Hasilkan:
+1. BLURB BACK COVER (100–150 kata, formula HOOK → PROBLEM → PROMISE → CTA)
+   - Versi A: Emosional / storytelling
+   - Versi B: Benefit-driven / langsung ke manfaat
+
+2. SINOPSIS PENERBIT (150–200 kata, tone formal):
+   - Gambaran umum buku
+   - Pendekatan dan metodologi
+   - Keunikan dibanding buku serupa
+   - Target pasar
+
+3. TAGLINE (3 alternatif, maks 10 kata)`)}
+        outputFormat={t(`1. BLURB BACK COVER (2 versi)
+2. SINOPSIS PENERBIT
+3. 3 ALTERNATIF TAGLINE`)}
+      />;
+
+    case 'glosarium-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Glosarium"
+        description="Buat glosarium istilah kunci buku — definisi ringkas, konteks, dan referensi silang."
+        tips={[
+          "Sertakan istilah teknis, jargon, dan akronim yang digunakan di buku.",
+          "Definisi glosarium: ringkas, jelas, dan kontekstual — bukan copy-paste dari kamus.",
+          "Referensi silang (lihat juga) membantu pembaca memahami hubungan antar konsep."
+        ]}
+        fields={[
+          { id: 'topik', label: 'Topik / Bidang Buku', placeholder: 'Contoh: Manajemen keuangan, Teknologi blockchain, Pendidikan inklusif', isTextarea: false },
+          { id: 'istilah', label: 'Daftar Istilah yang Perlu Didefinisikan', placeholder: 'Cantumkan istilah (satu per baris atau dipisah koma)\nContoh: ROI, likuiditas, manajemen risiko, hedging...', isTextarea: true },
+        ]}
+        taskTemplate={i => t(`Buatkan glosarium untuk buku tentang ${i.topik || '—'}.
+
+ISTILAH YANG PERLU DIDEFINISIKAN: ${i.istilah || '—'}
+
+Format setiap entri glosarium:
+**[ISTILAH]** *(jika ada padanan Indonesia, sebutkan)*
+Definisi: [definisi ringkas 1–3 kalimat, kontekstual untuk buku ini]
+Contoh penggunaan: [1 kalimat contoh dalam konteks buku]
+Lihat juga: [istilah terkait jika ada]
+
+Susun secara alfabetis.
+Setelah glosarium, tambahkan DAFTAR SINGKATAN (jika ada akronim).`)}
+        outputFormat={t(`GLOSARIUM LENGKAP (alfabetis)
+DAFTAR SINGKATAN`)}
+      />;
+
+    case 'daftar-pustaka-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Format Daftar Pustaka Buku"
+        description="Susun dan format referensi buku sesuai standar APA, Chicago, atau Turabian."
+        tips={[
+          "APA 7 paling umum untuk buku akademis Indonesia.",
+          "Chicago Notes: gunakan catatan kaki + daftar pustaka terpisah.",
+          "Selalu cek konsistensi: satu buku, satu gaya sitasi."
+        ]}
+        fields={[
+          { id: 'referensi', label: 'Daftar Referensi (format bebas)', placeholder: 'Paste referensi Anda dalam format apapun — AI akan memformatnya\nContoh:\n- Kotler, Philip. 2016. Marketing Management. Pearson.\n- Artikel jurnal...\n- Website...', isTextarea: true },
+          { id: 'gaya', label: 'Gaya Sitasi', placeholder: '', type: 'radio', options: [
+            { value: 'APA 7', label: 'APA 7 (paling umum)' },
+            { value: 'Chicago', label: 'Chicago / Turabian' },
+            { value: 'Harvard', label: 'Harvard' },
+            { value: 'IEEE', label: 'IEEE' },
+            { value: 'Vancouver', label: 'Vancouver' },
+          ]},
+        ]}
+        taskTemplate={i => t(`Format ulang dan lengkapi daftar referensi berikut menggunakan gaya sitasi ${i.gaya || 'APA 7'}:
+
+REFERENSI: ${i.referensi || '—'}
+
+Tugas:
+1. Format setiap referensi sesuai standar ${i.gaya || 'APA 7'} yang ketat
+2. Susun secara alfabetis (berdasarkan nama belakang penulis pertama)
+3. Tandai referensi yang informasinya kurang lengkap (⚠️) dan sebutkan apa yang hilang
+4. Jika ada referensi website, tambahkan format akses tanggal yang benar
+5. Setelah daftar pustaka, buat RINGKASAN: jumlah total referensi, komposisi jenis (buku/jurnal/web/dll.), rentang tahun terbit`)}
+        outputFormat={t(`DAFTAR PUSTAKA (format ${'' || 'APA 7'}, alfabetis)
+REFERENSI YANG PERLU DILENGKAPI (⚠️)
+RINGKASAN KOMPOSISI REFERENSI`)}
+      />;
+
+    case 'audit-keterbacaan':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Audit Keterbacaan & Konsistensi"
+        description="Audit naskah — skor keterbacaan, konsistensi terminologi, keseimbangan bab, dan rekomendasi perbaikan."
+        badge="Canggih"
+        tips={[
+          "Keterbacaan bukan soal 'mudah' — tapi soal efisiensi transfer makna.",
+          "Inconsistency terminologi adalah masalah terbesar buku akademik.",
+          "Ideal: setiap bab selesai dibaca dalam 20–40 menit (≈4.000–8.000 kata)."
+        ]}
+        fields={[
+          { id: 'naskah', label: 'Sampel Naskah atau Deskripsi Buku', placeholder: 'Paste sampel teks (1–3 paragraf) ATAU jelaskan struktur dan gaya penulisan buku Anda', isTextarea: true },
+          { id: 'outline', label: 'Outline / Daftar Bab', placeholder: 'Outline atau daftar bab beserta estimasi panjang halaman', isTextarea: true },
+          { id: 'target_pembaca', label: 'Level Pembaca Target', placeholder: '', type: 'radio', options: [
+            { value: 'Mahasiswa S1', label: 'Mahasiswa S1' },
+            { value: 'Mahasiswa S2/S3', label: 'Mahasiswa S2/S3' },
+            { value: 'Praktisi / Profesional', label: 'Praktisi / Profesional' },
+            { value: 'Umum / Populer', label: 'Umum / Populer' },
+          ]},
+        ]}
+        taskTemplate={i => t(`Lakukan audit keterbacaan dan konsistensi untuk naskah buku berikut:
+SAMPEL / DESKRIPSI: ${i.naskah || '—'}
+OUTLINE: ${i.outline || '—'}
+TARGET PEMBACA: ${i.target_pembaca || '—'}
+
+Lakukan audit komprehensif:
+1. SKOR KETERBACAAN — estimasi Flesch-Kincaid dan penilaian kesesuaian dengan target pembaca (skor 1–10)
+2. ANALISIS KALIMAT — rata-rata panjang kalimat, kalimat pasif berlebihan, jargon tanpa penjelasan
+3. KONSISTENSI TERMINOLOGI — identifikasi potensi inkonsistensi penamaan/istilah
+4. KESEIMBANGAN BAB — apakah distribusi konten antar bab proporsional?
+5. CRITICAL ISSUES — 3–5 masalah paling kritis yang perlu segera diperbaiki
+6. QUICK WINS — 3–5 perbaikan mudah yang langsung meningkatkan kualitas
+7. ROADMAP REVISI — prioritas perbaikan bertahap (R1 → R2 → R3)`)}
+        outputFormat={t(`1. SKOR KETERBACAAN
+2. ANALISIS KALIMAT
+3. KONSISTENSI TERMINOLOGI
+4. KESEIMBANGAN BAB
+5. CRITICAL ISSUES
+6. QUICK WINS
+7. ROADMAP REVISI`)}
+      />;
+
+    case 'koherensi-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Koherensi & Kelengkapan Buku"
+        description="Evaluasi apakah setiap bab memenuhi janjinya di outline — cek gap, redundansi, dan keselarasan tujuan."
+        tips={[
+          "Koherensi = setiap bagian buku mendukung tujuan utama.",
+          "Cek: apakah Bab 1 (pendahuluan) sudah 'berjanji' semua yang Bab terakhir 'tepati'?",
+          "Redundansi sering tersembunyi di bab yang ditulis di waktu berbeda."
+        ]}
+        fields={[
+          { id: 'tujuan_buku', label: 'Tujuan Utama & Thesis Buku', placeholder: 'Apa satu kalimat tesis atau tujuan utama buku ini?', isTextarea: false },
+          { id: 'outline', label: 'Outline Lengkap dengan Deskripsi Bab', placeholder: 'Outline buku beserta deskripsi singkat tiap bab', isTextarea: true },
+        ]}
+        taskTemplate={i => t(`Evaluasi koherensi dan kelengkapan buku berikut:
+TUJUAN / THESIS BUKU: ${i.tujuan_buku || '—'}
+OUTLINE: ${i.outline || '—'}
+
+Lakukan evaluasi menyeluruh:
+1. THESIS-CONTENT ALIGNMENT — seberapa konsisten setiap bab mendukung thesis/tujuan utama buku (skor per bab)
+2. CONTENT GAP — topik penting yang dijanjikan outline tapi belum tercukupi
+3. REDUNDANSI & OVERLAP — konten yang tumpang tindih antar bab
+4. KESELARASAN TUJUAN — apakah pembuka dan penutup buku saling "menutup siklus"?
+5. CHECKLIST KELENGKAPAN — verifikasi 10 elemen buku yang baik (pendahuluan, kesimpulan, daftar pustaka, dll.)
+6. REKOMENDASI FINAL — prioritas 5 perbaikan untuk memperkuat koherensi keseluruhan`)}
+        outputFormat={t(`1. THESIS-CONTENT ALIGNMENT (skor per bab)
+2. CONTENT GAP
+3. REDUNDANSI & OVERLAP
+4. KESELARASAN TUJUAN
+5. CHECKLIST KELENGKAPAN
+6. REKOMENDASI FINAL`)}
+      />;
+
+    case 'pitch-penerbit':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Pitch & Proposal ke Penerbit"
+        description="Susun proposal lengkap untuk penerbit — sinopsis, target pasar, analisis kompetitor, dan profil penulis."
+        badge="Eksklusif"
+        tips={[
+          "Penerbit menilai: pasar (siapa yang beli?), konten (apakah berkualitas?), dan penulis (siapa yang menulis?).",
+          "Sertakan angka: estimasi pembaca, ukuran pasar, perbandingan kompetitor.",
+          "Proposal yang kuat: jelas, ringkas, dan meyakinkan tanpa overselling."
+        ]}
+        fields={[
+          { id: 'judul', label: 'Judul Buku', placeholder: 'Judul dan subjudul buku Anda', isTextarea: false },
+          { id: 'profil_penulis', label: 'Profil Penulis', placeholder: 'Jabatan, keahlian, pengalaman, publikasi sebelumnya', isTextarea: true },
+          { id: 'konsep', label: 'Konsep & Keunikan Buku', placeholder: 'Deskripsikan isi, pendekatan, dan keunikan buku ini', isTextarea: true },
+          { id: 'target_penerbit', label: 'Target Penerbit (opsional)', placeholder: 'Nama penerbit yang dituju, mis: Gramedia, Erlangga, Deepublish, Andi', isTextarea: false },
+        ]}
+        taskTemplate={i => t(`Buatkan proposal buku profesional untuk dikirim ke penerbit.
+JUDUL: ${i.judul || '—'}
+PROFIL PENULIS: ${i.profil_penulis || '—'}
+KONSEP & KEUNIKAN: ${i.konsep || '—'}
+TARGET PENERBIT: ${i.target_penerbit || 'penerbit umum'}
+
+Susun proposal lengkap dengan struktur:
+1. RINGKASAN EKSEKUTIF (150 kata — inti buku dalam satu halaman)
+2. DESKRIPSI BUKU (300 kata — konsep, pendekatan, keunikan)
+3. ANALISIS TARGET PASAR (siapa pembeli, ukuran pasar, tren)
+4. ANALISIS KOMPETITOR (3–5 buku serupa, posisi buku ini)
+5. OUTLINE BAB (ringkasan outline buku)
+6. PROFIL PENULIS (kredensial, expertise, platform)
+7. RENCANA PEMASARAN (ide promosi, jaringan, potensi endorser)
+8. JADWAL PENYELESAIAN (timeline realistis)
+9. SURAT PENGANTAR (1 halaman, tone profesional ke editor)`)}
+        outputFormat={t(`PROPOSAL BUKU LENGKAP (9 bagian)
+SURAT PENGANTAR KE PENERBIT`)}
+      />;
+
     // ── FALLBACK ─────────────────────────────────────────────────────────────
     default:
       return <GenericGenerator
