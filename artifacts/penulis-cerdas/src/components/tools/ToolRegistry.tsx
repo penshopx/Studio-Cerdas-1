@@ -127,112 +127,423 @@ Bantu saya menyusun:
       />;
 
     // ── METODOLOGI ───────────────────────────────────────────────────────────
-    case 'rancang-metode':
+    case 'rancang-metode': {
       return <GenericGenerator
-        toolId={toolId}
+        toolId="rancang-metode"
         title="Perancangan Metodologi Penelitian"
-        description="Rancang metodologi yang koheren dan feasible, lengkap dari desain hingga teknik analisis."
+        description="Rancang metodologi yang koheren dan defensible secara akademik — dari positioning paradigma hingga teknik analisis. Lengkap dengan justifikasi ilmiah, matriks validitas, dan strategi mitigasi ancaman metodologis."
+        badge="Diperdalam"
         fields={[
           {
-            id: 'jenis', label: 'Jenis / Pendekatan Penelitian',
-            type: 'radio', placeholder: '',
+            id: 'topik_penelitian', label: 'Topik / Masalah Penelitian', type: 'text', required: true,
+            placeholder: 'Contoh: Pengaruh budaya organisasi dan kepemimpinan servant terhadap komitmen pegawai negeri...'
+          },
+          {
+            id: 'paradigma', label: 'Paradigma / Worldview Penelitian', type: 'select', required: true,
             options: [
-              { value: 'Kuantitatif Eksplanatif', label: 'Kuantitatif' },
-              { value: 'Kualitatif Interpretatif', label: 'Kualitatif' },
-              { value: 'Mixed Method (Sequential)', label: 'Mixed Method' },
+              { value: 'Positivisme (Post-Positivisme)', label: 'Positivisme / Post-Positivisme — kebenaran objektif, pengujian hipotesis' },
+              { value: 'Interpretivisme (Konstruktivisme)', label: 'Interpretivisme / Konstruktivisme — makna subjektif, pemahaman mendalam' },
+              { value: 'Pragmatisme', label: 'Pragmatisme — apa yang bekerja; Mixed Methods' },
+              { value: 'Transformatif (Critical Theory)', label: 'Transformatif / Critical Theory — perubahan sosial, keadilan' },
+              { value: 'Belum yakin / minta saran', label: 'Belum yakin — minta rekomendasi berdasarkan topik' }
             ]
           },
           {
-            id: 'desain', label: 'Desain Penelitian Spesifik',
-            type: 'select', placeholder: '',
+            id: 'pendekatan', label: 'Pendekatan Penelitian', type: 'radio', required: true,
             options: [
-              { value: 'Survei Deskriptif', label: 'Survei Deskriptif' },
-              { value: 'Eksperimen Semu (Quasi)', label: 'Eksperimen Semu (Quasi)' },
-              { value: 'Studi Kasus', label: 'Studi Kasus' },
-              { value: 'Fenomenologi', label: 'Fenomenologi' },
-              { value: 'Grounded Theory', label: 'Grounded Theory' },
-              { value: 'Korelasional', label: 'Korelasional' },
-              { value: 'Komparatif', label: 'Komparatif' },
-              { value: 'Deskriptif Kualitatif', label: 'Deskriptif Kualitatif' },
+              { value: 'Kuantitatif', label: 'Kuantitatif' },
+              { value: 'Kualitatif', label: 'Kualitatif' },
+              { value: 'Mixed Methods', label: 'Mixed Methods' },
+              { value: 'R&D / Pengembangan', label: 'R&D / Pengembangan' }
             ]
           },
           {
-            id: 'populasi', label: 'Populasi & Sampel',
-            placeholder: 'Contoh: Seluruh karyawan PT X (N=350), sampel 183 orang (Slovin, e=5%)',
+            id: 'desain', label: 'Desain Penelitian Spesifik', type: 'select', required: true,
+            options: [
+              { value: 'Survei Deskriptif-Korelasional', label: 'Survei Deskriptif-Korelasional' },
+              { value: 'Survei Eksplanatif (uji hipotesis)', label: 'Survei Eksplanatif (uji hipotesis kausalitas)' },
+              { value: 'Eksperimen Murni (True Experiment)', label: 'Eksperimen Murni (True Experiment)' },
+              { value: 'Quasi-Eksperimen (Non-equivalent groups)', label: 'Quasi-Eksperimen (Non-equivalent groups)' },
+              { value: 'Studi Kasus (Yin)', label: 'Studi Kasus — Yin (single/multiple case)' },
+              { value: 'Fenomenologi Transendental (Husserl)', label: 'Fenomenologi Transendental — Husserl' },
+              { value: 'Fenomenologi Hermeneutik (Heidegger)', label: 'Fenomenologi Hermeneutik — Heidegger' },
+              { value: 'Grounded Theory (Strauss & Corbin)', label: 'Grounded Theory — Strauss & Corbin' },
+              { value: 'Etnografi', label: 'Etnografi' },
+              { value: 'Naratif', label: 'Narasi / Biografi' },
+              { value: 'Sequential Explanatory', label: 'Mixed: Sequential Explanatory (Kuant → Kual)' },
+              { value: 'Sequential Exploratory', label: 'Mixed: Sequential Exploratory (Kual → Kuant)' },
+              { value: 'Concurrent Triangulation', label: 'Mixed: Concurrent Triangulation (bersamaan)' },
+              { value: 'R&D ADDIE', label: 'R&D — Model ADDIE' },
+              { value: 'R&D 4D (Thiagarajan)', label: 'R&D — Model 4D (Thiagarajan)' }
+            ]
           },
           {
-            id: 'instrumen', label: 'Instrumen Pengumpulan Data',
-            placeholder: 'Contoh: Kuesioner Likert 5 skala, wawancara semi-terstruktur, observasi non-partisipan',
+            id: 'populasi_sampel', label: 'Populasi & Rencana Sampling', type: 'textarea', required: true, rows: 3,
+            placeholder: 'Contoh: Populasi = seluruh karyawan PT X (N=520), tersebar di 4 divisi, heterogen. Rencana: proportionate stratified random sampling, target n=200 (Slovin e=5%).'
           },
           {
-            id: 'analisis', label: 'Rencana Analisis Data',
-            placeholder: 'Contoh: Regresi linier berganda (SPSS), tematik Braun & Clarke, SEM-PLS',
+            id: 'instrumen_analisis', label: 'Instrumen & Teknik Analisis', type: 'textarea', required: true, rows: 3,
+            placeholder: 'Contoh: Instrumen: Kuesioner Likert 5-skala (3 variabel, 45 item). Analisis: SEM-PLS SmartPLS 3.0 (outer model: loading >0.7, AVE>0.5, CR>0.7; inner model: path coefficient, R², effect size f²).'
+          },
+          {
+            id: 'tantangan', label: 'Tantangan / Keterbatasan yang Diantisipasi (opsional)', type: 'textarea', required: false, rows: 2,
+            placeholder: 'Contoh: Akses data terbatas, sampling bias karena convenience sampling, single-source data (CMB risk)...'
           }
         ]}
-        taskTemplate={i => t(`Rancangkan bab Metodologi Penelitian saya secara lengkap berdasarkan:
-Jenis Penelitian: ${i.jenis || '—'}
-Desain Penelitian: ${i.desain || '—'}
-Populasi & Sampel: ${i.populasi || '—'}
-Instrumen: ${i.instrumen || '—'}
-Analisis Data: ${i.analisis || '—'}
+        taskTemplate={({ topik_penelitian, paradigma, pendekatan, desain, populasi_sampel, instrumen_analisis, tantangan }) =>
+          `Anda adalah metodolog penelitian senior berpengalaman yang membantu peneliti merancang metodologi yang koheren, defensible, dan rigor secara akademik. Rancangkan metodologi penelitian komprehensif untuk:
 
-Tuliskan setiap sub-bab berikut secara naratif dan substantif:
-3.1 Jenis dan Pendekatan Penelitian (jelaskan alasan pemilihan)
-3.2 Lokasi dan Waktu Penelitian (buat template yang bisa saya sesuaikan)
-3.3 Populasi, Sampel, dan Teknik Sampling (sertakan rumus jika relevan)
-3.4 Teknik Pengumpulan Data dan Instrumen Penelitian
-3.5 Uji Validitas dan Reliabilitas (sesuaikan dengan jenis penelitian)
-3.6 Teknik Analisis Data (langkah-langkah operasional)`)}
-        outputFormat="Tulis dalam format subbab 3.1 sampai 3.6, masing-masing minimal 2 paragraf substantif."
+TOPIK PENELITIAN: ${topik_penelitian}
+PARADIGMA/WORLDVIEW: ${paradigma}
+PENDEKATAN: ${pendekatan}
+DESAIN PENELITIAN: ${desain}
+POPULASI & SAMPLING: ${populasi_sampel}
+INSTRUMEN & ANALISIS: ${instrumen_analisis}
+TANTANGAN YANG DIANTISIPASI: ${tantangan || 'Tidak disebutkan — identifikasi sendiri'}
+
+Buat rancangan metodologi komprehensif dengan format berikut:`
+        }
+        outputFormat={`**RANCANGAN METODOLOGI PENELITIAN**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+---
+
+## I. POSITIONING PARADIGMA
+
+**Matriks Paradigma Penelitian:**
+
+| Dimensi | Posisi Penelitian Ini |
+|---------|----------------------|
+| **Ontologi** (hakekat realitas) | [Realisme/Relativisme/Pragmatis] — [penjelasan] |
+| **Epistemologi** (hubungan peneliti–objek) | [Objektif/Subjektif/Intersubjektif] — [penjelasan] |
+| **Aksiologi** (peran nilai peneliti) | [Bebas nilai/Sarat nilai] — [penjelasan] |
+| **Metodologi** (proses pencarian) | [Deduktif/Induktif/Abduktif] — [penjelasan] |
+
+**Justifikasi Paradigma:**
+[Paragraf 1–2 narasi mengapa paradigma ini paling sesuai dengan tujuan dan sifat permasalahan penelitian]
+
+---
+
+## II. JUSTIFIKASI DESAIN PENELITIAN
+
+**Alasan Pemilihan Desain "[Desain]":**
+1. [Alasan kesesuaian 1 — dikaitkan dengan tujuan/RQ]
+2. [Alasan kesesuaian 2 — dikaitkan dengan sifat variabel/fenomena]
+3. [Keunggulan desain ini vs alternatif yang mungkin]
+
+**Kelemahan Desain & Strategi Mitigasi:**
+| Kelemahan Inheren | Strategi Mitigasi |
+|------------------|-------------------|
+| [Kelemahan 1] | [Cara mengatasinya] |
+| [Kelemahan 2] | [Cara mengatasinya] |
+
+---
+
+## III. DRAFT BAB 3 — METODOLOGI PENELITIAN
+
+### 3.1 Jenis dan Pendekatan Penelitian
+
+[Paragraf 1: Deklarasi jenis penelitian + definisi dari ahli (minimal 2 kutipan dengan tahun)]
+
+[Paragraf 2: Justifikasi mengapa pendekatan ini tepat untuk menjawab rumusan masalah penelitian ini]
+
+[Paragraf 3 jika Mixed/R&D: Penjelasan tahapan dan integrasi antara komponen]
+
+### 3.2 Lokasi dan Waktu Penelitian
+
+Penelitian ini dilaksanakan di [NAMA LEMBAGA/LOKASI — sesuaikan]. Pemilihan lokasi didasarkan pada [ALASAN — akses, relevansi, keunikan kasus]. Waktu penelitian direncanakan selama [DURASI], mulai dari tahap persiapan hingga pelaporan, yakni [BULAN–BULAN, TAHUN].
+
+### 3.3 Populasi, Sampel, dan Teknik Sampling
+
+**Populasi:**
+[Definisi populasi + karakteristik + jumlah jika diketahui, dikutip dari sumber resmi]
+
+**Teknik Sampling:**
+[Nama teknik + definisi dari ahli + justifikasi pemilihan teknik ini]
+
+**Perhitungan Ukuran Sampel:**
+
+*[Tampilkan rumus yang relevan — Slovin/Hair et al./Green/Tabachnick & Fidell/saturasi]*
+
+\`\`\`
+[Langkah 1]: [Formula]
+[Langkah 2]: [Substitusi angka]
+[Hasil]: n = [X] responden/informan
+\`\`\`
+
+*Ketentuan tambahan: [margin of error, confidence level, antisipasi drop-out rate]*
+
+**Kriteria Inklusi & Eksklusi:**
+- Inklusi: [Kriteria 1], [Kriteria 2]
+- Eksklusi: [Kriteria 1], [Kriteria 2]
+
+### 3.4 Teknik Pengumpulan Data dan Instrumen
+
+**[Instrumen Utama]:**
+[Deskripsi instrumen — jenis, jumlah item, format respons, skala]
+
+**Prosedur Pengumpulan:**
+1. [Langkah 1]
+2. [Langkah 2]
+3. [Langkah 3]
+
+**Etika Penelitian:**
+[Informed consent, kerahasiaan data, anonymity, right to withdraw]
+
+### 3.5 Uji Validitas dan Reliabilitas
+
+**[Untuk Kuantitatif — CBF/SEM/PLS:]**
+
+| Kriteria Uji | Benchmark | Teknik |
+|-------------|-----------|--------|
+| Validitas Konten | CVR > 0.70 (Lawshe) | Expert judgment panel |
+| Validitas Konstruk — Konvergen | Loading ≥ 0.70; AVE ≥ 0.50 | Confirmatory Factor Analysis |
+| Validitas Konstruk — Diskriminan | HTMT < 0.85 atau √AVE > korelasi inter-konstruk | CFA / SmartPLS |
+| Reliabilitas | Cronbach's α ≥ 0.70; Composite Reliability ≥ 0.70 | SPSS / SmartPLS |
+
+*[Atau untuk Kualitatif:]*
+
+| Kriteria Trustworthiness | Strategi | Cara Implementasi |
+|------------------------|----------|------------------|
+| Credibility | Member checking | Konfirmasi temuan ke informan |
+| Transferability | Thick description | Deskripsi konteks mendalam |
+| Dependability | Audit trail | Dokumentasi seluruh proses |
+| Confirmability | Refleksivitas | Jurnal reflektif peneliti |
+
+### 3.6 Teknik Analisis Data
+
+**[Untuk Kuantitatif:]**
+Tahap 1 — Analisis Deskriptif: [distribusi frekuensi, mean, SD, kategori]
+Tahap 2 — Uji Asumsi Klasik: [normalitas, multikolinearitas, heteroskedastisitas, autokorelasi — sesuaikan]
+Tahap 3 — Uji Pengukuran (Outer Model): [validitas & reliabilitas konstruk]
+Tahap 4 — Uji Struktural (Inner Model): [koefisien jalur, R², Q², f², effect size]
+Tahap 5 — Pengujian Hipotesis: [kriteria penerimaan/penolakan H]
+
+*[Atau untuk Kualitatif:]*
+Tahap 1 — Transkripsi & Pengelolaan Data
+Tahap 2 — Koding (Open → Axial → Selective / atau Thematic Analysis Braun & Clarke 6 fase)
+Tahap 3 — Kategorisasi & Tema
+Tahap 4 — Penyajian Data (display: matriks, pohon kategori)
+Tahap 5 — Penarikan Kesimpulan & Verifikasi
+
+---
+
+## IV. MATRIKS KOHERENSI METODOLOGI
+
+| Komponen | Pilihan | Konsistensi Internal |
+|----------|---------|---------------------|
+| Paradigma | [paradigma] | ✅/⚠️ [komentar] |
+| Tujuan Penelitian | [eksploratif/deskriptif/eksplanatif/evaluatif] | ✅/⚠️ |
+| Pertanyaan Penelitian | [tipe RQ] | ✅/⚠️ |
+| Desain | [desain] | ✅/⚠️ |
+| Sampling | [teknik] | ✅/⚠️ |
+| Instrumen | [instrumen] | ✅/⚠️ |
+| Analisis | [teknik analisis] | ✅/⚠️ |
+
+**Temuan Inkonsistensi (jika ada):**
+[Identifikasi dan saran perbaikan jika ada ketidaksesuaian antar komponen]
+
+---
+
+## V. ANCAMAN VALIDITAS & STRATEGI MITIGASI
+
+**[Untuk Kuantitatif — Ancaman Validitas:]**
+
+| Tipe Ancaman | Contoh dalam Penelitian Ini | Strategi Mitigasi |
+|-------------|----------------------------|------------------|
+| Common Method Bias (CMB) | Single-source kuesioner | Harman's single factor test; procedural remedies: time-lag, anonymity |
+| Selection Bias | Convenience sampling | [strategi] |
+| Non-response Bias | Response rate rendah | Bandingkan early vs late responders |
+| Social Desirability | Isu sensitif | Jaminan anonymity, skala termodifikasi |
+
+**[Untuk Kualitatif — Ancaman Kredibilitas:]**
+[Daftar potensi bias peneliti + cara refleksivitas]
+
+---
+
+## VI. CHECKLIST RIGOR METODOLOGI
+
+**Sebelum Pengumpulan Data:**
+- [ ] Ethical clearance / izin lembaga diperoleh
+- [ ] Pilot test instrumen dilakukan (n min. 30 untuk kuantitatif)
+- [ ] Uji validitas konten oleh expert panel selesai
+- [ ] Protokol wawancara diuji coba (kualitatif)
+
+**Saat Pengumpulan Data:**
+- [ ] Informed consent didapatkan dari semua partisipan
+- [ ] Response rate minimal 60% (survei online) atau saturasi tercapai (kualitatif)
+- [ ] Missing data < 5% per item
+
+**Saat Analisis:**
+- [ ] Semua asumsi analisis dipenuhi sebelum inferensi
+- [ ] Ukuran efek (effect size) dilaporkan, bukan hanya signifikansi
+- [ ] Keterbatasan metodologis didiskusikan secara jujur`}
       />;
+    }
 
-    case 'operasional-var':
+    case 'operasional-var': {
       return <GenericGenerator
-        toolId={toolId}
-        title="Operasionalisasi Variabel"
-        description="Jabarkan variabel penelitian ke dalam dimensi, indikator, dan item pengukuran yang konkret."
-        tips={[
-          "Setiap variabel harus bisa diukur—itulah tujuan operasionalisasi.",
-          "Variabel abstrak (kepuasan, motivasi) perlu dipecah ke dimensi, lalu ke indikator.",
-          "Sertakan referensi teori yang mendukung definisi operasional Anda."
-        ]}
+        toolId="operasional-var"
+        title="Operasionalisasi Variabel & Konstruk"
+        description="Jabarkan variabel/konstruk ke dalam dimensi, indikator, dan item kuesioner yang terukur — siap CFA, SEM-PLS, atau analisis kualitatif. Dilengkapi benchmarks validitas & reliabilitas, panduan reverse-scoring, dan narasi sub-bab siap pakai."
+        badge="Diperdalam"
         fields={[
           {
-            id: 'variabel_x', label: 'Variabel Independen (X)',
-            placeholder: 'Contoh: Intensitas Penggunaan Media Sosial',
+            id: 'variabel_penelitian', label: 'Daftar Variabel / Konstruk Penelitian', type: 'textarea', required: true, rows: 4,
+            placeholder: `Tuliskan semua variabel dengan perannya:\n- X1: Kepemimpinan Transformasional (Independen)\n- X2: Budaya Organisasi (Independen)\n- Z: Motivasi Kerja (Mediasi)\n- Y: Kinerja Pegawai (Dependen)`
           },
           {
-            id: 'variabel_y', label: 'Variabel Dependen (Y)',
-            placeholder: 'Contoh: Prestasi Akademik Mahasiswa',
+            id: 'teori_referensi', label: 'Teori / Ahli / Instrumen yang Dijadikan Acuan', type: 'textarea', required: true, rows: 3,
+            placeholder: 'Contoh:\n- Kepemimpinan Transformasional: Bass & Avolio (1994) — 4 dimensi (Idealized Influence, Inspirational Motivation, Intellectual Stimulation, Individualized Consideration)\n- Kinerja: Mangkunegara (2017)\n- Motivasi: McClelland (1987) — n-Ach, n-Aff, n-Pow'
           },
           {
-            id: 'skala', label: 'Skala Pengukuran',
-            type: 'radio', placeholder: '',
+            id: 'jenis_pengukuran', label: 'Jenis Analisis / Pengukuran', type: 'select', required: true,
             options: [
-              { value: 'Skala Likert (1–5)', label: 'Likert 1–5' },
-              { value: 'Skala Likert (1–4)', label: 'Likert 1–4' },
-              { value: 'Semantik Diferensial', label: 'Semantik Diferensial' },
-              { value: 'Dikotomi (Ya/Tidak)', label: 'Dikotomi' },
+              { value: 'SEM-PLS (SmartPLS) — Reflektif', label: 'SEM-PLS SmartPLS — Konstruk Reflektif' },
+              { value: 'SEM-PLS (SmartPLS) — Formatif', label: 'SEM-PLS SmartPLS — Konstruk Formatif' },
+              { value: 'SEM-CB (AMOS/LISREL)', label: 'SEM Covariance-Based — AMOS/LISREL' },
+              { value: 'CFA + Regresi Berganda (SPSS)', label: 'CFA + Regresi Berganda — SPSS' },
+              { value: 'Analisis Faktor Eksploratori (EFA)', label: 'Exploratory Factor Analysis (EFA)' },
+              { value: 'Skala Likert biasa (SPSS dasar)', label: 'Likert biasa — SPSS dasar (korelasi/regresi sederhana)' },
+              { value: 'Kualitatif (kategori/tema)', label: 'Kualitatif — kategori/tema dari koding' }
             ]
           },
           {
-            id: 'teori_dasar', label: 'Teori/Ahli yang Dijadikan Referensi (opsional)',
-            placeholder: 'Contoh: Bandura (1997), Robbins & Judge (2017)',
+            id: 'skala', label: 'Skala Respons Kuesioner', type: 'radio', required: true,
+            options: [
+              { value: 'Likert 5 poin (1=STS, 5=SS)', label: 'Likert 5 poin' },
+              { value: 'Likert 4 poin (1=STS, 4=SS)', label: 'Likert 4 poin (tanpa netral)' },
+              { value: 'Likert 6 poin', label: 'Likert 6 poin' },
+              { value: 'Semantik Diferensial (1–7)', label: 'Semantik Diferensial 1–7' }
+            ]
+          },
+          {
+            id: 'item_per_indikator', label: 'Jumlah Item per Indikator', type: 'select', required: false,
+            options: [
+              { value: '1 item per indikator (efisien)', label: '1 item (minimal — untuk replikasi singkat)' },
+              { value: '2–3 item per indikator (standar)', label: '2–3 item (standar SEM — rekomendasi)' },
+              { value: '3–5 item per indikator (komprehensif)', label: '3–5 item (komprehensif)' }
+            ]
+          },
+          {
+            id: 'catatan', label: 'Catatan Khusus (opsional)', type: 'textarea', required: false, rows: 2,
+            placeholder: 'Contoh: Tambahkan item reverse-scoring untuk variabel X2. Gunakan bahasa Indonesia formal. Sesuaikan konteks untuk sektor publik/ASN.'
           }
         ]}
-        taskTemplate={i => t(`Buatkan tabel operasionalisasi variabel penelitian saya:
-Variabel X (Independen): ${i.variabel_x || '—'}
-Variabel Y (Dependen): ${i.variabel_y || '—'}
-Skala Pengukuran: ${i.skala || 'Likert 1-5'}
-Referensi Teori: ${i.teori_dasar || 'teori yang relevan'}
+        taskTemplate={({ variabel_penelitian, teori_referensi, jenis_pengukuran, skala, item_per_indikator, catatan }) =>
+          `Anda adalah pakar pengukuran psikometri dan konstruksi instrumen penelitian. Buat OPERASIONALISASI VARIABEL & KONSTRUK yang komprehensif dan siap digunakan untuk analisis ${jenis_pengukuran}.
 
-Untuk setiap variabel, buatkan:
-1. DEFINISI KONSEPTUAL (berdasarkan teori/ahli yang relevan)
-2. DEFINISI OPERASIONAL (bagaimana variabel ini diukur dalam penelitian ini)
-3. TABEL DIMENSI, INDIKATOR, DAN ITEM KUESIONER (minimal 3 dimensi, 3 indikator per dimensi, 2 item per indikator)
-4. FORMAT TABEL: Variabel | Dimensi | Indikator | Item Pernyataan | Skala`)}
-        outputFormat="Sajikan dalam format tabel yang siap disalin ke dokumen Word/Excel, dilengkapi definisi konseptual dan operasional."
+VARIABEL/KONSTRUK:
+${variabel_penelitian}
+
+TEORI & REFERENSI ACUAN:
+${teori_referensi}
+
+JENIS ANALISIS: ${jenis_pengukuran}
+SKALA RESPONS: ${skala}
+JUMLAH ITEM: ${item_per_indikator || '2–3 item per indikator (standar)'}
+CATATAN KHUSUS: ${catatan || 'Tidak ada'}
+
+Buat operasionalisasi komprehensif dengan format berikut:`
+        }
+        outputFormat={`**OPERASIONALISASI VARIABEL & KONSTRUK**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+---
+
+## BAGIAN 1: DEFINISI KONSEPTUAL & OPERASIONAL
+
+*Untuk setiap variabel/konstruk:*
+
+### [Nama Variabel 1] — [Peran: Independen/Dependen/Mediasi/Moderasi]
+
+**Definisi Konseptual:**
+[Variabel 1] adalah [definisi komprehensif dari ahli — kutip minimal 2 ahli dengan tahun]. Menurut [Ahli 1, Tahun], [variabel] didefinisikan sebagai... Sementara [Ahli 2, Tahun] mendefinisikannya sebagai... Dalam konteks penelitian ini, definisi [Ahli ?] dipilih karena [alasan kesesuaian].
+
+**Definisi Operasional:**
+Dalam penelitian ini, [variabel 1] diukur menggunakan [jumlah] indikator yang diadaptasi dari [sumber instrumen]. Pengukuran menggunakan skala [nama skala], di mana skor lebih tinggi menunjukkan [interpretasi arah].
+
+**Dimensi yang Digunakan:**
+1. [Dimensi 1] — [definisi singkat] — dikutip dari [Ahli, Tahun]
+2. [Dimensi 2] — [definisi singkat]
+3. [Dimensi 3] — [definisi singkat]
+
+---
+
+## BAGIAN 2: TABEL OPERASIONALISASI LENGKAP
+
+| No | Variabel | Dimensi | Indikator | Item Pernyataan | Kode | Arah |
+|----|---------|---------|-----------|----------------|------|------|
+| 1 | [Var X1] | [Dimensi 1] | [Indikator 1.1] | [Pernyataan kuesioner 1] | X1.1 | + |
+| 2 | | | [Indikator 1.2] | [Pernyataan kuesioner 2] | X1.2 | + |
+| 3 | | | [Indikator 1.3] | [Pernyataan kuesioner 3] | X1.3 | - (reverse) |
+| 4 | | [Dimensi 2] | [Indikator 2.1] | [Pernyataan kuesioner 4] | X1.4 | + |
+| ... | | | | | | |
+
+*Keterangan Arah: (+) = favorable/searah konstruk; (-) = reverse-scored/berlawanan*
+
+---
+
+## BAGIAN 3: PANDUAN REVERSE SCORING
+
+*Item yang perlu di-reverse score:*
+
+| Kode Item | Pernyataan | Alasan Reverse | Cara Hitung |
+|-----------|-----------|---------------|-------------|
+| [X1.3] | [Teks item] | [Alasan mengapa item ini berlawanan arah] | Skala 5: skor asli 1→5, 2→4, 3→3, 4→2, 5→1 |
+
+*Jika tidak ada reverse-scored item:* [Jelaskan bahwa semua item searah dan potensi social desirability bias]
+
+---
+
+## BAGIAN 4: BENCHMARKS VALIDITAS & RELIABILITAS
+
+*Standar yang harus dipenuhi sebelum analisis utama:*
+
+**Untuk SEM-PLS / CFA Reflektif:**
+
+| Kriteria | Benchmark Minimum | Keterangan |
+|---------|------------------|------------|
+| Factor Loading (λ) | ≥ 0.70 (ideal ≥ 0.708) | Hair et al. (2019) |
+| Average Variance Extracted (AVE) | ≥ 0.50 | Fornell & Larcker (1981) |
+| Composite Reliability (CR) | ≥ 0.70 | Hair et al. (2019) |
+| Cronbach's Alpha (α) | ≥ 0.70 | Nunnally (1978) |
+| HTMT (Heterotrait-Monotrait) | < 0.85 (diskriminan) | Henseler et al. (2015) |
+| VIF (multikolinearitas) | < 3.3 (inner model) | Hair et al. (2019) |
+
+**Interpretasi Loading:**
+- λ ≥ 0.70 → Retain (dipertahankan)
+- 0.40 ≤ λ < 0.70 → Evaluasi (lihat dampak AVE)
+- λ < 0.40 → Drop (hapus item)
+
+**Untuk Regresi Biasa (SPSS) — Pilot Test (n min. 30):**
+
+| Kriteria | Benchmark | Keputusan |
+|---------|-----------|-----------|
+| r hitung (CITC) | > r tabel atau > 0.30 | Valid jika CITC > 0.30 |
+| Cronbach's Alpha | ≥ 0.70 | Reliabel |
+
+---
+
+## BAGIAN 5: NARASI SUBBAB OPERASIONALISASI (Siap Pakai)
+
+*Tempel di subbab 3.4 atau 2.3 dokumen Anda:*
+
+> Pengukuran variabel dalam penelitian ini menggunakan instrumen kuesioner dengan skala [nama skala]. Variabel [X1] diukur menggunakan [n] item yang diadaptasi dari [sumber], meliputi dimensi [D1], [D2], dan [D3]. Variabel [X2] diukur menggunakan [n] item berdasarkan [teori/sumber]. Variabel [Y] diukur menggunakan [n] item yang mengacu pada [Ahli, Tahun]. Seluruh item telah melalui uji validitas dan reliabilitas pada tahap pilot study (n = [X]) sebelum digunakan dalam pengumpulan data utama.
+
+---
+
+## BAGIAN 6: POTENSI MASALAH PENGUKURAN & SOLUSI
+
+| Risiko | Variabel Terdampak | Strategi Pencegahan |
+|--------|------------------|---------------------|
+| Common Method Bias (CMV) | Semua variabel (single-source) | Harman's single factor; prosedural: anonymity, time lag |
+| Social Desirability Bias | [variabel sensitif] | Item tersamar, jaminan kerahasiaan |
+| Acquiescence Bias | Semua Likert | Reverse-scored items (20–30% total item) |
+| Halo Effect | Penilaian atasan | Anonimitas, sumber data ganda |
+| Item Ambiguity | Item dengan kata ganda | Uji keterbacaan (readability pilot) |`}
       />;
+    }
 
     case 'kalkulator-sampel':
       return <GenericGenerator
