@@ -30,32 +30,36 @@ export const julyciaPersonaGroups = [
 ];
 
 export const julyciaIndustries = [
-  { id: "umum",        label: "Umum / Universal",  icon: "🌐" },
-  { id: "konstruksi",  label: "Konstruksi",          icon: "🏗️" },
-  { id: "teknologi",   label: "Teknologi",           icon: "💻" },
-  { id: "keuangan",    label: "Keuangan",            icon: "💰" },
-  { id: "kesehatan",   label: "Kesehatan",           icon: "🏥" },
-  { id: "hukum",       label: "Hukum",               icon: "⚖️" },
-  { id: "energi",      label: "Energi",              icon: "⚡" },
-  { id: "manufaktur",  label: "Manufaktur",          icon: "🏭" },
-  { id: "pendidikan",  label: "Pendidikan",          icon: "📚" },
-  { id: "pertanian",   label: "Pertanian",           icon: "🌾" },
-  { id: "pariwisata",  label: "Pariwisata",          icon: "✈️" },
+  { id: "umum",            label: "Umum / Universal",          icon: "🌐" },
+  { id: "konstruksi",      label: "Konstruksi",                icon: "🏗️" },
+  { id: "teknologi",       label: "Teknologi",                 icon: "💻" },
+  { id: "keuangan",        label: "Keuangan",                  icon: "💰" },
+  { id: "kesehatan",       label: "Kesehatan",                 icon: "🏥" },
+  { id: "hukum",           label: "Hukum",                     icon: "⚖️" },
+  { id: "energi",          label: "Energi",                    icon: "⚡" },
+  { id: "manufaktur",      label: "Manufaktur",                icon: "🏭" },
+  { id: "pendidikan",      label: "Pendidikan",                icon: "📚" },
+  { id: "pertanian",       label: "Pertanian",                 icon: "🌾" },
+  { id: "pariwisata",      label: "Pariwisata & Hospitality",  icon: "✈️" },
+  { id: "kreatif_budaya",  label: "Seni, Budaya & Kreatif",    icon: "🎨" },
+  { id: "pemerintahan",    label: "Pemerintahan & Kebijakan",  icon: "🏛️" },
 ];
 
 const industryContext = (id: string) => {
   const m: Record<string, string> = {
-    umum:        "konteks akademis umum",
-    konstruksi:  "sektor konstruksi dan teknik sipil",
-    teknologi:   "sektor teknologi informasi dan komunikasi",
-    keuangan:    "sektor keuangan, perbankan, dan pasar modal",
-    kesehatan:   "sektor kesehatan dan ilmu biomedis",
-    hukum:       "sektor hukum dan ilmu perundang-undangan",
-    energi:      "sektor energi dan sumber daya alam",
-    manufaktur:  "sektor manufaktur dan industri pengolahan",
-    pendidikan:  "sektor pendidikan dan pengembangan kurikulum",
-    pertanian:   "sektor pertanian dan ketahanan pangan",
-    pariwisata:  "sektor pariwisata dan ekonomi kreatif",
+    umum:           "konteks akademis umum",
+    konstruksi:     "sektor konstruksi dan teknik sipil",
+    teknologi:      "sektor teknologi informasi dan komunikasi",
+    keuangan:       "sektor keuangan, perbankan, dan pasar modal",
+    kesehatan:      "sektor kesehatan dan ilmu biomedis",
+    hukum:          "sektor hukum dan ilmu perundang-undangan",
+    energi:         "sektor energi dan sumber daya alam",
+    manufaktur:     "sektor manufaktur dan industri pengolahan",
+    pendidikan:     "sektor pendidikan dan pengembangan kurikulum",
+    pertanian:      "sektor pertanian dan ketahanan pangan",
+    pariwisata:     "sektor pariwisata, perhotelan, dan hospitality (termasuk MICE, halal tourism, dan destinasi wisata)",
+    kreatif_budaya: "sektor seni, budaya, dan industri kreatif (meliputi DKV, animasi, perfilman, dan kearifan lokal Nusantara)",
+    pemerintahan:   "sektor pemerintahan, kebijakan publik, dan pelayanan masyarakat (termasuk tata kelola desa, DPRD, dan keterbukaan informasi publik)",
   };
   return m[id] || "konteks akademis umum";
 };

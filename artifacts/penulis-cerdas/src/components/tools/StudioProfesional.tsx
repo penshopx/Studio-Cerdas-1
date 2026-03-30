@@ -123,15 +123,17 @@ const DEPARTMENTS: Department[] = [
     ]
   },
   {
-    id: "creative", icon: "🎨", label: "Kreatif & Desain", desc: "Konten visual, desain, dan produksi media",
+    id: "creative", icon: "🎨", label: "Kreatif & Desain", desc: "Konten visual, desain, DKV, animasi, film, dan produksi media",
     color: "text-fuchsia-700 dark:text-fuchsia-300", bg: "bg-fuchsia-50/60 dark:bg-fuchsia-950/20", border: "border-fuchsia-400/40",
     roles: [
       { id: "art-director", icon: "🎨", label: "Art Director", tasks: ["Creative brief kampanye", "Mood board & direction visual", "Review & feedback desain", "Brand identity guidelines", "Visual concept presentation", "Production brief untuk tim kreatif"] },
       { id: "graphic-designer", icon: "🖼️", label: "Graphic Designer", tasks: ["Brief desain grafis", "Style guide visual", "Konsep desain poster/banner", "Proposal redesign material", "Design review checklist", "Spesifikasi file untuk produksi"] },
+      { id: "dkv-designer", icon: "🖋️", label: "Desainer Komunikasi Visual (DKV)", tasks: ["Konsep identitas brand (logo, tipografi, warna)", "Panduan brand identity & visual system", "Brief desain kampanye visual", "Layout & komposisi material promosi", "Spesifikasi tipografi & grid sistem", "Moodboard & concept board DKV", "Style guide untuk tim produksi"] },
       { id: "ux-designer", icon: "🕸️", label: "UX Designer", tasks: ["User research plan", "Persona pengguna", "User journey map", "Wireframe & prototype brief", "Usability testing plan", "UX audit report", "Design handoff documentation"] },
       { id: "video-editor", icon: "🎞️", label: "Video Editor", tasks: ["Script/naskah video", "Shot list & treatment video", "Brief editing video", "Storyboard adegan", "Post-production checklist", "Feedback video review"] },
       { id: "copywriter-creative", icon: "✍️", label: "Copywriter", tasks: ["Headline & tagline iklan", "Copy landing page", "Script iklan video", "Social media caption", "Email promo copy", "Product description", "Brand storytelling"] },
-      { id: "animator", icon: "🎭", label: "Animator", tasks: ["Animation brief", "Storyboard animasi", "Deskripsi motion graphic", "Script explainer video", "Technical spec animasi", "Style guide animasi"] },
+      { id: "animator-motion", icon: "🎭", label: "Animator & Motion Graphics", tasks: ["Animation brief & storyboard", "Deskripsi motion graphic & timing", "Script explainer video animasi", "Panduan 12 prinsip animasi Disney untuk proyek", "Pipeline produksi 2D/3D", "Style guide animasi & color palette", "Technical spec render & format output"] },
+      { id: "sinematografer", icon: "🎬", label: "Sinematografer & Sutradara", tasks: ["Treatment naskah & shooting script", "Shot list & storyboard film", "Rencana pencahayaan (lighting plan)", "Panduan bahasa kamera (angle, framing, movement)", "Rencana produksi & breakdown jadwal syuting", "Post-production workflow & color grading brief", "Naskah pendek siap produksi"] },
     ]
   },
   {
@@ -247,6 +249,38 @@ const DEPARTMENTS: Department[] = [
       { id: "project-manager", icon: "📋", label: "Project Manager", tasks: ["Project charter dokumen", "WBS (Work Breakdown Structure)", "Rencana proyek & timeline (Gantt)", "Risk register & mitigation plan", "Status report mingguan", "Stakeholder communication plan", "Lessons learned report", "Project closure report"] },
       { id: "scrum-master", icon: "🏃", label: "Scrum Master / Agile Coach", tasks: ["Sprint planning agenda", "Sprint retrospective report", "Backlog grooming notes", "Definition of Done (DoD)", "Velocity report tim", "Impediment log", "Agile transformation roadmap"] },
       { id: "program-manager", icon: "🗺️", label: "Program Manager", tasks: ["Program roadmap strategis", "Portfolio prioritization matrix", "Laporan interdependensi proyek", "Resource allocation plan", "Executive program status report", "Benefit realization plan"] },
+    ]
+  },
+  {
+    id: "perhotelan-fb", icon: "🏨", label: "Perhotelan & F&B", desc: "Hotel, restoran, MICE, dan manajemen tamu",
+    color: "text-amber-700 dark:text-amber-300", bg: "bg-amber-50/60 dark:bg-amber-950/20", border: "border-amber-400/40",
+    roles: [
+      { id: "hotel-manager", icon: "🏨", label: "Hotel Manager / GM", tasks: ["SOP operasional hotel (front office, housekeeping, F&B)", "Rencana revenue management & RevPAR optimization", "Laporan occupancy & ADR bulanan", "Strategi pricing & channel distribution", "Panduan service excellence & guest experience", "Rencana pelatihan staf hotel", "Laporan kepuasan tamu (guest satisfaction report)"] },
+      { id: "fb-manager", icon: "🍽️", label: "F&B Manager", tasks: ["Menu engineering & analisis profitabilitas menu", "SOP dapur (brigade de cuisine, HACCP)", "Rencana biaya F&B (food cost & beverage cost)", "Strategi promosi restoran & paket menu", "Panduan standar plating & penyajian", "Laporan penjualan F&B & analisis varian", "Program pelatihan tim service"] },
+      { id: "mice-planner", icon: "🎪", label: "MICE & Event Planner", tasks: ["Proposal penawaran paket MICE (meeting, incentive, conference, exhibition)", "Rundown acara & briefing vendor", "Rencana anggaran event detail (BEO)", "Strategi pemasaran venue untuk korporat", "Post-event evaluation report", "Panduan koordinasi hari-H event", "Template kontrak kerjasama klien MICE"] },
+      { id: "front-office", icon: "🛎️", label: "Front Office Manager", tasks: ["SOP check-in & check-out standar internasional", "Panduan penanganan keluhan tamu (complaint handling)", "Rencana upselling kamar & layanan", "Laporan statistik kamar harian", "Panduan night audit procedure", "Komunikasi internal antar departemen hotel"] },
+      { id: "executive-chef", icon: "👨‍🍳", label: "Executive Chef / Koki Profesional", tasks: ["Pengembangan menu baru & resep standar (standard recipe)", "Rencana HACCP & keamanan pangan (food safety plan)", "Panduan mise en place & persiapan dapur", "Analisis food cost per resep", "Rencana culinary event & pop-up dinner", "Profil hidangan nusantara untuk menu hotel"] },
+    ]
+  },
+  {
+    id: "pariwisata-destinasi", icon: "✈️", label: "Pariwisata & Destinasi", desc: "Perjalanan, destinasi, panduan wisata, dan halal tourism",
+    color: "text-teal-700 dark:text-teal-300", bg: "bg-teal-50/60 dark:bg-teal-950/20", border: "border-teal-400/40",
+    roles: [
+      { id: "destination-manager", icon: "🗺️", label: "Destination Manager / DMO", tasks: ["Rencana pengembangan destinasi wisata (masterplan)", "Strategi pemasaran destinasi (DMP) berbasis DSP Kemenparekraf", "Laporan kunjungan wisatawan & analisis tren", "Program community-based tourism (CBT)", "Panduan standar destinasi wisata halal", "Proposal kerjasama stakeholder pariwisata lokal", "Evaluasi dampak ekonomi pariwisata"] },
+      { id: "tour-planner", icon: "🧳", label: "Tour Planner / Travel Consultant", tasks: ["Itinerari perjalanan wisata detail", "Paket wisata (FIT & GIT) lengkap dengan costing", "Panduan wisata halal & ramah muslim", "Deskripsi destinasi untuk katalog tur", "Strategi promosi paket wisata digital", "Panduan tour guide untuk objek wisata budaya & sejarah", "Proposal fam trip untuk travel agent"] },
+      { id: "travel-writer", icon: "✍️", label: "Travel Writer & Content Creator", tasks: ["Artikel liputan destinasi wisata", "Konten media sosial destinasi (Instagram, TikTok)", "Video script vlog perjalanan", "Ulasan hotel & restoran", "Panduan wisata lokal & tips perjalanan", "Narasi budaya & sejarah destinasi untuk konten"] },
+      { id: "ecotourism-guide", icon: "🌿", label: "Pengelola Ekowisata & Wisata Budaya", tasks: ["Rencana interpretasi wisata alam & budaya", "Panduan etika wisata berkelanjutan (sustainable tourism)", "Program wisata edukasi & agrowisata", "Rencana kapasitas kunjungan (carrying capacity)", "Narasi kearifan lokal & cerita rakyat untuk pemandu", "Laporan dampak lingkungan ekowisata"] },
+    ]
+  },
+  {
+    id: "pemerintahan-kebijakan", icon: "🏛️", label: "Pemerintahan & Kebijakan Publik", desc: "Tata kelola pemerintahan, kebijakan publik, dan layanan publik",
+    color: "text-slate-700 dark:text-slate-300", bg: "bg-slate-50/60 dark:bg-slate-950/20", border: "border-slate-400/40",
+    roles: [
+      { id: "aparatur-sipil", icon: "🏛️", label: "Aparatur Sipil Negara (ASN)", tasks: ["Nota dinas & surat resmi pemerintahan", "Laporan kinerja ASN (SKP & LKPJ)", "Dokumen usulan anggaran (RKA-SKPD)", "Telaahan staf & analisis kebijakan", "Materi sosialisasi regulasi kepada masyarakat", "Laporan pelaksanaan program kegiatan", "Rancangan SOP pelayanan publik"] },
+      { id: "analis-kebijakan", icon: "📊", label: "Analis Kebijakan Publik", tasks: ["Policy brief berbasis bukti (evidence-based policy)", "Naskah Akademik (NA) rancangan peraturan daerah", "RIA (Regulatory Impact Assessment) usulan kebijakan", "Analisis siklus kebijakan (agenda setting → evaluasi)", "Dokumen RPJMD & RENSTRA OPD", "Laporan evaluasi program pemerintah", "Kajian benchmarking kebijakan daerah lain"] },
+      { id: "pemerintahan-desa", icon: "🌾", label: "Perangkat Desa & BUMDes", tasks: ["Rencana Pembangunan Jangka Menengah Desa (RPJMDes)", "Rencana Kerja Pemerintah Desa (RKPDes)", "Rencana Penggunaan Dana Desa (APBDes)", "Proposal pendirian & pengembangan BUMDes", "Laporan pertanggungjawaban kepala desa", "Panduan musyawarah desa (Musdes)", "Dokumen SOP pelayanan administrasi desa"] },
+      { id: "komunikasi-publik", icon: "📢", label: "Pejabat Pengelola Informasi & Dokumentasi (PPID)", tasks: ["Daftar Informasi Publik (DIP) sesuai UU KIP 14/2008", "Laporan pelaksanaan keterbukaan informasi publik", "SOP pelayanan informasi & permohonan keberatan", "Siaran pers & konten komunikasi publik pemerintah", "Rencana manajemen komunikasi kebencanaan", "Laporan dokumentasi & arsip kedinasan", "Panduan pengelolaan media sosial instansi pemerintah"] },
+      { id: "legislative-staff", icon: "📜", label: "Staf Legislatif & Fraksi DPRD", tasks: ["Telaahan fraksi atas Raperda", "Daftar Inventarisasi Masalah (DIM) Raperda", "Naskah pandangan fraksi dalam rapat paripurna", "Rencana kerja komisi DPRD", "Laporan kegiatan kunjungan kerja DPRD", "Notulensi & risalah rapat DPRD", "Bahan paparan hearing komisi dengan mitra kerja"] },
     ]
   },
 ];

@@ -385,7 +385,7 @@ export function JulyciaOrkestrasi({ nextStep }: { nextStep?: { title: string; hr
             </div>
           </div>
           <p className="text-sm text-white/80 leading-relaxed">
-            20 persona akademik spesialis × 11 industri. Pilih persona → pilih industri → isi parameter unik → generate prompt berkualitas reviewer nyata.
+            20 persona akademik spesialis × 13 industri. Pilih persona → pilih industri → isi parameter unik → generate prompt berkualitas reviewer nyata.
           </p>
         </div>
 

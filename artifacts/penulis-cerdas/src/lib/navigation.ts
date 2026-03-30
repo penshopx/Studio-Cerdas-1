@@ -88,7 +88,7 @@ export const akademikSkripsiModes: ModeDef[] = [
     title: "Editor & Reviewer",
     icon: CheckSquare,
     tools: [
-      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "20 persona akademik spesialis × 11 industri. Reviewer, editor, metodolog, dan lebih.", type: "custom", badge: "Baru" },
+      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "20 persona akademik spesialis × 13 industri. Reviewer, editor, metodolog, dan lebih.", type: "custom", badge: "Baru" },
       { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang (penguji, reviewer jurnal, pembimbing, praktisi, metodolog) — persiapan terbaik sebelum sempro/sidang.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
       { id: "revisi-teks", title: "Revisi & Perbaikan Teks", description: "Perbaiki tata bahasa, kohesi, dan alur paragraf.", type: "standard" },
@@ -352,9 +352,9 @@ export const profesionalModes: ModeDef[] = [
       {
         id: "asisten-profesional",
         title: "Asisten Profesional",
-        description: "Pilih dari 20 departemen & 100+ peran → generate prompt expert untuk ChatGPT/Gemini/Claude.",
+        description: "Pilih dari 23 departemen & 120+ peran → generate prompt expert untuk ChatGPT/Gemini/Claude.",
         type: "standard",
-        badge: "20 Departemen"
+        badge: "23 Departemen"
       }
     ]
   },
@@ -539,7 +539,7 @@ export const akademikTesisModes: ModeDef[] = [
     title: "Review & Kualitas",
     icon: CheckSquare,
     tools: [
-      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Promotor, ko-promotor, penguji luar, reviewer jurnal Scopus — 20 persona akademik × 11 bidang.", type: "custom", badge: "Canggih" },
+      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Promotor, ko-promotor, penguji luar, reviewer jurnal Scopus — 20 persona akademik × 13 bidang.", type: "custom", badge: "Canggih" },
       { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang (penguji, reviewer jurnal Q1, promotor, metodolog, praktisi) — persiapan terbaik sebelum ujian tesis.", type: "standard", badge: "Baru" },
       { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi — skor, critical blockers, novelty assessment, roadmap revisi.", type: "standard", badge: "Canggih" },
       { id: "feedback-dosen", title: "Simulasi Feedback Promotor", description: "AI berperan sebagai promotor/ko-promotor — feedback terstruktur dengan standar S2/S3.", type: "standard", badge: "Baru" },
