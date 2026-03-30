@@ -126,6 +126,9 @@ export const akademikSkripsiModes: ModeDef[] = [
     icon: ScrollText,
     tools: [
       { id: "laporan-magang", title: "Laporan Magang / PKL / KKN", description: "Generator laporan magang, PKL, KKN, atau MBKM lengkap — Bab 1–4, deskripsi kegiatan, refleksi diri, dan lampiran. Standar perguruan tinggi Indonesia.", type: "standard", badge: "Baru" },
+      { id: "laporan-praktikum", title: "Laporan Praktikum / Lab Report", description: "Generator laporan praktikum lengkap — tujuan, dasar teori, alat-bahan, prosedur, hasil pengamatan, pembahasan, kesimpulan. Untuk mahasiswa sains, teknik, farmasi, dan kesehatan.", type: "standard", badge: "Baru" },
+      { id: "essay-akademis", title: "Essay Akademis & Personal Statement", description: "Buat essay argumentatif, reflektif, kritis, atau personal statement beasiswa (LPDP, BCA, Unggulan) — dari outline hingga tulisan lengkap yang menjual.", type: "standard", badge: "Baru" },
+      { id: "review-jurnal", title: "Review / Ulasan Artikel Jurnal", description: "Analisis dan buat ulasan komprehensif dari satu artikel jurnal — ringkasan, identifikasi tujuan/metode/temuan, analisis kritis, evaluasi kualitas, dan implikasi. Tugas ulasan jurnal jadi mudah.", type: "standard", badge: "Baru" },
       { id: "makalah-tugas", title: "Makalah / Paper Tugas Kuliah", description: "Buat makalah akademis dari outline hingga daftar pustaka — deskriptif, analitis, argumentatif, komparatif, atau literature review. Format standar dosen.", type: "standard", badge: "Baru" },
       { id: "konverter-skripsi-artikel", title: "Konverter Skripsi → Artikel Jurnal", description: "Transform bab-bab skripsi menjadi artikel jurnal siap submit — IMRAD, abstrak bilingual, keywords, dan cover letter. Target: SINTA 1–2 atau Scopus. Ubah skripsimu jadi publikasi dalam 1 jam!", type: "standard", badge: "Eksklusif" }
     ]
