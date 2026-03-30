@@ -1,0 +1,603 @@
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { 
+  BrainCircuit, 
+  Zap, 
+  FileText, 
+  PenTool, 
+  ShieldCheck, 
+  BookOpen, 
+  Target, 
+  Loader2,
+  Sparkles, 
+  Clipboard, 
+  History, 
+  Layout, 
+  Theater, 
+  BriefcaseBusiness, 
+  GraduationCap, 
+  Building2, 
+  ChevronRight, 
+  Search, 
+  MessageSquare, 
+  Send, 
+  RefreshCcw, 
+  CheckCircle2, 
+  User, 
+  Users, 
+  Flag, 
+  ListChecks, 
+  HardHat, 
+  Cpu, 
+  Coins, 
+  Gavel, 
+  Factory, 
+  Sprout, 
+  Palmtree, 
+  Stethoscope, 
+  Award, 
+  Globe, 
+  Lightbulb, 
+  Dna, 
+  Fingerprint, 
+  Wand2, 
+  Library, 
+  Info, 
+  X, 
+  TrendingUp, 
+  Terminal, 
+  ArrowRight, 
+  AlertTriangle, 
+  ChevronDown,
+  HelpCircle,
+  BookMarked,
+  ArrowLeft,
+  ExternalLink,
+  Check,
+  Scale,
+  Activity,
+  Layers,
+  Brain
+} from 'lucide-react';
+
+// --- DATA MASTER: 100 PERSONA (5 KLASIFIKASI X 20) ---
+const PERSONA_GROUPS = [
+  { 
+    id: 'akademik', 
+    label: 'Akademik & Riset', 
+    icon: GraduationCap, 
+    personas: [
+      "Penulis Akademik Senior", "Reviewer Jurnal Nasional", "Reviewer Jurnal Internasional", "Metodolog Kuantitatif", "Metodolog Kualitatif", 
+      "Metodolog Mixed Methods", "Penulis Buku Referensi", "Editor Skripsi", "Editor Tesis", "Editor Disertasi", 
+      "Penulis Proposal Hibah Nasional", "Penulis Proposal Hibah Internasional", "Analis SLR", "Analis Bibliometrik", "Penulis Policy Brief", 
+      "Penulis Naskah Akademik Regulasi", "Penilai Kelayakan Akademik", "Penulis Laporan Riset", "Analis Data Penelitian", "Mentor Penulisan Ilmiah"
+    ] 
+  },
+  { 
+    id: 'bisnis', 
+    label: 'Media & Bisnis', 
+    icon: BriefcaseBusiness, 
+    personas: [
+      "Copywriter Strategis", "Brand Story Architect", "Jurnalis Opini", "Investor Deck Specialist", "Press Release Expert", 
+      "Content Creator Edukatif", "Viral Content Creator", "Penulis Company Profile", "Business Proposal Writer", "Laporan Tahunan Writer", 
+      "Pitch Deck Specialist", "Copywriter Iklan Digital", "Analis Tren Bisnis", "Penulis White Paper", "Penulis Internal Memo", 
+      "Public Campaign Writer", "Komunikasi Krisis Specialist", "CSR Report Writer", "Startup Pitch Mentor", "Penulis Naskah Pidato Bisnis"
+    ] 
+  },
+  { 
+    id: 'institusi', 
+    label: 'Institusi & Profesi', 
+    icon: Building2, 
+    personas: [
+      "Penulis SOP Institusi", "Penulis Dokumen Regulasi", "Penyusun Roadmap", "ISO Auditor", "Blue Print Digital", 
+      "Dokumen Kepatuhan Writer", "AD/ART Specialist", "Legal Drafting Expert", "Panduan Profesi", "Dokumentasi Proyek EPC", 
+      "Analis Kebijakan Publik", "Penulis Dokumen Tender", "Dokumen Pengadaan Barang", "Kontrak Naratif", "Penulis Standar Operasional", 
+      "Pedoman Teknis", "Laporan Audit Internal", "Dokumen Sertifikasi", "Roadmap Transformasi Digital", "Naskah Kebijakan Publik"
+    ] 
+  },
+  { 
+    id: 'kreatif', 
+    label: 'Kreatif & Story', 
+    icon: Theater, 
+    personas: [
+      "Storyteller Edukatif", "Penulis Cerpen", "Penulis Novel", "Futurist Story Writer", "Penulis Naskah Film", 
+      "World-Building Specialist", "Penyair Modern", "Esais Reflektif", "Penulis Fiksi Ilmiah", "Penulis Skenario Serial", 
+      "Teater & Drama Writer", "Game Narrative Designer", "Penulis Komik", "Webtoon Writer", "Dongeng Anak Specialist", 
+      "Cerita Rakyat Specialist", "Story Branding Architect", "Narasi Sejarah Writer", "Spekulatif Sosial Writer", "Narasi Biografi Writer"
+    ] 
+  },
+  { 
+    id: 'pendidikan', 
+    label: 'Pendidikan & LMS', 
+    icon: BookOpen, 
+    personas: [
+      "Curriculum Writer", "International Curriculum Expert", "Modul Pembelajaran Designer", "LMS Learning Architect", "Instructional Designer", 
+      "Lesson Plan Designer", "Learning Objectives Specialist", "Assessment & Rubric Designer", "Workbook Designer", "Teacher Guide Writer", 
+      "Trainer Guide Writer", "E-learning Script Writer", "Microlearning Designer", "Gamification Learning Writer", "Case Study Developer", 
+      "Study Guide Writer", "Training Manual Writer", "Certification Preparation Writer", "Competency Framework Writer", "Professional Development Writer"
+    ] 
+  }
+];
+
+// --- FIELD GUIDE DATABASE (PENJELASAN & CONTOH) ---
+const FIELD_GUIDE_DATABASE = {
+  "Judul Naskah": { desc: "Nama utama dari dokumen yang ingin dibuat.", example: "Contoh: Strategi Optimasi Rantai Pasok 2025" },
+  "Audiens Target": { desc: "Pihak spesifik yang akan membaca dokumen ini.", example: "Contoh: Direktur Operasional (C-Level)" },
+  "Pesan Kunci": { desc: "Argumen utama yang harus diingat pembaca.", example: "Contoh: Otomasi menghemat biaya 30% di tahun pertama." },
+  "Tujuan Akhir": { desc: "Hasil yang diharapkan setelah audiens membaca.", example: "Contoh: Persetujuan anggaran pengadaan software ERP baru." },
+  "Problem Statement": { desc: "Tantangan kritis yang melatarbelakangi tulisan.", example: "Contoh: Tingginya angka downtime akibat maintenance manual." },
+  "Metodologi": { desc: "Pendekatan kerja yang digunakan menyusun solusi.", example: "Contoh: Analisis komparatif berdasarkan standar ISO 9001." },
+  "Novelty": { desc: "Unsur kebaruan yang membedakan naskah ini.", example: "Contoh: Integrasi algoritma prediktif untuk deteksi dini." },
+  "Complexity": { desc: "Tingkat kerumitan struktur bahasa.", example: "Sederhana (Instruksi) vs Kompleks (Akademik/Filosofis)." },
+  "Pragmatism": { desc: "Keseimbangan teori vs aplikasi praktis.", example: "Intelektual (Konsep) vs Pragmatis (Langkah Teknis)." },
+  "Intuition": { desc: "Keseimbangan data vs alur rasa/pengalaman.", example: "Metodologis (Prosedural) vs Intuisi (Storytelling)." },
+  "default": { desc: "Parameter khusus untuk spesialisasi pilihan Anda.", example: "Isilah dengan detail teknis yang akurat." }
+};
+
+const NICHE_DATABASE = [
+  { title: "Software Manufaktur Advisor", pain: "Risiko Investasi Rp 10M akibat salah pilih sistem.", icon: Cpu },
+  { title: "Implementasi SAP/Odoo", pain: "Data kacau & gagal sistem yang menghentikan produksi.", icon: Factory },
+  { title: "K3L Construction", pain: "Kecelakaan kerja fatal & denda audit triliunan.", icon: HardHat },
+  { title: "Tender Winning Specialist", pain: "Kalah tender triliunan akibat proposal tidak strategis.", icon: Award },
+  { title: "Succession Planning", pain: "Konflik warisan bisnis yang menghancurkan korporasi.", icon: Users }
+];
+
+const INSPIRATION_TRIGGERS = ["Paradoks Industri", "Biaya Tersembunyi", "Zero Downtime", "Foresight 2045", "Downtime Zero", "Inovasi Radikal"];
+
+const INITIAL_PERSONA_DNA = {
+  "default": ["Judul Naskah", "Audiens Target", "Pesan Kunci", "Tujuan Akhir"],
+  "Penulis Akademik Senior": ["Problem Statement", "Metodologi", "Novelty", "Target Jurnal"],
+  "Copywriter Strategis": ["Nama Produk", "Product USP", "Psikologi Trigger", "Call to Action"],
+  "Penulis SOP Institusi": ["Nama Prosedur", "Ruang Lingkup", "Langkah Kritis", "Otoritas"]
+};
+
+// --- KOMPONEN SELECTOR ---
+const DeepSelector = ({ label, leftLabel, rightLabel, value, onChange, fieldKey, setInfo }) => (
+  <div className="space-y-1.5 mb-4">
+    <div className="flex items-center justify-between px-1">
+      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{label}</label>
+      <button onClick={() => setInfo(fieldKey)} className="text-slate-300 hover:text-indigo-600 transition-all p-0.5"><Info size={14} /></button>
+    </div>
+    <div className="flex items-center gap-2">
+      <span className="text-[8px] font-bold text-slate-400 uppercase w-14 text-right leading-none">{leftLabel}</span>
+      <div className="flex-1 flex gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+        {[1, 2, 3, 4, 5].map((lv) => (
+          <button
+            key={lv}
+            onClick={() => onChange(lv)}
+            className={`flex-1 py-1 rounded-md text-[9px] font-black transition-all ${
+              value === lv ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-600'
+            }`}
+          >
+            {lv}
+          </button>
+        ))}
+      </div>
+      <span className="text-[8px] font-bold text-indigo-600 uppercase w-14 text-left leading-none">{rightLabel}</span>
+    </div>
+  </div>
+);
+
+export default function App() {
+  const [activeMiniApp, setActiveMiniApp] = useState('big_idea'); 
+  const [activeGroup, setActiveGroup] = useState(PERSONA_GROUPS[0]);
+  const [activePersona, setActivePersona] = useState(PERSONA_GROUPS[0].personas[0]);
+  const [dynamicPersonaDNA, setDynamicPersonaDNA] = useState(INITIAL_PERSONA_DNA);
+
+  const [workflowStep, setWorkflowStep] = useState('ideation'); 
+  const [selectedNiche, setSelectedNiche] = useState(null);
+  const [selectedTrigger, setSelectedTrigger] = useState(null);
+  const [suggestedTitles, setSuggestedTitles] = useState([]);
+  const [chosenTitle, setChosenTitle] = useState("");
+
+  const [customPersonaInput, setCustomPersonaInput] = useState('');
+  const [generatedDNA, setGeneratedDNA] = useState(null);
+
+  const [personaData, setPersonaData] = useState({});
+  const [complexity, setComplexity] = useState(3);
+  const [pragmatism, setPragmatism] = useState(3);
+  const [intuition, setIntuition] = useState(3);
+
+  const [chatPhase, setChatPhase] = useState('config'); 
+  const [chatMessages, setChatMessages] = useState([]);
+  const [userInput, setUserInput] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [isThinking, setIsThinking] = useState(false);
+  const [output, setOutput] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [guidePopup, setGuidePopup] = useState(null);
+
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    setOutput('');
+    setChatMessages([]);
+    setChatPhase('config');
+    setPersonaData({});
+  }, [activeMiniApp, activePersona]);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [chatMessages, isThinking]);
+
+  // --- ACTIONS ---
+  const handleCopy = (text) => {
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+    document.body.removeChild(textArea);
+  };
+
+  const handleGenerateBigIdeas = () => {
+    if (!selectedNiche || !selectedTrigger) return;
+    setIsThinking(true);
+    setTimeout(() => {
+      const ideas = [
+        `Avoid Costly Mistakes: Strategi ${activePersona} untuk Mengatasi ${selectedNiche.pain}`,
+        `${selectedTrigger}: Mengapa ${selectedNiche.title} Adalah Kunci Pertahanan`,
+        `Secure Your Strategic Win: Rahasia Nalar ${activePersona} pada ${selectedNiche.title}`,
+        `Julycia Perspective: Transformasi ${selectedNiche.title} melalui Nalar Industri`,
+        `Beyond Compliance: Mengubah ${selectedTrigger} menjadi Nilai Tambah`
+      ];
+      setSuggestedTitles(ideas);
+      setWorkflowStep('big_ideas');
+      setIsThinking(false);
+    }, 1200);
+  };
+
+  const startWriting = (title) => {
+    setChosenTitle(title);
+    setActiveMiniApp('writing_engine');
+    setChatPhase('config');
+  };
+
+  const handleConstructDNA = () => {
+    if (!customPersonaInput.trim()) return;
+    setIsThinking(true);
+    setTimeout(() => {
+      const newDna = {
+        name: customPersonaInput.split(' ')[0] + " Specialist",
+        fields: ["Parameter Strategis", "Standar Kepatuhan", "Risiko Utama", "Target Keberhasilan", "Audit Logika"],
+        prompt: `Anda adalah pakar spesialis Julycia dengan nalar: ${customPersonaInput}.`
+      };
+      setGeneratedDNA(newDna);
+      setIsThinking(false);
+    }, 2000);
+  };
+
+  const registerCustomPersona = () => {
+    const pName = generatedDNA.name;
+    setDynamicPersonaDNA(prev => ({ ...prev, [pName]: generatedDNA.fields }));
+    setActivePersona(pName);
+    setActiveMiniApp('writing_engine');
+    setGeneratedDNA(null);
+    setCustomPersonaInput('');
+  };
+
+  const startDialogue = () => {
+    setChatPhase('chat');
+    setIsThinking(true);
+    setTimeout(() => {
+      setChatMessages([{
+        role: 'agent',
+        text: `Salam Strategis. Saya adalah ${activePersona}. DNA nalar Anda untuk proyek "${chosenTitle || 'Naskah Mandiri'}" telah saya sinkronkan. Apa variabel intelektual paling mendasar yang harus saya masukan agar naskah ini bernalar tajam?`
+      }]);
+      setIsThinking(false);
+    }, 800);
+  };
+
+  const sendMessage = (e) => {
+    e.preventDefault();
+    if (!userInput.trim() || isThinking) return;
+    const val = userInput;
+    setChatMessages(prev => [...prev, { role: 'user', text: val }]);
+    setUserInput('');
+    setIsThinking(true);
+    setTimeout(() => {
+      if (chatMessages.length < 2) {
+        setChatMessages(prev => [...prev, { role: 'agent', text: `Instruksi "${val}" telah terintegrasi dalam blueprint. Siap mencetak naskah final?` }]);
+      } else {
+        setChatPhase('execution');
+        setChatMessages(prev => [...prev, { role: 'agent', text: "Blueprint disetujui. Mesin sedang merakit naskah di panel kanan." }]);
+        executeProduction();
+      }
+      setIsThinking(false);
+    }, 1200);
+  };
+
+  const executeProduction = () => {
+    setIsGenerating(true);
+    setOutput('');
+    setTimeout(() => {
+      setIsGenerating(false);
+      const personaInfo = dynamicPersonaDNA[activePersona] || { systemPrompt: "Anda adalah pakar industri Julycia AI." };
+      
+      const prompt = `ROLE SPESIALIS:
+${personaInfo.systemPrompt || "Pakar Industri Julycia AI."}
+
+TINGKAT KEDALAMAN:
+- Sederhana vs Kompleks: Level ${complexity}
+- Intelektualitas vs Pragmatis: Level ${pragmatism}
+- Metodologis vs Intuisi: Level ${intuition}
+
+KONTEKS DATA DNA:
+Judul: ${chosenTitle || 'Naskah Mandiri'}
+${Object.entries(personaData).map(([k, v]) => `${k}: ${v}`).join('\n')}
+
+TARGET OUTPUT:
+Tuliskan dokumen yang mendalam, bernalar tinggi, dan menggunakan diksi industri yang akurat. Fokus pada mitigasi: ${selectedNiche?.pain || 'Ketidakefisienan operasional'}.`;
+
+      setOutput(prompt);
+    }, 2500);
+  };
+
+  return (
+    <div className="flex h-screen bg-[#F8FAFC] text-slate-900 overflow-hidden font-sans selection:bg-indigo-100 text-[13px]">
+      
+      {/* MODAL PANDUAN */}
+      {guidePopup && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+           <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 border border-indigo-50">
+              <div className="p-6 border-b border-slate-100 bg-indigo-600 text-white flex items-center justify-between rounded-t-3xl">
+                 <div className="flex items-center gap-2"><HelpCircle size={20} /><h3 className="text-lg font-bold uppercase tracking-tight">Info Kolom</h3></div>
+                 <button onClick={() => setGuidePopup(null)} className="p-1 hover:bg-white/10 rounded-full transition-colors"><X size={20} /></button>
+              </div>
+              <div className="p-8 space-y-6 text-sm">
+                 <div><p className="font-bold text-slate-400 uppercase text-[10px] mb-1">Maksud:</p><p className="text-slate-800 font-medium leading-relaxed">{FIELD_GUIDE_DATABASE[guidePopup]?.desc || FIELD_GUIDE_DATABASE["default"].desc}</p></div>
+                 <div className="p-4 bg-slate-50 rounded-xl border border-indigo-100"><p className="font-bold text-indigo-600 uppercase text-[10px] mb-1">Contoh:</p><p className="italic text-slate-600 font-bold leading-relaxed">{FIELD_GUIDE_DATABASE[guidePopup]?.example || FIELD_GUIDE_DATABASE["default"].example}</p></div>
+                 <button onClick={() => setGuidePopup(null)} className="w-full py-4 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase hover:bg-indigo-600 transition-all">Selesai</button>
+              </div>
+           </div>
+        </div>
+      )}
+
+      {/* PANEL 1: NAVIGASI */}
+      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col flex-shrink-0 shadow-sm z-30">
+        <div className="p-6 border-b border-slate-100">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-indigo-400 shadow-lg border border-indigo-500/20"><BrainCircuit size={22} /></div>
+            <div>
+              <h1 className="text-lg font-black tracking-tighter text-slate-900 leading-none">Julycia AI</h1>
+              <p className="text-[8px] font-extrabold text-indigo-600 mt-1 uppercase tracking-widest leading-none">Engine Penulis</p>
+            </div>
+          </div>
+        </div>
+        <nav className="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar">
+          <p className="px-3 text-[9px] font-black text-slate-400 uppercase tracking-widest mb-3">Mini Apps Hub</p>
+          <button onClick={() => setActiveMiniApp('big_idea')} className={`w-full flex items-center gap-3 p-3.5 rounded-xl transition-all ${activeMiniApp === 'big_idea' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'}`}><Lightbulb size={18} /><span className="font-black uppercase text-[11px]">1. Big Idea</span></button>
+          <button onClick={() => setActiveMiniApp('katalog')} className={`w-full flex items-center gap-3 p-3.5 rounded-xl transition-all ${activeMiniApp === 'katalog' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'}`}><Library size={18} /><span className="font-black uppercase text-[11px]">2. Katalog</span></button>
+          <button onClick={() => setActiveMiniApp('auto_gen')} className={`w-full flex items-center gap-3 p-3.5 rounded-xl transition-all ${activeMiniApp === 'auto_gen' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'}`}><Wand2 size={18} /><span className="font-black uppercase text-[11px]">3. Auto Gen</span></button>
+          <button onClick={() => setActiveMiniApp('writing_engine')} className={`w-full flex items-center gap-3 p-3.5 rounded-xl transition-all ${activeMiniApp === 'writing_engine' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'}`}><PenTool size={18} /><span className="font-black uppercase text-[11px]">4. Produksi</span></button>
+        </nav>
+      </aside>
+
+      {/* PANEL 2: TENGAH */}
+      <section className="w-[500px] bg-white border-r border-slate-200 flex flex-col flex-shrink-0 relative shadow-2xl z-20 overflow-hidden">
+        
+        {activeMiniApp === 'big_idea' && (
+          <div className="h-full flex flex-col p-6 space-y-6 animate-in fade-in duration-300 overflow-y-auto no-scrollbar">
+            <h2 className="text-xl font-black text-slate-900 uppercase tracking-tighter italic flex items-center gap-2"><Lightbulb size={22} className="text-amber-500" /> Big Idea Hub</h2>
+            {workflowStep === 'ideation' ? (
+              <div className="space-y-6">
+                <div className="space-y-3">
+                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Langkah 1: Pilih Niche</label>
+                  <div className="grid gap-2">{NICHE_DATABASE.map(item => (
+                    <button key={item.title} onClick={() => setSelectedNiche(item)} className={`p-4 text-left rounded-2xl border transition-all ${selectedNiche?.title === item.title ? 'bg-indigo-600 text-white shadow-md' : 'bg-white border-slate-100 hover:border-indigo-200'}`}>
+                      <p className="text-xs font-black uppercase tracking-tight">{item.title}</p>
+                      <p className={`text-[9px] mt-1 font-bold ${selectedNiche?.title === item.title ? 'text-indigo-100' : 'text-slate-400'}`}>{item.pain}</p>
+                    </button>
+                  ))}</div>
+                </div>
+                <div className="space-y-3">
+                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Langkah 2: Inspirasi</label>
+                  <div className="flex flex-wrap gap-2">{INSPIRATION_TRIGGERS.map(t => (
+                    <button key={t} onClick={() => setSelectedTrigger(t)} className={`px-4 py-1.5 rounded-lg text-[9px] font-black border transition-all ${selectedTrigger === t ? 'bg-amber-400 text-slate-900 border-amber-500 shadow-md' : 'bg-white text-slate-400 border-slate-100'}`}>{t}</button>
+                  ))}</div>
+                </div>
+                <button onClick={handleGenerateBigIdeas} disabled={!selectedNiche || !selectedTrigger} className="w-full py-4 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase shadow-xl active:scale-95 transition-all">Generate Big Ideas</button>
+              </div>
+            ) : (
+              <div className="space-y-3 animate-in slide-in-from-right">
+                <div className="flex items-center justify-between border-b pb-2"><p className="text-[9px] font-black text-indigo-600 uppercase">Opsi Judul:</p><button onClick={() => setWorkflowStep('ideation')} className="text-[9px] font-bold text-slate-400 flex items-center gap-1 hover:text-indigo-600 transition-all"><ArrowLeft size={12}/> Kembali</button></div>
+                {suggestedTitles.map((t, i) => (
+                  <button key={i} onClick={() => startWriting(t)} className="w-full p-4 text-left bg-white border border-slate-100 rounded-2xl hover:border-indigo-600 transition-all flex items-center gap-3 group shadow-sm">
+                    <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-indigo-600 font-black text-xs group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">{i+1}</div>
+                    <p className="flex-1 text-xs font-bold text-slate-800 leading-snug">{t}</p>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-indigo-600" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeMiniApp === 'katalog' && (
+          <div className="h-full flex flex-col animate-in fade-in duration-300 overflow-hidden">
+            <header className="p-6 border-b border-slate-100 bg-white sticky top-0 z-10 shadow-sm">
+               <h2 className="text-xl font-black text-slate-900 uppercase tracking-tighter mb-4 flex items-center gap-2"><Library size={24} className="text-indigo-600" /> Katalog Persona</h2>
+               <div className="relative mb-4">
+                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={16} />
+                 <input type="text" placeholder="Cari spesialis (100 Persona Aktif)..." className="w-full pl-10 pr-6 py-3.5 bg-slate-50 rounded-xl text-xs font-bold outline-none border border-slate-100 focus:ring-4 focus:ring-indigo-50 transition-all" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+               </div>
+               <div className="flex gap-1 overflow-x-auto no-scrollbar pb-2">
+                  {PERSONA_GROUPS.map(g => (
+                    <button key={g.id} onClick={() => setActiveGroup(g)} className={`px-3 py-1.5 rounded-lg text-[8px] font-black uppercase transition-all whitespace-nowrap border ${activeGroup.id === g.id ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'bg-white text-slate-400 border-slate-100'}`}>{g.label}</button>
+                  ))}
+               </div>
+            </header>
+            <div className="flex-1 overflow-y-auto p-6 space-y-8 bg-slate-50/20 no-scrollbar scroll-smooth">
+               {PERSONA_GROUPS.map(group => {
+                 const GroupIcon = group.icon;
+                 const filteredPersonas = group.personas.filter(p => p.toLowerCase().includes(searchTerm.toLowerCase()));
+                 if (filteredPersonas.length === 0) return null;
+                 return (
+                   <div key={group.id} className="mb-6">
+                     <h3 className="text-[9px] font-black uppercase text-indigo-600 tracking-widest mb-3 flex items-center gap-2">
+                       <GroupIcon size={14}/> {group.label} ({filteredPersonas.length})
+                     </h3>
+                     <div className="grid grid-cols-1 gap-2">
+                        {filteredPersonas.map(p => (
+                          <button key={p} onClick={() => { setActivePersona(p); setActiveMiniApp('writing_engine'); }} className={`p-4 text-left rounded-2xl border bg-white transition-all ${activePersona === p ? 'border-indigo-600 ring-4 ring-indigo-50 shadow-md' : 'border-slate-100 hover:border-indigo-200'}`}>
+                             <div className="flex items-center gap-3">
+                               <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${activePersona === p ? 'bg-indigo-600 text-white' : 'bg-slate-50 text-slate-400'}`}><User size={14}/></div>
+                               <p className="text-[11px] font-black uppercase text-slate-800 tracking-tight leading-none">{p}</p>
+                             </div>
+                          </button>
+                        ))}
+                     </div>
+                   </div>
+                 );
+               })}
+            </div>
+          </div>
+        )}
+
+        {activeMiniApp === 'auto_gen' && (
+          <div className="h-full flex flex-col p-6 space-y-6 animate-in fade-in duration-300 overflow-y-auto no-scrollbar">
+             <h2 className="text-xl font-black text-slate-900 uppercase tracking-tighter flex items-center gap-2"><Wand2 size={24} className="text-purple-600" /> Auto Persona Gen</h2>
+             {!generatedDNA ? (
+               <div className="space-y-6">
+                 <div className="space-y-2 text-center py-4">
+                    <div className="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner"><Cpu size={32} /></div>
+                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Deskripsikan Spesialisasi Ahli Baru</label>
+                 </div>
+                 <textarea value={customPersonaInput} onChange={(e) => setCustomPersonaInput(e.target.value)} placeholder="Misal: Pakar Psikologi Konstruksi untuk resolusi konflik lapangan..." className="w-full p-6 bg-white border border-slate-200 rounded-3xl text-sm font-bold focus:ring-8 focus:ring-purple-50/20 outline-none resize-none h-40 shadow-xl transition-all" />
+                 <button onClick={handleConstructDNA} disabled={isThinking || !customPersonaInput.trim()} className="w-full py-4 bg-purple-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl hover:bg-purple-700 active:scale-95 transition-all">{isThinking ? <Loader2 size={24} className="animate-spin mx-auto" /> : 'CONSTRUCT DNA'}</button>
+               </div>
+             ) : (
+               <div className="space-y-6 animate-in zoom-in-95">
+                  <div className="p-6 bg-purple-900 text-white rounded-3xl shadow-xl">
+                     <p className="text-[9px] font-black text-purple-300 uppercase mb-1">DNA Terformulasi:</p>
+                     <h3 className="text-lg font-black uppercase">{generatedDNA.name}</h3>
+                  </div>
+                  <button onClick={registerCustomPersona} className="w-full py-5 bg-slate-900 text-white rounded-3xl text-xs font-black uppercase tracking-widest shadow-xl active:scale-95 transition-all">Register & Start Production</button>
+                  <button onClick={() => setGeneratedDNA(null)} className="w-full text-[10px] font-black text-slate-400 uppercase hover:text-purple-600 text-center">Draft Ulang</button>
+               </div>
+             )}
+          </div>
+        )}
+
+        {activeMiniApp === 'writing_engine' && (
+          <div className="h-full flex flex-col p-6 animate-in fade-in duration-300 overflow-y-auto no-scrollbar">
+            <header className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-black text-slate-900 uppercase tracking-tighter italic flex items-center gap-2"><PenTool size={22} className="text-emerald-500" /> Mesin Produksi</h2>
+              {chatPhase !== 'config' && <button onClick={() => setChatPhase('config')} className="px-2 py-1 bg-slate-100 rounded-lg hover:bg-indigo-50 text-indigo-600 transition-all flex items-center gap-1 text-[9px] font-bold"><ArrowLeft size={12}/> Form</button>}
+            </header>
+            
+            {chatPhase === 'config' ? (
+              <div className="space-y-6 pb-12">
+                <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-2xl shadow-inner flex items-center gap-3">
+                   <Dna size={18} className="text-indigo-600" />
+                   <div className="flex-1 overflow-hidden"><p className="text-[8px] font-black text-indigo-400 uppercase">Spesialis Aktif:</p><p className="text-xs font-black text-indigo-900 italic truncate leading-none">"{chosenTitle || 'Naskah Mandiri Julycia'}"</p></div>
+                </div>
+
+                <div className="p-4 bg-white border border-slate-200 rounded-2xl space-y-4 shadow-sm">
+                   <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest border-b border-slate-100 pb-2">Konfigurasi Kedalaman</p>
+                   <DeepSelector label="Lapisan Makna" leftLabel="Sederhana" rightLabel="Kompleks" value={complexity} onChange={setComplexity} fieldKey="Complexity" setInfo={setGuidePopup} />
+                   <DeepSelector label="Bobot Nalar" leftLabel="Intelektual" rightLabel="Pragmatis" value={pragmatism} onChange={setPragmatism} fieldKey="Pragmatism" setInfo={setGuidePopup} />
+                   <DeepSelector label="Alur Argumen" leftLabel="Metodologis" rightLabel="Intuisi" value={intuition} onChange={setIntuition} fieldKey="Intuition" setInfo={setGuidePopup} />
+                </div>
+
+                <div className="space-y-6">
+                   <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest border-b border-slate-100 pb-2">DNA Konten</p>
+                   {(dynamicPersonaDNA[activePersona] || dynamicPersonaDNA["default"]).map(field => (
+                     <div key={field} className="space-y-2">
+                        <div className="flex items-center justify-between px-2">
+                           <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{field}</label>
+                           <button onClick={() => setGuidePopup(field)} className="text-slate-300 hover:text-indigo-600 transition-all p-1"><Info size={16}/></button>
+                        </div>
+                        <div className="px-4 py-2 bg-slate-50 rounded-xl border border-slate-100 mb-1">
+                           <p className="text-[8px] text-slate-400 font-bold mb-0.5">Maksud: {FIELD_GUIDE_DATABASE[field]?.desc || "Lengkapi data spesifik ini."}</p>
+                           <p className="text-[8px] text-indigo-700 font-black italic">{FIELD_GUIDE_DATABASE[field]?.example || "Sesuai kebutuhan."}</p>
+                        </div>
+                        <input type="text" placeholder={`Input ${field.toLowerCase()}...`} className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-indigo-50 transition-all shadow-sm" value={personaData[field] || ''} onChange={(e) => setPersonaData({...personaData, [field]: e.target.value})} />
+                     </div>
+                   ))}
+                </div>
+                <button onClick={startDialogue} className="w-full py-4 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl active:scale-95 transition-all">Mulai Orkestrasi</button>
+              </div>
+            ) : (
+              <div className="space-y-4 pb-20">
+                {chatMessages.map((msg, i) => (
+                  <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-in slide-in-from-bottom-2`}>
+                    <div className={`max-w-[90%] p-4 rounded-2xl text-[11px] leading-relaxed shadow-sm ${msg.role === 'user' ? 'bg-slate-900 text-white rounded-tr-none' : 'bg-white border border-slate-100 text-slate-700 rounded-tl-none font-bold'}`}>
+                       <div className="flex items-center gap-1.5 mb-1.5 opacity-50 text-[8px] font-black uppercase tracking-widest">{msg.role === 'user' ? <User size={10}/> : <BrainCircuit size={10}/>} {msg.role === 'user' ? 'User' : activePersona}</div>
+                       {msg.text}
+                    </div>
+                  </div>
+                ))}
+                {isThinking && <Loader2 size={20} className="animate-spin text-indigo-600 mx-auto" />}
+                <div ref={chatEndRef} />
+                {chatPhase === 'chat' && (
+                  <form onSubmit={sendMessage} className="relative mt-6">
+                     <input type="text" placeholder="Balasan intelektual Anda..." className="w-full pl-5 pr-14 py-4 bg-slate-100 border-none rounded-2xl text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-50 shadow-inner" value={userInput} onChange={(e) => setUserInput(e.target.value)} disabled={isThinking} />
+                     <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 p-3 bg-slate-900 text-white rounded-xl shadow-md transition-all active:scale-90"><Send size={16}/></button>
+                  </form>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* PANEL 3: PRODUKSI (KANAN) */}
+      <main className="flex-1 bg-white flex flex-col overflow-hidden relative shadow-inner">
+        <header className="h-14 px-6 border-b border-slate-100 flex items-center justify-between flex-shrink-0 bg-white z-30 shadow-sm">
+          <div className="flex items-center gap-3">
+             <div className="w-7 h-7 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600 shadow-inner"><FileText size={16} /></div>
+             <div>
+                <h2 className="text-[13px] font-black text-slate-900 tracking-tighter leading-none uppercase italic underline decoration-indigo-200 decoration-2 underline-offset-2">JULYCIA ENGINE</h2>
+                <p className="text-[7px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Industrial Output Unit</p>
+             </div>
+          </div>
+          <div className="flex items-center gap-2">
+             <a href="https://julycia.ai" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-lg text-[7px] font-black uppercase hover:bg-indigo-600 hover:text-white transition-all shadow-sm">Model AI <ExternalLink size={10} /></a>
+             <div className="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-white shadow-md"><ShieldCheck size={14} /></div>
+          </div>
+        </header>
+
+        <div className="flex-1 p-5 overflow-y-auto bg-[#F9FBFF] no-scrollbar flex flex-col items-center">
+          {output ? (
+            <div className="w-full max-w-lg bg-white p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+              <div className="absolute top-4 right-4">
+                 <button onClick={() => handleCopy(output)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[7px] font-black uppercase transition-all shadow-sm ${copied ? 'bg-emerald-500 text-white' : 'bg-slate-900 text-white hover:bg-indigo-600'}`}>
+                    {copied ? <><Check size={10}/> Tersalin</> : <><Clipboard size={10}/> Copy Prompt</>}
+                 </button>
+              </div>
+              
+              <div className="text-slate-700 leading-normal font-medium text-[12px] font-sans mt-8 whitespace-pre-wrap">
+                 {output}
+              </div>
+              
+              <div className="mt-10 pt-6 border-t border-slate-100 flex items-center justify-between text-[7px] font-black text-slate-200 uppercase tracking-widest">
+                 <div className="flex items-center gap-4">
+                    <span className="flex items-center gap-1 text-emerald-500/80"><CheckCircle2 size={12}/> Verified Logic</span>
+                    <span className="flex items-center gap-1 text-indigo-400/80"><Zap size={12}/> Engine V4.0</span>
+                 </div>
+              </div>
+            </div>
+          ) : (
+            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-40">
+              <div className={`w-20 h-20 rounded-3xl shadow-md flex items-center justify-center transition-all duration-700 ${isGenerating ? 'bg-indigo-50 text-indigo-600 scale-105' : 'bg-white text-slate-100 border-2 border-dashed border-slate-100'}`}>
+                 {isGenerating ? <Loader2 size={28} className="animate-spin" /> : <BrainCircuit size={28} />}
+              </div>
+              <div className="max-w-xs">
+                 <h3 className="text-md font-black text-slate-900 tracking-tighter uppercase mb-1 italic">Dapur Produksi</h3>
+                 <p className="text-[9px] text-slate-400 font-bold">Siap memproses nalar orkestrasi Anda...</p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <footer className="h-8 px-6 border-t border-slate-100 flex items-center justify-between bg-white text-[6px] font-black text-slate-300 uppercase tracking-[0.2em]">
+           <p>Julycia AI : Engine Penulis Cerdas</p>
+           <div className="flex gap-4"><span>© 2024</span><span>Industrial Intelligence</span></div>
+        </footer>
+      </main>
+    </div>
+  );
+}

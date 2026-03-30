@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { type PersonaDepth, DEFAULT_DEPTH } from './personas';
 
 export type StudioTrack = 'akademik' | 'fiksi' | 'profesional';
 export type PresetAkademik = 'skripsi' | 'jurnal' | 'proposal' | 'tesis' | 'dosen';
@@ -111,6 +112,10 @@ interface StudioState {
   citationStyle: CitationStyle;
   projectContext: ProjectContext;
 
+  // Persona & Writing Depth (Julycia AI system)
+  activePersona: string;
+  personaDepth: PersonaDepth;
+
   // Progress Tracking
   completedTools: Record<string, boolean>;
 
@@ -126,6 +131,8 @@ interface StudioState {
   setOutputLanguage: (lang: OutputLanguage) => void;
   setCitationStyle: (style: CitationStyle) => void;
   updateProjectContext: (context: Partial<ProjectContext>) => void;
+  setActivePersona: (persona: string) => void;
+  setPersonaDepth: (depth: Partial<PersonaDepth>) => void;
   toggleToolCompletion: (toolId: string, completed: boolean) => void;
   resetProgress: () => void;
   addSavedOutput: (toolId: string, prompt: string, toolTitle?: string) => void;
@@ -154,6 +161,8 @@ export const useStudioStore = create<StudioState>()(
       outputLanguage: 'id',
       citationStyle: 'APA',
       projectContext: defaultContext,
+      activePersona: '',
+      personaDepth: DEFAULT_DEPTH,
       completedTools: {},
       savedOutputs: {},
       lockedDecisions: {},
@@ -164,6 +173,9 @@ export const useStudioStore = create<StudioState>()(
       setCitationStyle: (style) => set({ citationStyle: style }),
       updateProjectContext: (context) =>
         set((state) => ({ projectContext: { ...state.projectContext, ...context } })),
+      setActivePersona: (persona) => set({ activePersona: persona }),
+      setPersonaDepth: (depth) =>
+        set((state) => ({ personaDepth: { ...state.personaDepth, ...depth } })),
       toggleToolCompletion: (toolId, completed) =>
         set((state) => ({
           completedTools: { ...state.completedTools, [toolId]: completed }

@@ -21,8 +21,21 @@ export function buildPrompt(config: PromptConfig): string {
     ? 'Bahasa Indonesia baku, akademis, dan formal sesuai PUEBI'
     : 'Academic English, formal and objective tone';
 
+  // ── PERSONA SPESIALIS ──────────────────────────────────────────────────────
+  const activePersona = state.activePersona;
+  const depth = state.personaDepth;
+
+  const complexityLabel = depth.complexity <= 2 ? 'Sederhana & aksesibel' : depth.complexity >= 4 ? 'Kompleks & berlapis' : 'Seimbang';
+  const pragmatismLabel = depth.pragmatism <= 2 ? 'Intelektual & konseptual' : depth.pragmatism >= 4 ? 'Pragmatis & aplikatif' : 'Seimbang';
+  const intuitionLabel  = depth.intuition  <= 2 ? 'Metodologis & sistematis' : depth.intuition  >= 4 ? 'Berbasis intuisi & alur rasa' : 'Seimbang';
+
+  const hasCustomPersona = activePersona.trim() !== '';
+  const hasNonDefaultDepth = depth.complexity !== 3 || depth.pragmatism !== 3 || depth.intuition !== 3;
+
   // ── ROLE ──────────────────────────────────────────────────────────────────
-  const roleDefault = isAkademik
+  const roleDefault = hasCustomPersona
+    ? `Bertindaklah sebagai ${activePersona} — spesialis AI yang dipilih pengguna. Gunakan nalar, diksi, dan perspektif seorang ${activePersona} yang berpengalaman dalam konteks penulisan Indonesia.`
+    : isAkademik
     ? `Bertindaklah sebagai Profesor Pembimbing dan Editor Akademis Senior yang ahli dalam penulisan ${
         preset === 'skripsi' ? 'skripsi/tesis' :
         preset === 'jurnal' ? 'artikel jurnal ilmiah' :
@@ -130,7 +143,18 @@ FORMAT OUTPUT YANG DIHARAPKAN
 ═══════════════════════════════════════
 ${config.outputFormat}` : '';
 
-  return [role, contextBlock, lockedBlock, rulesBlock, taskBlock, formatBlock]
+  // ── KEDALAMAN PENULISAN ────────────────────────────────────────────────────
+  const depthBlock = hasNonDefaultDepth ? `
+═══════════════════════════════════════
+KONFIGURASI KEDALAMAN PENULISAN
+═══════════════════════════════════════
+• Lapisan Makna (Complexity)  : Level ${depth.complexity}/5 — ${complexityLabel}
+• Bobot Nalar (Pragmatism)    : Level ${depth.pragmatism}/5 — ${pragmatismLabel}
+• Alur Argumen (Intuition)    : Level ${depth.intuition}/5 — ${intuitionLabel}
+
+Sesuaikan gaya, ritme, dan struktur argumen teks berdasarkan konfigurasi di atas secara konsisten sepanjang output.` : '';
+
+  return [role, contextBlock, lockedBlock, depthBlock, rulesBlock, taskBlock, formatBlock]
     .filter(Boolean)
     .join('\n')
     .trim();
