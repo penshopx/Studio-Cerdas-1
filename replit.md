@@ -55,11 +55,12 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 A full-featured academic and fiction writing assistant web app. It is a **prompt generator tool** — generates structured prompts for users to copy-paste into ChatGPT/Gemini/Claude.
 
 **Key features:**
-- Studio Akademik (Skripsi, Jurnal, Proposal presets) + Studio Fiksi
+- Studio Akademik (Skripsi, Jurnal, Proposal, **Tesis S2/S3** presets) + Studio Fiksi
 - Mode 1–6 navigation per track: Ide & Premis, Metodologi, Outline, Drafting, Editor & Reviewer, Finalisasi
 - `buildPrompt()` engine — global prompt header with bilingual support (ID/EN), citation styles (APA/IEEE/Chicago/Vancouver), and structured output rules
-- Wizard Ide (5-step), tool modules for each bab/section (83+ tools total)
+- Wizard Ide (5-step), tool modules for each bab/section (86+ tools total)
 - **New (BelajarRiset gap)**: kuesioner-builder, panduan-wawancara, koding-kualitatif, penelitian-rnd (ADDIE/4D), laporan-magang (PKL/KKN/MBKM), buku-ajar, makalah-tugas — added to Skripsi/Jurnal/Proposal/Profesional tracks
+- **New (BelajarPublikasi gap)**: Preset "Tesis & Disertasi" (S2/S3) with 5-mode workflow + 3 new tools: novelty-contribution (multi-dimensional novelty scoring), systematic-literature-review (PRISMA 2020 guide), konverter-skripsi-artikel (thesis→journal IMRAD+cover letter). Konverter also added to Skripsi m7-lain and Jurnal j4-submit.
 - **AI to Human** (humanizer teks AI) and **Parafrase Paragraf** tools added to Editor & Reviewer section
 - **Tabel Sintesis Literatur**: scite.ai-inspired tool — auto-generates "tabel penelitian terdahulu" for Bab 2 with columns (metode, sampel, temuan, relevansi, kebaruan)
 - **Evaluasi Kekuatan Klaim & Hipotesis**: scite.ai fact-check inspired — rates hypothesis strength (KUAT/MODERAT/LEMAH/DIPERDEBATKAN/NOVELTY), shows supporting & contradicting evidence

@@ -53,7 +53,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
     setMobileOpen(false);
   };
 
-  const handlePresetSwitch = (preset: 'skripsi' | 'jurnal' | 'proposal') => {
+  const handlePresetSwitch = (preset: 'skripsi' | 'jurnal' | 'proposal' | 'tesis') => {
     setPresetAkademik(preset);
     const modes = getModesForTrack('akademik', preset);
     const first = modes[0]?.tools[0];
@@ -154,18 +154,22 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
         <div className="px-4 pb-3">
           <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40 mb-2 px-1 mt-1">Preset</p>
           <div className="flex gap-1.5">
-            {(['skripsi', 'jurnal', 'proposal'] as const).map(preset => (
+            {(['skripsi', 'jurnal', 'proposal', 'tesis'] as const).map(preset => (
               <button
                 key={preset}
                 onClick={() => handlePresetSwitch(preset)}
                 className={cn(
-                  "flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 capitalize border",
+                  "flex-1 py-1.5 rounded-lg text-[10px] font-semibold transition-all duration-200 capitalize border",
                   presetAkademik === preset
                     ? "bg-primary/15 text-primary border-primary/30"
-                    : "text-sidebar-foreground/50 border-sidebar-border/40 hover:text-sidebar-foreground hover:border-sidebar-border"
+                    : "text-sidebar-foreground/50 border-sidebar-border/40 hover:text-sidebar-foreground hover:border-sidebar-border",
+                  preset === 'tesis' ? "relative" : ""
                 )}
               >
                 {preset}
+                {preset === 'tesis' && (
+                  <span className="absolute -top-1.5 -right-1 text-[8px] bg-amber-500 text-white rounded-full px-1 leading-none py-0.5 font-bold">S2/S3</span>
+                )}
               </button>
             ))}
           </div>

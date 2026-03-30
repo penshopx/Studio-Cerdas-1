@@ -123,7 +123,8 @@ export const akademikSkripsiModes: ModeDef[] = [
     icon: ScrollText,
     tools: [
       { id: "laporan-magang", title: "Laporan Magang / PKL / KKN", description: "Generator laporan magang, PKL, KKN, atau MBKM lengkap — Bab 1–4, deskripsi kegiatan, refleksi diri, dan lampiran. Standar perguruan tinggi Indonesia.", type: "standard", badge: "Baru" },
-      { id: "makalah-tugas", title: "Makalah / Paper Tugas Kuliah", description: "Buat makalah akademis dari outline hingga daftar pustaka — deskriptif, analitis, argumentatif, komparatif, atau literature review. Format standar dosen.", type: "standard", badge: "Baru" }
+      { id: "makalah-tugas", title: "Makalah / Paper Tugas Kuliah", description: "Buat makalah akademis dari outline hingga daftar pustaka — deskriptif, analitis, argumentatif, komparatif, atau literature review. Format standar dosen.", type: "standard", badge: "Baru" },
+      { id: "konverter-skripsi-artikel", title: "Konverter Skripsi → Artikel Jurnal", description: "Transform bab-bab skripsi menjadi artikel jurnal siap submit — IMRAD, abstrak bilingual, keywords, dan cover letter. Target: SINTA 1–2 atau Scopus. Ubah skripsimu jadi publikasi dalam 1 jam!", type: "standard", badge: "Eksklusif" }
     ]
   }
 ];
@@ -189,6 +190,7 @@ export const akademikJurnalModes: ModeDef[] = [
       { id: "cek-referensi", title: "Cek & Format Referensi / Daftar Pustaka", description: "Validasi kelengkapan elemen sitasi, deteksi kesalahan format, dan hasilkan versi benar — APA, IEEE, Chicago, Vancouver, Harvard.", type: "standard", badge: "Baru" },
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah draft jurnal jadi ringkasan terstruktur + flashcard Q&A — review kilat sebelum submit atau presentasi.", type: "standard", badge: "Baru" },
       { id: "jurnal-cover-letter", title: "Cover Letter Editor", description: "Surat pengantar ke editor jurnal.", type: "standard" },
+      { id: "konverter-skripsi-artikel", title: "Konverter Skripsi/Tesis → Artikel Jurnal", description: "Transform skripsi atau tesis menjadi artikel jurnal siap submit — IMRAD, abstrak bilingual, keywords, dan cover letter. Ubah naskah akademikmu jadi publikasi!", type: "standard", badge: "Eksklusif" },
       { id: "jurnal-checklist", title: "Submission Checklist", description: "Checklist sebelum submit ke jurnal.", type: "standard" }
     ]
   }
@@ -407,6 +409,81 @@ export const profesionalModes: ModeDef[] = [
   }
 ];
 
+// ─── AKADEMIK: TESIS & DISERTASI ─────────────────────────────────────────────
+
+export const akademikTesisModes: ModeDef[] = [
+  {
+    id: "t1-ide",
+    title: "Ide & Posisioning",
+    icon: Lightbulb,
+    tools: [
+      { id: "brain-dump", title: "Brain Dump → Outline Penelitian", description: "Tuang pemikiran awal, celah literatur, atau arahan promotor — AI ubah jadi outline penelitian terstruktur.", type: "standard", badge: "Mulai di sini" },
+      { id: "novelty-contribution", title: "Evaluasi Novelty & Kontribusi Orisinal", description: "Ukur seberapa orisinal penelitian Anda — skor kebaruan teoritis, metodologis, dan empiris. Lengkap dengan argumen kontribusi siap sidang dan submit jurnal.", type: "standard", badge: "Wajib Tesis" },
+      { id: "systematic-literature-review", title: "Systematic Literature Review (SLR)", description: "Panduan SLR berbasis PRISMA — protokol pencarian, kriteria inklusi/eksklusi, screening, ekstraksi data, dan sintesis temuan. Siap untuk Bab 2 tesis/disertasi.", type: "standard", badge: "Wajib Tesis" },
+      { id: "evaluasi-klaim", title: "Evaluasi Kekuatan Klaim & Hipotesis", description: "Analisis seberapa kuat klaim/hipotesis secara empiris — KUAT/MODERAT/LEMAH/NOVELTY. Critical untuk tesis S2/S3.", type: "standard", badge: "Baru" },
+      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel penelitian terdahulu otomatis — kolom metode, sampel, temuan, relevansi, dan gap penelitian.", type: "standard", badge: "Baru" },
+      { id: "jurnal-gap", title: "Literature Gap Analysis", description: "Identifikasi celah dari literatur terdahulu — theoretical gap, methodological gap, empirical gap, contextual gap.", type: "standard" }
+    ]
+  },
+  {
+    id: "t2-metode",
+    title: "Metodologi",
+    icon: FlaskConical,
+    tools: [
+      { id: "rancang-metode", title: "Perancangan Metode Penelitian", description: "Rancang pendekatan Kuantitatif / Kualitatif / Mixed Methods sesuai tujuan tesis.", type: "standard" },
+      { id: "operasional-var", title: "Operasionalisasi Variabel & Konstruk", description: "Jabarkan variabel/konstruk ke dalam dimensi dan indikator terukur — standar CFA/SEM.", type: "standard" },
+      { id: "kalkulator-sampel", title: "Panduan Sampling & Kecukupan Data", description: "Tentukan teknik sampling, ukuran sampel minimum, dan power analysis untuk tesis.", type: "standard" },
+      { id: "kuesioner-builder", title: "Generator Kuesioner Penelitian", description: "Buat kuesioner Likert ilmiah — blue-print, indikator per variabel, reverse scoring, pilot test protocol, CITC, dan uji CFA/AVE/CR.", type: "standard", badge: "Diperdalam" },
+      { id: "panduan-wawancara", title: "Panduan Wawancara Mendalam & FGD", description: "Panduan wawancara fenomenologi/studi kasus — probing taxonomy, informed consent, member checking, saturasi data.", type: "standard", badge: "Diperdalam" },
+      { id: "koding-kualitatif", title: "Koding & Analisis Kualitatif Mendalam", description: "Thematic Analysis / Grounded Theory — koding, trustworthiness Lincoln & Guba, thick description, negative case analysis.", type: "standard", badge: "Diperdalam" },
+      { id: "penelitian-rnd", title: "Desain R&D — ADDIE/4D/Borg & Gall", description: "Framework R&D lengkap dengan Aiken's V untuk validasi ahli, formative/summative evaluation, dan revisi iterasi.", type: "standard", badge: "Diperdalam" }
+    ]
+  },
+  {
+    id: "t3-drafting",
+    title: "Drafting Tesis",
+    icon: PenTool,
+    tools: [
+      { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Depth control: ELI5 → Intisari → Deep Dive → Expert. Output siap dikutip di Bab 2 tesis.", type: "standard", badge: "Baru" },
+      { id: "draft-bab1", title: "Bab 1 — Pendahuluan Tesis", description: "Draf latar belakang, urgensi, rumusan masalah, tujuan, manfaat, dan novelty penelitian.", type: "standard" },
+      { id: "draft-bab2", title: "Bab 2 — Tinjauan Pustaka & Kerangka Teori", description: "Sintesis literatur mendalam, kerangka teoritik, model konseptual, dan hipotesis.", type: "standard" },
+      { id: "tabel-sintesis", title: "Tabel Sintesis Literatur", description: "Buat tabel penelitian terdahulu lengkap untuk Bab 2 — metode, sampel, temuan, relevansi.", type: "standard", badge: "Baru" },
+      { id: "draft-bab3", title: "Bab 3 — Metodologi Penelitian", description: "Prosedur lengkap — paradigma, rancangan, populasi/sampel, instrumen, teknik analisis.", type: "standard" },
+      { id: "analisis-data", title: "Analisis Data & Narasi Temuan", description: "Interpretasikan output SPSS/SmartPLS/SEM atau hasil coding kualitatif — narasi Bab 4 tesis.", type: "standard", badge: "Baru" },
+      { id: "draft-bab4", title: "Bab 4 — Hasil & Pembahasan", description: "Sajikan temuan dan diskusikan berdasarkan kerangka teori dan literatur.", type: "standard" },
+      { id: "draft-bab5", title: "Bab 5/6 — Penutup", description: "Kesimpulan, implikasi teoritis, implikasi praktis, keterbatasan, dan agenda riset.", type: "standard" }
+    ]
+  },
+  {
+    id: "t4-editor",
+    title: "Review & Kualitas",
+    icon: CheckSquare,
+    tools: [
+      { id: "julycia-orkestrasi", title: "Julycia AI — Orkestrasi Persona", description: "Promotor, ko-promotor, penguji luar, reviewer jurnal Scopus — 20 persona akademik × 11 bidang.", type: "custom", badge: "Canggih" },
+      { id: "devil-advocate", title: "Devil's Advocate — Tantang Penelitianku", description: "AI jadi kritikus keras dari 5 sudut pandang (penguji, reviewer jurnal Q1, promotor, metodolog, praktisi) — persiapan terbaik sebelum ujian tesis.", type: "standard", badge: "Baru" },
+      { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi — skor, critical blockers, novelty assessment, roadmap revisi.", type: "standard", badge: "Canggih" },
+      { id: "feedback-dosen", title: "Simulasi Feedback Promotor", description: "AI berperan sebagai promotor/ko-promotor — feedback terstruktur dengan standar S2/S3.", type: "standard", badge: "Baru" },
+      { id: "cek-plagiarisme", title: "Cek Plagiarisme & Originalitas", description: "Identifikasi pola self-plagiarism dan plagiarisme — penting untuk tesis yang menggunakan data dari skripsi sebelumnya.", type: "standard", badge: "Baru" },
+      { id: "english-elevator", title: "Elevator Bahasa Inggris Akademis", description: "Upgrade teks bahasa Inggris ke level native academic — siap untuk jurnal Scopus Q1/Q2 dan WoS.", type: "standard", badge: "Baru" },
+      { id: "parafrase", title: "Parafrase Paragraf Akademik", description: "Ubah paragraf menjadi versi berbeda tanpa mengubah makna — hindari self-plagiarism.", type: "standard", badge: "Baru" },
+      { id: "cek-referensi", title: "Cek & Format Referensi", description: "Validasi kelengkapan sitasi, deteksi kesalahan format APA/IEEE/Chicago — wajib sebelum submit.", type: "standard", badge: "Baru" }
+    ]
+  },
+  {
+    id: "t5-publikasi",
+    title: "Ujian & Publikasi",
+    icon: Star,
+    tools: [
+      { id: "simulasi-sidang", title: "Simulasi Ujian Tesis", description: "Prediksi pertanyaan penguji dan promotor — siap jawab dari metodologi, kontribusi, hingga implikasi penelitian.", type: "standard" },
+      { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah tesis jadi ringkasan eksekutif + flashcard Q&A — review kilat sebelum ujian.", type: "standard", badge: "Baru" },
+      { id: "konverter-skripsi-artikel", title: "Konverter Tesis → Artikel Jurnal", description: "Transform bab-bab tesis menjadi artikel jurnal siap submit — IMRAD structure, abstract bilingual, keywords, dan cover letter. Target: SINTA 1–2, Scopus, WoS.", type: "standard", badge: "Eksklusif" },
+      { id: "journal-finder", title: "Journal Finder — Rekomendasi Jurnal Target", description: "Input abstrak riset → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok + Impact Factor + APC + strategi submit.", type: "standard", badge: "Baru" },
+      { id: "jurnal-cover-letter", title: "Cover Letter Submission Jurnal", description: "Surat pengantar ke editor jurnal — highlights kontribusi, novelty, dan fit dengan scope jurnal.", type: "standard" },
+      { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer jurnal secara profesional dan sistematis.", type: "standard", badge: "Penting" }
+    ]
+  }
+];
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 export function getModesForTrack(track: string, preset: string): ModeDef[] {
@@ -414,6 +491,7 @@ export function getModesForTrack(track: string, preset: string): ModeDef[] {
   if (track === 'profesional') return profesionalModes;
   if (preset === 'jurnal') return akademikJurnalModes;
   if (preset === 'proposal') return akademikProposalModes;
+  if (preset === 'tesis') return akademikTesisModes;
   return akademikSkripsiModes;
 }
 

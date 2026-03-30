@@ -9,8 +9,37 @@ URL base app: penulis-cerdas (path routing)
 ## STRUKTUR STUDIO
 
 ### Studio Akademik
-Tiga preset utama: Skripsi, Jurnal, Proposal.
-Cara akses: klik tab "Akademik" di navbar atas.
+Empat preset: Skripsi, Jurnal, Proposal, dan **Tesis** (khusus S2/S3, dengan badge "S2/S3").
+Cara akses: klik tab "Akademik" di navbar atas, lalu pilih preset di sidebar bawah logo.
+
+#### TESIS & DISERTASI — 5 Tahap & Tools (S2/S3)
+Tahap 1 - Ide & Posisioning (/studio/akademik/tesis/...):
+  - brain-dump: "Brain Dump → Outline Penelitian" — tuang pemikiran awal jadi outline terstruktur
+  - novelty-contribution: "Evaluasi Novelty & Kontribusi Orisinal" — skor kebaruan teoritis/metodologis/empiris, argumen kontribusi siap sidang dan jurnal internasional
+  - systematic-literature-review: "Systematic Literature Review (SLR)" — panduan PRISMA 2020, protokol pencarian, inklusi/eksklusi, flow diagram, ekstraksi data, sintesis naratif
+  - evaluasi-klaim: "Evaluasi Kekuatan Klaim & Hipotesis"
+  - tabel-sintesis: "Tabel Sintesis Literatur"
+  - jurnal-gap: "Literature Gap Analysis"
+
+Tahap 2 - Metodologi:
+  - rancang-metode, operasional-var, kalkulator-sampel
+  - kuesioner-builder (diperdalam: blue-print, CITC, CFA/AVE/CR)
+  - panduan-wawancara (diperdalam: 6-tipe probing, informed consent)
+  - koding-kualitatif (diperdalam: Lincoln & Guba trustworthiness)
+  - penelitian-rnd (diperdalam: Aiken's V, ADDIE/4D/Borg & Gall)
+
+Tahap 3 - Drafting Tesis:
+  - jelaskan-konsep, draft-bab1 s/d draft-bab5, tabel-sintesis, analisis-data
+
+Tahap 4 - Review & Kualitas:
+  - julycia-orkestrasi: "Julycia AI — Orkestrasi Persona" (promotor, ko-promotor, penguji luar, reviewer Scopus)
+  - devil-advocate, audit-naskah-akademik, feedback-dosen, cek-plagiarisme, english-elevator, parafrase, cek-referensi
+
+Tahap 5 - Ujian & Publikasi:
+  - simulasi-sidang: "Simulasi Ujian Tesis"
+  - ringkasan-flashcard
+  - konverter-skripsi-artikel: "Konverter Tesis → Artikel Jurnal" — transform bab tesis jadi artikel IMRAD siap submit ke SINTA 1–2/Scopus/WoS, lengkap dengan judul 3 versi, abstrak bilingual, keywords, cover letter
+  - journal-finder, jurnal-cover-letter, response-reviewer
 
 #### SKRIPSI — 6 Tahap & Tools
 Tahap 1 - Ide & Premis (/studio/akademik/skripsi/...):

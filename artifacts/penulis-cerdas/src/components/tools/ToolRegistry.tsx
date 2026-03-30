@@ -7,6 +7,7 @@ import { JulyciaOrkestrasi } from "./JulyciaOrkestrasi";
 import { AuditNaskahFiksi } from "./AuditNaskahFiksi";
 import { AuditNaskahAkademik } from "./AuditNaskahAkademik";
 import { StudioProfesional } from "./StudioProfesional";
+import { Sparkles, BookOpen, Scissors } from "lucide-react";
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 function t(s: string) { return s.trim(); }
@@ -5503,6 +5504,675 @@ Gunakan checklist ini sebelum mengumpulkan:
 - [ ] Setiap paragraf memiliki kalimat topik yang jelas
 - [ ] Transisi antar paragraf dan bab mengalir logis
 - [ ] Tidak ada kalimat > 40 kata (pecah jika perlu)`}
+      />;
+    }
+
+    // ── TESIS & DISERTASI ─────────────────────────────────────────────────────
+
+    case 'novelty-contribution': {
+      return <GenericGenerator
+        toolId="novelty-contribution"
+        title="Evaluasi Novelty & Kontribusi Orisinal"
+        description="Ukur kebaruan penelitian Anda secara multi-dimensi — siap untuk sidang S2/S3 dan argumen submit jurnal internasional."
+        icon={<Sparkles className="w-5 h-5" />}
+        fields={[
+          {
+            id: 'judul', label: 'Judul Penelitian', type: 'text', required: true,
+            placeholder: 'Contoh: Pengaruh Transformational Leadership terhadap Organizational Citizenship Behavior...'
+          },
+          {
+            id: 'abstrak', label: 'Abstrak / Ringkasan Penelitian', type: 'textarea', required: true, rows: 6,
+            placeholder: 'Paste abstrak atau ringkasan singkat penelitian Anda (latar belakang, tujuan, metode, temuan awal atau yang diantisipasi)...'
+          },
+          {
+            id: 'penelitian_terdahulu', label: 'Penelitian Terdahulu yang Diketahui', type: 'textarea', required: false, rows: 4,
+            placeholder: 'Sebutkan 3–5 penelitian terdahulu yang paling relevan (penulis, tahun, topik). Berguna untuk perbandingan kebaruan.'
+          },
+          {
+            id: 'level', label: 'Level Program', type: 'select', required: true,
+            options: [
+              { value: 'S2 (Tesis)', label: 'S2 — Tesis Magister' },
+              { value: 'S3 (Disertasi)', label: 'S3 — Disertasi Doktor' },
+              { value: 'Jurnal SINTA 1-2', label: 'Target Jurnal SINTA 1–2' },
+              { value: 'Jurnal Scopus/WoS', label: 'Target Jurnal Scopus/WoS' }
+            ]
+          },
+          {
+            id: 'kontribusi_klaim', label: 'Klaim Kontribusi Anda (opsional)', type: 'textarea', required: false, rows: 3,
+            placeholder: 'Apa yang Anda anggap baru atau berbeda dari penelitian Anda? Tuliskan klaim awal Anda untuk dievaluasi dan diperkuat...'
+          }
+        ]}
+        taskTemplate={({ judul, abstrak, penelitian_terdahulu, level, kontribusi_klaim }) =>
+          `Anda adalah metodolog penelitian senior dan reviewer jurnal Scopus Q1 berpengalaman. Lakukan EVALUASI NOVELTY & KONTRIBUSI ORISINAL untuk penelitian level "${level}" berikut.
+
+JUDUL: ${judul}
+
+ABSTRAK/RINGKASAN:
+${abstrak}
+
+PENELITIAN TERDAHULU YANG DIKETAHUI:
+${penelitian_terdahulu || 'Tidak disebutkan — lakukan asumsi berdasarkan konteks.'}
+
+KLAIM KONTRIBUSI PENELITI:
+${kontribusi_klaim || 'Belum disebutkan — evaluasi berdasarkan abstrak.'}
+
+TUGAS:
+Lakukan evaluasi komprehensif dengan format berikut:`
+        }
+        outputFormat={`**EVALUASI NOVELTY & KONTRIBUSI ORISINAL**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**🎯 SKOR KEBARUAN MULTI-DIMENSI**
+
+| Dimensi Novelty | Skor (1–10) | Level | Keterangan |
+|-----------------|-------------|-------|------------|
+| Novelty Teoretis | - | - | - |
+| Novelty Metodologis | - | - | - |
+| Novelty Empiris | - | - | - |
+| Novelty Kontekstual | - | - | - |
+| **Rata-rata Kebaruan** | - | - | - |
+
+**Skala Level:** 1–3 = Inkremental, 4–6 = Moderat, 7–8 = Signifikan, 9–10 = Transformatif
+
+---
+
+**📌 ANALISIS PER DIMENSI**
+
+**1. NOVELTY TEORETIS**
+- Apa teori/konsep baru yang diusulkan atau dikombinasikan?
+- Apakah ada pengembangan/ekstensi model teori yang ada?
+- Gap teoritis yang diisi:
+
+**2. NOVELTY METODOLOGIS**
+- Apa yang berbeda dari metode/desain penelitian sebelumnya?
+- Inovasi dalam pengukuran, instrumen, atau analisis?
+- Kombinasi metode unik (jika ada):
+
+**3. NOVELTY EMPIRIS**
+- Data/konteks/populasi yang belum pernah diteliti sebelumnya?
+- Temuan yang kontradiktif atau memperluas pengetahuan?
+- Signifikansi empiris:
+
+**4. NOVELTY KONTEKSTUAL**
+- Keunikan setting/lokasi/industri/waktu penelitian?
+- Relevansi lokal vs. universal temuan?
+
+---
+
+**🏆 ARGUMEN KONTRIBUSI ORISINAL**
+*(Siap digunakan di sidang tesis/disertasi atau bagian "novelty" submission jurnal)*
+
+> [Paragraf argumen novelty yang kuat, 150–200 kata, siap dibacakan atau dikutip langsung]
+
+---
+
+**⚖️ PERBANDINGAN DENGAN PENELITIAN TERDAHULU**
+
+| Aspek | Penelitian Terdahulu | Penelitian Ini | Keunggulan |
+|-------|---------------------|----------------|------------|
+| Variabel/Konstruk | - | - | - |
+| Metode | - | - | - |
+| Konteks | - | - | - |
+| Kontribusi | - | - | - |
+
+---
+
+**💡 REKOMENDASI PENGUATAN NOVELTY**
+
+**Kekuatan yang sudah ada:**
+- [Kekuatan 1]
+- [Kekuatan 2]
+
+**Potensi yang bisa diperkuat:**
+1. **[Area penguatan 1]** — [cara konkretnya]
+2. **[Area penguatan 2]** — [cara konkretnya]
+3. **[Area penguatan 3]** — [cara konkretnya]
+
+---
+
+**🎤 KALIMAT NOVELTY UNTUK SIDANG/SUBMISSION**
+
+*Untuk pembukaan sidang:*
+> "[Kalimat pembuka pernyataan novelty — 1 kalimat tegas]"
+
+*Untuk bagian Introduction jurnal (bahasa Inggris):*
+> "This study contributes to the existing literature by [kontribusi dalam bahasa Inggris, 1–2 kalimat]"
+
+*Untuk cover letter submission:*
+> "[Paragraf novelty untuk cover letter, 50–75 kata]"
+
+---
+
+**⚠️ PERTANYAAN KRITIS YANG AKAN DIAJUKAN PENGUJI**
+1. [Pertanyaan penguji 1 tentang novelty dan jawaban yang disarankan]
+2. [Pertanyaan penguji 2 tentang kontribusi]
+3. [Pertanyaan penguji 3 tentang perbedaan dengan penelitian terdahulu]`}
+      />;
+    }
+
+    case 'systematic-literature-review': {
+      return <GenericGenerator
+        toolId="systematic-literature-review"
+        title="Systematic Literature Review (SLR)"
+        description="Panduan lengkap SLR berbasis PRISMA — dari protokol pencarian hingga sintesis temuan. Standar internasional untuk Bab 2 tesis/disertasi dan artikel review."
+        icon={<BookOpen className="w-5 h-5" />}
+        fields={[
+          {
+            id: 'topik', label: 'Topik / Pertanyaan Penelitian SLR', type: 'text', required: true,
+            placeholder: 'Contoh: Efektivitas pembelajaran berbasis proyek terhadap kemampuan berpikir kritis siswa SMA'
+          },
+          {
+            id: 'tujuan_slr', label: 'Tujuan SLR Anda', type: 'select', required: true,
+            options: [
+              { value: 'memetakan state of the art', label: 'Memetakan State of the Art (apa yang sudah diketahui)' },
+              { value: 'mengidentifikasi research gap', label: 'Mengidentifikasi Research Gap untuk penelitian baru' },
+              { value: 'mensintesis temuan', label: 'Mensintesis Temuan (meta-analisis naratif)' },
+              { value: 'membuat kerangka teoritik', label: 'Membangun Kerangka Teoritik (Chapter 2 Tesis)' },
+              { value: 'menjawab pertanyaan spesifik', label: 'Menjawab Pertanyaan Evidence-Based Spesifik' }
+            ]
+          },
+          {
+            id: 'database', label: 'Database yang Digunakan (centang yang akan dipakai)', type: 'textarea', required: true, rows: 2,
+            placeholder: 'Contoh: Scopus, Web of Science, Google Scholar, DOAJ, SINTA, ProQuest, ERIC'
+          },
+          {
+            id: 'kata_kunci', label: 'Kata Kunci Awal / Keywords', type: 'textarea', required: true, rows: 2,
+            placeholder: 'Contoh: "project-based learning", "critical thinking", "high school", "secondary education"'
+          },
+          {
+            id: 'rentang_tahun', label: 'Rentang Tahun Publikasi', type: 'select', required: true,
+            options: [
+              { value: '2020–2025 (5 tahun terakhir)', label: '2020–2025 (5 tahun — untuk topik berkembang cepat)' },
+              { value: '2015–2025 (10 tahun)', label: '2015–2025 (10 tahun — standar tesis)' },
+              { value: '2010–2025 (15 tahun)', label: '2010–2025 (15 tahun — untuk topik yang lebih mapan)' },
+              { value: 'Tanpa batas tahun', label: 'Semua tahun (untuk SLR historis)' }
+            ]
+          },
+          {
+            id: 'level_tesis', label: 'Untuk Level', type: 'select', required: true,
+            options: [
+              { value: 'Tesis S2', label: 'Tesis S2 (Magister)' },
+              { value: 'Disertasi S3', label: 'Disertasi S3 (Doktor)' },
+              { value: 'Artikel Review Jurnal', label: 'Artikel Review untuk Jurnal (SINTA/Scopus)' },
+              { value: 'Skripsi S1 literatur', label: 'Skripsi S1 (mini SLR)' }
+            ]
+          }
+        ]}
+        taskTemplate={({ topik, tujuan_slr, database, kata_kunci, rentang_tahun, level_tesis }) =>
+          `Anda adalah metodolog penelitian senior yang berpengalaman dalam systematic literature review (SLR) dan meta-analisis. Buat panduan SLR komprehensif berbasis PRISMA 2020 untuk penelitian berikut.
+
+TOPIK: ${topik}
+TUJUAN SLR: ${tujuan_slr}
+DATABASE YANG DIGUNAKAN: ${database}
+KATA KUNCI AWAL: ${kata_kunci}
+RENTANG TAHUN: ${rentang_tahun}
+LEVEL PENELITIAN: ${level_tesis}
+
+Buat panduan SLR lengkap yang siap diimplementasikan:`
+        }
+        outputFormat={`**PANDUAN SYSTEMATIC LITERATURE REVIEW (SLR)**
+**Berbasis PRISMA 2020 | Standar Tesis/Disertasi & Jurnal Internasional**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+---
+
+## TAHAP 1: PROTOKOL SLR
+*(Dokumentasikan ini sebelum memulai pencarian — bukti rigor metodologis)*
+
+**Research Questions (PICO/PICOT/SPIDER Framework):**
+- P (Population/Problem): [siapa/apa yang diteliti]
+- I (Intervention/Phenomenon): [variabel/fenomena utama]
+- C (Comparison, jika ada): [pembanding]
+- O (Outcome/Result): [hasil yang diukur]
+- T (Time frame, jika relevan): [konteks waktu]
+
+**Pertanyaan Review Utama:**
+1. RQ1: [pertanyaan research pertama]
+2. RQ2: [pertanyaan research kedua]
+3. RQ3: [pertanyaan research ketiga]
+
+---
+
+## TAHAP 2: STRATEGI PENCARIAN
+
+**Boolean Search String Lengkap:**
+
+*Untuk Scopus/WoS:*
+\`\`\`
+([kata kunci utama 1] OR [sinonim 1] OR [sinonim 2]) 
+AND ([kata kunci 2] OR [sinonim]) 
+AND ([konteks/setting]) 
+AND PUBYEAR > [tahun awal]
+\`\`\`
+
+*Untuk Google Scholar:*
+\`\`\`
+"[frasa utama]" ["variabel 2"] [konteks] after:[tahun awal]
+\`\`\`
+
+**Rekomendasi Database & Alasan:**
+| Database | Fokus | Estimasi Hasil | Prioritas |
+|----------|-------|----------------|-----------|
+| [Database 1] | [bidang] | [estimasi] | Tinggi/Sedang |
+| [Database 2] | [bidang] | [estimasi] | Tinggi/Sedang |
+| [Database 3] | [bidang] | [estimasi] | Tinggi/Sedang |
+
+---
+
+## TAHAP 3: KRITERIA INKLUSI & EKSKLUSI
+
+**Kriteria Inklusi (artikel WAJIB memenuhi semua ini):**
+- [ ] I1: Diterbitkan tahun [rentang tahun]
+- [ ] I2: Berbahasa [Indonesia/Inggris/sesuai topik]
+- [ ] I3: Peer-reviewed (jurnal terindeks)
+- [ ] I4: [kriteria spesifik topik 1]
+- [ ] I5: [kriteria spesifik topik 2]
+- [ ] I6: Tersedia full-text
+
+**Kriteria Eksklusi (artikel DITOLAK jika memenuhi satu ini):**
+- [ ] E1: Artikel konferensi, prosiding, buku teks, tesis/disertasi
+- [ ] E2: Studi tanpa data primer (opini, editorial, komentar)
+- [ ] E3: [kriteria ekslusi spesifik topik]
+- [ ] E4: Duplikasi dari database berbeda
+- [ ] E5: Artikel predatory journal (tidak terindeks kredibel)
+
+---
+
+## TAHAP 4: PRISMA FLOW DIAGRAM
+
+\`\`\`
+┌─────────────────────────────────────────────────┐
+│         IDENTIFICATION (Identifikasi)           │
+│                                                 │
+│  Records dari database (n = ?)                  │
+│  Records dari sumber lain (n = ?)               │
+│                    ↓                            │
+├─────────────────────────────────────────────────┤
+│         SCREENING (Penyaringan)                 │
+│                                                 │
+│  Total records (n = ?)                          │
+│  ─ Duplikat dihapus (n = ?)                     │
+│  Records tersaring by title/abstract (n = ?)   │
+│  ─ Dieksklusi (n = ?)  [alasan]                 │
+│                    ↓                            │
+├─────────────────────────────────────────────────┤
+│         ELIGIBILITY (Kelayakan)                 │
+│                                                 │
+│  Full-text dikaji (n = ?)                       │
+│  ─ Dieksklusi (n = ?)  [alasan + jumlah]        │
+│                    ↓                            │
+├─────────────────────────────────────────────────┤
+│         INCLUDED (Disertakan)                   │
+│                                                 │
+│  Studi final dalam SLR (n = ?)                  │
+└─────────────────────────────────────────────────┘
+\`\`\`
+
+*Isi angka "?" setelah melakukan pencarian nyata di database.*
+
+---
+
+## TAHAP 5: FORM EKSTRAKSI DATA
+
+**Template Tabel Ekstraksi (salin ke Excel/Mendeley):**
+
+| No | Penulis (Tahun) | Judul | Jurnal/Indeks | Tujuan | Metode | Sampel/Konteks | Temuan Utama | Keterbatasan | Relevansi |
+|----|----------------|-------|---------------|--------|--------|---------------|--------------|--------------|-----------|
+| 1  | | | | | | | | | |
+| 2  | | | | | | | | | |
+
+**Panduan Pengisian:**
+- **Metode:** Kuantitatif/Kualitatif/Mixed/Review — spesifik (RCT, quasi-experiment, studi kasus, dsb.)
+- **Sampel/Konteks:** siapa + di mana + kapan
+- **Temuan Utama:** maksimal 2–3 poin kunci, spesifik (jika ada angka, cantumkan)
+- **Relevansi:** Tinggi/Sedang/Rendah + alasan
+
+---
+
+## TAHAP 6: QUALITY ASSESSMENT (Penilaian Kualitas Artikel)
+
+**Instrumen Penilaian Kualitas (CASP-adaptasi):**
+
+| Kriteria Kualitas | Artikel A | Artikel B | Artikel C |
+|-------------------|-----------|-----------|-----------|
+| 1. Tujuan jelas? | Ya/Tidak | | |
+| 2. Desain sesuai tujuan? | Ya/Tidak | | |
+| 3. Sampling/rekrutmen valid? | Ya/Tidak | | |
+| 4. Data dikumpulkan rigorous? | Ya/Tidak | | |
+| 5. Analisis sistematis? | Ya/Tidak | | |
+| 6. Temuan credible? | Ya/Tidak | | |
+| 7. Ethical consideration? | Ya/Tidak | | |
+| **Total Skor** | /7 | /7 | /7 |
+| **Kualitas** | Tinggi(6-7)/Sedang(4-5)/Rendah(<4) | | |
+
+---
+
+## TAHAP 7: SINTESIS TEMUAN
+
+**Template Sintesis Naratif untuk Bab 2:**
+
+*Narasi tematik (subtopik dari temuan):*
+
+**Tema 1: [Nama tema/pola utama]**
+Berdasarkan [n] studi yang dianalisis, ditemukan bahwa... [sintesis]. Hal ini konsisten dengan temuan [Penulis, Tahun] yang menyatakan... Namun, [Penulis lain, Tahun] memberikan perspektif berbeda bahwa...
+
+**Tema 2: [Nama tema/pola kedua]**
+[Pola sintesis yang sama]
+
+**Inkonsistensi & Kontradiksi yang Ditemukan:**
+- [Inkonsistensi 1]: [Penulis A] menemukan [...] sementara [Penulis B] menemukan [...]. Perbedaan ini kemungkinan disebabkan oleh [penjelasan metodologis/kontekstual].
+
+---
+
+## TAHAP 8: RESEARCH GAP YANG TERIDENTIFIKASI
+
+Berdasarkan sintesis, identifikasi gap berikut:
+
+**1. Theoretical Gap:**
+[Teori/konsep apa yang belum dieksplorasi atau perlu dikembangkan]
+
+**2. Methodological Gap:**
+[Metode yang belum digunakan atau perlu dikombinasikan]
+
+**3. Empirical Gap:**
+[Data, populasi, atau konteks yang belum diteliti]
+
+**4. Contextual Gap:**
+[Setting/lokasi spesifik yang belum diteliti — relevan untuk Indonesia]
+
+---
+
+## CHECKLIST RIGOR SLR
+
+- [ ] Protokol SLR didokumentasikan sebelum pencarian dimulai
+- [ ] Dua peneliti independen melakukan screening (atau justifikasi 1 peneliti)
+- [ ] PRISMA flow diagram dilengkapi dengan angka nyata
+- [ ] Quality assessment dilakukan untuk semua artikel included
+- [ ] Proses ekstraksi data dikodokumentasikan
+- [ ] Sintesis menggunakan thematic analysis atau meta-analisis sesuai tujuan
+- [ ] Gap penelitian diartikulasikan secara eksplisit
+- [ ] Keterbatasan SLR didiskusikan (cakupan database, bahasa, tahun)
+
+---
+
+## TOOLS YANG DIREKOMENDASIKAN
+- **Manajemen referensi:** Mendeley / Zotero
+- **PRISMA diagram online:** prisma-flow-diagram.vercel.app
+- **Screening duplikat:** Rayyan.ai (gratis untuk akademisi)
+- **Quality assessment:** CASP tools (casp-uk.net)
+- **Visualisasi SLR:** VOSviewer (bibliometric mapping)`}
+      />;
+    }
+
+    case 'konverter-skripsi-artikel': {
+      return <GenericGenerator
+        toolId="konverter-skripsi-artikel"
+        title="Konverter Tesis/Skripsi → Artikel Jurnal"
+        description={`Transform naskah tesis atau skripsi Anda menjadi artikel jurnal siap submit. IMRAD structure, abstrak bilingual, keywords teroptimasi, dan cover letter profesional. Target: SINTA 1–2, Scopus, WoS.`}
+        icon={<Scissors className="w-5 h-5" />}
+        fields={[
+          {
+            id: 'judul_naskah', label: 'Judul Tesis/Skripsi Asal', type: 'text', required: true,
+            placeholder: 'Contoh: Pengaruh Kepemimpinan Transformasional terhadap Kinerja Pegawai dengan Motivasi Kerja sebagai Variabel Mediasi'
+          },
+          {
+            id: 'bagian_utama', label: 'Isi / Ringkasan Bab-Bab Utama', type: 'textarea', required: true, rows: 8,
+            placeholder: `Paste atau tulis ringkasan dari bab-bab tesis/skripsi Anda:\n\nBAB 1 (Latar Belakang & Tujuan): ...\nBAB 2 (Kajian Teori & Hipotesis): ...\nBAB 3 (Metode): ...\nBAB 4 (Hasil): ...\nBAB 5 (Kesimpulan): ...\n\n(Semakin lengkap inputnya, semakin baik hasilnya)`
+          },
+          {
+            id: 'target_jurnal', label: 'Target Jurnal atau Level', type: 'select', required: true,
+            options: [
+              { value: 'SINTA 1-2 (Nasional Bereputasi)', label: 'SINTA 1–2 — Nasional Bereputasi' },
+              { value: 'SINTA 3-4 (Nasional Terakreditasi)', label: 'SINTA 3–4 — Nasional Terakreditasi' },
+              { value: 'Scopus Q1-Q2', label: 'Scopus Q1–Q2 — Internasional Bereputasi Tinggi' },
+              { value: 'Scopus Q3-Q4', label: 'Scopus Q3–Q4 — Internasional' },
+              { value: 'WoS (ESCI/SCIE)', label: 'Web of Science (ESCI/SCIE)' }
+            ]
+          },
+          {
+            id: 'nama_jurnal', label: 'Nama Jurnal yang Dituju (jika sudah tahu)', type: 'text', required: false,
+            placeholder: 'Contoh: Jurnal Manajemen Indonesia, JAKI, Cogent Business & Management...'
+          },
+          {
+            id: 'metode_utama', label: 'Metode Penelitian', type: 'select', required: true,
+            options: [
+              { value: 'Kuantitatif — Survei/Kuesioner', label: 'Kuantitatif — Survei/Kuesioner' },
+              { value: 'Kuantitatif — Eksperimen', label: 'Kuantitatif — Eksperimen/Quasi-Eksperimen' },
+              { value: 'Kualitatif — Studi Kasus', label: 'Kualitatif — Studi Kasus' },
+              { value: 'Kualitatif — Fenomenologi', label: 'Kualitatif — Fenomenologi' },
+              { value: 'Mixed Methods', label: 'Mixed Methods (Kuantitatif + Kualitatif)' },
+              { value: 'R&D / Pengembangan', label: 'Penelitian & Pengembangan (R&D)' },
+              { value: 'Library Research / Konseptual', label: 'Kajian Pustaka / Konseptual' }
+            ]
+          },
+          {
+            id: 'bahasa_target', label: 'Bahasa Artikel Target', type: 'select', required: true,
+            options: [
+              { value: 'Bahasa Indonesia', label: 'Bahasa Indonesia (+ abstrak Inggris)' },
+              { value: 'Bahasa Inggris', label: 'Bahasa Inggris (fully international)' }
+            ]
+          }
+        ]}
+        taskTemplate={({ judul_naskah, bagian_utama, target_jurnal, nama_jurnal, metode_utama, bahasa_target }) =>
+          `Anda adalah editor jurnal akademik senior berpengalaman dan writing consultant yang membantu peneliti mengkonversi tesis/skripsi menjadi artikel jurnal berkualitas tinggi. Lakukan KONVERSI TESIS/SKRIPSI → ARTIKEL JURNAL untuk naskah berikut.
+
+JUDUL NASKAH ASAL: ${judul_naskah}
+
+RINGKASAN BAB-BAB:
+${bagian_utama}
+
+TARGET JURNAL: ${target_jurnal}
+NAMA JURNAL SPESIFIK: ${nama_jurnal || 'Belum ditentukan'}
+METODE PENELITIAN: ${metode_utama}
+BAHASA ARTIKEL: ${bahasa_target}
+
+Buat konversi komprehensif dalam format artikel jurnal:`
+        }
+        outputFormat={`**KONVERSI TESIS/SKRIPSI → ARTIKEL JURNAL**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+---
+
+## 📝 JUDUL ARTIKEL (3 Versi)
+
+**Versi 1 — Informatif (mengandung variabel):**
+> [Judul lengkap yang menyebutkan variabel/topik utama dan konteks]
+
+**Versi 2 — Atraktif (menarik pembaca):**
+> [Judul yang lebih ringkas dan menarik]
+
+**Versi 3 — SEO-Friendly (untuk Google Scholar):**
+> [Judul yang mengandung kata kunci pencarian yang sering digunakan]
+
+*Rekomendasi: Gunakan Versi [1/2/3] karena [alasan]*
+
+---
+
+## 🌐 ABSTRACT (Bahasa Indonesia)
+
+**Kata kunci deteksi:** [jumlah kata target: 150–250 kata]
+
+**Latar Belakang & Tujuan (1–2 kalimat):**
+[Paragraf abstrak dalam Bahasa Indonesia — terstruktur: konteks → gap → tujuan → metode → temuan → implikasi]
+
+---
+
+## 🌍 ABSTRACT (Bahasa Inggris)
+
+**Background and Objectives:**
+[English abstract — same structure: context → gap → purpose → method → results → implications → 150–250 words]
+
+---
+
+## 🔑 KEYWORDS / KATA KUNCI
+
+**Bahasa Indonesia (5–7 kata kunci):**
+[kata kunci 1]; [kata kunci 2]; [kata kunci 3]; [kata kunci 4]; [kata kunci 5]
+
+**English Keywords (5–7 keywords):**
+[keyword 1]; [keyword 2]; [keyword 3]; [keyword 4]; [keyword 5]
+
+*Tips: Gunakan kata kunci yang ada di judul jurnal target untuk meningkatkan relevansi reviewers*
+
+---
+
+## 📄 STRUKTUR ARTIKEL LENGKAP (IMRAD)
+
+### 1. INTRODUCTION *(Target: 600–900 kata)*
+
+**[Paragraf 1 — Konteks & Urgensi Masalah]**
+[Tulis paragraf pembuka yang menetapkan konteks penelitian, fakta/data pendukung, dan urgensi masalah]
+
+**[Paragraf 2 — Literature Review Singkat & Gap]**
+[Sintesis literatur terdahulu yang relevan — apa yang sudah diketahui, apa yang belum/masih kontradiktif]
+
+**[Paragraf 3 — Tujuan & Kontribusi]**
+[Pernyataan tujuan penelitian yang jelas + kontribusi teoritis/praktis + struktur artikel]
+
+*Format kalimat tujuan:* "This study aims to [tujuan] by [cara/metode] in the context of [konteks]. Specifically, this study contributes to [kontribusi teoritis/praktis]."
+
+---
+
+### 2. LITERATURE REVIEW / THEORETICAL FRAMEWORK *(Target: 800–1200 kata)*
+
+**[Sub-judul Teori/Variabel 1]**
+[Sintesis teori/konsep variabel pertama — definisi, dimensi, perkembangan, aplikasi]
+
+**[Sub-judul Teori/Variabel 2]**
+[Sintesis teori/konsep variabel kedua]
+
+**[Hubungan Antar Variabel & Pengembangan Hipotesis]** *(jika penelitian kuantitatif)*
+H1: [Hipotesis 1 dengan rationale teoritis]
+H2: [Hipotesis 2 dengan rationale teoritis]
+
+**[Kerangka Konseptual]**
+*[Deskripsikan model konseptual — sebutkan bahwa gambar dilampirkan sebagai Figure 1]*
+
+---
+
+### 3. METHODOLOGY *(Target: 500–700 kata)*
+
+**Research Design**
+[Pendekatan penelitian, paradigma, dan justifikasi pemilihan metode]
+
+**Participants / Data Sources**
+[Populasi, sampel, teknik sampling, jumlah subjek, kriteria inklusi/eksklusi]
+
+**Instruments / Data Collection**
+[Instrumen yang digunakan, jumlah item, skala/format, reliabilitas dan validitas]
+
+**Data Analysis**
+[Teknik analisis yang digunakan dan perangkat lunak (SPSS, SmartPLS, NVivo, dsb.) — step analisis utama]
+
+**Ethical Considerations**
+[Informed consent, kerahasiaan data, nomor ethical approval jika ada]
+
+---
+
+### 4. RESULTS *(Target: 600–900 kata)*
+
+**[Karakteristik Sampel / Profil Informan]**
+[Deskripsi demografi/profil responden atau informan]
+
+**[Temuan Utama 1]**
+[Narasi hasil utama — statistik deskriptif, uji hipotesis, atau tema kualitatif]
+
+**[Temuan Utama 2]**
+[Lanjutan temuan]
+
+*[Catatan: Lengkapi dengan tabel dan gambar bernomor sesuai standar jurnal target]*
+
+---
+
+### 5. DISCUSSION *(Target: 700–1000 kata)*
+
+**[Interpretasi Temuan Utama]**
+[Diskusi temuan dikaitkan dengan teori dan penelitian terdahulu — konsisten? Bertentangan? Mengapa?]
+
+**[Implikasi Teoritis]**
+[Bagaimana temuan berkontribusi/memperluas/menantang teori yang ada?]
+
+**[Implikasi Praktis]**
+[Rekomendasi konkret untuk praktisi/kebijakan]
+
+**[Keterbatasan & Agenda Riset]**
+[Keterbatasan yang jujur + saran untuk penelitian selanjutnya]
+
+---
+
+### 6. CONCLUSION *(Target: 150–250 kata)*
+
+[Ringkasan temuan utama — jawaban atas tujuan penelitian]
+[Kontribusi utama (teoritis dan praktis) dalam 1–2 kalimat]
+[Implikasi kebijakan/praktik]
+[Agenda riset untuk peneliti selanjutnya]
+
+---
+
+## ✉️ COVER LETTER SUBMISSION
+
+**[Nama Jurnal Target]**
+Yth. Editor-in-Chief / Editorial Board
+
+Kepada Yang Terhormat,
+
+Dengan hormat, kami mengajukan naskah berjudul **"[Judul Artikel]"** untuk dipertimbangkan dipublikasikan di [Nama Jurnal].
+
+**Tentang Penelitian Ini:**
+[Paragraf 1: Konteks dan tujuan penelitian — 2–3 kalimat]
+
+**Kontribusi Utama:**
+[Paragraf 2: Novelty dan kontribusi — apa yang baru dan mengapa penting bagi pembaca jurnal ini]
+
+**Kesesuaian dengan Jurnal:**
+[Paragraf 3: Jelaskan mengapa penelitian ini sesuai dengan scope dan aims jurnal ini]
+
+**Pernyataan Standar:**
+Naskah ini belum pernah dipublikasikan dan tidak sedang dipertimbangkan untuk publikasi di jurnal lain. Semua penulis menyetujui pengajuan ini.
+
+Atas perhatian Editorial Board, kami mengucapkan terima kasih.
+
+Hormat kami,
+[Nama Penulis Koresponden]
+[Institusi]
+[Email]
+[Tanggal]
+
+---
+
+## ⚡ CHECKLIST SEBELUM SUBMIT
+
+**Konten:**
+- [ ] Abstrak mengikuti word limit jurnal target (biasanya 150–250 kata)
+- [ ] Keywords 5–7 kata, tidak overlap dengan kata di judul
+- [ ] Semua hipotesis di Introduction dijawab di Results
+- [ ] Discussion mengaitkan temuan dengan minimal 10 referensi relevan
+- [ ] Keterbatasan penelitian disebutkan secara eksplisit
+
+**Format:**
+- [ ] Font, spasi, margin sesuai Author Guidelines jurnal target
+- [ ] Tabel dan gambar bernomor berurut (Table 1, Figure 1)
+- [ ] Sitasi konsisten (APA 7th / Vancouver / sesuai jurnal)
+- [ ] Referensi minimal 70% dari 10 tahun terakhir
+- [ ] Self-citation dibatasi (maks 15% dari total referensi)
+
+**Bahasa:**
+- [ ] Tidak ada grammatical error (gunakan Grammarly/LanguageTool untuk cek awal)
+- [ ] Kalimat aktif lebih dominan dari pasif
+- [ ] Hindari jargon tidak perlu — clarity > complexity
+
+---
+
+## 📊 ESTIMASI WAKTU REVISI & SUBMIT
+
+| Tahap | Estimasi Waktu | Prioritas |
+|-------|---------------|-----------|
+| Penyesuaian format Author Guidelines | 2–4 jam | Kritis |
+| Penyempurnaan Introduction & Discussion | 4–8 jam | Tinggi |
+| Koreksi bahasa (Grammarly + native speaker) | 2–4 jam | Tinggi |
+| Pembuatan tabel & gambar | 2–3 jam | Sedang |
+| Review akhir & packaging submission | 1–2 jam | Kritis |
+| **Total estimasi** | **11–21 jam** | |`}
       />;
     }
 
