@@ -16,13 +16,14 @@ router.get("/", async (_req, res) => {
 router.post("/", async (req, res) => {
   const title = req.body?.title as string | undefined;
   const model = (req.body?.model as string | undefined) ?? "meta-llama/llama-3.3-70b-instruct:free";
+  const agentId = (req.body?.agentId as string | undefined) ?? null;
   if (!title || typeof title !== "string") {
     res.status(400).json({ error: "title required" });
     return;
   }
   const [row] = await db
     .insert(conversations)
-    .values({ title, model })
+    .values({ title, model, agentId })
     .returning();
   res.status(201).json(row);
 });

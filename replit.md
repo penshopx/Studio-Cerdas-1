@@ -122,7 +122,8 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 - `src/lib/prompt-engine.ts` — `buildPrompt()` function
 - `src/lib/expert-content.ts` — expert curriculum per mode + stageMap
 - `src/components/layout/` — Sidebar, Header, AppLayout
-- `src/components/tools/` — WizardIde, GenericGenerator, EvaluasiRubrik, ArketipKarakter, AuditNaskahAkademik, AuditNaskahFiksi, JulyciaOrkestrasi, StudioProfesional, ToolRegistry
+- `src/components/tools/` — WizardIde, GenericGenerator, EvaluasiRubrik, ArketipKarakter, AuditNaskahAkademik, AuditNaskahFiksi, JulyciaOrkestrasi, StudioProfesional, **PakarChat**, ToolRegistry
+- `src/lib/pakar-agents.ts` — Agent definitions: 52 Pakar Akademik + 6 Ahli Metodologi + 23 Departemen Profesional (id, name, icon, expertise, starterPrompts)
 - `src/hooks/use-ai-stream.ts` — SSE streaming hook: creates conversation via `/api/anthropic/conversations`, streams response, tracks phases (idle/creating/streaming/done/error), exposes `agentLabel` for orchestrator → specialist labeling
 - `src/components/AIResultPanel.tsx` — full markdown result panel with word count, reading time, copy button, "Unduh .docx" button (uses `docx` library for proper Word export with headings/bullets/formatting), streaming cursor animation; used in all tools
 - `src/components/WawasanAhli.tsx` — collapsible expert insight panel
@@ -149,6 +150,7 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
 - App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
 - Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
+- **Chat Pakar / Agent system** (`src/routes/anthropic/messages.ts` + `agent-prompts.ts`): When a `conversations` record has `agentId` set, the messages handler bypasses the Chaesa orchestrator and uses `getAgentSystemPrompt(agentId)` — giving each agent its own domain-specific system prompt. Works across Claude, Gemini, and OpenRouter backends.
 - **Payment routes** (`src/routes/payments.ts`): `GET /api/subscription` (returns plan/status/trial info + `mayarEnabled` + `adminWhatsapp`); `POST /api/payments/create-payment` (creates Mayar.id single-payment link, stores in `payment_requests` table); `POST /api/payments/mayar-webhook` (handles `transaction.paid` / `single_payment.paid` events → activates subscription). Payment lib: `src/lib/mayar.ts`.
 - **Subscription flow**: On first login, `ensureTrialSubscription()` creates a trial subscription. **Beta phase**: All trial users get free unlimited access — no expiry lock. Header shows "Akses Beta" badge. User can upgrade via Mayar.id (when `MAYAR_API_KEY` set) or WhatsApp manual payment (`ADMIN_WHATSAPP` set); fallback shows early-access email form.
 - **NOTE**: Stripe was removed (not familiar in Indonesia). Use Mayar.id instead. Do NOT re-add Stripe.

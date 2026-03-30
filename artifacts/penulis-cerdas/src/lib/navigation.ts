@@ -1,7 +1,7 @@
 import {
   Lightbulb, Settings2, FileText, PenTool, CheckSquare,
   GraduationCap, BookOpen, User, Globe, LayoutList,
-  MessageSquare, Scissors, FlaskConical, ScrollText,
+  MessageSquare, MessageCircle, Scissors, FlaskConical, ScrollText,
   Target, Sparkles, Map, Edit3, Star, Layers, Briefcase
 } from "lucide-react";
 
@@ -19,7 +19,7 @@ export interface ToolDef {
   id: string;
   title: string;
   description: string;
-  type: 'wizard' | 'standard' | 'rubric';
+  type: 'wizard' | 'standard' | 'rubric' | 'custom';
   badge?: string;
 }
 
@@ -33,6 +33,14 @@ export interface ModeDef {
 // ─── AKADEMIK: SKRIPSI ───────────────────────────────────────────────────────
 
 export const akademikSkripsiModes: ModeDef[] = [
+  {
+    id: "m0-pakar",
+    title: "Chat Pakar",
+    icon: MessageCircle,
+    tools: [
+      { id: "chat-pakar", title: "Chat Pakar — 52 Bidang Akademik", description: "Diskusi langsung dengan 52 pakar bidang ilmu (Hukum, Teknik, Psikologi, Ekonomi, dll) + 6 ahli metodologi + 23 departemen profesional. Chatbot berbasis AI dengan pengetahuan domain spesifik.", type: "custom", badge: "Baru ✨" },
+    ]
+  },
   {
     id: "m1-ide",
     title: "Ide & Premis",
@@ -140,6 +148,14 @@ export const akademikSkripsiModes: ModeDef[] = [
 
 export const akademikJurnalModes: ModeDef[] = [
   {
+    id: "j0-pakar",
+    title: "Chat Pakar",
+    icon: MessageCircle,
+    tools: [
+      { id: "chat-pakar", title: "Chat Pakar — 52 Bidang Akademik", description: "Diskusi langsung dengan 52 pakar bidang ilmu + 6 ahli metodologi. Konsultasikan topik, metodologi, atau substansi penelitian Anda.", type: "custom", badge: "Baru ✨" },
+    ]
+  },
+  {
     id: "j1-ide",
     title: "Ide & Kebaruan",
     icon: Lightbulb,
@@ -212,6 +228,14 @@ export const akademikJurnalModes: ModeDef[] = [
 // ─── AKADEMIK: PROPOSAL ───────────────────────────────────────────────────────
 
 export const akademikProposalModes: ModeDef[] = [
+  {
+    id: "p0-pakar",
+    title: "Chat Pakar",
+    icon: MessageCircle,
+    tools: [
+      { id: "chat-pakar", title: "Chat Pakar — 52 Bidang Akademik", description: "Diskusi langsung dengan 52 pakar bidang ilmu + 6 ahli metodologi. Konsultasikan latar belakang, kerangka teori, dan metodologi proposal Anda.", type: "custom", badge: "Baru ✨" },
+    ]
+  },
   {
     id: "p1-ide",
     title: "Urgensi & Latar",
@@ -344,6 +368,14 @@ export const fiksiModes: ModeDef[] = [
 // ─── PROFESIONAL ─────────────────────────────────────────────────────────────
 
 export const profesionalModes: ModeDef[] = [
+  {
+    id: "prof-pakar",
+    title: "Chat Pakar",
+    icon: MessageCircle,
+    tools: [
+      { id: "chat-pakar", title: "Chat Pakar — 23 Departemen Profesional", description: "Chat langsung dengan agen spesialis: Legal, Marketing, Finance, HR, IT, Strategy, Pemerintahan, Pariwisata, Startup, Supply Chain, dan 13 departemen lainnya.", type: "custom", badge: "Baru ✨" },
+    ]
+  },
   {
     id: "p-asisten",
     title: "Asisten Profesional",
@@ -490,6 +522,14 @@ export const profesionalModes: ModeDef[] = [
 
 export const akademikTesisModes: ModeDef[] = [
   {
+    id: "t0-pakar",
+    title: "Chat Pakar",
+    icon: MessageCircle,
+    tools: [
+      { id: "chat-pakar", title: "Chat Pakar — 52 Bidang Akademik", description: "Diskusi mendalam dengan 52 pakar bidang ilmu + 6 ahli metodologi. Konsultasikan state of the art, kerangka teori, atau desain riset tesis/disertasi Anda.", type: "custom", badge: "Baru ✨" },
+    ]
+  },
+  {
     id: "t1-ide",
     title: "Ide & Posisioning",
     icon: Lightbulb,
@@ -627,6 +667,14 @@ export const bukuModes: ModeDef[] = [
 // ─── AKADEMIK: DOSEN (Hibah & PKM) ───────────────────────────────────────────
 
 export const akademikDosenModes: ModeDef[] = [
+  {
+    id: "d0-pakar",
+    title: "Chat Pakar",
+    icon: MessageCircle,
+    tools: [
+      { id: "chat-pakar", title: "Chat Pakar — 52 Bidang Akademik", description: "Diskusi dengan 52 pakar bidang ilmu + 6 ahli metodologi + 23 departemen profesional. Konsultasikan penelitian, hibah, atau pengembangan akademik Anda.", type: "custom", badge: "Baru ✨" },
+    ]
+  },
   {
     id: "d1-hibah",
     title: "Hibah Penelitian",

@@ -10,6 +10,7 @@ import {
   getSpecialistSystemPrompt,
   APP_KNOWLEDGE,
 } from "./system-knowledge.js";
+import { getAgentSystemPrompt } from "./agent-prompts.js";
 
 const router = Router({ mergeParams: true });
 
@@ -78,7 +79,9 @@ router.post("/", async (req, res) => {
   };
 
   try {
-    if (model.startsWith("claude-")) {
+    if (conv.agentId) {
+      await handleAgentDirect(conv.agentId, model, chatHistory, content, id, sendEvent, res);
+    } else if (model.startsWith("claude-")) {
       await handleAnthropic(model, chatHistory, content, id, sendEvent, res);
     } else if (model.startsWith("gemini-")) {
       await handleGemini(model, chatHistory, content, id, sendEvent, res);
@@ -92,6 +95,98 @@ router.post("/", async (req, res) => {
     res.end();
   }
 });
+
+async function handleAgentDirect(
+  agentId: string,
+  model: string,
+  chatHistory: { role: "user" | "assistant"; content: string }[],
+  userContent: string,
+  convId: number,
+  sendEvent: (data: object) => void,
+  res: import("express").Response
+) {
+  const systemPrompt = getAgentSystemPrompt(agentId);
+  const PAKAR_STUB = { type: "orchestrator", agent: "pakar", agentLabel: "Pakar", suggestedOptions: [], targetPath: null, targetTool: null, needsClarification: false, clarificationQuestion: null };
+
+  if (model.startsWith("claude-")) {
+    sendEvent(PAKAR_STUB);
+    let fullResponse = "";
+    const stream = anthropic.messages.stream({
+      model,
+      max_tokens: 8192,
+      system: systemPrompt,
+      messages: [...chatHistory, { role: "user" as const, content: userContent }],
+    });
+    for await (const event of stream) {
+      if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+        fullResponse += event.delta.text;
+        sendEvent({ type: "content", content: event.delta.text });
+      }
+    }
+    await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+    sendEvent({ type: "done", agent: "pakar", agentLabel: "Pakar", suggestedOptions: [], targetPath: null });
+    res.end();
+  } else if (model.startsWith("gemini-")) {
+    const geminiMessages = [
+      ...chatHistory.map((m) => ({
+        role: m.role === "assistant" ? ("model" as const) : ("user" as const),
+        parts: [{ text: m.content }],
+      })),
+      { role: "user" as const, parts: [{ text: userContent }] },
+    ];
+    let fullResponse = "";
+    let sent = false;
+    const stream = await geminiAi.models.generateContentStream({
+      model,
+      contents: geminiMessages,
+      config: { systemInstruction: systemPrompt, maxOutputTokens: 8192 },
+    });
+    for await (const chunk of stream) {
+      const text = chunk.text;
+      if (text) {
+        if (!sent) { sent = true; sendEvent(PAKAR_STUB); }
+        fullResponse += text;
+        sendEvent({ type: "content", content: text });
+      }
+    }
+    if (!sent) sendEvent(PAKAR_STUB);
+    await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+    sendEvent({ type: "done", agent: "pakar", agentLabel: "Pakar", suggestedOptions: [], targetPath: null });
+    res.end();
+  } else {
+    const orMessages: { role: "system" | "user" | "assistant"; content: string }[] = [
+      { role: "system", content: systemPrompt },
+      ...chatHistory,
+      { role: "user", content: userContent },
+    ];
+    let fullResponse = "";
+    let sent = false;
+    const runStream = async (attempt: number): Promise<void> => {
+      let stream;
+      try {
+        stream = await openrouter.chat.completions.create({ model, max_tokens: 8192, messages: orMessages, stream: true });
+      } catch (err: unknown) {
+        const status = (err as { status?: number })?.status ?? (err as { code?: number })?.code;
+        if (status === 429 && attempt < 2) { await new Promise((r) => setTimeout(r, 5000)); return runStream(attempt + 1); }
+        if (status === 429) throw new Error("Batas permintaan model gratis tercapai (rate limit). Tunggu 1-2 menit lalu coba lagi, atau ganti ke model lain.");
+        throw err;
+      }
+      for await (const chunk of stream) {
+        const text = chunk.choices[0]?.delta?.content;
+        if (text) {
+          if (!sent) { sent = true; sendEvent(PAKAR_STUB); }
+          fullResponse += text;
+          sendEvent({ type: "content", content: text });
+        }
+      }
+    };
+    await runStream(1);
+    if (!sent) sendEvent(PAKAR_STUB);
+    await db.insert(messages).values({ conversationId: convId, role: "assistant", content: fullResponse });
+    sendEvent({ type: "done", agent: "pakar", agentLabel: "Pakar", suggestedOptions: [], targetPath: null });
+    res.end();
+  }
+}
 
 async function handleAnthropic(
   model: string,

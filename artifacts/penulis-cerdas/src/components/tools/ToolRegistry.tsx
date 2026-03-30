@@ -4,6 +4,7 @@ import { WizardIde } from "./WizardIde";
 import { EvaluasiRubrik } from "./EvaluasiRubrik";
 import { ArketipKarakter } from "./ArketipKarakter";
 import { JulyciaOrkestrasi } from "./JulyciaOrkestrasi";
+import PakarChat from "./PakarChat";
 import { AuditNaskahFiksi } from "./AuditNaskahFiksi";
 import { AuditNaskahAkademik } from "./AuditNaskahAkademik";
 import { StudioProfesional } from "./StudioProfesional";
@@ -2477,6 +2478,9 @@ Berikan analisis:
 
     case 'julycia-orkestrasi':
       return <JulyciaOrkestrasi />;
+
+    case 'chat-pakar':
+      return <PakarChat />;
 
     // ── BRAIN DUMP → OUTLINE PENELITIAN ───────────────────────────────────────
     case 'brain-dump':
