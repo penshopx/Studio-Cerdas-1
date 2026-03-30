@@ -868,80 +868,211 @@ Susun:
         toolId={toolId}
         title="Elaborasi & Perkaya Teks"
         badge="Baru"
-        description="Panjangkan draft yang terlalu singkat tanpa mengubah substansi — elaborasi analitis, jembatan logika, dan pendalaman konteks teoritis."
+        description="Panjangkan draft yang terlalu singkat tanpa mengubah substansi — elaborasi analitis, jembatan logika, dan pendalaman konteks teoritis sesuai bagian skripsi."
         tips={[
-          "Berbeda dari Revisi Teks: tool ini MEMPERPANJANG, bukan hanya memperbaiki. Teks aslimu tetap dipertahankan, hanya diperdalam.",
-          "Cocok untuk: paragraf Bab 1 yang terlalu ringkas, tinjauan pustaka yang dangkal, atau pembahasan yang kurang mendalam.",
-          "Semakin spesifik konteks yang kamu berikan, semakin tepat elaborasi yang dihasilkan.",
+          "Tool ini MEMPERPANJANG, bukan sekadar memperbaiki. Semua argumen aslimu dipertahankan — hanya diperdalam, diperkaya, dan disambungkan dengan lebih baik.",
+          "Pilih 'Bagian Skripsi' dengan tepat — AI menggunakan pola elaborasi yang berbeda untuk setiap bagian (Latar Belakang ≠ Tinjauan Pustaka ≠ Pembahasan).",
+          "Hasil terbaik: paste minimal 3–5 kalimat (bukan 1 kalimat). Semakin banyak bahan yang ada, semakin kaya elaborasinya.",
+          "Gaya Elaborasi 'Argumentatif' cocok untuk Bab 4 Pembahasan. 'Deduktif' cocok untuk Latar Belakang dan Tinjauan Pustaka.",
         ]}
         fields={[
           {
-            id: 'target_panjang', label: 'Target Elaborasi',
+            id: 'bagian_skripsi', label: 'Bagian Skripsi / Bagian Tulisan',
             type: 'radio', placeholder: '',
             options: [
-              { value: '1.5x', label: '1.5× lebih panjang' },
-              { value: '2x', label: '2× lebih panjang' },
-              { value: '3x', label: '3× lebih panjang' },
-              { value: 'maksimal', label: 'Semaksimal mungkin' },
+              { value: 'latar_belakang', label: 'Latar Belakang (Bab 1)' },
+              { value: 'tinjauan_pustaka', label: 'Tinjauan Pustaka / Kajian Teori (Bab 2)' },
+              { value: 'metodologi', label: 'Metodologi Penelitian (Bab 3)' },
+              { value: 'pembahasan', label: 'Hasil & Pembahasan (Bab 4)' },
+              { value: 'kesimpulan', label: 'Kesimpulan & Saran (Bab 5)' },
+              { value: 'lainnya', label: 'Lainnya / Umum' },
             ]
           },
           {
-            id: 'fokus_elaborasi', label: 'Dimensi Elaborasi',
+            id: 'target_panjang', label: 'Target Panjang Elaborasi',
             type: 'radio', placeholder: '',
             options: [
-              { value: 'analitis', label: 'Analitis & Argumentatif' },
-              { value: 'deskriptif', label: 'Deskriptif & Kontekstual' },
-              { value: 'teoritis', label: 'Teoritis & Referensial' },
-              { value: 'semua', label: 'Semua Dimensi' },
+              { value: '1.5x', label: '1.5× (poles & tambahkan detail)' },
+              { value: '2x', label: '2× (elaborasi menyeluruh)' },
+              { value: '3x', label: '3× (pengembangan penuh)' },
+              { value: 'maksimal', label: 'Semaksimal mungkin (tidak dibatasi)' },
+            ]
+          },
+          {
+            id: 'gaya_elaborasi', label: 'Gaya / Alur Elaborasi',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'deduktif', label: 'Deduktif — Umum → Khusus (cocok untuk Bab 1 & 2)' },
+              { value: 'induktif', label: 'Induktif — Khusus → Umum (cocok untuk Bab 4)' },
+              { value: 'argumentatif', label: 'Argumentatif — Klaim → Bukti → Implikasi (cocok Pembahasan)' },
+              { value: 'naratif', label: 'Naratif Akademis — Mengalir & Bercerita' },
+            ]
+          },
+          {
+            id: 'standar_target', label: 'Standar Penulisan Target',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 's1', label: 'Skripsi S1 (lugas, terstruktur, formal)' },
+              { value: 's2', label: 'Tesis S2 (mendalam, kritis, analitis)' },
+              { value: 'jurnal', label: 'Siap Publikasi Jurnal (padat, presisi, internasional)' },
             ]
           },
           {
             id: 'teks_draft', label: 'Teks Draft yang Ingin Diperkaya',
-            placeholder: 'Paste paragraf atau bagian teks yang ingin diperpanjang di sini...',
+            placeholder: 'Paste paragraf atau bagian teks di sini. Minimal 3–5 kalimat untuk hasil terbaik...',
             isTextarea: true,
           },
           {
-            id: 'konteks_bagian', label: 'Konteks Bagian Tulisan',
-            placeholder: 'Contoh: Ini adalah paragraf Latar Belakang Bab 1 skripsi Manajemen SDM, membahas burnout karyawan startup...',
+            id: 'konteks_penelitian', label: 'Konteks Penelitian',
+            placeholder: 'Contoh: Skripsi Manajemen SDM — pengaruh beban kerja (X) terhadap burnout karyawan generasi Z (Y) di startup teknologi Jakarta...',
           },
           {
-            id: 'instruksi_khusus', label: 'Instruksi Khusus (opsional)',
-            placeholder: 'Contoh: Tambahkan implikasi teoritis di setiap paragraf. Atau: Jangan tambahkan referensi baru, hanya elaborasi yang sudah ada.',
+            id: 'instruksi_khusus', label: 'Instruksi Tambahan (opsional)',
+            placeholder: 'Contoh: Setiap paragraf harus diakhiri dengan kalimat penutup yang menjembatani ke paragraf berikutnya. Atau: Tidak perlu tambahkan referensi baru.',
           },
         ]}
-        taskTemplate={i => t(`Bertindaklah sebagai Editor Akademis Senior yang ahli dalam mengembangkan tulisan ilmiah tanpa mengubah substansi aslinya.
+        taskTemplate={i => {
+          const bagianInstructions: Record<string, string> = {
+            latar_belakang: `
+TEKNIK ELABORASI SPESIFIK — LATAR BELAKANG:
+Gunakan pola argumentasi: Kondisi Ideal (Das Sollen) → Kondisi Realita (Das Sein) → Dampak Kesenjangan → Research Gap → Urgensi Penelitian.
+- Setiap pernyataan masalah harus diikuti data/fakta empiris pendukung (meskipun placeholder)
+- Tambahkan transisi logis antar paragraf yang menunjukkan eskalasi urgensi
+- Akhiri setiap paragraf dengan kalimat yang mengarahkan ke paragraf berikutnya
+- Tambahkan kutipan/pendapat ahli atau lembaga resmi sebagai penguat
+- Perkuat dengan statistik, persentase, atau temuan survei yang relevan
+- Bangun argumentasi dari makro (global/nasional) → meso (industri/sektor) → mikro (objek penelitian)`,
 
-TUGAS UTAMA:
-Elaborasi teks draft di bawah ini menjadi ${i.target_panjang || '2x'} lebih panjang dengan fokus: ${i.fokus_elaborasi || 'semua dimensi'}.
+            tinjauan_pustaka: `
+TEKNIK ELABORASI SPESIFIK — TINJAUAN PUSTAKA / KAJIAN TEORI:
+Gunakan pola: Definisi Konsep → Komparasi Perspektif Ahli → Sintesis Pandangan → Indikator/Dimensi → Relevansi dengan Penelitian.
+- Setiap definisi harus diperkaya dengan perspektif minimal 2 ahli berbeda
+- Tambahkan evolusi konsep: bagaimana pemahaman tentang konsep ini berkembang dari waktu ke waktu
+- Setelah komparasi, tambahkan sintesis: "Dari berbagai pandangan di atas, dapat disimpulkan bahwa..."
+- Untuk setiap variabel, jelaskan dimensi/indikator yang relevan dengan penelitian ini
+- Tambahkan kalimat penutup yang menghubungkan teori dengan konteks penelitian
+- Pastikan ada jembatan logis antara satu sub-bab dengan sub-bab berikutnya`,
 
-KONTEKS BAGIAN: ${i.konteks_bagian || 'teks akademis umum'}
-${i.instruksi_khusus ? `\nINSTRUKSI KHUSUS: ${i.instruksi_khusus}` : ''}
+            metodologi: `
+TEKNIK ELABORASI SPESIFIK — METODOLOGI PENELITIAN:
+Gunakan pola: Pilihan Metode → Justifikasi → Perbandingan Alternatif → Prosedur Rinci → Validitas & Reliabilitas.
+- Setiap pilihan metodologis harus disertai justifikasi ilmiah yang kuat ("Pendekatan ini dipilih karena...")
+- Tambahkan perbandingan dengan metode alternatif dan alasan metode lain tidak dipilih
+- Perjelas prosedur operasional: langkah-langkah konkret dalam pengumpulan data
+- Tambahkan sub-bagian tentang uji validitas dan reliabilitas instrumen
+- Jelaskan limitasi metodologis yang disadari dan cara mengatasinya
+- Perkuat dengan referensi pakar metodologi yang mendukung pilihan desain`,
 
-TEKS DRAFT ASLI:
+            pembahasan: `
+TEKNIK ELABORASI SPESIFIK — HASIL & PEMBAHASAN:
+Gunakan pola: Deskripsi Temuan → Konfirmasi/Kontradiksi Teori → Perbandingan dengan Penelitian Terdahulu → Implikasi → Limitasi.
+- Setiap temuan harus dikonfrontasikan dengan teori di Bab 2: apakah mendukung atau bertentangan?
+- Jika mendukung: "Temuan ini sejalan dengan teori [X] yang menyatakan bahwa..."
+- Jika bertentangan: "Temuan ini berbeda dari penelitian [X] karena faktor kontekstual..."
+- Tambahkan perbandingan dengan minimal 2 penelitian terdahulu yang relevan
+- Setiap poin pembahasan diakhiri dengan implikasi praktis dan/atau teoretis
+- Tambahkan narasi yang menghubungkan antar variabel untuk menunjukkan keterkaitan`,
+
+            kesimpulan: `
+TEKNIK ELABORASI SPESIFIK — KESIMPULAN & SARAN:
+Gunakan pola: Jawaban per RQ → Konfirmasi Hipotesis → Kontribusi Teoritis → Kontribusi Praktis → Limitasi → Saran Future Research.
+- Setiap kesimpulan harus menjawab secara eksplisit rumusan masalah yang diajukan di Bab 1
+- Tambahkan penjelasan "seberapa besar" dampak atau hubungan yang ditemukan
+- Bedakan kontribusi teoritis (bagi pengembangan ilmu) dan kontribusi praktis (bagi stakeholder)
+- Saran harus spesifik, terukur, dan actionable — bukan saran umum
+- Perluas bagian keterbatasan penelitian dengan implikasi bagi generalisasi temuan
+- Saran untuk penelitian selanjutnya harus menyebutkan variabel, metode, atau populasi yang belum diteliti`,
+
+            lainnya: `
+TEKNIK ELABORASI UMUM:
+- Uraikan setiap pernyataan menjadi penjelasan deskriptif dan kritis yang lebih mendalam
+- Tambahkan jembatan logis (bridging sentences) antar gagasan
+- Perkuat dengan konteks, implikasi, atau relevansi teoretis/praktis
+- Gunakan diksi ilmiah formal yang berwibawa`,
+          };
+
+          const gayaDesc: Record<string, string> = {
+            deduktif: 'Deduktif (mulai dari pernyataan umum/teori, lalu turun ke kasus khusus/empiris)',
+            induktif: 'Induktif (mulai dari fakta/kasus spesifik, lalu naik ke generalisasi/kesimpulan)',
+            argumentatif: 'Argumentatif (Klaim → Bukti/Data → Analisis → Implikasi — setiap paragraf mengikuti pola ini)',
+            naratif: 'Naratif Akademis (alur mengalir dan bercerita, namun tetap ilmiah dan formal)',
+          };
+
+          const standarDesc: Record<string, string> = {
+            s1: 'Skripsi S1: bahasa lugas, terstruktur, formal — sesuai standar sidang sarjana',
+            s2: 'Tesis S2: mendalam, kritis, analitis — menunjukkan penguasaan metodologi dan teori yang kuat',
+            jurnal: 'Artikel Jurnal: padat, presisi, efisien — setiap kalimat harus berkontribusi; siap dikirim ke jurnal SINTA/Scopus',
+          };
+
+          const bagian = i.bagian_skripsi || 'lainnya';
+          return t(`Bertindaklah sebagai Editor Akademis Senior sekaligus Konsultan Penulisan Ilmiah yang berspesialisasi dalam mengembangkan naskah akademis tanpa mengubah substansi atau posisi argumentatif aslinya.
+
+═══════════════════════════════════════════════
+IDENTITAS TUGAS
+═══════════════════════════════════════════════
+Bagian yang Digarap : ${i.bagian_skripsi?.replace(/_/g, ' ').toUpperCase() || 'UMUM'}
+Target Panjang      : ${i.target_panjang || '2x'} dari panjang asli
+Gaya Elaborasi      : ${gayaDesc[i.gaya_elaborasi || 'deduktif'] || i.gaya_elaborasi}
+Standar Penulisan   : ${standarDesc[i.standar_target || 's1'] || i.standar_target}
+Konteks Penelitian  : ${i.konteks_penelitian || 'Penelitian akademis (konteks umum)'}
+${i.instruksi_khusus ? `Instruksi Tambahan  : ${i.instruksi_khusus}` : ''}
+
+═══════════════════════════════════════════════
+TEKS DRAFT ASLI (JANGAN DIUBAH SUBSTANSINYA)
+═══════════════════════════════════════════════
 """
-${i.teks_draft || '[teks belum diisi]'}
+${i.teks_draft || '[Teks belum diisi]'}
 """
 
-PANDUAN ELABORASI (wajib ikuti semua):
-1. ELABORASI ANALITIS — uraikan kalimat padat menjadi penjelasan deskriptif dan kritis; setiap pernyataan harus diikuti pendalaman
-2. JEMBATAN LOGIKA — tambahkan bridging sentences yang menghubungkan antar gagasan agar alur argumentasi mengalir koheren
-3. PENDALAMAN KONTEKS — jika ada pernyataan umum, tambahkan konteks spesifik, implikasi, atau relevansi teoretis/praktis
-4. DIKSI AKADEMIS — gunakan diksi ilmiah formal yang berwibawa; hindari bahasa sehari-hari
-5. TANPA REPETISI — jangan hanya mengulang kalimat asli; kembangkan dari sudut pandang yang berbeda atau lebih dalam
-6. PERTAHANKAN SUBSTANSI — jangan ubah argumen inti, data, atau posisi penulis yang sudah ada
+═══════════════════════════════════════════════
+PANDUAN ELABORASI UNIVERSAL (wajib terapkan)
+═══════════════════════════════════════════════
+A. ELABORASI KALIMAT
+   → Setiap kalimat padat: uraikan menjadi 2–4 kalimat yang lebih deskriptif dan analitis
+   → Hindari penggandaan makna — kembangkan dari sudut pandang yang berbeda atau lebih dalam
+   → Buka dan tutup setiap paragraf dengan kalimat topik dan kalimat penutup yang kuat
 
-LARANGAN:
-- Jangan menambahkan klaim yang bertentangan dengan teks asli
-- Jangan menghapus atau mengubah data/angka yang sudah ada
-- Jangan mengubah nama teori/tokoh yang sudah disebutkan`)}
-        outputFormat={`1. TEKS TERELABORASI
-   (Versi penuh yang sudah dipanjangkan — langsung bisa dipaste ke dokumen)
-   
-2. RINGKASAN ELABORASI
-   (Jelaskan dalam 3–5 poin: apa yang ditambahkan dan mengapa)
-   
-3. SARAN PENGUATAN LANJUTAN
-   (Jika ada informasi yang sebaiknya ditambahkan penulis sendiri)`}
+B. JEMBATAN LOGIKA
+   → Tambahkan bridging sentences antara gagasan agar alur argumentasi mengalir koheren
+   → Gunakan frasa transisi yang tepat: "Kondisi ini mengindikasikan bahwa...", "Berdasarkan hal tersebut...", "Lebih jauh lagi...", "Implikasi dari temuan ini adalah..."
+   → Pastikan setiap paragraf terhubung secara logis ke paragraf berikutnya
+
+C. PENDALAMAN KONTEKS
+   → Setiap pernyataan umum harus diikuti konteks spesifik, implikasi, atau relevansi
+   → Tambahkan: "Hal ini bermakna bahwa...", "Dalam konteks [penelitian ini]...", "Secara praktis, kondisi ini berdampak pada..."
+   → Perkuat dengan perspektif multi-dimensi: teoretis, empiris, dan praktis
+
+D. KUALITAS DIKSI
+   → Gunakan diksi ilmiah formal dan berwibawa — hindari bahasa sehari-hari
+   → Variasikan struktur kalimat (kalimat tunggal, majemuk setara, majemuk bertingkat)
+   → Gunakan kalimat pasif ilmiah secara selektif untuk memperkuat objektivitas${bagianInstructions[bagian] || bagianInstructions['lainnya']}
+
+═══════════════════════════════════════════════
+LARANGAN MUTLAK
+═══════════════════════════════════════════════
+✗ Jangan ubah argumen inti, klaim utama, atau posisi penulis
+✗ Jangan hapus, ubah, atau parafrase data/angka/statistik yang sudah ada
+✗ Jangan ganti nama teori, tokoh, atau referensi yang sudah disebutkan
+✗ Jangan tambahkan pernyataan yang bertentangan dengan teks asli
+✗ Jangan "menggembungkan" teks dengan pengulangan — setiap kalimat harus menambah nilai`);
+        }}
+        outputFormat={`═══════════════════════════════════════════
+TEKS TERELABORASI
+═══════════════════════════════════════════
+[Versi penuh yang sudah dikembangkan — langsung bisa dipaste ke dokumen Word/Google Docs]
+
+─────────────────────────────────────────
+CATATAN EDITORIAL
+─────────────────────────────────────────
+Ringkasan 4–6 poin yang menjelaskan:
+• Apa yang ditambahkan di setiap bagian
+• Mengapa penambahan tersebut memperkuat teks
+• Teknik elaborasi yang digunakan (jembatan logika, pendalaman konteks, dll.)
+
+─────────────────────────────────────────
+SARAN MANDIRI UNTUK PENULIS
+─────────────────────────────────────────
+Informasi, data, atau kutipan yang sebaiknya ditambahkan sendiri oleh penulis — karena AI tidak bisa mengaksesnya (data lapangan, kutipan terbaru, wawancara, dll.)`}
       />;
 
     case 'revisi-teks':
