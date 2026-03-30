@@ -6864,6 +6864,328 @@ Hasilkan review yang tajam, substantif, dan benar-benar membantu pembaca memaham
       />;
     }
 
+    // ── KONSULTAN STATISTIK & SPSS ───────────────────────────────────────────
+    case 'konsultan-statistik': {
+      const ujiStatistikMap: Record<string, { uji: string; syarat: string; spss: string; contoh: string }> = {
+        'komparatif-2-parametrik': {
+          uji: 'Independent Samples t-Test',
+          syarat: 'Data interval/rasio, distribusi normal (Shapiro-Wilk p > 0.05), varians homogen (Levene\'s p > 0.05)',
+          spss: 'Analyze → Compare Means → Independent-Samples T Test',
+          contoh: 'Apakah ada perbedaan nilai ujian antara kelas A dan kelas B?',
+        },
+        'komparatif-2-non-parametrik': {
+          uji: 'Mann-Whitney U Test',
+          syarat: 'Data ordinal atau interval tidak normal, 2 kelompok independen',
+          spss: 'Analyze → Nonparametric Tests → Legacy Dialogs → 2 Independent Samples',
+          contoh: 'Apakah ada perbedaan skor motivasi antara mahasiswa laki-laki dan perempuan (data tidak normal)?',
+        },
+        'komparatif-prepost-parametrik': {
+          uji: 'Paired Samples t-Test',
+          syarat: 'Data interval/rasio, selisih pre-post berdistribusi normal, 1 kelompok diukur 2 kali',
+          spss: 'Analyze → Compare Means → Paired-Samples T Test',
+          contoh: 'Apakah ada peningkatan skor setelah perlakuan/intervensi?',
+        },
+        'komparatif-3plus-parametrik': {
+          uji: 'One-Way ANOVA + Post Hoc (Tukey/Bonferroni)',
+          syarat: 'Data interval/rasio, normalitas per kelompok, homogenitas varians (Levene\'s)',
+          spss: 'Analyze → Compare Means → One-Way ANOVA → Post Hoc: Tukey',
+          contoh: 'Apakah ada perbedaan prestasi antara kelompok A, B, dan C?',
+        },
+        'korelasional-parametrik': {
+          uji: 'Pearson Correlation (r)',
+          syarat: 'Kedua variabel interval/rasio, hubungan linear, tidak ada outlier ekstrem',
+          spss: 'Analyze → Correlate → Bivariate → Pearson',
+          contoh: 'Apakah ada hubungan antara frekuensi belajar dan nilai ujian?',
+        },
+        'korelasional-non-parametrik': {
+          uji: 'Spearman Rank Correlation (ρ)',
+          syarat: 'Data ordinal atau tidak memenuhi asumsi Pearson',
+          spss: 'Analyze → Correlate → Bivariate → Spearman',
+          contoh: 'Apakah ada hubungan antara peringkat motivasi dan peringkat prestasi?',
+        },
+        'prediktif-sederhana': {
+          uji: 'Simple Linear Regression',
+          syarat: 'Data interval/rasio, linearitas, normalitas residual, homoskedastisitas, tidak ada multikolinearitas',
+          spss: 'Analyze → Regression → Linear (1 prediktor)',
+          contoh: 'Seberapa besar pengaruh jam belajar terhadap nilai ujian?',
+        },
+        'prediktif-berganda': {
+          uji: 'Multiple Linear Regression',
+          syarat: 'Sama dengan regresi sederhana + cek multikolinearitas (VIF < 10, Tolerance > 0.1)',
+          spss: 'Analyze → Regression → Linear (2+ prediktor)',
+          contoh: 'Seberapa besar pengaruh motivasi dan disiplin belajar secara bersama-sama terhadap prestasi?',
+        },
+        'kategorik-chi': {
+          uji: 'Chi-Square Test of Independence',
+          syarat: 'Kedua variabel kategorik/nominal, expected frequency ≥ 5 di setiap sel',
+          spss: 'Analyze → Descriptive Statistics → Crosstabs → Statistics: Chi-Square',
+          contoh: 'Apakah ada hubungan antara jenis kelamin dan pilihan jurusan?',
+        },
+        'reliabilitas': {
+          uji: 'Cronbach\'s Alpha (uji reliabilitas)',
+          syarat: 'Data interval/ordinal, minimal 3 item per konstruk, α ≥ 0.6 (cukup), ≥ 0.7 (baik), ≥ 0.8 (sangat baik)',
+          spss: 'Analyze → Scale → Reliability Analysis → Alpha',
+          contoh: 'Apakah kuesioner motivasi belajar yang saya buat reliabel/konsisten?',
+        },
+        'validitas': {
+          uji: 'Corrected Item-Total Correlation (uji validitas butir)',
+          syarat: 'r hitung > r tabel (df = n–2, α = 0.05) = valid; gunakan Pearson Correlation tiap item vs. total skor',
+          spss: 'Analyze → Scale → Reliability Analysis → Statistics: Item, Scale, Scale if item deleted',
+          contoh: 'Apakah setiap butir soal/kuesioner saya valid mengukur apa yang ingin diukur?',
+        },
+      };
+
+      return <GenericGenerator
+        toolId={toolId}
+        title="Konsultan Statistik & SPSS"
+        description="Panduan statistik lengkap untuk mahasiswa: pilih uji yang tepat, interpretasi output SPSS dalam bahasa sederhana, tulis bab hasil & pembahasan, cek asumsi, dan pahami makna p-value. Dirancang untuk pemula yang merasa statistik itu membingungkan."
+        tip="Tidak perlu jago statistik dulu. Ceritakan saja desain penelitianmu, jenis datamu, dan apa yang ingin kamu buktikan — AI akan memandu ke uji yang tepat dan menjelaskan setiap angka dalam output SPSS dengan bahasa yang mudah dipahami."
+        fields={[
+          {
+            id: 'mode', label: 'Apa yang Kamu Butuhkan?',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'pilih-uji', label: 'Bantu pilih uji statistik yang tepat untuk penelitianku' },
+              { value: 'interpretasi-output', label: 'Interpretasikan output/tabel SPSS yang sudah aku punya' },
+              { value: 'tulis-bab-hasil', label: 'Bantu tulis Bab Hasil & Pembahasan dari data/output ini' },
+              { value: 'uji-asumsi', label: 'Panduan uji asumsi (normalitas, homogenitas, linearitas, dll)' },
+              { value: 'konsultasi-bebas', label: 'Konsultasi bebas — ada pertanyaan statistik spesifik' },
+            ]
+          },
+          {
+            id: 'level', label: 'Level Statistikmu',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'pemula', label: 'Pemula — sering bingung dengan istilah statistik' },
+              { value: 'menengah', label: 'Menengah — paham dasar, tapi butuh konfirmasi' },
+              { value: 'mahir', label: 'Mahir — S2/S3, butuh analisis mendalam' },
+            ]
+          },
+          {
+            id: 'topik_penelitian', label: 'Judul / Topik Penelitian',
+            placeholder: 'Contoh: "Pengaruh Model Pembelajaran PBL terhadap Motivasi dan Prestasi Belajar Siswa SMA"\natau "Hubungan antara Tingkat Stres dan Kualitas Tidur Mahasiswa Kedokteran"',
+          },
+          {
+            id: 'desain', label: 'Desain / Jenis Penelitian',
+            placeholder: '',
+            type: 'radio',
+            options: [
+              { value: 'komparatif', label: 'Komparatif — membandingkan 2+ kelompok (ada perbedaan?)' },
+              { value: 'korelasional', label: 'Korelasional — mencari hubungan antar variabel (ada hubungan?)' },
+              { value: 'regresi', label: 'Regresi / Pengaruh — mengukur seberapa besar pengaruh X terhadap Y' },
+              { value: 'eksperimen', label: 'Eksperimen — ada pre-test dan post-test (ada perubahan sebelum-sesudah?)' },
+              { value: 'deskriptif', label: 'Deskriptif — menggambarkan data (rata-rata, frekuensi, persentase)' },
+              { value: 'kombinasi', label: 'Kombinasi / Campuran beberapa analisis' },
+            ]
+          },
+          {
+            id: 'variabel', label: 'Variabel Penelitian',
+            placeholder: 'Jelaskan variabel-variabelmu:\n\nVariabel Bebas (X): Model Pembelajaran (PBL vs. Konvensional) — kategorikal, 2 kelompok\nVariabel Terikat (Y1): Motivasi Belajar — diukur dengan skala Likert 1-5, 20 item\nVariabel Terikat (Y2): Prestasi Belajar — nilai ujian akhir (0–100)\n\nJumlah sampel: 60 siswa (30 kelompok eksperimen, 30 kontrol)',
+            isTextarea: true,
+          },
+          {
+            id: 'output_spss', label: 'Output / Tabel dari SPSS (jika ada)',
+            placeholder: 'Paste hasil output SPSS di sini. Contoh yang bisa kamu paste:\n\n[Hasil Uji Normalitas Shapiro-Wilk]\nKelompok PBL: Statistic=0.956, df=30, Sig.=0.245\nKelompok Konvensional: Statistic=0.962, df=30, Sig.=0.338\n\n[Independent Samples Test]\nLevene\'s Test: F=1.234, Sig.=0.271\nt-test: t=3.456, df=58, Sig. (2-tailed)=0.001, Mean Difference=8.200\n95% CI: [3.421, 12.979]\n\nAtau describe tabelnya jika tidak bisa paste langsung.\nKosongkan jika belum punya output.',
+            isTextarea: true,
+          },
+          {
+            id: 'hipotesis', label: 'Hipotesis Penelitian (opsional)',
+            placeholder: 'Contoh:\nH₀: Tidak ada perbedaan motivasi belajar antara siswa yang menggunakan PBL dan pembelajaran konvensional\nH₁: Ada perbedaan motivasi belajar antara siswa yang menggunakan PBL dan pembelajaran konvensional\n\nAtau kosongkan dan AI akan membantu merumuskannya.',
+            isTextarea: true,
+          },
+          {
+            id: 'pertanyaan_khusus', label: 'Pertanyaan / Hal yang Membingungkan (opsional)',
+            placeholder: 'Apa yang paling membingungkan atau ingin kamu tanyakan? Contoh:\n• "p-value saya 0.001 itu artinya apa?"\n• "Nilai Sig. di Levene\'s Test saya 0.023, itu masalah nggak?"\n• "Cronbach Alpha saya 0.689, apakah reliabel?"\n• "Bagaimana cara melaporkan hasil regresi dengan benar?"\n• "Data saya tidak normal, apa yang harus saya lakukan?"',
+            isTextarea: true,
+          },
+        ]}
+        taskTemplate={i => {
+          const isInterp = i.mode === 'interpretasi-output';
+          const isPilihUji = i.mode === 'pilih-uji';
+          const isTulisBab = i.mode === 'tulis-bab-hasil';
+          const isUjiAsumsi = i.mode === 'uji-asumsi';
+          const levelDesc = i.level === 'pemula'
+            ? 'Pengguna adalah PEMULA yang belum familiar dengan statistik. Gunakan analogi sehari-hari, hindari jargon teknis tanpa penjelasan, dan validasi bahwa kebingungan itu wajar.'
+            : i.level === 'mahir'
+            ? 'Pengguna adalah peneliti mahir (S2/S3). Gunakan terminologi teknis penuh, berikan nuansa metodologis yang mendalam, dan diskusikan keterbatasan analitis secara kritis.'
+            : 'Pengguna memiliki pemahaman dasar statistik. Jelaskan konsep dengan jelas tapi tidak perlu terlalu menyederhanakan.';
+
+          return `Kamu adalah Konsultan Statistik dan Metodologi Penelitian yang ramah, sabar, dan ahli membantu mahasiswa Indonesia memahami dan mengaplikasikan statistik dalam penelitian mereka.
+
+${levelDesc}
+
+═══════════════════════════════════════
+KONTEKS PENELITIAN
+═══════════════════════════════════════
+• Mode Bantuan    : ${i.mode || 'konsultasi-bebas'}
+• Level Statistik : ${i.level || 'menengah'}
+• Topik Penelitian: ${i.topik_penelitian || 'Tidak disebutkan'}
+• Desain          : ${i.desain || 'Tidak disebutkan'}
+
+VARIABEL PENELITIAN:
+${i.variabel || '—'}
+
+HIPOTESIS:
+${i.hipotesis || 'Belum dirumuskan'}
+
+OUTPUT / TABEL SPSS:
+${i.output_spss || 'Belum tersedia'}
+
+PERTANYAAN KHUSUS:
+${i.pertanyaan_khusus || 'Tidak ada pertanyaan khusus'}
+
+═══════════════════════════════════════
+PANDUAN RESPONS BERDASARKAN MODE
+═══════════════════════════════════════
+
+${isPilihUji ? `MODE: PILIH UJI STATISTIK YANG TEPAT
+
+Berikan panduan pemilihan uji dalam format berikut:
+
+### 1. UJI STATISTIK YANG DIREKOMENDASIKAN
+**Nama Uji:** [nama uji utama]
+**Alasan Pemilihan:** [kenapa uji ini yang paling tepat untuk desain dan jenis data ini — jelaskan dengan bahasa sederhana]
+
+### 2. SYARAT/ASUMSI YANG HARUS DIPENUHI
+| Asumsi | Cara Uji di SPSS | Hasil yang Diharapkan |
+|--------|-----------------|----------------------|
+| [asumsi 1] | [cara uji] | [kriteria lulus] |
+| [asumsi 2] | [cara uji] | [kriteria lulus] |
+
+### 3. CARA MELAKUKAN UJI DI SPSS
+**Langkah demi langkah:**
+1. [Menu SPSS] → [Submenu] → [Dialog]
+2. Masukkan [variabel terikat] ke kotak [Variable]
+3. Masukkan [variabel bebas] ke kotak [Grouping Variable]
+4. Klik [tombol/opsi yang dipilih]
+5. Klik OK
+
+### 4. CARA MEMBACA OUTPUT
+Tabel yang muncul dan artinya:
+- **[Nama Tabel 1]:** Lihat kolom [kolom penting] — artinya [penjelasan sederhana]
+- **[Nama Tabel 2]:** Lihat nilai [nilai] — jika < 0.05 maka [kesimpulan]
+
+### 5. KRITERIA KEPUTUSAN
+- Jika Sig./p-value **< 0.05**: [kesimpulan → H₀ ditolak / ada perbedaan/hubungan yang signifikan]
+- Jika Sig./p-value **≥ 0.05**: [kesimpulan → H₀ diterima / tidak ada perbedaan/hubungan yang signifikan]
+
+### 6. ALTERNATIF JIKA ASUMSI TIDAK TERPENUHI
+[nama uji non-parametrik] jika data tidak normal / asumsi dilanggar` : ''}
+
+${isInterp ? `MODE: INTERPRETASI OUTPUT SPSS
+
+Untuk setiap tabel/angka yang diberikan, jelaskan:
+
+### TABEL [N]: [Nama Tabel]
+**Apa ini?** — [penjelasan singkat fungsi tabel ini]
+
+**Angka-angka penting:**
+| Angka | Nilainya | Artinya dalam Bahasa Sederhana |
+|-------|----------|-------------------------------|
+| [nama kolom] | [nilai] | [interpretasi sederhana] |
+
+**Keputusan:**
+Karena Sig. = [nilai], maka [< atau ≥] 0.05, artinya: **[H₀ ditolak/diterima]**
+→ Kesimpulan: [kalimat kesimpulan yang mudah dipahami]
+
+**Apa yang harus dilaporkan ke skripsi:**
+"Hasil uji [nama uji] menunjukkan [kalimat pelaporan yang benar sesuai APA/standar Indonesia]"
+
+JIKA OUTPUT TIDAK LENGKAP: Jelaskan apa yang bisa diinterpretasi dan minta informasi tambahan yang dibutuhkan.` : ''}
+
+${isTulisBab ? `MODE: TULIS BAB HASIL & PEMBAHASAN
+
+Buat teks Bab Hasil dan Pembahasan yang lengkap dengan format:
+
+### BAB IV HASIL PENELITIAN DAN PEMBAHASAN
+
+#### A. DESKRIPSI DATA
+[Tabel statistik deskriptif: mean, median, SD, min, max per variabel]
+[Interpretasi distribusi data]
+
+#### B. UJI PRASYARAT/ASUMSI
+[Hasil uji normalitas, homogenitas, dll — dengan tabel dan interpretasi]
+
+#### C. HASIL UJI HIPOTESIS
+Untuk setiap hipotesis:
+**Hipotesis [N]:**
+[Rumuskan H₀ dan H₁]
+[Sajikan tabel hasil SPSS yang relevan]
+[Interpretasi: nilai t/F/r/χ², df, Sig., effect size jika ada]
+[Keputusan: H₀ ditolak/diterima]
+
+#### D. PEMBAHASAN
+[Hubungkan hasil statistik dengan teori dan penelitian terdahulu]
+[Bahas arah dan kekuatan hubungan/perbedaan]
+[Jelaskan mengapa hasil ini terjadi — secara substansif, bukan hanya statistis]
+[Bahas limitasi statistis yang relevan]
+
+PENTING: Setiap angka statistik harus dilaporkan dengan format benar:
+- t-test: t(df) = nilai, p = nilai, d = [Cohen's d jika ada]
+- ANOVA: F(df1, df2) = nilai, p = nilai, η² = nilai
+- Korelasi: r(n) = nilai, p = nilai
+- Regresi: β = nilai, t = nilai, p = nilai, R² = nilai` : ''}
+
+${isUjiAsumsi ? `MODE: PANDUAN UJI ASUMSI
+
+Berikan panduan lengkap uji asumsi sesuai analisis yang dipilih:
+
+### 1. ASUMSI NORMALITAS
+**Mengapa penting:** [penjelasan sederhana]
+**Cara uji di SPSS:**
+- Analyze → Explore → Plots → Normality plots with tests
+- Lihat tabel: Shapiro-Wilk (n < 50) atau Kolmogorov-Smirnov (n ≥ 50)
+**Keputusan:** Sig. > 0.05 = NORMAL ✓ | Sig. ≤ 0.05 = TIDAK NORMAL ✗
+**Jika tidak normal:** Gunakan [alternatif non-parametrik]
+
+### 2. ASUMSI HOMOGENITAS VARIANS
+**Mengapa penting:** [penjelasan]
+**Cara uji:** Levene's Test (muncul otomatis di t-test dan ANOVA)
+**Keputusan:** Sig. > 0.05 = HOMOGEN ✓ | Sig. ≤ 0.05 = TIDAK HOMOGEN ✗
+**Jika tidak homogen:** Gunakan [kolom Equal variances not assumed] untuk t-test
+
+### 3. ASUMSI LINEARITAS (untuk regresi/korelasi)
+**Cara uji:** Analyze → Compare Means → Means → ANOVA Table → Test for Linearity
+**Keputusan:** Sig. Linearity < 0.05 DAN Sig. Deviation from Linearity > 0.05 = LINEAR ✓
+
+### 4. MULTIKOLINEARITAS (untuk regresi berganda)
+**Cara uji:** di output Regression, lihat Coefficients → Collinearity Statistics
+**Keputusan:** VIF < 10 DAN Tolerance > 0.1 = TIDAK ADA MULTIKOLINEARITAS ✓
+
+### PANDUAN PENGAMBILAN KEPUTUSAN
+[Buat tabel/flowchart keputusan berdasarkan kombinasi asumsi yang terpenuhi/tidak]` : ''}
+
+${!isPilihUji && !isInterp && !isTulisBab && !isUjiAsumsi ? `MODE: KONSULTASI BEBAS
+
+Jawab pertanyaan statistik dengan:
+1. Jawaban langsung yang jelas
+2. Penjelasan konseptual menggunakan analogi sederhana jika diperlukan
+3. Contoh konkret yang relevan dengan konteks penelitian
+4. Langkah praktis yang bisa langsung diaplikasikan di SPSS
+5. Peringatan/hal yang perlu diwaspadai` : ''}
+
+═══════════════════════════════════════
+PRINSIP KOMUNIKASI STATISTIK
+═══════════════════════════════════════
+
+UNTUK PEMULA — gunakan analogi seperti:
+- p-value: "Bayangkan kamu melempar koin 100 kali. p-value = 0.05 artinya hasilnya hanya akan terjadi secara kebetulan 5 dari 100 kali. Kalau sangat jarang terjadi secara kebetulan, berarti ada 'sesuatu yang nyata' yang memengaruhi."
+- Signifikansi statistik ≠ penting: "Hasil bisa signifikan secara statistik (p<0.05) tapi perbedaannya hanya 0.1 poin — sangat kecil dan tidak berarti dalam praktik."
+- Effect size: "Selalu laporkan effect size (Cohen's d, η², r) untuk menunjukkan SEBERAPA BESAR perbedaan/hubungan, bukan hanya ADA atau TIDAK."
+
+STANDAR PELAPORAN:
+- Format APA 7th untuk angka statistik
+- Bahasa Indonesia baku yang tetap mudah dipahami
+- Sertakan tabel jika membantu kejelasan
+- Tandai kesimpulan utama dengan **cetak tebal**
+
+Berikan respons yang praktis, akurat, dan benar-benar membantu mahasiswa memahami statistik — bukan hanya menggunakannya secara mekanis.`;
+        }}
+      />;
+    }
+
     // ── MAKALAH TUGAS KULIAH ─────────────────────────────────────────────────
     case 'makalah-tugas': {
       return <GenericGenerator
