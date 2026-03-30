@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { useAuth, createCheckoutSession } from "@workspace/replit-auth-web";
+import { useAuth, useSubscription, createMayarPayment } from "@workspace/replit-auth-web";
 import { Link } from "wouter";
 import {
   Zap, BookOpen, Brain, Target, CheckCircle2, Star, ArrowRight, Users,
@@ -357,32 +357,35 @@ const PLAN_META: Record<UpgradePlan, { price: string; color: string; icon: React
 
 function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => void }) {
   const { isAuthenticated, login } = useAuth();
+  const { subscription } = useSubscription();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [showEarlyAccess, setShowEarlyAccess] = useState(false);
   const meta = PLAN_META[plan];
 
-  const handleCheckout = async () => {
-    if (!isAuthenticated) {
-      login();
-      return;
-    }
+  const mayarEnabled = subscription?.mayarEnabled ?? false;
+  const adminWa = subscription?.adminWhatsapp;
+
+  const handleMayarPay = async () => {
+    if (!isAuthenticated) { login(); return; }
     setLoading(true);
     setError("");
-    const result = await createCheckoutSession(plan.toLowerCase());
+    const result = await createMayarPayment(plan.toLowerCase());
     if ("url" in result && result.url) {
       window.location.href = result.url;
       return;
     }
-    const err = "error" in result ? result.error : "Terjadi kesalahan";
-    if (err.toLowerCase().includes("not configured") || err.toLowerCase().includes("price")) {
-      setShowEarlyAccess(true);
-    } else {
-      setError(err);
-    }
+    setError("error" in result ? result.error : "Terjadi kesalahan saat membuat link pembayaran.");
     setLoading(false);
+  };
+
+  const handleWaContact = () => {
+    const waNum = (adminWa ?? "").replace(/[^0-9]/g, "");
+    const msg = encodeURIComponent(
+      `Halo, saya ingin berlangganan Paket ${plan} Penulis Cerdas (${meta.price}/bulan). Mohon info pembayaran selanjutnya. Terima kasih.`
+    );
+    window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank");
   };
 
   const handleEarlyAccessSubmit = (e: React.FormEvent) => {
@@ -390,8 +393,7 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
     if (!email.trim()) return;
     const key = "upgrade_interest";
     const existing = JSON.parse(localStorage.getItem(key) || "[]") as { email: string; plan: string }[];
-    const alreadyExists = existing.some((x) => x.email === email.trim() && x.plan === plan);
-    if (!alreadyExists) {
+    if (!existing.some((x) => x.email === email.trim() && x.plan === plan)) {
       localStorage.setItem(key, JSON.stringify([...existing, { email: email.trim(), plan }]));
     }
     setSubmitted(true);
@@ -417,7 +419,7 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
           </div>
           <div>
             <p className="font-bold text-gray-900 text-lg">Paket {plan}</p>
-            <p className="text-sm text-gray-500">{meta.price}</p>
+            <p className="text-sm text-gray-500">{meta.price}/bulan</p>
           </div>
         </div>
 
@@ -426,41 +428,14 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
             <div className="w-16 h-16 bg-teal-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8 text-teal-500" />
             </div>
-            <h3 className="font-bold text-gray-900 text-lg mb-2">Kamu sudah terdaftar!</h3>
+            <h3 className="font-bold text-gray-900 text-lg mb-2">Permintaan diterima!</h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-5">
-              Kami akan mengirim notifikasi ke <strong>{email}</strong> saat pembayaran diluncurkan.
-              Pengguna early access mendapat <strong>harga spesial 30–50% lebih hemat</strong>.
+              Tim kami akan menghubungi <strong>{email}</strong> untuk konfirmasi aktivasi paket.
             </p>
             <button onClick={onClose} className="px-6 py-2.5 bg-teal-500 text-white rounded-xl text-sm font-semibold hover:bg-teal-600 transition-colors">
-              Lanjut ke Studio
+              Kembali ke Studio
             </button>
           </div>
-        ) : showEarlyAccess ? (
-          <>
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
-              <p className="text-amber-800 text-xs font-semibold">🎯 Pembayaran segera hadir — daftar untuk harga early access terkunci</p>
-            </div>
-            <form onSubmit={handleEarlyAccessSubmit} className="space-y-3">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Email untuk notifikasi</label>
-                <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2.5 focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-100 transition-all">
-                  <Mail className="w-4 h-4 text-gray-400 shrink-0" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nama@email.com"
-                    className="flex-1 bg-transparent outline-none text-sm text-gray-900 placeholder:text-gray-400"
-                  />
-                </div>
-              </div>
-              <button type="submit" className={cn("w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg", meta.color)}>
-                Daftar Early Access
-              </button>
-              <p className="text-center text-xs text-gray-400">Tidak ada spam. Kami hanya mengirim notifikasi peluncuran.</p>
-            </form>
-          </>
         ) : (
           <>
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-5">
@@ -481,28 +456,76 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
               </div>
             )}
 
-            <button
-              onClick={handleCheckout}
-              disabled={loading}
-              className={cn(
-                "w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg flex items-center justify-center gap-2",
-                meta.color,
-                loading && "opacity-70 cursor-not-allowed"
-              )}
-            >
-              {loading ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  Menyiapkan pembayaran...
-                </>
-              ) : (
-                <>
-                  <CreditCard className="w-4 h-4" />
-                  {isAuthenticated ? `Berlangganan Paket ${plan}` : "Masuk untuk Berlangganan"}
-                </>
-              )}
-            </button>
-            <p className="text-center text-xs text-gray-400 mt-2">Pembayaran aman via Stripe · Kartu debit/kredit · Batalkan kapan saja</p>
+            {mayarEnabled ? (
+              <>
+                <button
+                  onClick={handleMayarPay}
+                  disabled={loading}
+                  className={cn(
+                    "w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg flex items-center justify-center gap-2",
+                    meta.color,
+                    loading && "opacity-70 cursor-not-allowed"
+                  )}
+                >
+                  {loading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                      Menyiapkan pembayaran...
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="w-4 h-4" />
+                      {isAuthenticated ? `Bayar Paket ${plan} via Mayar.id` : "Masuk untuk Berlangganan"}
+                    </>
+                  )}
+                </button>
+                <p className="text-center text-xs text-gray-400 mt-2">
+                  Pembayaran aman via Mayar.id · QRIS · Transfer Bank · E-Wallet
+                </p>
+              </>
+            ) : adminWa ? (
+              <>
+                <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-4">
+                  <p className="text-green-800 text-xs font-semibold">💬 Pembayaran manual via WhatsApp — konfirmasi dalam 1×24 jam</p>
+                </div>
+                <button
+                  onClick={handleWaContact}
+                  className="w-full py-3 rounded-xl font-semibold text-white text-sm bg-green-500 hover:bg-green-600 transition-all shadow-lg flex items-center justify-center gap-2"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Hubungi via WhatsApp
+                </button>
+                <p className="text-center text-xs text-gray-400 mt-2">
+                  Kirim bukti transfer ke admin — paket aktif setelah dikonfirmasi
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
+                  <p className="text-amber-800 text-xs font-semibold">🎯 Pembayaran segera hadir — daftar untuk harga early access terkunci</p>
+                </div>
+                <form onSubmit={handleEarlyAccessSubmit} className="space-y-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Email untuk notifikasi</label>
+                    <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2.5 focus-within:border-teal-400 focus-within:ring-2 focus-within:ring-teal-100 transition-all">
+                      <Mail className="w-4 h-4 text-gray-400 shrink-0" />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="nama@email.com"
+                        className="flex-1 bg-transparent outline-none text-sm text-gray-900 placeholder:text-gray-400"
+                      />
+                    </div>
+                  </div>
+                  <button type="submit" className={cn("w-full py-3 rounded-xl font-semibold text-white text-sm transition-all shadow-lg", meta.color)}>
+                    Daftar Early Access
+                  </button>
+                  <p className="text-center text-xs text-gray-400">Tidak ada spam. Kami hanya mengirim notifikasi peluncuran.</p>
+                </form>
+              </>
+            )}
           </>
         )}
       </motion.div>

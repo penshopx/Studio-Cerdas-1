@@ -7,7 +7,8 @@ export interface SubscriptionInfo {
   trialEndsAt: string | null;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
-  stripeEnabled: boolean;
+  mayarEnabled: boolean;
+  adminWhatsapp: string | null;
 }
 
 interface SubscriptionState {
@@ -66,9 +67,9 @@ export function useSubscription(): SubscriptionState {
   return { subscription, isLoading, refetch, isTrialExpired, isActive, isPaid };
 }
 
-export async function createCheckoutSession(plan: string): Promise<{ url: string } | { error: string }> {
+export async function createMayarPayment(plan: string): Promise<{ url: string } | { error: string }> {
   try {
-    const res = await fetch("/api/payments/create-checkout-session", {
+    const res = await fetch("/api/payments/create-payment", {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },

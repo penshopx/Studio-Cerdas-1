@@ -1,8 +1,7 @@
 import { Router, type IRouter, type Request, type Response } from "express";
-import { db, subscriptionsTable, usersTable } from "@workspace/db";
+import { db, subscriptionsTable, usersTable, paymentRequestsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
-import { getStripe, isStripeEnabled, PLAN_PRICE_IDS, PLAN_LABELS } from "../lib/stripe.js";
-import type Stripe from "stripe";
+import { isMayarEnabled, createMayarSinglePayment, PLAN_AMOUNTS, PLAN_LABELS } from "../lib/mayar.js";
 
 const router: IRouter = Router();
 
@@ -73,7 +72,7 @@ router.get("/subscription", async (req: Request, res: Response) => {
 
   if (sub.plan === "trial" && sub.trialEndsAt && sub.trialEndsAt < now) {
     effectivePlan = "trial";
-    effectiveStatus = "inactive";
+    effectiveStatus = "inactive" as any;
   }
 
   res.json({
@@ -83,216 +82,120 @@ router.get("/subscription", async (req: Request, res: Response) => {
     trialEndsAt: sub.trialEndsAt?.toISOString() ?? null,
     currentPeriodEnd: sub.currentPeriodEnd?.toISOString() ?? null,
     cancelAtPeriodEnd: sub.cancelAtPeriodEnd,
-    stripeEnabled: isStripeEnabled(),
+    mayarEnabled: isMayarEnabled(),
+    adminWhatsapp: process.env.ADMIN_WHATSAPP ?? null,
   });
 });
 
-router.post("/payments/create-checkout-session", async (req: Request, res: Response) => {
+router.post("/payments/create-payment", async (req: Request, res: Response) => {
   if (!req.isAuthenticated()) {
     res.status(401).json({ error: "Unauthorized" });
     return;
   }
 
-  if (!isStripeEnabled()) {
-    res.status(503).json({ error: "Payment gateway not configured. Please contact support." });
+  if (!isMayarEnabled()) {
+    res.status(503).json({ error: "Payment gateway not configured" });
     return;
   }
 
   const { plan } = req.body as { plan?: string };
-  if (!plan || !PLAN_PRICE_IDS[plan]) {
-    res.status(400).json({ error: `Invalid plan or price not configured for: ${plan}` });
+  if (!plan || !PLAN_AMOUNTS[plan]) {
+    res.status(400).json({ error: `Plan tidak valid: ${plan}` });
     return;
   }
 
-  const priceId = PLAN_PRICE_IDS[plan];
-  if (!priceId) {
-    res.status(400).json({ error: `Stripe price ID not set for plan: ${plan}` });
-    return;
-  }
+  const [user] = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.id, req.user.id))
+    .limit(1);
 
-  const stripe = getStripe();
   const origin = getOrigin(req);
   const basePath = getBasePath(req);
+  const redirectUrl = `${origin}${basePath}/studio?payment=success&plan=${plan}`;
 
   try {
-    const [sub] = await db
-      .select()
-      .from(subscriptionsTable)
-      .where(eq(subscriptionsTable.userId, req.user.id))
-      .limit(1);
-
-    let customerId = sub?.stripeCustomerId ?? undefined;
-
-    if (!customerId) {
-      const [user] = await db
-        .select()
-        .from(usersTable)
-        .where(eq(usersTable.id, req.user.id))
-        .limit(1);
-
-      const customer = await stripe.customers.create({
-        email: user?.email ?? undefined,
-        name: [user?.firstName, user?.lastName].filter(Boolean).join(" ") || undefined,
-        metadata: { userId: req.user.id },
-      });
-      customerId = customer.id;
-
-      if (sub) {
-        await db
-          .update(subscriptionsTable)
-          .set({ stripeCustomerId: customerId })
-          .where(eq(subscriptionsTable.userId, req.user.id));
-      }
-    }
-
-    const session = await stripe.checkout.sessions.create({
-      customer: customerId,
-      payment_method_types: ["card"],
-      line_items: [{ price: priceId, quantity: 1 }],
-      mode: "subscription",
-      success_url: `${origin}${basePath}/studio?payment=success&plan=${plan}`,
-      cancel_url: `${origin}${basePath}/?payment=cancelled`,
-      metadata: { userId: req.user.id, plan },
-      subscription_data: {
-        metadata: { userId: req.user.id, plan },
-      },
+    const payment = await createMayarSinglePayment({
+      name: [user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.username || "Pengguna",
+      email: user?.email ?? "",
+      plan,
+      redirectUrl,
     });
 
-    res.json({ url: session.url });
+    await db.insert(paymentRequestsTable).values({
+      userId: req.user.id,
+      plan: plan as any,
+      amount: PLAN_AMOUNTS[plan],
+      status: "pending",
+      mayarPaymentId: payment.id,
+      mayarPaymentLink: payment.link,
+    });
+
+    res.json({ url: payment.link, paymentId: payment.id });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error";
-    res.status(500).json({ error: `Failed to create checkout session: ${message}` });
+    res.status(500).json({ error: `Gagal membuat link pembayaran: ${message}` });
   }
 });
 
-router.post(
-  "/payments/webhook",
-  async (req: Request, res: Response) => {
-    const sig = req.headers["stripe-signature"] as string;
-    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+router.post("/payments/mayar-webhook", async (req: Request, res: Response) => {
+  const body = req.body as {
+    event?: string;
+    data?: {
+      id?: string;
+      customerEmail?: string;
+      amount?: number;
+    };
+  };
 
-    if (!webhookSecret) {
-      res.status(400).json({ error: "Webhook secret not configured" });
-      return;
-    }
+  const eventType = body?.event;
+  const paymentId = body?.data?.id;
 
-    let event: Stripe.Event;
+  if (!eventType || !paymentId) {
+    res.status(400).json({ error: "Invalid webhook payload" });
+    return;
+  }
+
+  if (eventType === "transaction.paid" || eventType === "single_payment.paid") {
     try {
-      const stripe = getStripe();
-      event = stripe.webhooks.constructEvent(req.body as Buffer, sig, webhookSecret);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Unknown error";
-      res.status(400).json({ error: `Webhook signature verification failed: ${message}` });
-      return;
-    }
+      const [payReq] = await db
+        .select()
+        .from(paymentRequestsTable)
+        .where(eq(paymentRequestsTable.mayarPaymentId, paymentId))
+        .limit(1);
 
-    try {
-      await handleStripeEvent(event);
-      res.json({ received: true });
+      if (!payReq) {
+        res.status(200).json({ received: true, note: "Payment request not found" });
+        return;
+      }
+
+      await db
+        .update(paymentRequestsTable)
+        .set({ status: "paid" })
+        .where(eq(paymentRequestsTable.mayarPaymentId, paymentId));
+
+      const now = new Date();
+      const periodEnd = new Date(now);
+      periodEnd.setMonth(periodEnd.getMonth() + 1);
+
+      await db
+        .update(subscriptionsTable)
+        .set({
+          plan: payReq.plan,
+          status: "active",
+          currentPeriodStart: now,
+          currentPeriodEnd: periodEnd,
+          cancelAtPeriodEnd: false,
+        })
+        .where(eq(subscriptionsTable.userId, payReq.userId));
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unknown error";
       res.status(500).json({ error: `Webhook handler error: ${message}` });
+      return;
     }
-  },
-);
-
-async function handleStripeEvent(event: Stripe.Event): Promise<void> {
-  switch (event.type) {
-    case "checkout.session.completed": {
-      const session = event.data.object as Stripe.Checkout.Session;
-      const userId = session.metadata?.userId;
-      const plan = session.metadata?.plan;
-
-      if (!userId || !plan) return;
-
-      const stripeSubscriptionId =
-        typeof session.subscription === "string"
-          ? session.subscription
-          : session.subscription?.id;
-
-      if (!stripeSubscriptionId) return;
-
-      const stripe = getStripe();
-      const stripeSub = await stripe.subscriptions.retrieve(stripeSubscriptionId);
-
-      await db
-        .update(subscriptionsTable)
-        .set({
-          plan: plan as any,
-          status: "active",
-          stripeSubscriptionId,
-          stripePriceId: stripeSub.items.data[0]?.price.id ?? null,
-          stripeCustomerId:
-            typeof session.customer === "string" ? session.customer : session.customer?.id ?? null,
-          currentPeriodStart: new Date(stripeSub.current_period_start * 1000),
-          currentPeriodEnd: new Date(stripeSub.current_period_end * 1000),
-          cancelAtPeriodEnd: stripeSub.cancel_at_period_end,
-        })
-        .where(eq(subscriptionsTable.userId, userId));
-      break;
-    }
-
-    case "customer.subscription.updated": {
-      const stripeSub = event.data.object as Stripe.Subscription;
-      const userId = stripeSub.metadata?.userId;
-      if (!userId) return;
-
-      const plan = (stripeSub.metadata?.plan as any) ?? "pro";
-      const statusMap: Record<string, string> = {
-        active: "active",
-        past_due: "past_due",
-        canceled: "cancelled",
-        incomplete: "incomplete",
-        trialing: "active",
-        incomplete_expired: "cancelled",
-        unpaid: "past_due",
-        paused: "inactive",
-      };
-
-      await db
-        .update(subscriptionsTable)
-        .set({
-          plan,
-          status: (statusMap[stripeSub.status] ?? "active") as any,
-          currentPeriodStart: new Date(stripeSub.current_period_start * 1000),
-          currentPeriodEnd: new Date(stripeSub.current_period_end * 1000),
-          cancelAtPeriodEnd: stripeSub.cancel_at_period_end,
-        })
-        .where(eq(subscriptionsTable.userId, userId));
-      break;
-    }
-
-    case "customer.subscription.deleted": {
-      const stripeSub = event.data.object as Stripe.Subscription;
-      const userId = stripeSub.metadata?.userId;
-      if (!userId) return;
-
-      await db
-        .update(subscriptionsTable)
-        .set({ plan: "trial", status: "cancelled", stripeSubscriptionId: null, cancelAtPeriodEnd: false })
-        .where(eq(subscriptionsTable.userId, userId));
-      break;
-    }
-
-    case "invoice.payment_failed": {
-      const invoice = event.data.object as Stripe.Invoice;
-      const subscriptionId =
-        typeof invoice.subscription === "string"
-          ? invoice.subscription
-          : invoice.subscription?.id;
-
-      if (!subscriptionId) return;
-
-      await db
-        .update(subscriptionsTable)
-        .set({ status: "past_due" })
-        .where(eq(subscriptionsTable.stripeSubscriptionId, subscriptionId));
-      break;
-    }
-
-    default:
-      break;
   }
-}
+
+  res.status(200).json({ received: true });
+});
 
 export { router as paymentsRouter };

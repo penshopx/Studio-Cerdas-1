@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
+import { boolean, integer, pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
 import { usersTable } from "./auth";
 
 export const PLAN_VALUES = ["trial", "mahasiswa", "pro", "advance", "corporate"] as const;
@@ -11,6 +11,13 @@ export const PLAN_LABELS: Record<Plan, string> = {
   pro: "Pro",
   advance: "Advance",
   corporate: "Corporate",
+};
+
+export const PLAN_AMOUNTS: Record<string, number> = {
+  mahasiswa: 49000,
+  pro: 99000,
+  advance: 199000,
+  corporate: 299000,
 };
 
 export const SUBSCRIPTION_STATUS_VALUES = [
@@ -44,5 +51,26 @@ export const subscriptionsTable = pgTable("subscriptions", {
     .$onUpdate(() => new Date()),
 });
 
+export const PAYMENT_REQUEST_STATUS_VALUES = ["pending", "paid", "failed", "expired"] as const;
+
+export const paymentRequestsTable = pgTable("payment_requests", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id")
+    .notNull()
+    .references(() => usersTable.id, { onDelete: "cascade" }),
+  plan: varchar("plan", { enum: PLAN_VALUES }).notNull(),
+  amount: integer("amount").notNull(),
+  status: varchar("status", { enum: PAYMENT_REQUEST_STATUS_VALUES }).notNull().default("pending"),
+  mayarPaymentId: varchar("mayar_payment_id").unique(),
+  mayarPaymentLink: varchar("mayar_payment_link"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
+
 export type Subscription = typeof subscriptionsTable.$inferSelect;
 export type InsertSubscription = typeof subscriptionsTable.$inferInsert;
+export type PaymentRequest = typeof paymentRequestsTable.$inferSelect;
+export type InsertPaymentRequest = typeof paymentRequestsTable.$inferInsert;

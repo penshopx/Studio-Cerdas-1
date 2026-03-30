@@ -102,7 +102,7 @@ A full-featured academic and fiction writing assistant web app. It is a **prompt
 **Landing Page (`src/pages/LandingPage.tsx`):**
 - Conversion-focused marketing page in Indonesian
 - Sections: Hero (stats bar) → Problem → Solution/How-it-works → Features → AI Demo → Testimonials → Pricing → Final CTA → Footer
-- Pricing display (Gratis / Pro / Lifetime) — no real payment gateway yet; early-bird signup
+- Pricing: Paket Trial/Mahasiswa/Pro/Advance/Corporate — pembayaran via Mayar.id (set `MAYAR_API_KEY`) atau WhatsApp manual (`ADMIN_WHATSAPP`), fallback early-access signup
 - Auth-aware: shows "Buka Studio" if logged in, otherwise "Masuk" + "Daftar Gratis"
 - Login CTA redirects to `/api/login?returnTo=<BASE_URL>/studio` (goes to studio after auth)
 
@@ -149,6 +149,9 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
 - App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
 - Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
+- **Payment routes** (`src/routes/payments.ts`): `GET /api/subscription` (returns plan/status/trial info + `mayarEnabled` + `adminWhatsapp`); `POST /api/payments/create-payment` (creates Mayar.id single-payment link, stores in `payment_requests` table); `POST /api/payments/mayar-webhook` (handles `transaction.paid` / `single_payment.paid` events → activates subscription). Payment lib: `src/lib/mayar.ts`.
+- **Subscription flow**: On first login, `ensureTrialSubscription()` creates a 7-day trial. User upgrades via Mayar.id checkout (when `MAYAR_API_KEY` set) or WhatsApp manual payment (`ADMIN_WHATSAPP` set), fallback shows early-access email form.
+- **NOTE**: Stripe was removed (not familiar in Indonesia). Use Mayar.id instead. Do NOT re-add Stripe.
 - Depends on: `@workspace/db`, `@workspace/api-zod`
 - `pnpm --filter @workspace/api-server run dev` — run the dev server
 - `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
