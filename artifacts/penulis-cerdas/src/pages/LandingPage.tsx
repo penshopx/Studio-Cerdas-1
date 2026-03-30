@@ -83,12 +83,12 @@ const PERSONAS = [
     border: "border-amber-200",
     accent: "text-amber-600",
     badge: "bg-amber-100 text-amber-700",
-    desc: "Ebook, kelas online, dan konten profesional",
+    desc: "Konten profesional, industri kreatif & layanan publik",
     points: [
-      "Ebook & panduan siap jual dengan CTA per bab",
-      "Silabus kelas online berbasis transformasi peserta",
-      "Sales page kelas yang convert + materi webinar",
-      "Workbook & template profesional yang engaging",
+      "Asisten Profesional: 23 dept & 120+ peran (Perhotelan, Pariwisata, DKV, Film, Pemerintahan & lebih)",
+      "Ebook siap jual, silabus kelas online & sales page yang convert",
+      "Pakar Bidang Ilmu: 52 persona akademik dengan pengetahuan domain spesifik",
+      "Prompt langsung relevan untuk konteks kerja nyata di industri Anda",
     ],
   },
 ];
@@ -106,9 +106,9 @@ const FEATURES = [
   {
     icon: <Brain className="w-6 h-6" />,
     color: "text-violet-500", bg: "bg-violet-50",
-    title: "70+ AI Tools Terintegrasi",
-    desc: "Dari Wizard Ide hingga Audit Naskah.",
-    subs: ["25+ tools Akademik (Skripsi/Jurnal/Proposal/Tesis)", "15 tools Studio Dosen (Hibah, PKM, RPS, Buku Ajar)", "20+ tools Fiksi, Buku & Studio Kreator/Profesional"],
+    title: "100+ AI Tools Terintegrasi",
+    desc: "Dari Wizard Ide hingga Audit Naskah & Pakar Domain.",
+    subs: ["25+ tools Akademik + 52 Pakar Bidang Ilmu berpengetahuan domain spesifik", "15 tools Studio Dosen (Hibah, PKM, RPS, Buku Ajar)", "Asisten Profesional: 23 dept & 120+ peran — Perhotelan, Pariwisata, DKV, Film, Pemerintahan & lebih"],
   },
   {
     icon: <Microscope className="w-6 h-6" />,
@@ -154,7 +154,7 @@ const COMPARISONS = [
   { before: "Prompt ChatGPT dari nol, hasilnya generik & tidak relevan", after: "474+ prompt terstruktur + konteks proyekmu = hasil langsung pakai" },
   { before: "Lupa metodologi yang sudah diputuskan di bab 1 saat nulis bab 3", after: "Sistem keputusan terkunci — semua keputusan aktif di setiap prompt" },
   { before: "Proposal hibah DIKTI dikerjakan 2 minggu tapi masih ditolak reviewer", after: "Template hibah DIKTI/BRIN terstruktur — alignment skema + RAB langsung pakai" },
-  { before: "Buat silabus kelas online 3 hari, masih terasa tidak nyambung", after: "Generator silabus berbasis OBE — transformasi peserta terdefinisi dalam 1 jam" },
+  { before: "Butuh SOP hotel standar internasional atau policy brief pemerintah — bingung prompt-nya", after: "Asisten Profesional 23 departemen — pilih peran spesifik, prompt langsung relevan ke industri" },
 ];
 
 // ── HOW TO START ─────────────────────────────────────────────────────────────
@@ -260,6 +260,16 @@ const TESTIMONIALS = [
     text: "Studio Profesionalnya membantu banget untuk nulis konten yang lebih terstruktur. Promptnya langsung bisa dipakai tanpa banyak editing.",
     tag: "Studio Profesional",
   },
+  {
+    name: "Rizal Firmansyah", role: "Hotel Manager, Bali", avatar: "R", color: "bg-teal-700", stars: 5,
+    text: "Department Perhotelan & F&B di Asisten Profesional sangat relevan. Prompt untuk SOP service excellence, RevPAR strategy, dan MICE proposal langsung spesifik ke industri — tidak generik seperti ChatGPT biasa.",
+    tag: "Asisten Profesional",
+  },
+  {
+    name: "Andi Saputra", role: "Analis Kebijakan, Pemprov Jatim", avatar: "A", color: "bg-slate-600", stars: 5,
+    text: "Akhirnya ada tool yang 'ngerti' kebutuhan pemerintahan. Policy brief berbasis bukti, template APBDes, dan panduan Musdes — semuanya langsung relevan. Pakar Kebijakan Publiknya sangat terasa depth-nya.",
+    tag: "Pakar Bidang Ilmu",
+  },
 ];
 
 // ── FAQ ──────────────────────────────────────────────────────────────────────
@@ -282,7 +292,7 @@ const FAQS = [
   },
   {
     q: "Apakah bisa digunakan untuk menulis selain skripsi?",
-    a: "Ya! Studio memiliki 4 track utama: (1) Akademik — Skripsi, Jurnal, Proposal, Tesis/Disertasi; (2) Dosen — Hibah DIKTI/BRIN, PKM, RPS-OBE, Buku Ajar; (3) Fiksi & Buku — Novel, Cerpen, Buku Non-Fiksi; (4) Profesional & Kreator — Ebook siap jual, Silabus Kelas Online, Sales Page, Materi Webinar. Setiap track punya preset dan tools tersendiri yang disesuaikan.",
+    a: "Ya! Studio memiliki 4 track utama: (1) Akademik — Skripsi, Jurnal, Proposal, Tesis/Disertasi + 52 Pakar Bidang Ilmu dengan pengetahuan domain spesifik (Hukum, Teknik, Pariwisata, Film, DKV, Pemerintahan, Kuliner, dan 45+ bidang lainnya); (2) Dosen — Hibah DIKTI/BRIN, PKM, RPS-OBE, Buku Ajar; (3) Fiksi & Buku — Novel, Cerpen, Buku Non-Fiksi; (4) Profesional & Kreator — Asisten Profesional 23 departemen & 120+ peran (Perhotelan & F&B, Pariwisata & Destinasi, Pemerintahan & Kebijakan, DKV & Film, dan 19 departemen lainnya), ditambah Ebook, Silabus Kelas Online, Sales Page, dan Materi Webinar. Setiap track punya preset dan tools tersendiri yang disesuaikan.",
   },
   {
     q: "Bagaimana sistem 'keputusan terkunci' bekerja?",
@@ -304,10 +314,10 @@ const FAQS = [
 
 // ── STATS ────────────────────────────────────────────────────────────────────
 const STATS = [
-  { value: "70+", label: "Tools AI Terintegrasi" },
+  { value: "100+", label: "Tools AI Terintegrasi" },
   { value: "474+", label: "Prompt Siap Pakai" },
-  { value: "6", label: "Model AI Gratis" },
-  { value: "4", label: "Track Penulisan" },
+  { value: "52", label: "Pakar Bidang Ilmu" },
+  { value: "23", label: "Dept Profesional" },
 ];
 
 function PricingCell({ value }: { value: string | boolean }) {
@@ -556,7 +566,7 @@ export function LandingPage() {
             </motion.h1>
             <motion.p variants={fadeUp} className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8 leading-relaxed">
               Platform prompt AI pertama yang dirancang khusus untuk mahasiswa & penulis Indonesia.{" "}
-              <strong>70+ tools terintegrasi</strong> untuk Akademik, Dosen, Fiksi & Buku, serta Kreator/Profesional — Chaesa AI multi-model siap mendampingi.
+              <strong>100+ tools terintegrasi</strong> untuk Akademik, Dosen, Fiksi & Buku, serta Kreator/Profesional — 52 Pakar Bidang Ilmu, 23 Departemen Profesional, Chaesa AI multi-model siap mendampingi.
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
               {isAuthenticated ? (
@@ -1317,7 +1327,7 @@ export function LandingPage() {
                 </div>
                 <span className="font-bold text-white">Penulis Cerdas</span>
               </div>
-              <p className="text-sm text-gray-500 leading-relaxed">Platform AI untuk mahasiswa, dosen & penulis Indonesia. 70+ tools. 474+ prompt.</p>
+              <p className="text-sm text-gray-500 leading-relaxed">Platform AI untuk mahasiswa, dosen & penulis Indonesia. 100+ tools. 474+ prompt. 52 Pakar Bidang Ilmu. 23 departemen profesional.</p>
             </div>
             <div>
               <div className="font-semibold text-white text-sm mb-3">Platform</div>
