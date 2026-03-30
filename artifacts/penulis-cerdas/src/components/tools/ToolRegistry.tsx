@@ -7613,7 +7613,813 @@ Susun proposal lengkap dengan struktur:
 SURAT PENGANTAR KE PENERBIT`)}
       />;
 
-    // ── SLR TOOLKIT ──────────────────────────────────────────────────────────
+    // ── DOSEN: HIBAH PENELITIAN ───────────────────────────────────────────────
+
+    case 'proposal-hibah':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Proposal Hibah Penelitian"
+        description="Susun proposal hibah penelitian DIKTI/BRIN siap submit — dari latar belakang urgensi hingga RAB yang meyakinkan reviewer."
+        badge="Mulai di sini"
+        tips={[
+          "Reviewer hibah membaca ratusan proposal — buat 2 paragraf pertama (urgensi + novelty) yang langsung menarik perhatian.",
+          "State of the art yang kuat: tunjukkan 'di sinilah posisi saya di peta keilmuan global' — bukan sekadar daftar referensi.",
+          "RAB yang realistis menunjukkan kompetensi peneliti — hindari anggaran terlalu rendah (tidak kredibel) atau terlalu tinggi (tidak efisien)."
+        ]}
+        fields={[
+          {
+            id: 'skema', label: 'Skema Hibah',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Penelitian Dasar (PD) — DIKTI', label: 'Penelitian Dasar (PD) — DIKTI' },
+              { value: 'Penelitian Terapan (PT) — DIKTI', label: 'Penelitian Terapan (PT) — DIKTI' },
+              { value: 'Penelitian Pengembangan (PP) — DIKTI', label: 'Penelitian Pengembangan (PP) — DIKTI' },
+              { value: 'Penelitian Dasar Kompetitif Nasional (PDKN) — BRIN', label: 'Penelitian Dasar Kompetitif Nasional (PDKN) — BRIN' },
+              { value: 'Hibah LPDP — Riset Inovatif-Produktif (RISPRO)', label: 'Hibah LPDP — Riset Inovatif-Produktif (RISPRO)' },
+              { value: 'Penelitian Internal Perguruan Tinggi', label: 'Penelitian Internal Perguruan Tinggi' },
+              { value: 'Hibah Kolaborasi Internasional', label: 'Hibah Kolaborasi Internasional' },
+            ]
+          },
+          {
+            id: 'judul', label: 'Judul Penelitian',
+            placeholder: 'Contoh: Pengembangan Model Deteksi Dini Stunting Berbasis Machine Learning pada Data Posyandu di Kabupaten X',
+            isTextarea: false,
+            hint: 'Judul yang baik: spesifik, mengandung metode/pendekatan, dan target lokus/populasi.'
+          },
+          {
+            id: 'bidang', label: 'Bidang Ilmu & Kluster TKT',
+            placeholder: 'Contoh: Kesehatan Masyarakat / TKT 3–4 (Penelitian Terapan)',
+            isTextarea: false
+          },
+          {
+            id: 'latar_belakang', label: 'Latar Belakang & Permasalahan',
+            placeholder: 'Jelaskan kondisi saat ini, data/fakta yang menunjukkan urgensi, dan gap penelitian yang akan diisi oleh proposal ini.',
+            isTextarea: true,
+            hint: 'Sertakan data statistik atau fakta empiris yang mendukung urgensi penelitian.'
+          },
+          {
+            id: 'novelty', label: 'Novelty & Kontribusi Keilmuan',
+            placeholder: 'Apa yang baru dari penelitian ini? Apa kontribusi terhadap state of the art? Mengapa penelitian ini belum pernah dilakukan?',
+            isTextarea: true
+          },
+          {
+            id: 'metode_ringkas', label: 'Pendekatan & Metodologi (ringkas)',
+            placeholder: 'Contoh: Mixed methods — kuantitatif (machine learning dengan dataset 5000 balita) + kualitatif (FGD 3 puskesmas). Durasi 2 tahun.',
+            isTextarea: false
+          },
+          {
+            id: 'luaran', label: 'Target Luaran Wajib & Tambahan',
+            placeholder: 'Contoh: Luaran wajib: 1 artikel jurnal Scopus Q2. Luaran tambahan: prototipe sistem, HKI, buku referensi.',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan proposal hibah penelitian yang komprehensif dan kompetitif untuk skema berikut:
+
+SKEMA: ${i.skema || 'Penelitian Terapan DIKTI'}
+JUDUL: ${i.judul || '—'}
+BIDANG ILMU / TKT: ${i.bidang || '—'}
+LATAR BELAKANG: ${i.latar_belakang || '—'}
+NOVELTY: ${i.novelty || '—'}
+METODOLOGI: ${i.metode_ringkas || '—'}
+LUARAN: ${i.luaran || '—'}
+
+Susun proposal hibah dengan struktur berikut:
+
+1. RINGKASAN EKSEKUTIF (250 kata)
+   Sajikan inti proposal: urgensi, novelty, pendekatan, dan luaran dalam satu halaman yang meyakinkan reviewer
+
+2. LATAR BELAKANG & URGENSI (400–500 kata)
+   - Kondisi terkini didukung data statistik/fakta empiris
+   - Gap antara kondisi ideal dan realita (Das Sollen vs Das Sein)
+   - Dampak negatif jika masalah tidak diselesaikan
+   - Justifikasi mengapa penelitian ini urgent dilakukan sekarang
+
+3. STATE OF THE ART & PETA JALAN PENELITIAN
+   - Ringkasan 5–7 penelitian terkini yang relevan (format tabel: Peneliti, Tahun, Metode, Temuan, Celah)
+   - Posisi penelitian ini dalam peta keilmuan (apa yang melengkapi?)
+   - Peta jalan (roadmap) penelitian 5 tahun: tahun ini ada di mana?
+
+4. NOVELTY & KONTRIBUSI KEILMUAN
+   - Pernyataan novelty yang kuat dan spesifik (teoritis/metodologis/empiris)
+   - Kontribusi terhadap pengembangan ilmu
+   - Potensi dampak (scientifically dan practically)
+
+5. TUJUAN & PERTANYAAN PENELITIAN
+   - 1 tujuan utama + 2–3 tujuan spesifik
+   - Research questions yang terukur
+
+6. METODOLOGI PENELITIAN (detail)
+   - Paradigma dan pendekatan penelitian
+   - Desain dan tahapan penelitian (per tahun jika multitahun)
+   - Sumber data, populasi, dan teknik sampling
+   - Instrumen dan teknik pengumpulan data
+   - Teknik analisis data
+   - Indikator keberhasilan per tahap
+
+7. LUARAN PENELITIAN
+   - Luaran wajib (sesuai skema)
+   - Luaran tambahan dengan timeline realistis
+   - Indikator TKT (Tingkat Kesiapan Teknologi) jika relevan
+
+8. JADWAL PENELITIAN (tabel per bulan/kuartal)
+
+9. PERSONALIA PENELITIAN
+   - Ketua Peneliti (placeholder: nama, jabatan, keahlian relevan)
+   - Anggota Peneliti 1–2
+   - Mahasiswa yang dilibatkan
+
+10. GAMBARAN UMUM RAB (dalam tabel kategori)
+    Kategori: Honorarium (maks 30%), Bahan habis, Perjalanan, Sewa/jasa, Publikasi`)}
+        outputFormat={t(`PROPOSAL HIBAH PENELITIAN LENGKAP (10 bagian)
+Siap diedit dan dilengkapi data spesifik peneliti`)}
+      />;
+
+    case 'roadmap-penelitian':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Roadmap & State of the Art"
+        description="Petakan posisi penelitian Anda dalam roadmap 5 tahun — state of the art, novelty, dan kontribusi keilmuan yang meyakinkan reviewer hibah."
+        badge="Wajib Hibah"
+        tips={[
+          "Roadmap yang kuat menunjukkan bahwa peneliti punya VISI jangka panjang, bukan hanya satu proyek instan.",
+          "State of the art bukan sekadar daftar referensi — ini adalah argumen bahwa Anda tahu persis di mana lubang di literatur yang akan Anda isi.",
+          "Visualisasikan roadmap: Tahun 1 (fondasi) → Tahun 2 (pengembangan) → Tahun 3 (validasi/implementasi)."
+        ]}
+        fields={[
+          {
+            id: 'bidang', label: 'Bidang Penelitian & Topik Utama',
+            placeholder: 'Contoh: Kecerdasan Buatan untuk deteksi penyakit tropis di Indonesia',
+            isTextarea: false
+          },
+          {
+            id: 'penelitian_sebelumnya', label: 'Penelitian Sebelumnya (track record Anda)',
+            placeholder: 'Sebutkan penelitian/publikasi Anda sebelumnya yang relevan. Contoh:\n2022: Penelitian X → publikasi di jurnal Y → temuan Z\n2023: Penelitian A → prototipe B → luaran C',
+            isTextarea: true,
+            hint: 'Menunjukkan track record memperkuat kredibilitas roadmap.'
+          },
+          {
+            id: 'literatur_terkini', label: 'Literatur / Penelitian Terkini yang Relevan (5–10 judul)',
+            placeholder: 'Smith et al. (2023) — topik X — metode Y — temuan Z — gap: ...\nJones (2022) — ...',
+            isTextarea: true,
+            hint: 'Paste judul/abstrak artikel terkini, AI akan menyusunnya menjadi state of the art yang naratif.'
+          },
+          {
+            id: 'target_penelitian_ini', label: 'Target Penelitian Saat Ini (yang akan dihibahkan)',
+            placeholder: 'Apa yang ingin dicapai pada penelitian ini? Apa yang dihasilkan?',
+            isTextarea: true
+          },
+          {
+            id: 'visi_5tahun', label: 'Visi Penelitian 5 Tahun ke Depan',
+            placeholder: 'Contoh: Tahun 1: bangun dataset, Tahun 2: kembangkan model, Tahun 3: validasi klinis, Tahun 4–5: implementasi nasional + komersialisasi',
+            isTextarea: true
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan Roadmap Penelitian dan State of the Art yang komprehensif untuk keperluan proposal hibah:
+
+BIDANG PENELITIAN: ${i.bidang || '—'}
+TRACK RECORD PENELITIAN SEBELUMNYA: ${i.penelitian_sebelumnya || '—'}
+LITERATUR TERKINI: ${i.literatur_terkini || '—'}
+TARGET PENELITIAN INI: ${i.target_penelitian_ini || '—'}
+VISI 5 TAHUN: ${i.visi_5tahun || '—'}
+
+Susun dokumen roadmap & state of the art yang siap masuk ke proposal hibah:
+
+1. PETA KEILMUAN (State of the Art)
+   a. Narasi state of the art (400–500 kata) — perkembangan terkini bidang ini, siapa pemainnya, di mana konsensus, di mana debat, dan di mana celahnya
+   b. Tabel penelitian terdahulu:
+   | No | Peneliti (Tahun) | Topik/Judul | Metode | Temuan Kunci | Celah/Keterbatasan |
+   c. Analisis gap: theoretical gap, methodological gap, empirical gap, contextual gap
+   d. Pernyataan novelty: "Penelitian ini berbeda dari yang ada karena..."
+
+2. ROADMAP PENELITIAN (Peta Jalan)
+   a. Narasi roadmap: posisi penelitian ini dalam perjalanan riset peneliti (dari mana, sekarang di mana, ke mana)
+   b. Tabel roadmap visual (per tahun):
+   | Tahun | Fokus Penelitian | Metode | Luaran | TKT |
+   c. Keterkaitan antar penelitian: bagaimana setiap tahap membangun di atas tahap sebelumnya
+   d. Highlight penelitian hibah saat ini dalam roadmap keseluruhan
+
+3. KONTRIBUSI KEILMUAN
+   - Kontribusi teoritis (pengembangan teori/konsep baru)
+   - Kontribusi metodologis (pendekatan/metode baru)
+   - Kontribusi empiris (data/temuan baru untuk konteks Indonesia)
+   - Kontribusi praktis (manfaat nyata untuk masyarakat/industri/kebijakan)
+
+4. ARGUMEN KELAYAKAN PENELITI
+   Narasi singkat track record yang menunjukkan bahwa peneliti MAMPU melaksanakan penelitian ini (berbasis data yang diberikan)`)}
+        outputFormat={t(`1. PETA KEILMUAN / STATE OF THE ART (narasi + tabel + gap analysis)
+2. ROADMAP PENELITIAN (narasi + tabel per tahun)
+3. KONTRIBUSI KEILMUAN (4 dimensi)
+4. ARGUMEN KELAYAKAN PENELITI`)}
+      />;
+
+    case 'justifikasi-anggaran-hibah':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Justifikasi Anggaran Hibah (RAB)"
+        description="Susun Rencana Anggaran Biaya (RAB) yang detail dan terdefensikan — tiap pos disertai justifikasi ilmiah dan harga referensi pasar."
+        tips={[
+          "RAB yang baik: setiap baris anggaran bisa dijelaskan 'kenapa jumlah ini, kenapa harga ini, kenapa item ini penting untuk penelitian'.",
+          "Batas honorarium biasanya 30% dari total — sisanya untuk operasional penelitian (bahan, perjalanan, publikasi, dll.).",
+          "Cantumkan harga referensi yang realistis (e-katalog LKPP, harga pasar wajar) — reviewer akan menilai efisiensi anggaran."
+        ]}
+        fields={[
+          {
+            id: 'skema', label: 'Skema Hibah & Plafon Anggaran',
+            placeholder: 'Contoh: Penelitian Terapan DIKTI, plafon Rp 150.000.000 / tahun (2 tahun)',
+            isTextarea: false
+          },
+          {
+            id: 'judul', label: 'Judul Penelitian',
+            placeholder: 'Judul penelitian Anda',
+            isTextarea: false
+          },
+          {
+            id: 'metodologi', label: 'Metodologi & Kegiatan Utama',
+            placeholder: 'Contoh:\n- Survei lapangan ke 10 kabupaten (sampling 500 responden)\n- Pembelian dataset dari BPS\n- Sewa server GPU untuk training model ML (6 bulan)\n- Workshop validasi ahli (2 kali)\n- Uji coba sistem di 3 puskesmas\n- Publikasi artikel Scopus Q2 (open access)',
+            isTextarea: true,
+            hint: 'Semakin detail kegiatan, semakin akurat dan terdefensikan RAB-nya.'
+          },
+          {
+            id: 'durasi', label: 'Durasi Penelitian',
+            type: 'select', placeholder: '',
+            options: [
+              { value: '1 tahun (12 bulan)', label: '1 tahun (12 bulan)' },
+              { value: '2 tahun (24 bulan)', label: '2 tahun (24 bulan)' },
+              { value: '3 tahun (36 bulan)', label: '3 tahun (36 bulan)' },
+            ]
+          },
+          {
+            id: 'tim', label: 'Jumlah Tim Peneliti',
+            placeholder: 'Contoh: 1 ketua + 2 anggota + 2 mahasiswa S2 + 1 mahasiswa S1',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Susun Justifikasi Anggaran Biaya (RAB) yang komprehensif dan terdefensikan untuk penelitian berikut:
+
+SKEMA & PLAFON: ${i.skema || '—'}
+JUDUL: ${i.judul || '—'}
+METODOLOGI & KEGIATAN: ${i.metodologi || '—'}
+DURASI: ${i.durasi || '1 tahun'}
+TIM: ${i.tim || '—'}
+
+Buat RAB lengkap dengan struktur kategori standar DIKTI/BRIN:
+
+---
+FORMAT OUTPUT:
+
+RINGKASAN ANGGARAN (tabel per kategori):
+| Kategori | Tahun 1 (Rp) | Tahun 2 (Rp)* | Total (Rp) | % |
+
+---
+RINCIAN PER KATEGORI:
+
+1. HONORARIUM (maks 30% dari total)
+   Tabel: | Personil | Jabatan | Bulan | Jam/minggu | Standar/jam | Jumlah |
+   Catatan justifikasi: mengapa alokasi jam ini sesuai dengan beban kerja
+
+2. BAHAN HABIS PAKAI & PERALATAN
+   Tabel: | Item | Spesifikasi | Volume | Satuan | Harga Satuan | Total |
+   Justifikasi: kegunaan setiap item untuk kegiatan penelitian mana
+
+3. PERJALANAN
+   Tabel: | Tujuan | Keperluan | Personil | Frekuensi | Satuan | Harga | Total |
+   Justifikasi: mengapa perjalanan ini essential (bukan luxury)
+
+4. SEWA/JASA PIHAK KETIGA
+   Tabel: | Item | Spesifikasi | Durasi | Harga | Total |
+   Justifikasi: mengapa sewa lebih efisien daripada beli
+
+5. BIAYA PUBLIKASI & DISEMINASI
+   Tabel: | Kegiatan | Target | Biaya | Justifikasi |
+   (APC jurnal Scopus, seminar nasional/internasional, workshop, dll.)
+
+6. OVERHEAD / BIAYA PENGELOLAAN (jika diizinkan skema)
+
+---
+NARASI JUSTIFIKASI UMUM (250 kata)
+Jelaskan filosofi penyusunan anggaran: bagaimana setiap pos mendukung capaian target luaran, mengapa anggaran ini efisien dan efektif, dan bagaimana alokasi mencerminkan prioritas penelitian.
+
+*Jika multitahun, tampilkan per tahun dengan distribusi yang logis`)}
+        outputFormat={t(`RINGKASAN RAB (tabel per kategori + persentase)
+RINCIAN 5 KATEGORI (dengan justifikasi per item)
+NARASI JUSTIFIKASI UMUM`)}
+      />;
+
+    case 'laporan-hibah':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Laporan Kemajuan & Laporan Akhir Hibah"
+        description="Generate laporan kemajuan (70%) atau laporan akhir hibah — realisasi anggaran, capaian luaran, dan rencana tindak lanjut sesuai format DIKTI/BRIN."
+        tips={[
+          "Laporan kemajuan menunjukkan progress nyata — sertakan bukti konkret: draft artikel, data yang sudah dikumpulkan, foto kegiatan.",
+          "Jika ada kendala/keterlambatan, laporkan secara jujur disertai solusi — reviewer lebih menghargai transparansi daripada laporan yang 'terlalu sempurna'.",
+          "Capaian luaran wajib dilaporkan dengan URL/DOI jika sudah terbit, atau nomor submission jika sedang review."
+        ]}
+        fields={[
+          {
+            id: 'jenis_laporan', label: 'Jenis Laporan',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Laporan Kemajuan (70%) — Tengah Tahun', label: 'Laporan Kemajuan (70%) — Tengah Tahun' },
+              { value: 'Laporan Akhir (100%) — Akhir Tahun', label: 'Laporan Akhir (100%) — Akhir Tahun' },
+              { value: 'Laporan Akhir Multitahun — Tahun Terakhir', label: 'Laporan Akhir Multitahun — Tahun Terakhir' },
+            ]
+          },
+          {
+            id: 'judul', label: 'Judul Penelitian',
+            placeholder: 'Judul penelitian hibah Anda',
+            isTextarea: false
+          },
+          {
+            id: 'tujuan_luaran', label: 'Tujuan & Target Luaran yang Dijanjikan di Proposal',
+            placeholder: 'Sebutkan tujuan dan luaran yang dijanjikan di proposal awal:\n- Luaran wajib: artikel Scopus Q2\n- Luaran tambahan: prototipe sistem, modul pelatihan\n- Tujuan: mengembangkan model X untuk...',
+            isTextarea: true
+          },
+          {
+            id: 'capaian', label: 'Capaian & Progres Nyata Saat Ini',
+            placeholder: 'Jelaskan apa yang sudah dicapai:\n- Data: sudah dikumpulkan dari 300/500 responden\n- Artikel: sudah draft, target submit ke jurnal X bulan Agustus\n- Prototipe: sudah versi alpha, sedang uji coba\n- Kegiatan: workshop pertama selesai (25 peserta)',
+            isTextarea: true
+          },
+          {
+            id: 'realisasi_anggaran', label: 'Realisasi Anggaran (ringkas)',
+            placeholder: 'Contoh: Total anggaran Rp 150 juta. Terserap: Rp 98 juta (65%). Sisa: Rp 52 juta — akan digunakan untuk analisis data, biaya publikasi, dan seminar.',
+            isTextarea: false
+          },
+          {
+            id: 'kendala', label: 'Kendala & Solusi (opsional)',
+            placeholder: 'Contoh: Pengumpulan data di lapangan terlambat 1 bulan karena akses ke lokasi terbatas. Solusi: menambah enumerator dan memperpanjang periode survei.',
+            isTextarea: true
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan ${i.jenis_laporan || 'Laporan Kemajuan'} hibah penelitian yang komprehensif dan sesuai format DIKTI/BRIN:
+
+JUDUL: ${i.judul || '—'}
+JENIS LAPORAN: ${i.jenis_laporan || 'Laporan Kemajuan (70%)'}
+TUJUAN & LUARAN YANG DIJANJIKAN: ${i.tujuan_luaran || '—'}
+CAPAIAN SAAT INI: ${i.capaian || '—'}
+REALISASI ANGGARAN: ${i.realisasi_anggaran || '—'}
+KENDALA & SOLUSI: ${i.kendala || 'tidak ada kendala signifikan'}
+
+Susun laporan hibah dengan struktur berikut:
+
+1. RINGKASAN EKSEKUTIF (150 kata)
+   Capaian utama, status luaran, dan proyeksi penyelesaian
+
+2. PENDAHULUAN
+   - Latar belakang singkat (mengapa penelitian ini penting — ringkasan dari proposal)
+   - Tujuan penelitian dan pertanyaan penelitian
+   - Ruang lingkup penelitian periode pelaporan ini
+
+3. TINJAUAN PUSTAKA TERKINI (singkat, 200 kata)
+   Perkembangan literatur terbaru yang relevan sejak proposal diajukan
+
+4. METODOLOGI YANG DILAKSANAKAN
+   - Metode yang digunakan (sesuai proposal, atau jelaskan penyesuaian jika ada)
+   - Tahapan yang sudah dilaksanakan (✅ selesai / 🔄 sedang berjalan / ⬜ belum dimulai)
+
+5. HASIL DAN PEMBAHASAN
+   - Hasil yang sudah diperoleh (data, temuan awal, analisis)
+   - Interpretasi hasil awal
+   - Perbandingan dengan target/ekspektasi awal
+
+6. CAPAIAN LUARAN (tabel status per luaran)
+   | Luaran | Target | Status | Keterangan/Bukti |
+   (Wajib dan tambahan)
+
+7. REALISASI ANGGARAN
+   Tabel: | Kategori | Anggaran | Realisasi | % | Rencana Penggunaan Sisa |
+
+8. PERMASALAHAN DAN SOLUSI
+   Tabel: | No | Masalah | Dampak | Solusi yang Ditempuh | Status |
+
+9. RENCANA KEGIATAN SELANJUTNYA (tabel per bulan)
+   Kegiatan yang akan dilakukan hingga akhir periode penelitian
+
+10. KESIMPULAN DAN REKOMENDASI
+    - Simpulan capaian periode ini
+    - Proyeksi penyelesaian dan pencapaian luaran
+    - Rekomendasi untuk keberlanjutan (jika laporan akhir)`)}
+        outputFormat={t(`LAPORAN HIBAH LENGKAP (10 bagian)
+Siap dilengkapi lampiran: foto kegiatan, draft artikel, bukti luaran`)}
+      />;
+
+    // ── DOSEN: PKM ───────────────────────────────────────────────────────────
+
+    case 'proposal-pkm':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Proposal Pengabdian kepada Masyarakat (PKM)"
+        description="Buat proposal PKM/pengabmas mono atau multitahun — analisis situasi mitra, metode pelaksanaan, dan target luaran sesuai skema DIKTI."
+        badge="Mulai di sini"
+        tips={[
+          "PKM yang kuat: masalah mitra harus NYATA dan TERUKUR — bukan asumsi. Sertakan data baseline sebelum program.",
+          "Metode PKM bukan seminar satu kali — tunjukkan keberlanjutan: pelatihan → pendampingan → evaluasi → mandiri.",
+          "Luaran PKM dinilai berdasarkan dampak nyata ke mitra, bukan hanya jumlah kegiatan."
+        ]}
+        fields={[
+          {
+            id: 'skema', label: 'Skema PKM',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'PKM Reguler Mono Tahun — DIKTI', label: 'PKM Reguler Mono Tahun — DIKTI' },
+              { value: 'PKM Reguler Multi Tahun — DIKTI', label: 'PKM Reguler Multi Tahun — DIKTI' },
+              { value: 'PKM Berbasis Desa/Kawasan — DIKTI', label: 'PKM Berbasis Desa/Kawasan — DIKTI' },
+              { value: 'PKM Pemberdayaan Kemitraan Masyarakat (PKM-KM)', label: 'PKM Pemberdayaan Kemitraan Masyarakat (PKM-KM)' },
+              { value: 'PKM Internal Perguruan Tinggi', label: 'PKM Internal Perguruan Tinggi' },
+            ]
+          },
+          {
+            id: 'judul', label: 'Judul Pengabdian',
+            placeholder: 'Contoh: Pemberdayaan Kelompok Ibu PKK Desa X dalam Pengolahan Produk Ikan Lokal Bernilai Ekonomis melalui Teknologi Pengemasan Vakum',
+            isTextarea: false
+          },
+          {
+            id: 'profil_mitra', label: 'Profil Mitra & Lokasi',
+            placeholder: 'Contoh: Kelompok UMKM pengrajin batik, Desa Y, Kab. Z. Anggota: 25 orang, mayoritas perempuan usia 30–55 tahun, pendapatan rata-rata Rp 1,2 juta/bulan.',
+            isTextarea: true,
+            hint: 'Semakin spesifik profil mitra, semakin kuat justifikasi pemilihan mitra.'
+          },
+          {
+            id: 'masalah_mitra', label: 'Permasalahan Mitra (data konkret)',
+            placeholder: 'Contoh:\n1. Kapasitas produksi rendah: hanya 50 kg/hari vs potensi pasar 200 kg/hari\n2. Pemasaran masih door-to-door, belum memanfaatkan marketplace\n3. Tidak ada pencatatan keuangan — 70% tidak pisahkan keuangan usaha dan pribadi',
+            isTextarea: true,
+            hint: 'Cantumkan data/angka konkret — hasil observasi, wawancara, atau data sekunder.'
+          },
+          {
+            id: 'solusi', label: 'Solusi & Metode Pelaksanaan',
+            placeholder: 'Contoh:\n1. Pelatihan manajemen produksi + pengadaan alat pengemasan vakum\n2. Workshop digital marketing + pendampingan setup toko di Shopee/Tokopedia\n3. Pelatihan pembukuan sederhana (aplikasi BukuKas)',
+            isTextarea: true
+          },
+          {
+            id: 'luaran', label: 'Target Luaran',
+            placeholder: 'Contoh:\n- Luaran wajib: artikel di jurnal pengabmas ber-ISSN (SINTA 4–6)\n- Luaran tambahan: video edukasi di YouTube, modul pelatihan, peningkatan omzet mitra 30%',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan proposal Pengabdian kepada Masyarakat (PKM) yang komprehensif dan kompetitif:
+
+SKEMA: ${i.skema || 'PKM Reguler Mono Tahun'}
+JUDUL: ${i.judul || '—'}
+PROFIL MITRA: ${i.profil_mitra || '—'}
+PERMASALAHAN MITRA: ${i.masalah_mitra || '—'}
+SOLUSI & METODE: ${i.solusi || '—'}
+LUARAN: ${i.luaran || '—'}
+
+Susun proposal PKM dengan struktur berikut:
+
+1. RINGKASAN EKSEKUTIF (200 kata)
+   Inti program: mitra, masalah, solusi, metode, luaran, dan dampak yang diharapkan
+
+2. ANALISIS SITUASI MITRA (500–600 kata)
+   a. Profil mitra lengkap: identitas, lokasi, kapasitas, potensi
+   b. Permasalahan mitra (prioritas 3 masalah utama dengan data konkret)
+   c. Potensi dan peluang yang bisa dikembangkan
+   d. Justifikasi pemilihan mitra: mengapa mitra ini layak dan strategis?
+
+3. PERMASALAHAN MITRA (tabel prioritas)
+   | No | Permasalahan | Indikator/Data | Dampak | Prioritas |
+
+4. SOLUSI YANG DITAWARKAN (400 kata)
+   - Kesesuaian solusi dengan permasalahan
+   - Keunggulan pendekatan tim pengabdi
+   - Kompetensi tim yang relevan dengan solusi
+
+5. METODE PELAKSANAAN (600 kata)
+   a. Tahapan kegiatan (diagram alir/flow pelaksanaan)
+   b. Metode tiap kegiatan:
+      - Pelatihan/Workshop: materi, fasilitator, peserta, durasi
+      - Pendampingan: frekuensi, metode, indikator kemandirian
+      - Evaluasi: instrumen, waktu, kriteria keberhasilan
+   c. Peran dan keterlibatan mitra (bukan objek pasif!)
+   d. Strategi keberlanjutan program pasca PKM berakhir
+
+6. LUARAN YANG DITARGETKAN (tabel)
+   | Luaran | Jenis | Target Kuantitas | Waktu Pencapaian | Indikator Keberhasilan |
+
+7. JADWAL PELAKSANAAN (tabel per bulan/minggu)
+
+8. RENCANA ANGGARAN BIAYA (ringkasan per kategori)
+   Kategori: Honorarium, Bahan habis, Perjalanan, Sewa/jasa, Luaran/publikasi
+
+9. TIM PELAKSANA & MITRA (tabel)
+   | Nama | Jabatan | Keahlian Relevan | Kontribusi dalam PKM |`)}
+        outputFormat={t(`PROPOSAL PKM LENGKAP (9 bagian)
+Siap dilengkapi CV tim dan surat dukungan mitra`)}
+      />;
+
+    case 'analisis-mitra-pkm':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Analisis Kebutuhan & Profil Mitra PKM"
+        description="Susun analisis kebutuhan mitra yang tajam — profil lengkap, identifikasi masalah prioritas, potensi, dan justifikasi pemilihan mitra."
+        tips={[
+          "Kunjungi mitra sebelum menulis — data primer dari observasi/wawancara jauh lebih kuat dari asumsi.",
+          "Gunakan pendekatan SWOT untuk mitra: Strengths, Weaknesses, Opportunities, Threats — ini membuktikan analisis yang sistematis.",
+          "Reviewer ingin tahu: 'Mengapa mitra ini? Mengapa bukan mitra lain?' — jawab ini dengan data."
+        ]}
+        fields={[
+          {
+            id: 'nama_mitra', label: 'Nama & Jenis Mitra',
+            placeholder: 'Contoh: Kelompok Tani "Mekar Jaya", Desa Sukamaju, Kab. Bandung Barat. Jenis: kelompok tani hortikultura.',
+            isTextarea: false
+          },
+          {
+            id: 'kondisi_mitra', label: 'Kondisi Mitra Saat Ini (dari observasi/wawancara)',
+            placeholder: 'Deskripsikan kondisi faktual mitra:\n- Anggota: 35 orang, aktif 20 orang\n- Produksi: rata-rata 2 ton sayur/bulan\n- Pendapatan rata-rata anggota: Rp 800.000/bulan\n- Pemasaran: tengkulak lokal dengan harga tidak stabil\n- Fasilitas: lahan 5 ha, irigasi terbatas, tidak ada cold storage',
+            isTextarea: true
+          },
+          {
+            id: 'masalah', label: 'Permasalahan yang Teridentifikasi',
+            placeholder: 'Dari hasil observasi dan wawancara, masalah utama:\n1. Pascapanen: kehilangan hasil 25% karena tidak ada fasilitas pendingin\n2. Pemasaran: ketergantungan pada tengkulak, harga di bawah pasar 40%\n3. SDM: tidak ada yang bisa mengoperasikan mesin pertanian modern',
+            isTextarea: true
+          },
+          {
+            id: 'potensi', label: 'Potensi & Peluang Mitra',
+            placeholder: 'Contoh:\n- Lahan subur berpotensi 3x lipat hasil jika pascapanen diperbaiki\n- Dekat dengan kota besar (30 km dari Bandung) — akses pasar potensial\n- Ada pasar online lokal yang sudah terkoneksi dengan mitra sejenis',
+            isTextarea: true
+          }
+        ]}
+        taskTemplate={i => t(`Susun analisis kebutuhan dan profil mitra PKM yang komprehensif dan berbasis data:
+
+NAMA & JENIS MITRA: ${i.nama_mitra || '—'}
+KONDISI MITRA SAAT INI: ${i.kondisi_mitra || '—'}
+PERMASALAHAN: ${i.masalah || '—'}
+POTENSI & PELUANG: ${i.potensi || '—'}
+
+Hasilkan analisis mitra yang siap masuk ke proposal PKM:
+
+1. PROFIL MITRA LENGKAP
+   a. Identitas mitra (nama, lokasi, jenis, legalitas jika ada)
+   b. Sejarah singkat dan perkembangan mitra
+   c. Struktur organisasi mitra
+   d. Kapasitas sumber daya: SDM, SDA, aset, teknologi
+
+2. ANALISIS SITUASI MITRA
+   Narasi deskriptif kondisi mitra saat ini (300–400 kata) — menggambarkan situasi secara holistik sebelum program PKM
+
+3. ANALISIS MASALAH PRIORITAS
+   a. Pohon masalah: akar masalah → masalah utama → dampak
+   b. Tabel prioritasi masalah:
+   | No | Masalah | Akar Penyebab | Dampak | Urgensi (1–5) | Feasibilitas Solusi (1–5) | Prioritas |
+   c. Justifikasi pemilihan 2–3 masalah prioritas yang akan ditangani
+
+4. ANALISIS SWOT MITRA
+   Tabel SWOT:
+   | Strengths | Weaknesses |
+   | Opportunities | Threats |
+   Narasi strategi: SO, WO, ST, WT
+
+5. BASELINE DATA (data kondisi awal sebelum PKM)
+   Tabel indikator baseline:
+   | Indikator | Kondisi Baseline (sebelum PKM) | Target Setelah PKM | Metode Pengukuran |
+
+6. JUSTIFIKASI PEMILIHAN MITRA
+   Mengapa mitra ini (dan bukan yang lain)? Argumen berbasis:
+   - Urgensi permasalahan
+   - Potensi dampak program
+   - Komitmen mitra
+   - Kesesuaian dengan kompetensi tim pengabdi
+   - Potensi keberlanjutan
+
+7. PROFIL SINGKAT MITRA (untuk cover/halaman identitas proposal)`)}
+        outputFormat={t(`1. PROFIL MITRA LENGKAP
+2. ANALISIS SITUASI MITRA (narasi)
+3. ANALISIS MASALAH PRIORITAS (pohon masalah + tabel)
+4. ANALISIS SWOT MITRA
+5. BASELINE DATA (tabel indikator)
+6. JUSTIFIKASI PEMILIHAN MITRA
+7. PROFIL SINGKAT MITRA`)}
+      />;
+
+    case 'luaran-pkm':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Generator Luaran PKM"
+        description="Bantu rencanakan dan tulis luaran PKM yang kuat — artikel pengabmas, modul pelatihan, video edukasi, atau dokumen HKI."
+        badge="Penting"
+        tips={[
+          "Luaran PKM yang paling dinilai reviewer: artikel di jurnal pengabmas terindeks SINTA + peningkatan kapasitas mitra yang terukur.",
+          "Video edukasi di YouTube yang populer (views tinggi) juga bisa jadi luaran tambahan yang menarik.",
+          "HKI (Hak Kekayaan Intelektual) — khususnya hak cipta untuk modul/buku — bisa didapatkan relatif cepat dan gratis via Kemenkumham."
+        ]}
+        fields={[
+          {
+            id: 'jenis_luaran', label: 'Jenis Luaran yang Ingin Dibuat',
+            type: 'select', placeholder: '',
+            options: [
+              { value: 'Artikel Jurnal Pengabmas (SINTA)', label: 'Artikel Jurnal Pengabmas (SINTA)' },
+              { value: 'Modul Pelatihan / Buku Panduan', label: 'Modul Pelatihan / Buku Panduan' },
+              { value: 'Naskah Video Edukasi / Tutorial', label: 'Naskah Video Edukasi / Tutorial' },
+              { value: 'Dokumen Permohonan HKI (Hak Cipta)', label: 'Dokumen Permohonan HKI (Hak Cipta)' },
+              { value: 'Semua luaran di atas (paket lengkap)', label: 'Semua luaran di atas (paket lengkap)' },
+            ]
+          },
+          {
+            id: 'judul_pkm', label: 'Judul / Topik Program PKM',
+            placeholder: 'Contoh: Pemberdayaan UMKM Batik Tulis melalui Pelatihan Digital Marketing dan Penguatan Merek',
+            isTextarea: false
+          },
+          {
+            id: 'capaian_program', label: 'Capaian & Hasil Program PKM',
+            placeholder: 'Deskripsikan apa yang sudah dilakukan dan hasilnya:\n- 25 anggota UMKM mengikuti pelatihan digital marketing (3 hari)\n- 15 toko di Shopee/Tokopedia sudah aktif\n- Rata-rata omzet naik 45% dalam 3 bulan\n- Workshop merek berhasil membuat 8 logo dan kemasan baru',
+            isTextarea: true
+          },
+          {
+            id: 'target_mitra', label: 'Profil Mitra Singkat',
+            placeholder: 'Contoh: 25 pelaku UMKM batik tulis, Desa X, rata-rata pendidikan SMP–SMA',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan luaran PKM berikut berdasarkan data program pengabdian masyarakat:
+
+JENIS LUARAN: ${i.jenis_luaran || 'Artikel Jurnal Pengabmas'}
+JUDUL/TOPIK PKM: ${i.judul_pkm || '—'}
+CAPAIAN PROGRAM: ${i.capaian_program || '—'}
+PROFIL MITRA: ${i.target_mitra || '—'}
+
+${i.jenis_luaran === 'Artikel Jurnal Pengabmas (SINTA)' || i.jenis_luaran === 'Semua luaran di atas (paket lengkap)' ? `
+--- ARTIKEL JURNAL PENGABMAS ---
+Tulis artikel pengabmas lengkap siap submit dengan struktur:
+
+JUDUL ARTIKEL (informatif, mengandung metode + mitra + lokasi)
+
+ABSTRAK (150–200 kata, structured: Latar Belakang / Tujuan / Metode / Hasil / Kesimpulan)
+Keywords: 4–6 kata kunci
+
+1. PENDAHULUAN (400–500 kata)
+   - Kondisi mitra sebelum PKM (dengan data baseline)
+   - Urgensi program
+   - Tujuan artikel/program
+   - Kontribusi artikel
+
+2. METODE PELAKSANAAN (300–400 kata)
+   - Tahapan program (Assessment → Perencanaan → Pelaksanaan → Evaluasi)
+   - Instrumen evaluasi
+   - Cara mengukur keberhasilan
+
+3. HASIL DAN PEMBAHASAN (400–500 kata)
+   - Capaian kuantitatif (tabel before-after per indikator)
+   - Capaian kualitatif (respons mitra, perubahan perilaku)
+   - Diskusi: mengapa program berhasil/tantangan yang dihadapi
+
+4. KESIMPULAN & REKOMENDASI (150 kata)
+
+DAFTAR PUSTAKA (10 referensi dalam format APA 7th)
+` : ''}
+
+${i.jenis_luaran === 'Modul Pelatihan / Buku Panduan' || i.jenis_luaran === 'Semua luaran di atas (paket lengkap)' ? `
+--- MODUL PELATIHAN ---
+Susun outline + 2 bab pertama modul pelatihan:
+
+IDENTITAS MODUL:
+- Judul, Penulis, Institusi, Tahun
+- Deskripsi modul dan cara penggunaan
+- Capaian pembelajaran
+
+DAFTAR ISI (outline lengkap modul — 5–8 bab)
+
+BAB 1: PENDAHULUAN (tulis lengkap, 600–800 kata)
+- Latar belakang topik
+- Tujuan modul
+- Petunjuk penggunaan
+- Ikon/simbol yang digunakan dalam modul
+
+BAB 2: [Materi Pertama] (tulis lengkap, 800–1000 kata)
+- Uraian materi
+- Contoh kasus dari konteks mitra
+- Latihan/refleksi
+- Rangkuman
+` : ''}
+
+${i.jenis_luaran === 'Naskah Video Edukasi / Tutorial' || i.jenis_luaran === 'Semua luaran di atas (paket lengkap)' ? `
+--- NASKAH VIDEO EDUKASI (5–10 menit) ---
+JUDUL VIDEO:
+DESKRIPSI YOUTUBE (SEO-friendly, 200 kata):
+TAGS/KEYWORDS:
+
+NASKAH LENGKAP:
+[SCENE 1 - HOOK, 0:00–0:30]
+Visual: ...
+Narasi: "..."
+
+[SCENE 2 - MASALAH, 0:30–1:30]
+...
+(Lanjutkan per scene hingga selesai dengan CTA di akhir)
+` : ''}
+
+${i.jenis_luaran === 'Dokumen Permohonan HKI (Hak Cipta)' || i.jenis_luaran === 'Semua luaran di atas (paket lengkap)' ? `
+--- DOKUMEN HKI (HAK CIPTA) ---
+Susun dokumen permohonan hak cipta untuk modul/buku PKM:
+
+1. URAIAN SINGKAT CIPTAAN (format Kemenkumham)
+2. PERNYATAAN KEASLIAN KARYA
+3. ABSTRAK KARYA (untuk keperluan pendaftaran)
+4. PANDUAN PENGISIAN FORM ONLINE di e-hakcipta.dgip.go.id
+` : ''}`)}
+        outputFormat={t(`Output disesuaikan dengan jenis luaran yang dipilih:
+- Artikel jurnal pengabmas (IMRAD lengkap)
+- Modul pelatihan (outline + 2 bab)
+- Naskah video edukasi (scene by scene)
+- Dokumen HKI (hak cipta)`)}
+      />;
+
+    case 'laporan-pkm':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Laporan Akhir PKM"
+        description="Generate laporan akhir pengabdian masyarakat — realisasi kegiatan, evaluasi capaian, bukti luaran, dan keberlanjutan program."
+        tips={[
+          "Lampirkan dokumentasi foto kegiatan yang berkualitas dan representatif — ini bagian penting dari laporan PKM.",
+          "Sertakan testimoni mitra (tulisan/kutipan langsung) — ini memberikan bukti kualitatif dampak program.",
+          "Laporan PKM yang baik bisa menjadi dasar artikel jurnal pengabmas — manfaatkan data yang sudah ada."
+        ]}
+        fields={[
+          {
+            id: 'judul', label: 'Judul Program PKM',
+            placeholder: 'Judul program pengabdian masyarakat Anda',
+            isTextarea: false
+          },
+          {
+            id: 'tujuan_target', label: 'Tujuan & Target Luaran yang Dijanjikan',
+            placeholder: 'Sebutkan tujuan program dan luaran yang dijanjikan di proposal:\n- Tujuan: meningkatkan kapasitas 25 UMKM dalam digital marketing\n- Luaran wajib: artikel di jurnal SINTA 4\n- Luaran tambahan: 20 toko aktif di marketplace, modul pelatihan',
+            isTextarea: true
+          },
+          {
+            id: 'kegiatan_terlaksana', label: 'Kegiatan yang Terlaksana',
+            placeholder: 'Jelaskan semua kegiatan yang sudah dilakukan:\n- 25 Maret: Workshop digital marketing dasar (25 peserta, 6 jam)\n- 1 April: Pendampingan setup toko online (15 peserta, 3 hari)\n- 15 April: Pelatihan foto produk (20 peserta)\n- 1–30 Mei: Pendampingan mandiri (via WhatsApp group)',
+            isTextarea: true
+          },
+          {
+            id: 'hasil_capaian', label: 'Hasil & Capaian (data before-after)',
+            placeholder: 'Data capaian konkret:\n- Toko online aktif: 0 → 18 toko\n- Rata-rata omzet: Rp 1,2 juta → Rp 1,8 juta (+50%)\n- Peserta yang bisa foto produk sendiri: 0% → 80%\n- Artikel: submitted ke jurnal X (no. submisi: xxx)',
+            isTextarea: true
+          },
+          {
+            id: 'realisasi_anggaran', label: 'Realisasi Anggaran',
+            placeholder: 'Contoh: Anggaran total Rp 25.000.000. Terealisasi: Rp 24.150.000 (96,6%). Sisa: Rp 850.000 dikembalikan ke kas.',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan Laporan Akhir Program Pengabdian kepada Masyarakat (PKM) yang komprehensif:
+
+JUDUL PKM: ${i.judul || '—'}
+TUJUAN & LUARAN: ${i.tujuan_target || '—'}
+KEGIATAN TERLAKSANA: ${i.kegiatan_terlaksana || '—'}
+HASIL & CAPAIAN: ${i.hasil_capaian || '—'}
+REALISASI ANGGARAN: ${i.realisasi_anggaran || '—'}
+
+Susun laporan akhir PKM dengan struktur standar DIKTI:
+
+1. HALAMAN PENGESAHAN (template placeholder — nama, NIDN, institusi, dst.)
+
+2. RINGKASAN EKSEKUTIF (200 kata)
+   Narasi singkat: latar belakang program, tujuan, metode, capaian utama, dan keberlanjutan program
+
+3. PENDAHULUAN
+   a. Latar belakang dan analisis situasi mitra (mengapa program ini penting)
+   b. Tujuan program dan luaran yang ditargetkan
+   c. Manfaat program bagi mitra dan masyarakat luas
+
+4. METODOLOGI PELAKSANAAN
+   a. Metode dan pendekatan yang digunakan
+   b. Tahapan pelaksanaan program (with timeline aktual vs rencana)
+   c. Instrumen evaluasi dan indikator keberhasilan
+
+5. PELAKSANAAN KEGIATAN (narasi + tabel kronologis)
+   Tabel kegiatan: | Tanggal | Kegiatan | Peserta | Tempat | Output |
+
+6. HASIL DAN PEMBAHASAN
+   a. Capaian per tujuan program
+   b. Tabel before-after per indikator:
+   | Indikator | Sebelum PKM | Setelah PKM | Perubahan (%) |
+   c. Analisis dan interpretasi hasil
+   d. Faktor pendukung dan penghambat pelaksanaan
+
+7. CAPAIAN LUARAN (tabel status)
+   | Luaran | Jenis | Target | Capaian | Bukti/Keterangan |
+
+8. REALISASI ANGGARAN
+   Tabel: | Kategori | Anggaran (Rp) | Realisasi (Rp) | Selisih (Rp) | % |
+   Penjelasan penggunaan dan sisa anggaran
+
+9. RENCANA KEBERLANJUTAN PROGRAM
+   Bagaimana program ini akan berlanjut setelah hibah berakhir — kemandirian mitra, tindak lanjut, jaringan yang dibangun
+
+10. KESIMPULAN DAN SARAN
+    - Simpulan utama (apakah tujuan tercapai?)
+    - Saran untuk program PKM serupa di masa depan
+    - Rekomendasi untuk mitra
+
+11. DAFTAR PUSTAKA (APA 7th, minimal 10 referensi)
+
+12. LAMPIRAN (daftar yang perlu dilengkapi)
+    - Foto dokumentasi kegiatan (deskripsi per foto)
+    - Daftar hadir peserta
+    - Testimoni/kutipan mitra
+    - Bukti luaran (link artikel, screenshot toko, dll.)`)}
+        outputFormat={t(`LAPORAN AKHIR PKM LENGKAP (12 bagian)
+Siap dilengkapi lampiran: foto kegiatan, daftar hadir, bukti luaran`)}
+      />;
 
     case 'pico-framework':
       return <GenericGenerator

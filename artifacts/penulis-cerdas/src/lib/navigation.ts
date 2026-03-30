@@ -553,6 +553,46 @@ export const bukuModes: ModeDef[] = [
   },
 ];
 
+// ─── AKADEMIK: DOSEN (Hibah & PKM) ───────────────────────────────────────────
+
+export const akademikDosenModes: ModeDef[] = [
+  {
+    id: "d1-hibah",
+    title: "Hibah Penelitian",
+    icon: FlaskConical,
+    tools: [
+      { id: "proposal-hibah", title: "Proposal Hibah Penelitian", description: "Susun proposal hibah penelitian DIKTI/BRIN siap submit — latar belakang urgensi, state of the art, roadmap, metodologi, dan RAB yang meyakinkan reviewer.", type: "standard", badge: "Mulai di sini" },
+      { id: "roadmap-penelitian", title: "Roadmap & State of the Art", description: "Petakan posisi penelitian Anda dalam roadmap 5 tahun — state of the art, novelty, dan kontribusi keilmuan yang kuat untuk memenangkan reviewer hibah.", type: "standard", badge: "Wajib Hibah" },
+      { id: "justifikasi-anggaran-hibah", title: "Justifikasi Anggaran Hibah", description: "Susun Rencana Anggaran Biaya (RAB) yang detail dan terdefensikan — tiap pos anggaran disertai justifikasi ilmiah dan harga referensi pasar.", type: "standard" },
+      { id: "laporan-hibah", title: "Laporan Kemajuan & Laporan Akhir Hibah", description: "Generate laporan kemajuan 70% atau laporan akhir hibah — realisasi anggaran, capaian luaran, kendala, dan rencana tindak lanjut sesuai format DIKTI/BRIN.", type: "standard" },
+    ]
+  },
+  {
+    id: "d2-pkm",
+    title: "Pengabdian Kepada Masyarakat",
+    icon: Globe,
+    tools: [
+      { id: "proposal-pkm", title: "Proposal Pengabdian kepada Masyarakat", description: "Buat proposal PKM/pengabmas mono atau multitahun — analisis situasi mitra, permasalahan, solusi, metode pelaksanaan, dan target luaran sesuai skema DIKTI.", type: "standard", badge: "Mulai di sini" },
+      { id: "analisis-mitra-pkm", title: "Analisis Kebutuhan & Profil Mitra", description: "Susun analisis kebutuhan mitra yang tajam — profil mitra, identifikasi permasalahan prioritas, potensi dan peluang, serta justifikasi mengapa mitra ini layak didampingi.", type: "standard" },
+      { id: "luaran-pkm", title: "Generator Luaran PKM", description: "Bantu rencanakan dan tulis luaran PKM yang kuat — artikel pengabmas, video edukasi, modul pelatihan, atau dokumen permohonan HKI. Disesuaikan dengan skema dan kluster PKM Anda.", type: "standard", badge: "Penting" },
+      { id: "laporan-pkm", title: "Laporan Akhir PKM", description: "Generate laporan akhir pengabdian masyarakat — realisasi kegiatan, evaluasi capaian, bukti luaran, dan keberlanjutan program pasca hibah berakhir.", type: "standard" },
+    ]
+  },
+  {
+    id: "d3-publikasi",
+    title: "Publikasi & Karier Akademik",
+    icon: Star,
+    tools: [
+      { id: "konverter-skripsi-artikel", title: "Konverter Hasil Penelitian → Artikel Jurnal", description: "Transform laporan hibah atau hasil penelitian menjadi artikel jurnal siap submit — IMRAD, abstrak bilingual, keywords, dan cover letter. Target: SINTA 1–2, Scopus.", type: "standard", badge: "Eksklusif" },
+      { id: "slr-ke-artikel", title: "Konverter Tabel SLR → Artikel Jurnal SLR", description: "Upload tabel sintesis SLR → AI generate artikel review lengkap (IMRAD) siap submit.", type: "standard", badge: "SLR" },
+      { id: "jurnal-cover-letter", title: "Cover Letter Submission Jurnal", description: "Surat pengantar ke editor jurnal — highlights kontribusi, novelty, dan fit dengan scope jurnal target.", type: "standard" },
+      { id: "response-reviewer", title: "Response to Reviewer", description: "Balas komentar reviewer secara profesional dan sistematis — poin per poin, terstruktur, dan meyakinkan.", type: "standard", badge: "Penting" },
+      { id: "journal-finder", title: "Journal Finder — Rekomendasi Jurnal Target", description: "Input abstrak → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok + Impact Factor + APC + strategi submit.", type: "standard" },
+      { id: "audit-naskah-akademik", title: "Audit Naskah Akademik", description: "Simulasi peer review 10 dimensi: skor, critical blockers, roadmap revisi, dan rekomendasi jurnal.", type: "standard", badge: "Canggih" },
+    ]
+  }
+];
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 export function getModesForTrack(track: string, preset: string): ModeDef[] {
@@ -562,6 +602,7 @@ export function getModesForTrack(track: string, preset: string): ModeDef[] {
   if (preset === 'jurnal') return akademikJurnalModes;
   if (preset === 'proposal') return akademikProposalModes;
   if (preset === 'tesis') return akademikTesisModes;
+  if (preset === 'dosen') return akademikDosenModes;
   return akademikSkripsiModes;
 }
 

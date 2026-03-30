@@ -58,7 +58,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
     setMobileOpen(false);
   };
 
-  const handlePresetSwitch = (preset: 'skripsi' | 'jurnal' | 'proposal' | 'tesis') => {
+  const handlePresetSwitch = (preset: 'skripsi' | 'jurnal' | 'proposal' | 'tesis' | 'dosen') => {
     setPresetAkademik(preset);
     const modes = getModesForTrack('akademik', preset);
     const first = modes[0]?.tools[0];
@@ -172,7 +172,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
         <div className="px-4 pb-3">
           <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40 mb-2 px-1 mt-1">Preset</p>
           <div className="flex gap-1.5">
-            {(['skripsi', 'jurnal', 'proposal', 'tesis'] as const).map(preset => (
+            {(['skripsi', 'jurnal', 'proposal', 'tesis', 'dosen'] as const).map(preset => (
               <button
                 key={preset}
                 onClick={() => handlePresetSwitch(preset)}
@@ -184,7 +184,7 @@ export function Sidebar({ isMobileOpen, setMobileOpen }: { isMobileOpen: boolean
                   preset === 'tesis' ? "relative" : ""
                 )}
               >
-                {preset}
+                {preset === 'dosen' ? '👨‍🏫 Dosen' : preset}
                 {preset === 'tesis' && (
                   <span className="absolute -top-1.5 -right-1 text-[8px] bg-amber-500 text-white rounded-full px-1 leading-none py-0.5 font-bold">S2/S3</span>
                 )}

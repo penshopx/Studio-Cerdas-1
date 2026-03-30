@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type StudioTrack = 'akademik' | 'fiksi' | 'profesional';
-export type PresetAkademik = 'skripsi' | 'jurnal' | 'proposal' | 'tesis';
+export type PresetAkademik = 'skripsi' | 'jurnal' | 'proposal' | 'tesis' | 'dosen';
 export type OutputLanguage = 'id' | 'en';
 export type CitationStyle = 'APA' | 'IEEE' | 'Chicago' | 'Vancouver';
 

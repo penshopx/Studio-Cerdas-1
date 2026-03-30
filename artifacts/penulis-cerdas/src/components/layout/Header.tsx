@@ -94,7 +94,7 @@ export function Header({ onMenuClick, onSettingsClick }: HeaderProps) {
         {/* Preset pills (desktop, Akademik only) */}
         {studioTrack === 'akademik' && (
           <div className="hidden lg:flex items-center gap-1 ml-1 border-l border-border/50 pl-3">
-            {(['skripsi', 'jurnal', 'proposal', 'tesis'] as const).map(preset => (
+            {(['skripsi', 'jurnal', 'proposal', 'tesis', 'dosen'] as const).map(preset => (
               <button
                 key={preset}
                 onClick={() => {
@@ -107,7 +107,7 @@ export function Header({ onMenuClick, onSettingsClick }: HeaderProps) {
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 }`}
               >
-                {preset}
+                {preset === 'dosen' ? '👨‍🏫 Dosen' : preset}
               </button>
             ))}
           </div>
