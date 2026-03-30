@@ -140,6 +140,7 @@ export const PERSONA_GROUPS: PersonaGroup[] = [
       { name: 'Ahli Teknik Sipil',                 tagline: 'Struktur, konstruksi, geoteknik, transportasi, hidrologi' },
       { name: 'Ahli Jasa Konstruksi & Infrastruktur', tagline: 'Manajemen proyek konstruksi, kontrak, BIM, infrastruktur publik, KPBU' },
       { name: 'Ahli Tender & Pengadaan Barang/Jasa', tagline: 'Perpres 16/2018, e-Procurement, LPSE, TKDN, kontrak pemerintah' },
+      { name: 'Ahli Sertifikasi Kompetensi & Kepatuhan', tagline: 'SKK-BNSP-LPJK, SBU, LSK-ESDM, LPK-KAN-BSN, akreditasi & standarisasi' },
       { name: 'Ahli Geologi',                      tagline: 'Batuan, stratigrafi, geomorfologi, pemetaan geologi' },
       { name: 'Ahli Perminyakan & Pertambangan',   tagline: 'Eksplorasi migas, reservoir, penambangan, K3 tambang' },
       { name: 'Ahli Ketenagalistrikan & Energi',   tagline: 'Sistem tenaga, energi terbarukan, efisiensi energi, smart grid' },
