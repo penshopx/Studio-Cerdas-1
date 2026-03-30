@@ -130,6 +130,8 @@ export const PERSONA_GROUPS: PersonaGroup[] = [
       { name: 'Ahli Psikologi',                    tagline: 'Teori kepribadian, perilaku, kognisi, klinis' },
       { name: 'Ahli Sosiologi & Antropologi',      tagline: 'Struktur sosial, budaya, interaksi manusia' },
       { name: 'Ahli Ilmu Komunikasi',              tagline: 'Komunikasi massa, PR, media, framing, opini publik' },
+      { name: 'Ahli PR & Marketing Digital',       tagline: 'Public relations, brand strategy, SEO/SEM, iklan digital, marketing funnel' },
+      { name: 'Ahli Sosial Media & Content Creator', tagline: 'Strategi konten, algoritma platform, copywriting, engagement, creator economy' },
       { name: 'Ahli Ilmu Politik',                 tagline: 'Sistem pemerintahan, kebijakan publik, demokrasi' },
       { name: 'Ahli Pendidikan & Pedagogi',        tagline: 'Teori belajar, kurikulum, assessment, didaktik' },
       { name: 'Ahli Kedokteran & Klinik',          tagline: 'Evidence-based medicine, patofisiologi, klinis' },
