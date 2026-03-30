@@ -115,6 +115,7 @@ interface StudioState {
   // Persona & Writing Depth (Julycia AI system)
   activePersona: string;
   personaDepth: PersonaDepth;
+  recentPersonas: string[];
 
   // Progress Tracking
   completedTools: Record<string, boolean>;
@@ -133,6 +134,7 @@ interface StudioState {
   updateProjectContext: (context: Partial<ProjectContext>) => void;
   setActivePersona: (persona: string) => void;
   setPersonaDepth: (depth: Partial<PersonaDepth>) => void;
+  clearRecentPersonas: () => void;
   toggleToolCompletion: (toolId: string, completed: boolean) => void;
   resetProgress: () => void;
   addSavedOutput: (toolId: string, prompt: string, toolTitle?: string) => void;
@@ -163,6 +165,7 @@ export const useStudioStore = create<StudioState>()(
       projectContext: defaultContext,
       activePersona: '',
       personaDepth: DEFAULT_DEPTH,
+      recentPersonas: [],
       completedTools: {},
       savedOutputs: {},
       lockedDecisions: {},
@@ -173,9 +176,16 @@ export const useStudioStore = create<StudioState>()(
       setCitationStyle: (style) => set({ citationStyle: style }),
       updateProjectContext: (context) =>
         set((state) => ({ projectContext: { ...state.projectContext, ...context } })),
-      setActivePersona: (persona) => set({ activePersona: persona }),
+      setActivePersona: (persona) =>
+        set((state) => {
+          const recents = persona
+            ? [persona, ...state.recentPersonas.filter(p => p !== persona)].slice(0, 5)
+            : state.recentPersonas;
+          return { activePersona: persona, recentPersonas: recents };
+        }),
       setPersonaDepth: (depth) =>
         set((state) => ({ personaDepth: { ...state.personaDepth, ...depth } })),
+      clearRecentPersonas: () => set({ recentPersonas: [] }),
       toggleToolCompletion: (toolId, completed) =>
         set((state) => ({
           completedTools: { ...state.completedTools, [toolId]: completed }

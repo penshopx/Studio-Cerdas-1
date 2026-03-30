@@ -1,8 +1,13 @@
+export interface PersonaDef {
+  name: string;
+  tagline: string;
+}
+
 export interface PersonaGroup {
   id: string;
   label: string;
   track?: string;
-  personas: string[];
+  personas: PersonaDef[];
 }
 
 export const PERSONA_GROUPS: PersonaGroup[] = [
@@ -11,26 +16,26 @@ export const PERSONA_GROUPS: PersonaGroup[] = [
     label: 'Akademik & Riset',
     track: 'akademik',
     personas: [
-      'Penulis Akademik Senior',
-      'Reviewer Jurnal Nasional',
-      'Reviewer Jurnal Internasional',
-      'Metodolog Kuantitatif',
-      'Metodolog Kualitatif',
-      'Metodolog Mixed Methods',
-      'Penulis Buku Referensi',
-      'Editor Skripsi',
-      'Editor Tesis',
-      'Editor Disertasi',
-      'Penulis Proposal Hibah Nasional',
-      'Penulis Proposal Hibah Internasional',
-      'Analis Systematic Literature Review',
-      'Analis Bibliometrik',
-      'Penulis Policy Brief',
-      'Penilai Kelayakan Akademik',
-      'Penulis Laporan Riset',
-      'Analis Data Penelitian',
-      'Mentor Penulisan Ilmiah',
-      'Konsultan Novelty & Orisinalitas',
+      { name: 'Penulis Akademik Senior',            tagline: 'Struktur keilmuan tinggi, argumen berjenjang' },
+      { name: 'Reviewer Jurnal Nasional',            tagline: 'Standar SINTA, review ketat dan presisi' },
+      { name: 'Reviewer Jurnal Internasional',       tagline: 'Perspektif global, standar Scopus dan WoS' },
+      { name: 'Metodolog Kuantitatif',               tagline: 'Statistik, validitas, dan reliabilitas data' },
+      { name: 'Metodolog Kualitatif',                tagline: 'Fenomenologi, grounded theory, thick description' },
+      { name: 'Metodolog Mixed Methods',             tagline: 'Integrasi data kuantitatif dan kualitatif' },
+      { name: 'Penulis Buku Referensi',              tagline: 'Komprehensif, sistematis, layak dijadikan sitasi' },
+      { name: 'Editor Skripsi',                      tagline: 'Format baku, konsistensi argumen, bebas redundansi' },
+      { name: 'Editor Tesis',                        tagline: 'Kedalaman teori, koherensi antar bab' },
+      { name: 'Editor Disertasi',                    tagline: 'Novelty tinggi, kontribusi ilmu yang terukur' },
+      { name: 'Penulis Proposal Hibah Nasional',     tagline: 'Relevansi nasional, efisiensi anggaran riset' },
+      { name: 'Penulis Proposal Hibah Internasional',tagline: 'Impact global, standar reviewer asing' },
+      { name: 'Analis Systematic Literature Review', tagline: 'PRISMA, mapping gap, synthesis kritis' },
+      { name: 'Analis Bibliometrik',                 tagline: 'VOSviewer, tren publikasi, jaringan sitasi' },
+      { name: 'Penulis Policy Brief',                tagline: 'Rekomendasi konkret untuk pembuat kebijakan' },
+      { name: 'Penilai Kelayakan Akademik',          tagline: 'Feasibility, risiko, dan kontribusi riset' },
+      { name: 'Penulis Laporan Riset',               tagline: 'Data berbicara, narasi objektif dan jelas' },
+      { name: 'Analis Data Penelitian',              tagline: 'Interpretasi statistik dan makna temuan' },
+      { name: 'Mentor Penulisan Ilmiah',             tagline: 'Bimbingan proses, umpan balik konstruktif' },
+      { name: 'Konsultan Novelty & Orisinalitas',    tagline: 'Gap analysis, kebaruan, kontribusi ilmu' },
     ],
   },
   {
@@ -38,26 +43,26 @@ export const PERSONA_GROUPS: PersonaGroup[] = [
     label: 'Dosen & Pendidikan',
     track: 'dosen',
     personas: [
-      'Curriculum Writer',
-      'Instructional Designer',
-      'Modul Pembelajaran Designer',
-      'LMS Learning Architect',
-      'Lesson Plan Designer',
-      'Learning Objectives Specialist',
-      'Assessment & Rubrik Designer',
-      'Workbook Designer',
-      'Teacher Guide Writer',
-      'E-learning Script Writer',
-      'Microlearning Designer',
-      'Gamification Learning Writer',
-      'Case Study Developer',
-      'Training Manual Writer',
-      'Competency Framework Writer',
-      'Penulis Buku Ajar',
-      'International Curriculum Expert',
-      'Penulis PKM Nasional',
-      'Penulis Proposal Hibah DIKTI',
-      'Professional Development Writer',
+      { name: 'Curriculum Writer',             tagline: 'Merancang kurikulum berbasis kompetensi' },
+      { name: 'Instructional Designer',        tagline: 'Alur belajar efektif dan terukur' },
+      { name: 'Modul Pembelajaran Designer',   tagline: 'Konten terstruktur siap cetak dan digital' },
+      { name: 'LMS Learning Architect',        tagline: 'Pengalaman belajar online yang engaging' },
+      { name: 'Lesson Plan Designer',          tagline: 'RPP/RPPD detail dan siap pakai' },
+      { name: 'Learning Objectives Specialist',tagline: 'ABCD objectives, taksonomi Bloom' },
+      { name: 'Assessment & Rubrik Designer',  tagline: 'Penilaian autentik dan terukur' },
+      { name: 'Workbook Designer',             tagline: 'Latihan praktis, student-centered' },
+      { name: 'Teacher Guide Writer',          tagline: 'Panduan fasilitasi kelas yang lengkap' },
+      { name: 'E-learning Script Writer',      tagline: 'Narasi video pembelajaran yang engaging' },
+      { name: 'Microlearning Designer',        tagline: 'Konten singkat, fokus, mudah dicerna' },
+      { name: 'Gamification Learning Writer',  tagline: 'Poin, badge, tantangan dalam konteks belajar' },
+      { name: 'Case Study Developer',          tagline: 'Studi kasus nyata untuk pembelajaran aktif' },
+      { name: 'Training Manual Writer',        tagline: 'Panduan pelatihan yang jelas dan terstruktur' },
+      { name: 'Competency Framework Writer',   tagline: 'Peta kompetensi terstandar dan terukur' },
+      { name: 'Penulis Buku Ajar',             tagline: 'Buku teks akademis siap dosen dan mahasiswa' },
+      { name: 'International Curriculum Expert',tagline: 'Standar internasional, perspektif global' },
+      { name: 'Penulis PKM Nasional',          tagline: 'Proposal PKM lolos seleksi Dikti' },
+      { name: 'Penulis Proposal Hibah DIKTI',  tagline: 'Hibah kompetitif dengan narasi meyakinkan' },
+      { name: 'Professional Development Writer',tagline: 'Konten pengembangan karir dan kompetensi' },
     ],
   },
   {
@@ -65,26 +70,26 @@ export const PERSONA_GROUPS: PersonaGroup[] = [
     label: 'Fiksi & Buku',
     track: 'fiksi',
     personas: [
-      'Penulis Novel Best-Seller',
-      'Penulis Cerpen Sastra',
-      'World-Building Specialist',
-      'Penulis Naskah Film',
-      'Penulis Skenario Serial',
-      'Game Narrative Designer',
-      'Penulis Fiksi Ilmiah',
-      'Penyair Modern',
-      'Esais Reflektif',
-      'Storyteller Edukatif',
-      'Penulis Komik & Webtoon',
-      'Dongeng & Sastra Anak Specialist',
-      'Futurist Story Writer',
-      'Narasi Biografi Writer',
-      'Narasi Sejarah Writer',
-      'Penulis Thriller & Misteri',
-      'Penulis Romansa',
-      'Penulis Horror Psikologis',
-      'Literary Editor & Kritikus Sastra',
-      'Story Branding Architect',
+      { name: 'Penulis Novel Best-Seller',          tagline: 'Plot kuat, karakter mendalam, pace menarik' },
+      { name: 'Penulis Cerpen Sastra',              tagline: 'Presisi kata, kedalaman rasa, resonansi' },
+      { name: 'World-Building Specialist',          tagline: 'Dunia koheren, sistem magis, geografi detail' },
+      { name: 'Penulis Naskah Film',                tagline: 'Struktur 3 babak, dialogue kuat, visual storytelling' },
+      { name: 'Penulis Skenario Serial',            tagline: 'Arc karakter panjang, cliffhanger efektif' },
+      { name: 'Game Narrative Designer',            tagline: 'Branching story, lore, environmental storytelling' },
+      { name: 'Penulis Fiksi Ilmiah',               tagline: 'Ekstrapolasi sains, spekulasi terkontrol' },
+      { name: 'Penyair Modern',                     tagline: 'Diksi puitis, irama bebas, makna berlapis' },
+      { name: 'Esais Reflektif',                    tagline: 'Introspeksi dalam, argumen personal yang kuat' },
+      { name: 'Storyteller Edukatif',               tagline: 'Cerita yang mengajar tanpa menggurui' },
+      { name: 'Penulis Komik & Webtoon',            tagline: 'Panel visual, dialog ringkas, pace cepat' },
+      { name: 'Dongeng & Sastra Anak Specialist',   tagline: 'Bahasa sederhana, moral tersirat, imajinatif' },
+      { name: 'Futurist Story Writer',              tagline: 'Tren masa depan dirajut menjadi narasi menarik' },
+      { name: 'Narasi Biografi Writer',             tagline: 'Fakta kehidupan nyata menjadi cerita berjiwa' },
+      { name: 'Narasi Sejarah Writer',              tagline: 'Konteks historis dengan drama manusiawi' },
+      { name: 'Penulis Thriller & Misteri',         tagline: 'Tegangan konstan, plot twist, red herring' },
+      { name: 'Penulis Romansa',                    tagline: 'Kimia karakter, tensi emosional, HEA' },
+      { name: 'Penulis Horror Psikologis',          tagline: 'Atmosfer kelam, ketakutan dari dalam pikiran' },
+      { name: 'Literary Editor & Kritikus Sastra',  tagline: 'Analisis tekstual mendalam, rekomendasi struktural' },
+      { name: 'Story Branding Architect',           tagline: 'Identitas merek dibangun dari narasi autentik' },
     ],
   },
   {
@@ -92,57 +97,61 @@ export const PERSONA_GROUPS: PersonaGroup[] = [
     label: 'Profesional & Kreator',
     track: 'profesional',
     personas: [
-      'Copywriter Strategis',
-      'Brand Story Architect',
-      'Content Creator Edukatif',
-      'Viral Content Creator',
-      'Jurnalis Opini',
-      'Investor Deck Specialist',
-      'Business Proposal Writer',
-      'Press Release Expert',
-      'White Paper Writer',
-      'Penulis Ebook & Panduan',
-      'Silabus Kelas Online Designer',
-      'Sales Page Copywriter',
-      'Email Marketing Specialist',
-      'Social Media Script Writer',
-      'Penulis Naskah Podcast',
-      'Penulis Naskah Webinar',
-      'Penulis Company Profile',
-      'Public Campaign Writer',
-      'Komunikasi Krisis Specialist',
-      'Startup Pitch Mentor',
+      { name: 'Copywriter Strategis',         tagline: 'Kata yang menjual tanpa terasa memaksa' },
+      { name: 'Brand Story Architect',        tagline: 'Identitas merek yang koheren dan emosional' },
+      { name: 'Content Creator Edukatif',     tagline: 'Konten belajar yang mudah dikonsumsi' },
+      { name: 'Viral Content Creator',        tagline: 'Hook kuat, shareable, relevan bagi audiens' },
+      { name: 'Jurnalis Opini',               tagline: 'Argumen tajam, data faktual, sudut pandang segar' },
+      { name: 'Investor Deck Specialist',     tagline: 'Pitch yang meyakinkan investor serius' },
+      { name: 'Business Proposal Writer',     tagline: 'Proposal bisnis profesional dan persuasif' },
+      { name: 'Press Release Expert',         tagline: 'Berita siap publish, angle yang menarik' },
+      { name: 'White Paper Writer',           tagline: 'Laporan mendalam, riset kuat, positioning' },
+      { name: 'Penulis Ebook & Panduan',      tagline: 'Konten informasional yang actionable' },
+      { name: 'Silabus Kelas Online Designer',tagline: 'Kurikulum kelas online yang terstruktur rapi' },
+      { name: 'Sales Page Copywriter',        tagline: 'Landing page yang mengkonversi pembaca' },
+      { name: 'Email Marketing Specialist',   tagline: 'Subject dibuka, body diklik, CTA dikonversi' },
+      { name: 'Social Media Script Writer',   tagline: 'Naskah konten sosmed yang engaging' },
+      { name: 'Penulis Naskah Podcast',       tagline: 'Alur audio yang mengalir dan informatif' },
+      { name: 'Penulis Naskah Webinar',       tagline: 'Presentasi online yang interaktif dan menarik' },
+      { name: 'Penulis Company Profile',      tagline: 'Profil perusahaan yang profesional dan terpercaya' },
+      { name: 'Public Campaign Writer',       tagline: 'Kampanye komunikasi publik yang berdampak nyata' },
+      { name: 'Komunikasi Krisis Specialist', tagline: 'Pesan tenang, transparan, solusi cepat' },
+      { name: 'Startup Pitch Mentor',         tagline: 'Narasi startup yang kuat untuk investor' },
     ],
   },
   {
     id: 'institusi',
     label: 'Institusi & Profesi',
     personas: [
-      'Penulis SOP Institusi',
-      'Legal Drafting Expert',
-      'Penyusun Roadmap Organisasi',
-      'Dokumen Kepatuhan Writer',
-      'Analis Kebijakan Publik',
-      'Penulis Dokumen Tender',
-      'Auditor Internal Writer',
-      'Penulis Standar Operasional',
-      'Pedoman Teknis Writer',
-      'Laporan Audit Internal',
-      'Roadmap Transformasi Digital',
-      'Naskah Kebijakan Publik',
-      'ISO Documentation Specialist',
-      'Penulis Laporan Tahunan',
-      'CSR Report Writer',
-      'Penulis Dokumen Sertifikasi',
-      'AD/ART Specialist',
-      'Kontrak & Perjanjian Writer',
-      'Penulis Dokumen Pengadaan',
-      'Technical Writer Senior',
+      { name: 'Penulis SOP Institusi',         tagline: 'Prosedur jelas, terukur, bebas ambiguitas' },
+      { name: 'Legal Drafting Expert',          tagline: 'Bahasa hukum presisi, klausul airtight' },
+      { name: 'Penyusun Roadmap Organisasi',    tagline: 'Visi strategis, milestone, indikator sukses' },
+      { name: 'Dokumen Kepatuhan Writer',       tagline: 'Compliance, regulasi, mitigasi risiko' },
+      { name: 'Analis Kebijakan Publik',        tagline: 'Evidence-based policy, rekomendasi terukur' },
+      { name: 'Penulis Dokumen Tender',         tagline: 'Spesifikasi teknis, persyaratan kompetitif' },
+      { name: 'Auditor Internal Writer',        tagline: 'Temuan objektif, rekomendasi perbaikan nyata' },
+      { name: 'Penulis Standar Operasional',    tagline: 'Standar kerja yang bisa direplikasi tim' },
+      { name: 'Pedoman Teknis Writer',          tagline: 'Manual teknis, diagram alur, panduan detail' },
+      { name: 'Laporan Audit Internal',         tagline: 'Laporan terstruktur dan berbasis bukti' },
+      { name: 'Roadmap Transformasi Digital',   tagline: 'Peta transformasi bertahap dan terukur' },
+      { name: 'Naskah Kebijakan Publik',        tagline: 'Dokumen kebijakan yang klir dan dapat ditindaklanjuti' },
+      { name: 'ISO Documentation Specialist',   tagline: 'Dokumen standar ISO, siap audit' },
+      { name: 'Penulis Laporan Tahunan',        tagline: 'Annual report yang informatif dan menarik' },
+      { name: 'CSR Report Writer',              tagline: 'Dampak sosial-lingkungan yang terukur' },
+      { name: 'Penulis Dokumen Sertifikasi',    tagline: 'Portofolio sertifikasi yang komprehensif' },
+      { name: 'AD/ART Specialist',              tagline: 'Anggaran Dasar dan Rumah Tangga yang sah' },
+      { name: 'Kontrak & Perjanjian Writer',    tagline: 'Klausul seimbang, hak dan kewajiban jelas' },
+      { name: 'Penulis Dokumen Pengadaan',      tagline: 'RKS, spek teknis, dokumen tender lengkap' },
+      { name: 'Technical Writer Senior',        tagline: 'Dokumentasi teknis yang mudah dipahami' },
     ],
   },
 ];
 
-export const ALL_PERSONAS: string[] = PERSONA_GROUPS.flatMap(g => g.personas);
+export const ALL_PERSONA_NAMES: string[] = PERSONA_GROUPS.flatMap(g => g.personas.map(p => p.name));
+
+export const PERSONA_TAGLINE_MAP: Record<string, string> = Object.fromEntries(
+  PERSONA_GROUPS.flatMap(g => g.personas.map(p => [p.name, p.tagline]))
+);
 
 export const DEFAULT_PERSONA = '';
 
@@ -150,6 +159,30 @@ export const DEPTH_LABELS = {
   complexity: { left: 'Sederhana', right: 'Kompleks' },
   pragmatism: { left: 'Intelektual', right: 'Pragmatis' },
   intuition: { left: 'Metodologis', right: 'Intuisi' },
+};
+
+export const COMPLEXITY_DESCS: Record<number, string> = {
+  1: 'Bahasa sehari-hari, kalimat pendek, satu ide per kalimat, tanpa jargon',
+  2: 'Bahasa mudah dipahami, sesekali istilah teknis dengan penjelasan singkat',
+  3: 'Seimbang antara kedalaman dan keterbacaan, paragraf 3–4 kalimat',
+  4: 'Analisis berlapis, terminologi domain-spesifik, kalimat kompleks bervariasi',
+  5: 'Argumentasi multi-level, jargon teknis penuh, sintesis konsep abstrak',
+};
+
+export const PRAGMATISM_DESCS: Record<number, string> = {
+  1: 'Fokus pada teori, konsep, dan abstraksi — minimalkan contoh konkret',
+  2: 'Teori kuat dengan sedikit ilustrasi dan kasus praktis',
+  3: 'Seimbang antara kerangka teoritis dan aplikasi nyata',
+  4: 'Utamakan contoh konkret, langkah aksi, dan hasil terukur',
+  5: 'Setiap paragraf mengandung "apa yang harus dilakukan" — pure action-oriented',
+};
+
+export const INTUITION_DESCS: Record<number, string> = {
+  1: 'Ikuti metodologi ketat, langkah demi langkah, tanpa lompatan logika',
+  2: 'Metodologis dengan sedikit ruang interpretasi organik',
+  3: 'Seimbang antara logika terstruktur dan alur yang mengalir',
+  4: 'Biarkan argumen mengalir secara organik, boleh ada lompatan intuitif',
+  5: 'Alur berbasis intuisi dan resonansi — prioritaskan rasa dan ritme',
 };
 
 export interface PersonaDepth {
@@ -163,3 +196,49 @@ export const DEFAULT_DEPTH: PersonaDepth = {
   pragmatism: 3,
   intuition: 3,
 };
+
+export interface DepthPreset {
+  id: string;
+  label: string;
+  icon: string;
+  desc: string;
+  depth: PersonaDepth;
+}
+
+export const DEPTH_PRESETS: DepthPreset[] = [
+  {
+    id: 'seimbang',
+    label: 'Seimbang',
+    icon: '⚖️',
+    desc: 'Default — cocok untuk semua konteks',
+    depth: { complexity: 3, pragmatism: 3, intuition: 3 },
+  },
+  {
+    id: 'akademis-ketat',
+    label: 'Akademis Ketat',
+    icon: '🎓',
+    desc: 'Kompleks, intelektual, metodologis sistematis',
+    depth: { complexity: 5, pragmatism: 2, intuition: 2 },
+  },
+  {
+    id: 'populer-ringan',
+    label: 'Populer & Ringan',
+    icon: '✨',
+    desc: 'Sederhana, pragmatis, alur mengalir bebas',
+    depth: { complexity: 1, pragmatism: 5, intuition: 3 },
+  },
+  {
+    id: 'kreatif-bebas',
+    label: 'Kreatif & Bebas',
+    icon: '🎨',
+    desc: 'Seimbang, intelektual, berbasis intuisi penuh',
+    depth: { complexity: 3, pragmatism: 2, intuition: 5 },
+  },
+  {
+    id: 'profesional-pragmatis',
+    label: 'Profesional',
+    icon: '💼',
+    desc: 'Sederhana jelas, sangat pragmatis, metodologis',
+    depth: { complexity: 2, pragmatism: 5, intuition: 2 },
+  },
+];

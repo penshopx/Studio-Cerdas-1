@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Wand2, Info, ChevronDown, ChevronUp, UserCircle2, Sliders, X } from "lucide-react";
+import { Wand2, Info, ChevronDown, ChevronUp, UserCircle2, Sliders, X, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -8,7 +8,10 @@ import { PromptBankWidget } from "../PromptBankWidget";
 import { buildPrompt } from "@/lib/prompt-engine";
 import { useStudioStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { PERSONA_GROUPS, DEPTH_LABELS } from "@/lib/personas";
+import {
+  PERSONA_GROUPS, DEPTH_LABELS, DEPTH_PRESETS,
+  PERSONA_TAGLINE_MAP, COMPLEXITY_DESCS, PRAGMATISM_DESCS, INTUITION_DESCS,
+} from "@/lib/personas";
 
 interface FieldDef {
   id: string;
@@ -34,46 +37,58 @@ interface GenericGeneratorProps {
   nextStep?: { title: string; href: string };
 }
 
-const DEPTH_COLORS = ['bg-blue-500', 'bg-indigo-500', 'bg-violet-500', 'bg-purple-500', 'bg-fuchsia-500'];
+const DEPTH_DOT_COLORS = ['bg-blue-500', 'bg-indigo-500', 'bg-violet-500', 'bg-purple-500', 'bg-fuchsia-500'];
+
+const GROUP_COLORS: Record<string, string> = {
+  akademik:   'text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/60',
+  dosen:      'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60',
+  fiksi:      'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/40 border-violet-200 dark:border-violet-800/60',
+  profesional:'text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/40 border-orange-200 dark:border-orange-800/60',
+  institusi:  'text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800/60',
+};
 
 function DepthSlider({
-  label, sublabel, value, onChange, leftLabel, rightLabel
+  label, sublabel, value, onChange, leftLabel, rightLabel, descMap,
 }: {
   label: string; sublabel: string; value: number; onChange: (v: number) => void;
-  leftLabel: string; rightLabel: string;
+  leftLabel: string; rightLabel: string; descMap: Record<number, string>;
 }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <div>
+        <div className="flex items-center gap-2">
           <span className="text-sm font-semibold text-foreground">{label}</span>
-          <span className="text-xs text-muted-foreground ml-2">{sublabel}</span>
+          <span className="text-xs text-muted-foreground">{sublabel}</span>
         </div>
         <span className={cn(
           "text-xs font-bold px-2 py-0.5 rounded-full text-white",
-          DEPTH_COLORS[value - 1]
-        )}>{value}/5</span>
+          DEPTH_DOT_COLORS[value - 1]
+        )}>Level {value}</span>
       </div>
-      <div className="flex gap-1.5 items-center">
-        <span className="text-xs text-muted-foreground w-28 text-right shrink-0">{leftLabel}</span>
-        <input
-          type="range" min={1} max={5} step={1} value={value}
-          onChange={e => onChange(Number(e.target.value))}
-          className="flex-1 accent-primary h-2 cursor-pointer"
-        />
-        <span className="text-xs text-muted-foreground w-28 shrink-0">{rightLabel}</span>
-      </div>
-      <div className="flex justify-between px-[7.5rem]">
+
+      {/* Pip buttons */}
+      <div className="flex gap-2">
         {[1,2,3,4,5].map(v => (
           <button key={v} type="button" onClick={() => onChange(v)}
             className={cn(
-              "w-6 h-6 rounded-full text-xs font-bold border transition-all",
+              "flex-1 h-8 rounded-lg text-xs font-bold border transition-all",
               value === v
                 ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                : "border-border bg-muted/40 text-muted-foreground hover:border-primary/50"
+                : "border-border bg-muted/40 text-muted-foreground hover:border-primary/50 hover:bg-primary/5"
             )}>{v}</button>
         ))}
       </div>
+
+      {/* Axis labels */}
+      <div className="flex justify-between">
+        <span className="text-xs text-muted-foreground">{leftLabel}</span>
+        <span className="text-xs text-muted-foreground">{rightLabel}</span>
+      </div>
+
+      {/* Description */}
+      <p className="text-xs text-muted-foreground bg-muted/30 rounded-lg px-3 py-2 leading-relaxed">
+        {descMap[value]}
+      </p>
     </div>
   );
 }
@@ -90,11 +105,12 @@ export function GenericGenerator({
   const [personaSearch, setPersonaSearch] = useState('');
 
   const toggleToolCompletion = useStudioStore(s => s.toggleToolCompletion);
-  const activePersona = useStudioStore(s => s.activePersona);
+  const activePersona    = useStudioStore(s => s.activePersona);
   const setActivePersona = useStudioStore(s => s.setActivePersona);
-  const personaDepth = useStudioStore(s => s.personaDepth);
-  const setPersonaDepth = useStudioStore(s => s.setPersonaDepth);
-  const studioTrack = useStudioStore(s => s.studioTrack);
+  const recentPersonas   = useStudioStore(s => s.recentPersonas);
+  const personaDepth     = useStudioStore(s => s.personaDepth);
+  const setPersonaDepth  = useStudioStore(s => s.setPersonaDepth);
+  const studioTrack      = useStudioStore(s => s.studioTrack);
 
   const setField = (id: string, val: string) => setInputs(prev => ({ ...prev, [id]: val }));
 
@@ -105,26 +121,39 @@ export function GenericGenerator({
 
   const hasNonDefaultDepth = personaDepth.complexity !== 3 || personaDepth.pragmatism !== 3 || personaDepth.intuition !== 3;
 
+  const activePreset = DEPTH_PRESETS.find(p =>
+    p.depth.complexity === personaDepth.complexity &&
+    p.depth.pragmatism === personaDepth.pragmatism &&
+    p.depth.intuition  === personaDepth.intuition
+  );
+
+  const pickPersona = (name: string) => {
+    setActivePersona(name);
+    setPersonaOpen(false);
+    setPersonaSearch('');
+    setExpandedGroup(null);
+  };
+
+  const searchTrimmed = personaSearch.trim().toLowerCase();
+
   const filteredGroups = PERSONA_GROUPS.map(group => ({
     ...group,
-    filteredPersonas: personaSearch.trim()
-      ? group.personas.filter(p => p.toLowerCase().includes(personaSearch.toLowerCase()))
+    filteredPersonas: searchTrimmed
+      ? group.personas.filter(p => p.name.toLowerCase().includes(searchTrimmed))
       : group.personas,
-  })).filter(g => !personaSearch.trim() || g.filteredPersonas.length > 0);
+  })).filter(g => !searchTrimmed || g.filteredPersonas.length > 0);
 
   const sortedGroups = filteredGroups.slice().sort((a, b) => {
-    const aMatch = a.track === studioTrack || (studioTrack === 'akademik' && a.id === 'dosen');
-    const bMatch = b.track === studioTrack || (studioTrack === 'akademik' && b.id === 'dosen');
+    const trackMap: Record<string, string> = { akademik: 'akademik', dosen: 'akademik', fiksi: 'fiksi', profesional: 'profesional' };
+    const aMatch = a.track && trackMap[a.id] === studioTrack;
+    const bMatch = b.track && trackMap[b.id] === studioTrack;
     return (bMatch ? 1 : 0) - (aMatch ? 1 : 0);
   });
 
-  const GROUP_COLORS: Record<string, string> = {
-    akademik: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/50',
-    dosen: 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800/50',
-    fiksi: 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/40 border-violet-200 dark:border-violet-800/50',
-    profesional: 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/40 border-orange-200 dark:border-orange-800/50',
-    institusi: 'text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800/50',
-  };
+  // Depth combo preview
+  const cLabel = personaDepth.complexity <= 2 ? 'Sederhana' : personaDepth.complexity >= 4 ? 'Kompleks' : 'Seimbang';
+  const pLabel = personaDepth.pragmatism <= 2 ? 'Intelektual' : personaDepth.pragmatism >= 4 ? 'Pragmatis' : 'Seimbang';
+  const iLabel = personaDepth.intuition  <= 2 ? 'Metodologis' : personaDepth.intuition  >= 4 ? 'Berbasis intuisi' : 'Seimbang';
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -162,25 +191,33 @@ export function GenericGenerator({
           <button
             type="button"
             onClick={() => setPersonaOpen(o => !o)}
-            className="w-full flex items-center justify-between px-4 py-3 bg-muted/30 hover:bg-muted/50 transition-colors"
+            className="w-full flex items-center justify-between px-4 py-3 bg-muted/30 hover:bg-muted/50 transition-colors text-left"
           >
-            <div className="flex items-center gap-2">
-              <UserCircle2 className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-foreground">Spesialis AI</span>
+            <div className="flex items-center gap-2 min-w-0">
+              <UserCircle2 className="w-4 h-4 text-primary shrink-0" />
+              <span className="text-sm font-semibold text-foreground shrink-0">Spesialis AI</span>
               {activePersona ? (
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium">
-                  {activePersona}
-                </span>
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium truncate max-w-[160px]">
+                    {activePersona}
+                  </span>
+                  {PERSONA_TAGLINE_MAP[activePersona] && (
+                    <span className="text-xs text-muted-foreground truncate hidden sm:block">
+                      — {PERSONA_TAGLINE_MAP[activePersona]}
+                    </span>
+                  )}
+                </div>
               ) : (
                 <span className="text-xs text-muted-foreground">Mode Generik (default)</span>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               {activePersona && (
                 <button
                   type="button"
                   onClick={e => { e.stopPropagation(); setActivePersona(''); }}
-                  className="p-0.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                  className="p-1 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                  title="Reset ke Mode Generik"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -190,59 +227,101 @@ export function GenericGenerator({
           </button>
 
           {personaOpen && (
-            <div className="p-4 space-y-3 bg-muted/10">
+            <div className="p-4 space-y-3 bg-muted/10 border-t border-border">
               <p className="text-xs text-muted-foreground">
-                Pilih spesialis untuk membentuk sudut pandang, nalar, dan diksi AI dalam prompt yang dihasilkan.
+                Pilih spesialis untuk membentuk sudut pandang, nalar, dan diksi AI. Pilihan tersimpan otomatis antar tool.
               </p>
+
+              {/* Recent personas */}
+              {recentPersonas.length > 0 && !searchTrimmed && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Clock className="w-3 h-3" />
+                    <span>Terakhir digunakan</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {recentPersonas.map(name => (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => pickPersona(name)}
+                        title={PERSONA_TAGLINE_MAP[name]}
+                        className={cn(
+                          "px-3 py-1.5 rounded-lg text-xs font-medium border transition-all",
+                          activePersona === name
+                            ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                            : "bg-background/80 text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
+                        )}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="border-t border-border pt-1" />
+                </div>
+              )}
+
               {/* Search */}
               <input
                 type="text"
-                placeholder="Cari spesialis…"
+                placeholder="Cari dari 100 spesialis…"
                 value={personaSearch}
                 onChange={e => setPersonaSearch(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg bg-muted/40 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
               />
+
               {/* Groups */}
-              <div className="space-y-2">
+              <div className="space-y-2 max-h-80 overflow-y-auto pr-0.5">
                 {sortedGroups.map(group => {
-                  const isExpanded = expandedGroup === group.id || !!personaSearch.trim();
+                  const isExpanded = expandedGroup === group.id || !!searchTrimmed;
                   return (
                     <div key={group.id} className={cn("rounded-xl border overflow-hidden", GROUP_COLORS[group.id])}>
-                      {!personaSearch.trim() && (
+                      {!searchTrimmed && (
                         <button
                           type="button"
-                          onClick={() => setExpandedGroup(isExpanded ? null : group.id)}
+                          onClick={() => setExpandedGroup(isExpanded && expandedGroup === group.id ? null : group.id)}
                           className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold"
                         >
                           <span>{group.label}</span>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs opacity-70 font-normal">{group.filteredPersonas.length} spesialis</span>
-                            {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                            <span className="text-xs opacity-70 font-normal">{group.personas.length} spesialis</span>
+                            {isExpanded ? <ChevronUp className="w-3.5 h-3.5 opacity-70" /> : <ChevronDown className="w-3.5 h-3.5 opacity-70" />}
                           </div>
                         </button>
                       )}
-                      {(isExpanded) && (
-                        <div className="px-3 pb-3 pt-1 bg-background/40 flex flex-wrap gap-1.5">
-                          {group.filteredPersonas.map(persona => (
-                            <button
-                              key={persona}
-                              type="button"
-                              onClick={() => { setActivePersona(persona); setPersonaOpen(false); setPersonaSearch(''); }}
-                              className={cn(
-                                "px-3 py-1.5 rounded-lg text-xs font-medium border transition-all",
-                                activePersona === persona
-                                  ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                                  : "bg-background/80 text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
-                              )}
-                            >
-                              {persona}
-                            </button>
-                          ))}
+                      {isExpanded && (
+                        <div className={cn("px-3 pb-3 bg-background/40", !searchTrimmed && "pt-1")}>
+                          {searchTrimmed && (
+                            <p className="text-xs font-semibold py-2 opacity-70">{group.label}</p>
+                          )}
+                          <div className="flex flex-wrap gap-1.5">
+                            {group.filteredPersonas.map(persona => (
+                              <button
+                                key={persona.name}
+                                type="button"
+                                onClick={() => pickPersona(persona.name)}
+                                title={persona.tagline}
+                                className={cn(
+                                  "px-3 py-1.5 rounded-lg text-xs font-medium border transition-all text-left",
+                                  activePersona === persona.name
+                                    ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                                    : "bg-background/80 text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
+                                )}
+                              >
+                                {persona.name}
+                              </button>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>
                   );
                 })}
+                {sortedGroups.length === 0 && (
+                  <p className="text-center text-sm text-muted-foreground py-4">
+                    Tidak ada spesialis yang cocok dengan pencarian ini.
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -297,25 +376,27 @@ export function GenericGenerator({
           <button
             type="button"
             onClick={() => setDepthOpen(o => !o)}
-            className="w-full flex items-center justify-between px-4 py-3 bg-muted/30 hover:bg-muted/50 transition-colors"
+            className="w-full flex items-center justify-between px-4 py-3 bg-muted/30 hover:bg-muted/50 transition-colors text-left"
           >
-            <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-foreground">Konfigurasi Kedalaman</span>
-              {hasNonDefaultDepth ? (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-700/50 font-medium">
-                  Kustom
+            <div className="flex items-center gap-2 min-w-0">
+              <Sliders className="w-4 h-4 text-primary shrink-0" />
+              <span className="text-sm font-semibold text-foreground shrink-0">Kedalaman Penulisan</span>
+              {activePreset ? (
+                <span className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border font-medium">
+                  {activePreset.icon} {activePreset.label}
                 </span>
               ) : (
-                <span className="text-xs text-muted-foreground">Seimbang (3/3/3)</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-700/50 font-medium">
+                  Kustom {personaDepth.complexity}/{personaDepth.pragmatism}/{personaDepth.intuition}
+                </span>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               {hasNonDefaultDepth && (
                 <button
                   type="button"
                   onClick={e => { e.stopPropagation(); setPersonaDepth({ complexity: 3, pragmatism: 3, intuition: 3 }); }}
-                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors px-1"
                 >
                   Reset
                 </button>
@@ -325,36 +406,77 @@ export function GenericGenerator({
           </button>
 
           {depthOpen && (
-            <div className="p-5 space-y-5 bg-muted/10">
+            <div className="p-5 space-y-5 bg-muted/10 border-t border-border">
               <p className="text-xs text-muted-foreground -mt-1">
-                Sesuaikan dimensi gaya penulisan AI. Perubahan ini akan disuntikkan ke setiap prompt yang dihasilkan.
+                Instruksi kedalaman ini disuntikkan ke setiap prompt. Pilih preset atau atur manual.
               </p>
+
+              {/* Preset quick-pick */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold text-foreground">Preset Cepat</p>
+                <div className="flex flex-wrap gap-2">
+                  {DEPTH_PRESETS.map(preset => {
+                    const isActive = activePreset?.id === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        title={preset.desc}
+                        onClick={() => setPersonaDepth(preset.depth)}
+                        className={cn(
+                          "px-3 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5",
+                          isActive
+                            ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                            : "bg-muted/40 text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
+                        )}
+                      >
+                        <span>{preset.icon}</span>
+                        <span>{preset.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="border-t border-border" />
+
+              {/* Sliders */}
               <DepthSlider
-                label="Lapisan Makna"
-                sublabel="Complexity"
+                label="Lapisan Makna" sublabel="Complexity"
                 value={personaDepth.complexity}
                 onChange={v => setPersonaDepth({ complexity: v })}
                 leftLabel={DEPTH_LABELS.complexity.left}
                 rightLabel={DEPTH_LABELS.complexity.right}
+                descMap={COMPLEXITY_DESCS}
               />
               <div className="border-t border-border" />
               <DepthSlider
-                label="Bobot Nalar"
-                sublabel="Pragmatism"
+                label="Bobot Nalar" sublabel="Pragmatism"
                 value={personaDepth.pragmatism}
                 onChange={v => setPersonaDepth({ pragmatism: v })}
                 leftLabel={DEPTH_LABELS.pragmatism.left}
                 rightLabel={DEPTH_LABELS.pragmatism.right}
+                descMap={PRAGMATISM_DESCS}
               />
               <div className="border-t border-border" />
               <DepthSlider
-                label="Alur Argumen"
-                sublabel="Intuition"
+                label="Alur Argumen" sublabel="Intuition"
                 value={personaDepth.intuition}
                 onChange={v => setPersonaDepth({ intuition: v })}
                 leftLabel={DEPTH_LABELS.intuition.left}
                 rightLabel={DEPTH_LABELS.intuition.right}
+                descMap={INTUITION_DESCS}
               />
+
+              {/* Combo preview */}
+              <div className="mt-1 p-3 bg-muted/30 rounded-xl border border-border/50">
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  <span className="font-semibold text-foreground">Kombinasi aktif: </span>
+                  Teks akan ditulis dengan gaya <span className="text-primary font-medium">{cLabel}</span>,{' '}
+                  bernalar <span className="text-primary font-medium">{pLabel}</span>,{' '}
+                  dengan alur <span className="text-primary font-medium">{iLabel}</span>.
+                </p>
+              </div>
             </div>
           )}
         </div>

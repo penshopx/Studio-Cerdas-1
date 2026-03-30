@@ -1,4 +1,5 @@
 import { useStudioStore } from './store';
+import { COMPLEXITY_DESCS, PRAGMATISM_DESCS, INTUITION_DESCS, PERSONA_TAGLINE_MAP } from './personas';
 
 export interface PromptConfig {
   role?: string;
@@ -31,10 +32,11 @@ export function buildPrompt(config: PromptConfig): string {
 
   const hasCustomPersona = activePersona.trim() !== '';
   const hasNonDefaultDepth = depth.complexity !== 3 || depth.pragmatism !== 3 || depth.intuition !== 3;
+  const personaTagline = hasCustomPersona ? PERSONA_TAGLINE_MAP[activePersona] : '';
 
   // ── ROLE ──────────────────────────────────────────────────────────────────
   const roleDefault = hasCustomPersona
-    ? `Bertindaklah sebagai ${activePersona} — spesialis AI yang dipilih pengguna. Gunakan nalar, diksi, dan perspektif seorang ${activePersona} yang berpengalaman dalam konteks penulisan Indonesia.`
+    ? `Bertindaklah sebagai ${activePersona}${personaTagline ? ` (${personaTagline})` : ''} — spesialis AI yang dipilih pengguna. Gunakan nalar, diksi, dan perspektif seorang ${activePersona} yang berpengalaman dalam konteks penulisan Indonesia.`
     : isAkademik
     ? `Bertindaklah sebagai Profesor Pembimbing dan Editor Akademis Senior yang ahli dalam penulisan ${
         preset === 'skripsi' ? 'skripsi/tesis' :
@@ -148,11 +150,18 @@ ${config.outputFormat}` : '';
 ═══════════════════════════════════════
 KONFIGURASI KEDALAMAN PENULISAN
 ═══════════════════════════════════════
-• Lapisan Makna (Complexity)  : Level ${depth.complexity}/5 — ${complexityLabel}
-• Bobot Nalar (Pragmatism)    : Level ${depth.pragmatism}/5 — ${pragmatismLabel}
-• Alur Argumen (Intuition)    : Level ${depth.intuition}/5 — ${intuitionLabel}
+Terapkan instruksi berikut secara konsisten pada SELURUH output:
 
-Sesuaikan gaya, ritme, dan struktur argumen teks berdasarkan konfigurasi di atas secara konsisten sepanjang output.` : '';
+• Lapisan Makna (Complexity)  Level ${depth.complexity}/5 — ${complexityLabel}
+  → ${COMPLEXITY_DESCS[depth.complexity]}
+
+• Bobot Nalar (Pragmatism)    Level ${depth.pragmatism}/5 — ${pragmatismLabel}
+  → ${PRAGMATISM_DESCS[depth.pragmatism]}
+
+• Alur Argumen (Intuition)    Level ${depth.intuition}/5 — ${intuitionLabel}
+  → ${INTUITION_DESCS[depth.intuition]}
+
+⚠️  Konfigurasi kedalaman ini WAJIB diterapkan. Jangan menghasilkan teks generik yang mengabaikan instruksi di atas.` : '';
 
   return [role, contextBlock, lockedBlock, depthBlock, rulesBlock, taskBlock, formatBlock]
     .filter(Boolean)
