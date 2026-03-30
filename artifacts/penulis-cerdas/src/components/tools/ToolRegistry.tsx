@@ -7522,6 +7522,382 @@ Susun proposal lengkap dengan struktur:
 SURAT PENGANTAR KE PENERBIT`)}
       />;
 
+    // ── SLR TOOLKIT ──────────────────────────────────────────────────────────
+
+    case 'pico-framework':
+      return <GenericGenerator
+        toolId={toolId}
+        title="PICO Framework Builder"
+        description="Susun kerangka PICO secara terstruktur — fondasi wajib sebelum memulai SLR atau penelitian klinis/sosial."
+        badge="SLR Wajib"
+        tips={[
+          "PICO = Population, Intervention/Exposure, Comparison, Outcome — kerangka standar pencarian literatur sistematis.",
+          "Semakin spesifik PICO Anda, semakin relevan artikel yang ditemukan dan semakin kuat protokol SLR.",
+          "Untuk penelitian sosial/pendidikan: ganti 'Intervention' dengan 'Issue/Interest' (PICO → PICOS atau SPIDER)."
+        ]}
+        fields={[
+          {
+            id: 'topik', label: 'Topik / Pertanyaan Penelitian Awal',
+            placeholder: 'Contoh: Apakah penggunaan media sosial mempengaruhi prestasi akademik mahasiswa?',
+            isTextarea: false,
+            hint: 'Rumuskan secara singkat apa yang ingin Anda kaji.'
+          },
+          {
+            id: 'population', label: 'Population (P) — Siapa/Apa yang diteliti?',
+            placeholder: 'Contoh: Mahasiswa S1 aktif, usia 18–25 tahun, di perguruan tinggi Indonesia',
+            isTextarea: false,
+            hint: 'Karakteristik spesifik populasi/subjek penelitian Anda.'
+          },
+          {
+            id: 'intervention', label: 'Intervention/Exposure (I) — Apa intervensi/paparannya?',
+            placeholder: 'Contoh: Penggunaan media sosial (Instagram, TikTok, X) lebih dari 3 jam per hari',
+            isTextarea: false,
+            hint: 'Intervensi (eksperimen), paparan (observasional), atau isu utama yang dikaji.'
+          },
+          {
+            id: 'comparison', label: 'Comparison (C) — Pembanding (bisa dikosongkan)',
+            placeholder: 'Contoh: Mahasiswa yang penggunaan media sosialnya kurang dari 1 jam per hari / tidak ada pembanding',
+            isTextarea: false,
+            hint: 'Kelompok kontrol atau kondisi pembanding. Tulis "tidak ada" jika tidak relevan.'
+          },
+          {
+            id: 'outcome', label: 'Outcome (O) — Apa yang diukur?',
+            placeholder: 'Contoh: Indeks Prestasi Kumulatif (IPK), tingkat konsentrasi belajar, prokrastinasi akademik',
+            isTextarea: false,
+            hint: 'Variabel hasil atau dampak yang ingin diketahui.'
+          },
+          {
+            id: 'study_design', label: 'Jenis Studi yang Dicari (opsional)',
+            placeholder: 'Contoh: RCT, systematic review, cohort study, studi kualitatif, mixed methods',
+            isTextarea: false,
+            hint: 'Tambahkan S (Study design) untuk membentuk PICOS.'
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya menyusun PICO Framework yang komprehensif untuk penelitian berikut:
+
+TOPIK: ${i.topik || '—'}
+P (Population): ${i.population || '—'}
+I (Intervention/Exposure): ${i.intervention || '—'}
+C (Comparison): ${i.comparison || 'tidak ada pembanding'}
+O (Outcome): ${i.outcome || '—'}
+S (Study Design, jika ada): ${i.study_design || 'semua desain'}
+
+Tugas yang harus dikerjakan:
+1. PICO TABLE — sajikan dalam tabel Markdown yang rapi (kolom: Elemen | Keterangan | Kata Kunci Pencarian)
+2. CLINICAL/RESEARCH QUESTION — rumuskan pertanyaan penelitian formal berbasis PICO dalam 1–2 kalimat (gaya FINER criteria: Feasible, Interesting, Novel, Ethical, Relevant)
+3. SEARCH STRING BUILDER — buat Boolean search string siap pakai untuk:
+   a. PubMed / MEDLINE
+   b. Google Scholar
+   c. Scopus / Web of Science
+   d. Semantic Scholar
+   (Gunakan MeSH terms + sinonim + operator AND/OR/NOT dengan tanda kutip dan tanda kurung yang benar)
+4. VARIASI PICO — sarankan 2–3 variasi PICO yang bisa memperluas atau mempersempit scope pencarian
+5. CHECKLIST KUALITAS PICO — evaluasi kelengkapan dan kejelasan setiap elemen (✅ Baik / ⚠️ Perlu diperjelas / ❌ Tidak jelas) + rekomendasi perbaikan`)}
+        outputFormat={t(`1. PICO TABLE (tabel Markdown)
+2. RESEARCH QUESTION FORMAL
+3. SEARCH STRINGS (4 database)
+4. VARIASI PICO (2–3 alternatif)
+5. CHECKLIST KUALITAS PICO`)}
+      />;
+
+    case 'prisma-protocol':
+      return <GenericGenerator
+        toolId={toolId}
+        title="PRISMA Protocol Generator"
+        description="Generate protokol pencarian SLR lengkap berbasis PRISMA 2020 — search string, database target, kriteria inklusi/eksklusi, dan narasi flow diagram."
+        badge="SLR Wajib"
+        tips={[
+          "PRISMA 2020 = Preferred Reporting Items for Systematic Reviews and Meta-Analyses — standar internasional pelaporan SLR.",
+          "Protokol yang baik harus dapat direplikasi: orang lain mengikuti protokol Anda dan menemukan artikel yang sama.",
+          "Daftarkan protokol SLR Anda di PROSPERO (prospero.york.ac.uk) sebelum mulai — meningkatkan kredibilitas dan mencegah duplikasi."
+        ]}
+        fields={[
+          {
+            id: 'judul_slr', label: 'Judul SLR yang Direncanakan',
+            placeholder: 'Contoh: Efektivitas Gamifikasi terhadap Motivasi Belajar Mahasiswa: Systematic Literature Review',
+            isTextarea: false,
+            hint: 'Judul lengkap artikel SLR Anda.'
+          },
+          {
+            id: 'pertanyaan_penelitian', label: 'Pertanyaan Penelitian (Research Question)',
+            placeholder: 'Contoh: Apakah gamifikasi secara signifikan meningkatkan motivasi belajar mahasiswa dibandingkan metode konvensional?',
+            isTextarea: true,
+            hint: 'Bisa dari PICO Framework atau rumusan masalah langsung.'
+          },
+          {
+            id: 'rentang_tahun', label: 'Rentang Tahun Publikasi',
+            placeholder: 'Contoh: 2015–2024',
+            isTextarea: false,
+            hint: 'Batasi rentang waktu untuk menjaga relevansi literatur.'
+          },
+          {
+            id: 'bahasa', label: 'Bahasa Artikel yang Diinklusi',
+            placeholder: 'Contoh: Bahasa Inggris dan Bahasa Indonesia',
+            isTextarea: false
+          },
+          {
+            id: 'database', label: 'Database Pencarian yang Direncanakan',
+            placeholder: 'Contoh: Scopus, Web of Science, Google Scholar, ERIC, PubMed',
+            isTextarea: false,
+            hint: 'Minimal 3 database untuk SLR yang komprehensif.'
+          },
+          {
+            id: 'kata_kunci', label: 'Kata Kunci Utama (dari PICO atau topik)',
+            placeholder: 'Contoh: gamification, motivation, higher education, learning outcomes',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan protokol SLR lengkap berbasis PRISMA 2020 untuk penelitian berikut:
+
+JUDUL SLR: ${i.judul_slr || '—'}
+PERTANYAAN PENELITIAN: ${i.pertanyaan_penelitian || '—'}
+RENTANG TAHUN: ${i.rentang_tahun || '—'}
+BAHASA: ${i.bahasa || 'Inggris dan Indonesia'}
+DATABASE: ${i.database || '—'}
+KATA KUNCI: ${i.kata_kunci || '—'}
+
+Susun protokol SLR yang komprehensif:
+
+1. ABSTRAK PROTOKOL
+   - Latar belakang & justifikasi SLR
+   - Tujuan & pertanyaan penelitian
+   - Metode ringkas
+
+2. SEARCH STRATEGY
+   a. Boolean search string lengkap per database (dengan MeSH terms, sinonim, operator AND/OR/NOT, wildcard *)
+   b. Strategi pencarian gray literature (tesis, laporan, konferensi)
+   c. Panduan citation tracking (forward + backward)
+
+3. KRITERIA INKLUSI & EKSKLUSI
+   Sajikan dalam tabel 2 kolom:
+   | Dimensi | Kriteria Inklusi | Kriteria Eksklusi |
+   (dimensi: jenis studi, populasi, intervensi, outcome, bahasa, tahun, aksesibilitas)
+
+4. PROSES SCREENING (PRISMA FLOW)
+   a. Tahap 1: Identifikasi — deskripsi pencarian database + de-duplikasi
+   b. Tahap 2: Screening judul/abstrak — panduan & tool yang direkomendasikan (Rayyan, Covidence, ASReview)
+   c. Tahap 3: Eligibility full-text — panduan penilaian kelayakan
+   d. Tahap 4: Included — narasi artikel final
+
+5. EKSTRAKSI DATA
+   Template tabel ekstraksi data (kolom: Author, Year, Country, Study Design, Sample, Intervention, Outcome Measures, Key Findings, Quality Score)
+
+6. PENILAIAN KUALITAS STUDI
+   Rekomendasikan alat penilaian yang sesuai (CASP, JBI, Cochrane RoB, Newcastle-Ottawa) + rubrik singkat
+
+7. NARASI FLOW DIAGRAM PRISMA 2020
+   Tuliskan narasi lengkap flow diagram dengan placeholder angka:
+   - Identification: [X] records identified from databases, [X] from other sources
+   - Screening: [X] records screened, [X] excluded
+   - Eligibility: [X] full-text assessed, [X] excluded with reasons
+   - Included: [X] studies included
+
+8. RENCANA SINTESIS & ANALISIS
+   Pendekatan sintesis yang direkomendasikan (narrative synthesis / meta-analysis / thematic synthesis) beserta justifikasi`)}
+        outputFormat={t(`1. ABSTRAK PROTOKOL
+2. SEARCH STRATEGY (string per database)
+3. KRITERIA INKLUSI/EKSKLUSI (tabel)
+4. PROSES SCREENING (PRISMA FLOW)
+5. TEMPLATE EKSTRAKSI DATA
+6. PENILAIAN KUALITAS STUDI
+7. NARASI FLOW DIAGRAM PRISMA 2020
+8. RENCANA SINTESIS & ANALISIS`)}
+      />;
+
+    case 'skrining-abstrakt':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Inklusi/Eksklusi & Screening Abstrak"
+        description="Paste judul + abstrak artikel — AI nilai INCLUDE / EXCLUDE / UNCERTAIN dengan alasan dan matriks keputusan siap masuk laporan PRISMA."
+        badge="SLR Baru"
+        tips={[
+          "Screening dilakukan secara blind (independen) oleh 2 reviewer — gunakan tool ini untuk check konsistensi atau reviewer pertama.",
+          "Artikel 'UNCERTAIN' harus didiskusikan oleh kedua reviewer atau diputuskan oleh reviewer ketiga.",
+          "Catat semua artikel yang dieksklusi beserta alasannya — ini wajib dilaporkan di PRISMA flow diagram."
+        ]}
+        fields={[
+          {
+            id: 'kriteria_inklusi', label: 'Kriteria Inklusi SLR Anda',
+            placeholder: 'Contoh:\n- Studi empiris (kuantitatif/kualitatif/mixed methods)\n- Subjek: mahasiswa perguruan tinggi\n- Intervensi: gamifikasi berbasis digital\n- Outcome: motivasi belajar yang terukur\n- Dipublikasikan 2015–2024\n- Full-text tersedia',
+            isTextarea: true,
+            hint: 'Salin kriteria inklusi dari protokol PRISMA Anda.'
+          },
+          {
+            id: 'kriteria_eksklusi', label: 'Kriteria Eksklusi SLR Anda',
+            placeholder: 'Contoh:\n- Review artikel, editorial, opini\n- Subjek: siswa SD/SMP/SMA\n- Tidak ada ukuran outcome yang jelas\n- Full-text tidak dapat diakses',
+            isTextarea: true,
+            hint: 'Salin kriteria eksklusi dari protokol PRISMA Anda.'
+          },
+          {
+            id: 'artikel', label: 'Daftar Artikel yang Akan Di-screening',
+            placeholder: 'Format per artikel:\n[1] Judul: ...\nAbstrak: ...\n\n[2] Judul: ...\nAbstrak: ...\n\n(Bisa paste 1–20 artikel sekaligus)',
+            isTextarea: true,
+            hint: 'Paste judul dan abstrak. AI akan menilai setiap artikel secara individual.'
+          }
+        ]}
+        taskTemplate={i => t(`Lakukan screening artikel berikut menggunakan kriteria inklusi/eksklusi SLR saya.
+
+KRITERIA INKLUSI:
+${i.kriteria_inklusi || '—'}
+
+KRITERIA EKSKLUSI:
+${i.kriteria_eksklusi || '—'}
+
+ARTIKEL YANG AKAN DI-SCREENING:
+${i.artikel || '—'}
+
+Untuk setiap artikel, lakukan penilaian dengan format berikut:
+
+---
+[Nomor Artikel] JUDUL ARTIKEL
+**Keputusan: ✅ INCLUDE / ❌ EXCLUDE / ⚠️ UNCERTAIN**
+**Alasan:** [1–2 kalimat spesifik mengacu pada kriteria]
+**Kriteria yang dipenuhi:** [daftar kriteria inklusi yang terpenuhi]
+**Kriteria yang dilanggar (jika ada):** [daftar kriteria eksklusi atau inklusi yang tidak terpenuhi]
+---
+
+Setelah semua artikel, berikan:
+
+MATRIKS KEPUTUSAN PRISMA (tabel ringkas):
+| No | Judul (disingkat) | Keputusan | Alasan Utama |
+
+STATISTIK SCREENING:
+- Total artikel di-screening: X
+- INCLUDE: X artikel
+- EXCLUDE: X artikel
+- UNCERTAIN: X artikel (perlu diskusi reviewer)
+
+CATATAN UNTUK LAPORAN PRISMA:
+Alasan eksklusi per kategori (untuk tabel reasons for exclusion di PRISMA flow diagram)`)}
+        outputFormat={t(`PENILAIAN PER ARTIKEL (INCLUDE/EXCLUDE/UNCERTAIN + alasan)
+MATRIKS KEPUTUSAN PRISMA (tabel)
+STATISTIK SCREENING
+CATATAN UNTUK LAPORAN PRISMA`)}
+      />;
+
+    case 'slr-ke-artikel':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Konverter Tabel SLR → Artikel Jurnal SLR"
+        description="Masukkan data tabel sintesis SLR — AI generate artikel SLR lengkap (IMRAD) siap submit ke jurnal."
+        badge="SLR Eksklusif"
+        tips={[
+          "Artikel SLR biasanya lebih mudah diterima jurnal karena kontribusinya jelas: mensintesis pengetahuan yang ada.",
+          "Kunci artikel SLR yang kuat: sintesis yang kritis (bukan sekadar rangkuman), identifikasi gap yang jelas, dan implikasi praktis.",
+          "Target jurnal SLR: jurnal dengan kata 'Review', 'Systematic', atau jurnal umum bidang Anda yang menerima review article."
+        ]}
+        fields={[
+          {
+            id: 'topik', label: 'Topik & Pertanyaan Penelitian SLR',
+            placeholder: 'Contoh: Efektivitas gamifikasi terhadap motivasi belajar mahasiswa (2015–2024). RQ: Apakah gamifikasi secara signifikan meningkatkan motivasi belajar?',
+            isTextarea: true,
+            hint: 'Sertakan rentang tahun dan pertanyaan penelitian utama.'
+          },
+          {
+            id: 'metode_prisma', label: 'Ringkasan Metode PRISMA (jumlah artikel)',
+            placeholder: 'Contoh: Pencarian di Scopus, WoS, Google Scholar. Ditemukan 847 artikel → setelah de-duplikasi 612 → screening judul/abstrak tersisa 89 → full-text eligibility 43 → final included 28 artikel.',
+            isTextarea: true,
+            hint: 'Paste narasi PRISMA flow Anda atau angka tiap tahap.'
+          },
+          {
+            id: 'tabel_sintesis', label: 'Data Tabel Sintesis Literatur',
+            placeholder: 'Paste tabel sintesis Anda. Format bebas:\nSmith (2020) | RCT | 120 mahasiswa | Duolingo gamifikasi | IPK naik 0.3 | p<0.05 | signifikan\nJones (2021) | Quasi-exp | 85 siswa | Kahoot | Motivasi +15% | p<0.01 | signifikan\n...',
+            isTextarea: true,
+            hint: 'Paste tabel dari Excel/Word. Semakin lengkap data, semakin kaya artikel yang dihasilkan.'
+          },
+          {
+            id: 'target_jurnal', label: 'Target Jurnal Submission (opsional)',
+            placeholder: 'Contoh: Education and Information Technologies (Scopus Q1), atau jurnal SINTA 2 bidang pendidikan',
+            isTextarea: false,
+            hint: 'Membantu AI menyesuaikan gaya penulisan dan kedalaman analisis.'
+          },
+          {
+            id: 'bahasa_output', label: 'Bahasa Artikel Output',
+            type: 'select',
+            placeholder: '',
+            options: [
+              { value: 'Bahasa Inggris (Internasional)', label: 'Bahasa Inggris (Internasional)' },
+              { value: 'Bahasa Indonesia (Jurnal Nasional)', label: 'Bahasa Indonesia (Jurnal Nasional)' },
+              { value: 'Bilingual (Inggris + abstrak Indonesia)', label: 'Bilingual (Inggris + abstrak Indonesia)' }
+            ]
+          }
+        ]}
+        taskTemplate={i => t(`Buatkan artikel jurnal SLR lengkap dan siap submit berdasarkan data berikut:
+
+TOPIK & PERTANYAAN PENELITIAN:
+${i.topik || '—'}
+
+METODE PRISMA:
+${i.metode_prisma || '—'}
+
+DATA TABEL SINTESIS:
+${i.tabel_sintesis || '—'}
+
+TARGET JURNAL: ${i.target_jurnal || 'jurnal akademik umum'}
+BAHASA OUTPUT: ${i.bahasa_output || 'Bahasa Inggris'}
+
+Tulis artikel SLR lengkap dengan struktur IMRAD berikut:
+
+---
+TITLE
+[Judul artikel yang informatif dan menarik — sertakan "Systematic Literature Review" atau "Systematic Review"]
+
+AUTHORS & AFFILIATION PLACEHOLDER
+[Author Name(s) | Institution | Email]
+
+ABSTRACT (250–300 kata, structured: Background / Objective / Methods / Results / Conclusion / Keywords)
+
+---
+1. INTRODUCTION (600–800 kata)
+   - Latar belakang dan urgensi topik
+   - State of the art: apa yang sudah diketahui dan apa yang masih kosong
+   - Research gap yang diisi oleh SLR ini
+   - Tujuan dan pertanyaan penelitian
+   - Kontribusi artikel ini terhadap literatur
+
+2. METHODS (400–500 kata)
+   - Protocol registration (PROSPERO jika ada)
+   - Eligibility criteria (PICO/SPIDER framework)
+   - Information sources & search strategy (database + search string utama)
+   - Study selection process (dengan angka PRISMA)
+   - Data extraction & quality assessment
+   - Synthesis approach (narrative/thematic/meta-analytic)
+   - PRISMA flow diagram narasi
+
+3. RESULTS (600–900 kata, sesuai data sintesis yang diberikan)
+   - Karakteristik studi yang diinklusi (tabel ringkas: author, year, country, design, sample, intervention, outcome)
+   - Quality assessment summary
+   - Temuan per tema/kategori (identifikasi 2–4 tema utama dari data sintesis)
+   - Pola dan tren lintas studi
+
+4. DISCUSSION (500–700 kata)
+   - Interpretasi temuan utama dikaitkan dengan literatur
+   - Penjelasan hasil yang konsisten dan yang tidak konsisten
+   - Implikasi teoritis dan praktis
+   - Keterbatasan SLR (publication bias, language bias, heterogenitas studi)
+   - Agenda penelitian ke depan
+
+5. CONCLUSION (150–200 kata)
+   - Jawaban langsung atas pertanyaan penelitian
+   - Implikasi utama untuk praktisi dan pembuat kebijakan
+   - Rekomendasi penelitian lanjutan
+
+REFERENCES
+[10–15 referensi kunci dalam format APA 7th — gunakan referensi dari tabel sintesis + literatur metodologi SLR/PRISMA]
+
+---
+COVER LETTER SINGKAT (untuk editor jurnal, 150 kata)`)}
+        outputFormat={t(`ARTIKEL JURNAL SLR LENGKAP (IMRAD):
+- Title & Abstract bilingual
+- Introduction (gap + tujuan)
+- Methods (PRISMA + search strategy)
+- Results (tabel + temuan per tema)
+- Discussion (interpretasi + implikasi)
+- Conclusion
+- References
+COVER LETTER EDITOR`)}
+      />;
+
     // ── FALLBACK ─────────────────────────────────────────────────────────────
     default:
       return <GenericGenerator
