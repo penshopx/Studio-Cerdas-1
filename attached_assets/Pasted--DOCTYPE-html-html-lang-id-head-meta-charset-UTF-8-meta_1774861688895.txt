@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skripsi Toolkit - Ultimate Stable Edition</title>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .animate-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- INTERNAL ICON SYSTEM (STABLE & NO DEPENDENCY) ---
+        const IconBase = ({ children, size = 18, className = "", ...props }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>{children}</svg>
+        );
+
+        const Icons = {
+            LayoutDashboard: (p) => <IconBase {...p}><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></IconBase>,
+            Lightbulb: (p) => <IconBase {...p}><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.4 1.5-3.8 0-3.3-2.7-6-6-6S6 4.7 6 8c0 1.4.5 2.8 1.5 3.8.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></IconBase>,
+            FileText: (p) => <IconBase {...p}><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></IconBase>,
+            GitMerge: (p) => <IconBase {...p}><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></IconBase>,
+            FileSignature: (p) => <IconBase {...p}><path d="M20 19.5v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8.5L20 7.5V11"/><path d="M8 18h1"/><path d="M18.42 9.61a2.1 2.1 0 1 1 2.97 2.97L16.8 17.18a2.1 2.1 0 0 1-1.02.57l-2.73.53.53-2.73a2.1 2.1 0 0 1 .57-1.02Z"/></IconBase>,
+            MonitorPlay: (p) => <IconBase {...p}><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></IconBase>,
+            ShieldCheck: (p) => <IconBase {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></IconBase>,
+            FilePlus: (p) => <IconBase {...p}><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></IconBase>,
+            Library: (p) => <IconBase {...p}><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></IconBase>,
+            Flask: (p) => <IconBase {...p}><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></IconBase>,
+            BarChart: (p) => <IconBase {...p}><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></IconBase>,
+            CheckSquare: (p) => <IconBase {...p}><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></IconBase>,
+            GraduationCap: (p) => <IconBase {...p}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></IconBase>,
+            RefreshCw: (p) => <IconBase {...p}><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></IconBase>,
+            Quote: (p) => <IconBase {...p}><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></IconBase>,
+            ShieldAlert: (p) => <IconBase {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></IconBase>,
+            UserCheck: (p) => <IconBase {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></IconBase>,
+            ChevronRight: (p) => <IconBase {...p}><polyline points="9 18 15 12 9 6"/></IconBase>,
+            ChevronDown: (p) => <IconBase {...p}><polyline points="6 9 12 15 18 9"/></IconBase>,
+            Copy: (p) => <IconBase {...p}><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></IconBase>,
+            Check: (p) => <IconBase {...p}><polyline points="20 6 9 17 4 12"/></IconBase>,
+            Edit3: (p) => <IconBase {...p}><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></IconBase>,
+            Zap: (p) => <IconBase {...p}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></IconBase>,
+            Cpu: (p) => <IconBase {...p}><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></IconBase>,
+            Volume2: (p) => <IconBase {...p}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></IconBase>,
+            Play: (p) => <IconBase {...p}><polygon points="5 3 19 12 5 21 5 3"/></IconBase>,
+            XCircle: (p) => <IconBase {...p}><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></IconBase>,
+            Award: (p) => <IconBase {...p}><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></IconBase>,
+            Clock: (p) => <IconBase {...p}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></IconBase>,
+            Gavel: (p) => <IconBase {...p}><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></IconBase>,
+            AlertTriangle: (p) => <IconBase {...p}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></IconBase>,
+            BrainCircuit: (p) => <IconBase {...p}><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.97-1.375"/><path d="M17.97 16.625A4 4 0 0 1 16 18"/></IconBase>,
+            Activity: (p) => <IconBase {...p}><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></IconBase>,
+            Mic: (p) => <IconBase {...p}><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></IconBase>,
+            ClipboardCheck: (p) => <IconBase {...p}><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></IconBase>,
+            Bookmark: (p) => <IconBase {...p}><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></IconBase>
+        };
+
+        // --- UI COMPONENTS ---
+        const Button = ({ onClick, children, variant = 'primary', className = '', ...props }) => {
+            const styles = {
+                primary: "bg-blue-600 text-white hover:bg-blue-700 shadow-md active:scale-95",
+                secondary: "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 active:scale-95",
+                immersive: "bg-slate-900 text-white hover:bg-black border border-slate-700 shadow-xl active:scale-95",
+                warning: "bg-amber-500 text-white hover:bg-amber-600 shadow-md active:scale-95",
+                danger: "bg-rose-600 text-white hover:bg-rose-700 shadow-md active:scale-95",
+                gold: "bg-yellow-500 text-white hover:bg-yellow-600 shadow-orange-200 active:scale-95"
+            };
+            return (
+                <button onClick={onClick} className={`px-4 py-2 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${styles[variant]} ${className}`} {...props}>{children}</button>
+            );
+        };
+
+        const Input = ({ label, value, onChange, placeholder }) => (
+            <div className="mb-4">
+                {label && <label className="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">{label}</label>}
+                <input 
+                    type="text" 
+                    value={value} 
+                    onChange={onChange} 
+                    placeholder={placeholder}
+                    className="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white"
+                />
+            </div>
+        );
+
+        const TextArea = ({ label, value, onChange, placeholder, rows = 3, help }) => (
+            <div className="mb-4">
+                {label && <label className="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">{label}</label>}
+                <textarea 
+                    value={value} 
+                    onChange={onChange} 
+                    placeholder={placeholder}
+                    rows={rows}
+                    className="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all resize-y bg-white"
+                />
+                {help && <p className="text-[11px] text-slate-500 mt-1 italic">{help}</p>}
+            </div>
+        );
+
+        const CopyBox = ({ title, text }) => {
+            const [copied, setCopied] = useState(false);
+            const handleCopy = () => {
+                navigator.clipboard.writeText(text);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+            return (
+                <div className="mt-6 bg-slate-900 rounded-xl overflow-hidden shadow-xl border border-slate-700 animate-in">
+                    <div className="bg-slate-800 px-4 py-2 flex justify-between items-center border-b border-slate-700">
+                        <span className="text-slate-300 text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> {title}
+                        </span>
+                        <button onClick={handleCopy} className="text-xs flex items-center gap-1 text-cyan-400 hover:text-cyan-200 transition-colors font-medium">
+                            {copied ? <><Icons.Check size={14}/> Tersalin!</> : <><Icons.Copy size={14}/> Salin Prompt</>}
+                        </button>
+                    </div>
+                    <div className="p-4 max-h-96 overflow-y-auto bg-slate-900 custom-scrollbar">
+                        <pre className="text-slate-300 text-sm whitespace-pre-wrap font-mono leading-relaxed">{text}</pre>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- GENERIC GENERATOR ---
+        const ModuleGenerator = ({ title, icon: Icon, promptTemplate }) => {
+            const [inputs, setInputs] = useState({});
+            const [prompt, setPrompt] = useState(null);
+            const fields = promptTemplate.match(/\$\{(.*?)\}/g)?.map(s => s.slice(2, -1)) || [];
+
+            const generate = () => {
+                let p = promptTemplate;
+                fields.forEach(f => { p = p.replace(`\$\{${f}\}`, inputs[f] || `[${f}]`) });
+                setPrompt(p);
+            }
+
+            return (
+                <div className="max-w-4xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><div className="p-2 bg-blue-100 rounded text-blue-600"><Icon size={24}/></div> {title}</h2></div>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border mb-6 space-y-4">
+                        {fields.map(f => (
+                            <TextArea key={f} label={f.replace(/_/g, ' ')} value={inputs[f] || ''} onChange={e => setInputs({...inputs, [f]: e.target.value})} placeholder={`Masukkan ${f.replace(/_/g, ' ')}...`} rows={2} />
+                        ))}
+                        <Button onClick={generate} className="w-full">Generate Prompt</Button>
+                    </div>
+                    {prompt && <CopyBox title="Super Prompt" text={prompt} />}
+                </div>
+            );
+        };
+
+        // --- MODULES ---
+
+        const ModIdeasi = ({ data, setData }) => {
+            const [prompt, setPrompt] = useState(null);
+            const generate = () => setPrompt(`Bertindak sebagai Dosen Pembimbing. Saya mahasiswa prodi ${data.prodi}. Topik: ${data.judul || '[...]'}. Objek: ${data.objek || '[...]'}. Metode: ${data.metode}. Berikan 5 variasi judul skripsi dengan novelty.`);
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.Lightbulb className="text-amber-500"/> Ideasi Judul</h2></div>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <Input label="Topik / Minat" value={data.judul} onChange={e => setData({...data, judul: e.target.value})} placeholder="Misal: Pemasaran Digital..." />
+                        <Input label="Objek Penelitian" value={data.objek} onChange={e => setData({...data, objek: e.target.value})} placeholder="Misal: UMKM..." />
+                        <Button onClick={generate} className="w-full">Generate Ide Judul</Button>
+                    </div>
+                    {prompt && <CopyBox title="Prompt Judul" text={prompt} />}
+                </div>
+            );
+        };
+
+        const ModBab1 = ({ data }) => {
+            const [ideal, setIdeal] = useState('');
+            const [real, setReal] = useState('');
+            const [prompt, setPrompt] = useState(null);
+            const generate = () => setPrompt(`Bantu susun Latar Belakang (Bab 1) untuk judul "${data.judul}". GAP ANALYSIS: 1. Harapan: ${ideal}. 2. Fakta: ${real}. Buatkan alur paragraf dari umum ke khusus.`);
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.FileText className="text-blue-500"/> Bedah Latar Belakang</h2></div>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div className="bg-blue-50 p-3 rounded text-sm text-blue-800 mb-4">Tips: Skripsi yang baik berawal dari GAP (Kesenjangan) antara harapan dan kenyataan.</div>
+                        <TextArea label="Kondisi Ideal (Das Sollen)" value={ideal} onChange={e => setIdeal(e.target.value)} placeholder="Misal: Karyawan harus disiplin..." />
+                        <TextArea label="Fakta Lapangan (Das Sein)" value={real} onChange={e => setReal(e.target.value)} placeholder="Misal: Tapi data menunjukkan..." />
+                        <Button onClick={generate} className="w-full">Susun Alur Bab 1</Button>
+                    </div>
+                    {prompt && <CopyBox title="Prompt Bab 1" text={prompt} />}
+                </div>
+            );
+        };
+
+        const ModMetode = ({ data, setData }) => {
+            const [populasi, setPopulasi] = useState('');
+            const [teknik, setTeknik] = useState('');
+            const [prompt, setPrompt] = useState(null);
+            const generate = () => setPrompt(`Saya menyusun Bab 3. Pendekatan: ${data.metode}. Populasi: ${populasi}. Teknik: ${teknik}. Buatkan kerangka operasional Bab 3.`);
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.GitMerge className="text-purple-500"/> Perancangan Metode</h2></div>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <Input label="Populasi / Subjek" value={populasi} onChange={e => setPopulasi(e.target.value)} placeholder="Siapa yang diteliti?" />
+                        <Input label="Teknik Sampling" value={teknik} onChange={e => setTeknik(e.target.value)} placeholder="Misal: Purposive..." />
+                        <Button onClick={generate} className="w-full">Rancang Bab 3</Button>
+                    </div>
+                    {prompt && <CopyBox title="Prompt Metode" text={prompt} />}
+                </div>
+            );
+        };
+
+        const ModProposalFull = ({ data }) => {
+            const [masalah, setMasalah] = useState('');
+            const [prompt, setPrompt] = useState(null);
+            const generate = () => setPrompt(`Bertindak sebagai Dosen Pembimbing. Susun MATERI SEMINAR PROPOSAL lengkap (Bab 1-3) untuk: ${data.nama} | Judul: "${data.judul}". Masalah: ${masalah}. Output Wajib: 1. Latar Belakang 2. Rumusan Masalah 3. Tujuan 4. Teori 5. Metode.`);
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.FileSignature className="text-cyan-500"/> Materi Proposal Lengkap</h2></div>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <TextArea label="Inti Permasalahan" value={masalah} onChange={e => setMasalah(e.target.value)} placeholder="Jelaskan masalah utama..." />
+                        <Button onClick={generate} className="w-full">Generate Naskah</Button>
+                    </div>
+                    {prompt && <CopyBox title="Prompt Naskah" text={prompt} />}
+                </div>
+            );
+        };
+
+        const ModSempro = () => {
+            const [mode, setMode] = useState('setup');
+            const [q, setQ] = useState('');
+            const [isSpeaking, setIsSpeaking] = useState(false);
+
+            const start = () => {
+                setMode('live');
+                const questions = ["Jelaskan urgensi penelitian ini!", "Kenapa pakai metode ini?", "Apa bedanya dengan penelitian terdahulu?"];
+                const rand = questions[Math.floor(Math.random() * questions.length)];
+                setQ(rand);
+                speak(rand);
+            };
+
+            const speak = (text) => {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(text);
+                    u.lang = 'id-ID';
+                    u.onstart = () => setIsSpeaking(true);
+                    u.onend = () => setIsSpeaking(false);
+                    window.speechSynthesis.speak(u);
+                }
+            };
+
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.MonitorPlay className="text-orange-500"/> Simulasi Sempro</h2></div>
+                    {mode === 'setup' ? (
+                        <div className="bg-white p-8 rounded-xl border text-center">
+                            <div className="mb-4 inline-block p-4 bg-orange-100 rounded-full text-orange-600"><Icons.UserCheck size={40}/></div>
+                            <h3 className="text-xl font-bold mb-2">Siap Diuji?</h3>
+                            <p className="text-slate-600 mb-6">Simulasi pertanyaan dosen penguji via suara.</p>
+                            <Button onClick={start} className="mx-auto px-8 py-3 text-lg" variant="immersive">Mulai Simulasi</Button>
+                        </div>
+                    ) : (
+                        <div className="bg-slate-900 p-8 rounded-xl border border-slate-700 text-center relative overflow-hidden">
+                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-red-500 animate-pulse"></div>
+                             <div className={`w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6 border-4 ${isSpeaking ? 'border-orange-500 animate-pulse' : 'border-slate-600'}`}>
+                                <Icons.UserCheck size={40} className="text-slate-300"/>
+                             </div>
+                             <h3 className="text-white text-xl font-bold mb-4">DOSEN PENGUJI</h3>
+                             <p className="text-white text-lg font-serif mb-8">"{q}"</p>
+                             <div className="flex justify-center gap-4">
+                                <Button onClick={() => speak(q)} variant="secondary"><Icons.Volume2/> Ulangi</Button>
+                                <Button onClick={() => {setMode('setup'); window.speechSynthesis.cancel();}} variant="danger">Selesai</Button>
+                             </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const ModBab4 = () => {
+            const [dataRaw, setDataRaw] = useState('');
+            const [prompt, setPrompt] = useState(null);
+            const generate = () => setPrompt(`Saya menyusun Bab 4. Data Temuan: ${dataRaw}. Tugas: 1. Deskripsi data. 2. Pembahasan (kaitkan dengan teori).`);
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.BarChart className="text-rose-500"/> Hasil & Pembahasan</h2></div>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <TextArea label="Data Temuan / Hasil Olah Data" value={dataRaw} onChange={e => setDataRaw(e.target.value)} placeholder="Masukkan data statistik/wawancara riil..." rows={5} />
+                        <Button onClick={generate} className="w-full">Analisis & Bahas Data</Button>
+                    </div>
+                    {prompt && <CopyBox title="Prompt Bab 4" text={prompt} />}
+                </div>
+            );
+        };
+
+        const ModSidang = () => {
+            const [mode, setMode] = useState('setup');
+            const [q, setQ] = useState('');
+            const [isSpeaking, setIsSpeaking] = useState(false);
+
+            const start = () => {
+                setMode('live');
+                const questions = ["Data ini aneh, jelaskan!", "Apa sumbangsih teoritis penelitian ini?", "Kenapa kesimpulan berbeda dengan teori?"];
+                const rand = questions[Math.floor(Math.random() * questions.length)];
+                setQ(rand);
+                speak(rand);
+            };
+
+            const speak = (text) => {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(text);
+                    u.lang = 'id-ID';
+                    u.pitch = 0.8;
+                    u.onstart = () => setIsSpeaking(true);
+                    u.onend = () => setIsSpeaking(false);
+                    window.speechSynthesis.speak(u);
+                }
+            };
+
+            return (
+                <div className="max-w-3xl mx-auto animate-in">
+                    <div className="mb-6 border-b pb-4"><h2 className="text-2xl font-bold flex gap-2"><Icons.GraduationCap className="text-slate-800"/> Sidang Akhir</h2></div>
+                    {mode === 'setup' ? (
+                        <div className="bg-white p-8 rounded-xl border text-center">
+                            <div className="mb-4 inline-block p-4 bg-slate-100 rounded-full text-slate-800"><Icons.Gavel size={40}/></div>
+                            <h3 className="text-xl font-bold mb-2">Ujian Mental</h3>
+                            <p className="text-slate-600 mb-6">Siapkan jawaban defensif Anda.</p>
+                            <Button onClick={start} className="mx-auto px-8 py-3 text-lg" variant="immersive">Masuk Ruang Sidang</Button>
+                        </div>
+                    ) : (
+                        <div className="bg-slate-900 p-8 rounded-xl border border-slate-700 text-center relative overflow-hidden">
+                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-500 to-white animate-pulse"></div>
+                             <div className={`w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6 border-4 ${isSpeaking ? 'border-white animate-pulse' : 'border-slate-600'}`}>
+                                <Icons.Gavel size={40} className="text-white"/>
+                             </div>
+                             <h3 className="text-white text-xl font-bold mb-4">PENGUJI UTAMA</h3>
+                             <p className="text-white text-lg font-serif mb-8">"{q}"</p>
+                             <div className="flex justify-center gap-4">
+                                <Button onClick={() => speak(q)} variant="secondary"><Icons.Volume2/> Ulangi</Button>
+                                <Button onClick={() => {setMode('setup'); window.speechSynthesis.cancel();}} variant="danger">Jawab</Button>
+                             </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const ThesisApp = () => {
+            const [activeTab, setActiveTab] = useState(1);
+            const [studentData, setStudentData] = useState({ nama: '', nim: '', prodi: '', judul: '', objek: '', metode: 'Kuantitatif' });
+
+            const MODULES = [
+                { id: 1, label: 'Judul & Topik', icon: Icons.Lightbulb, comp: <ModIdeasi data={studentData} setData={setStudentData} /> },
+                { id: 2, label: 'Bedah Bab 1', icon: Icons.FileText, comp: <ModBab1 data={studentData} /> },
+                { id: 3, label: 'Metodologi', icon: Icons.GitMerge, comp: <ModMetode data={studentData} setData={setStudentData} /> },
+                { id: 4, label: 'Materi Proposal', icon: Icons.FileSignature, comp: <ModProposalFull data={studentData} /> },
+                { id: 5, label: 'Revisi Proposal', icon: Icons.RefreshCw, comp: <ModuleGenerator title="Revisi Proposal" icon={Icons.RefreshCw} promptTemplate="Review draft ini: \n\n${Paste_Draft}" /> },
+                { id: 6, label: 'Simulasi Sempro', icon: Icons.MonitorPlay, comp: <ModSempro /> },
+                { id: 7, label: 'Mastery Kit', icon: Icons.ShieldCheck, comp: <ModuleGenerator title="Mastery Kit" icon={Icons.ShieldCheck} promptTemplate="Buat cheat sheet skripsi '${Judul}'." /> },
+                { id: 8, label: 'Bab 1-5 Builder', icon: Icons.FilePlus, comp: <ModuleGenerator title="Bab Builder" icon={Icons.FilePlus} promptTemplate="Tulis Bab ${Nomor_Bab} skripsi '${Judul}'." /> },
+                { id: 9, label: 'Bab 2 Pustaka', icon: Icons.Library, comp: <ModuleGenerator title="Bab 2 Pustaka" icon={Icons.Library} promptTemplate="Tulis Bab 2. Grand Theory: '${Teori}'." /> },
+                { id: 10, label: 'Bab 3 Metodologi', icon: Icons.Flask, comp: <ModuleGenerator title="Bab 3 Metodologi" icon={Icons.Flask} promptTemplate="Tulis Bab 3 metode: '${Metode}'." /> },
+                { id: 11, label: 'Bab 4 Hasil', icon: Icons.BarChart, comp: <ModBab4 /> },
+                { id: 12, label: 'Bab 5 Penutup', icon: Icons.CheckSquare, comp: <ModuleGenerator title="Bab 5 Penutup" icon={Icons.CheckSquare} promptTemplate="Tulis Bab 5 kesimpulan: '${Kesimpulan}'." /> },
+                { id: 13, label: 'Sidang Skripsi', icon: Icons.GraduationCap, comp: <ModSidang /> },
+            ];
+
+            const activeComp = MODULES.find(m => m.id === activeTab)?.comp || <div className="p-10 text-center text-slate-400">Modul dalam pengembangan...</div>;
+
+            return (
+                <div className="flex h-screen overflow-hidden bg-slate-100">
+                    <div className="w-64 bg-white border-r border-slate-200 flex flex-col z-10 shadow-xl">
+                        <div className="p-5 border-b border-slate-100">
+                            <h1 className="text-xl font-bold text-slate-800 flex items-center gap-2"><div className="p-1.5 bg-blue-600 text-white rounded"><Icons.GraduationCap size={18}/></div> SkripsiKit</h1>
+                            <p className="text-[10px] text-slate-400 mt-1 uppercase tracking-wider ml-9">Research Companion</p>
+                        </div>
+                        <div className="p-4 border-b border-slate-100 bg-slate-50">
+                            <label className="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Data Mahasiswa</label>
+                            <input className="w-full bg-white border border-slate-200 rounded px-2 py-1.5 text-sm mb-2 focus:outline-none focus:border-blue-500" placeholder="Nama Anda" value={studentData.nama} onChange={e => setStudentData({...studentData, nama: e.target.value})} />
+                            <input className="w-full bg-white border border-slate-200 rounded px-2 py-1.5 text-sm mb-2 focus:outline-none focus:border-blue-500" placeholder="Judul Skripsi" value={studentData.judul} onChange={e => setStudentData({...studentData, judul: e.target.value})} />
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-2 space-y-1">
+                            {MODULES.map(m => (
+                                <button key={m.id} onClick={() => setActiveTab(m.id)} className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-all ${activeTab === m.id ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}>
+                                    <m.icon size={16} />
+                                    {m.label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="flex-1 h-full overflow-y-auto p-8">
+                        {activeComp}
+                        <div className="h-20"></div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ThesisApp />);
+    </script>
+</body>
+</html>

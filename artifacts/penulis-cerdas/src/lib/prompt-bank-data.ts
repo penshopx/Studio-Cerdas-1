@@ -766,6 +766,7 @@ export const TOOL_PROMPT_MAP: Record<string, string[]> = {
   'julycia-orkestrasi':    ['professor-ai-system', 'struktur-akademik'],
   'audit-naskah-akademik': ['professor-ai-system', 'toolkit-riset'],
   'revisi-teks':           ['alat-bahasa', 'struktur-akademik'],
+  'elaborasi-teks':        ['alat-bahasa', 'struktur-akademik'],
   'evaluasi-rubrik':       ['professor-ai-system', 'toolkit-riset'],
   'checklist-kualitas':    ['struktur-akademik', 'alat-bahasa'],
   'proposal-lengkap':      ['sm-proposal-sumber', 'professor-ai-system'],

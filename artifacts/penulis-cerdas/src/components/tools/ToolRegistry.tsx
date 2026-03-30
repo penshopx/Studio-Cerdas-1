@@ -863,6 +863,87 @@ Susun:
       />;
 
     // ── EDITOR & REVIEWER ────────────────────────────────────────────────────
+    case 'elaborasi-teks':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Elaborasi & Perkaya Teks"
+        badge="Baru"
+        description="Panjangkan draft yang terlalu singkat tanpa mengubah substansi — elaborasi analitis, jembatan logika, dan pendalaman konteks teoritis."
+        tips={[
+          "Berbeda dari Revisi Teks: tool ini MEMPERPANJANG, bukan hanya memperbaiki. Teks aslimu tetap dipertahankan, hanya diperdalam.",
+          "Cocok untuk: paragraf Bab 1 yang terlalu ringkas, tinjauan pustaka yang dangkal, atau pembahasan yang kurang mendalam.",
+          "Semakin spesifik konteks yang kamu berikan, semakin tepat elaborasi yang dihasilkan.",
+        ]}
+        fields={[
+          {
+            id: 'target_panjang', label: 'Target Elaborasi',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: '1.5x', label: '1.5× lebih panjang' },
+              { value: '2x', label: '2× lebih panjang' },
+              { value: '3x', label: '3× lebih panjang' },
+              { value: 'maksimal', label: 'Semaksimal mungkin' },
+            ]
+          },
+          {
+            id: 'fokus_elaborasi', label: 'Dimensi Elaborasi',
+            type: 'radio', placeholder: '',
+            options: [
+              { value: 'analitis', label: 'Analitis & Argumentatif' },
+              { value: 'deskriptif', label: 'Deskriptif & Kontekstual' },
+              { value: 'teoritis', label: 'Teoritis & Referensial' },
+              { value: 'semua', label: 'Semua Dimensi' },
+            ]
+          },
+          {
+            id: 'teks_draft', label: 'Teks Draft yang Ingin Diperkaya',
+            placeholder: 'Paste paragraf atau bagian teks yang ingin diperpanjang di sini...',
+            isTextarea: true,
+          },
+          {
+            id: 'konteks_bagian', label: 'Konteks Bagian Tulisan',
+            placeholder: 'Contoh: Ini adalah paragraf Latar Belakang Bab 1 skripsi Manajemen SDM, membahas burnout karyawan startup...',
+          },
+          {
+            id: 'instruksi_khusus', label: 'Instruksi Khusus (opsional)',
+            placeholder: 'Contoh: Tambahkan implikasi teoritis di setiap paragraf. Atau: Jangan tambahkan referensi baru, hanya elaborasi yang sudah ada.',
+          },
+        ]}
+        taskTemplate={i => t(`Bertindaklah sebagai Editor Akademis Senior yang ahli dalam mengembangkan tulisan ilmiah tanpa mengubah substansi aslinya.
+
+TUGAS UTAMA:
+Elaborasi teks draft di bawah ini menjadi ${i.target_panjang || '2x'} lebih panjang dengan fokus: ${i.fokus_elaborasi || 'semua dimensi'}.
+
+KONTEKS BAGIAN: ${i.konteks_bagian || 'teks akademis umum'}
+${i.instruksi_khusus ? `\nINSTRUKSI KHUSUS: ${i.instruksi_khusus}` : ''}
+
+TEKS DRAFT ASLI:
+"""
+${i.teks_draft || '[teks belum diisi]'}
+"""
+
+PANDUAN ELABORASI (wajib ikuti semua):
+1. ELABORASI ANALITIS — uraikan kalimat padat menjadi penjelasan deskriptif dan kritis; setiap pernyataan harus diikuti pendalaman
+2. JEMBATAN LOGIKA — tambahkan bridging sentences yang menghubungkan antar gagasan agar alur argumentasi mengalir koheren
+3. PENDALAMAN KONTEKS — jika ada pernyataan umum, tambahkan konteks spesifik, implikasi, atau relevansi teoretis/praktis
+4. DIKSI AKADEMIS — gunakan diksi ilmiah formal yang berwibawa; hindari bahasa sehari-hari
+5. TANPA REPETISI — jangan hanya mengulang kalimat asli; kembangkan dari sudut pandang yang berbeda atau lebih dalam
+6. PERTAHANKAN SUBSTANSI — jangan ubah argumen inti, data, atau posisi penulis yang sudah ada
+
+LARANGAN:
+- Jangan menambahkan klaim yang bertentangan dengan teks asli
+- Jangan menghapus atau mengubah data/angka yang sudah ada
+- Jangan mengubah nama teori/tokoh yang sudah disebutkan`)}
+        outputFormat={`1. TEKS TERELABORASI
+   (Versi penuh yang sudah dipanjangkan — langsung bisa dipaste ke dokumen)
+   
+2. RINGKASAN ELABORASI
+   (Jelaskan dalam 3–5 poin: apa yang ditambahkan dan mengapa)
+   
+3. SARAN PENGUATAN LANJUTAN
+   (Jika ada informasi yang sebaiknya ditambahkan penulis sendiri)`}
+      />;
+
     case 'revisi-teks':
       return <GenericGenerator
         toolId={toolId}
