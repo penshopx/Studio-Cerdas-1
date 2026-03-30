@@ -1,0 +1,351 @@
+import React, { useState } from 'react';
+import { 
+  Check, Star, Zap, Shield, Crown, ShoppingCart, 
+  CreditCard, CheckCircle, Rocket, ExternalLink,
+  Brain, Send, Cpu, Terminal, Sparkles, User,
+  ArrowRight, Info, Activity, Globe, Menu,
+  Twitter, Github, Bell, MoreHorizontal, MousePointer2,
+  FileText, BookOpen, PenTool, BarChart3, Layers
+} from 'lucide-react';
+
+/**
+ * PENULIS CERDAS™ - Agentic AI Writing Ecosystem
+ * Aplikasi Terintegrasi: Workspace, Monitor, & Subscription Module.
+ */
+
+// --- Komponen 1: Workspace Penulis Cerdas ---
+const PenulisCerdasWorkspace = ({ activeCluster }) => {
+  const [prompt, setPrompt] = useState('');
+  const [activeMode, setActiveMode] = useState('Writer');
+
+  const modes = [
+    { id: 'Writer', icon: PenTool, label: 'Mode Penulis' },
+    { id: 'Educator', icon: BookOpen, label: 'Mode Edukator' },
+    { id: 'Researcher', icon: BarChart3, label: 'Mode Peneliti' },
+    { id: 'Creative', icon: Sparkles, label: 'Mode Kreatif' }
+  ];
+
+  return (
+    <div className="bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden mb-12 transition-all">
+      {/* Pengepala Workspace */}
+      <div className="bg-slate-50/80 border-b border-slate-100 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div className="bg-slate-900 p-3 rounded-2xl shadow-lg">
+            <Brain className="w-6 h-6 text-blue-400" />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-sm font-black text-slate-900 uppercase tracking-[0.15em]">Penulis Cerdas™ Engine</span>
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter italic">Orchestrator Agentic AI v2.5.5</span>
+          </div>
+        </div>
+        <div className="flex gap-2 bg-white p-1.5 rounded-2xl border border-slate-100 shadow-sm">
+          {modes.map((mode) => (
+            <button
+              key={mode.id}
+              onClick={() => setActiveMode(mode.id)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase transition-all ${
+                activeMode === mode.id 
+                ? 'bg-slate-900 text-white shadow-lg shadow-slate-200' 
+                : 'text-slate-400 hover:bg-slate-50'
+              }`}
+            >
+              <mode.icon className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{mode.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Area Kerja Utama */}
+      <div className="p-10">
+        <div className="relative mb-8 group">
+          <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2.5rem] blur opacity-0 group-focus-within:opacity-10 transition-opacity"></div>
+          <textarea 
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Tuliskan gagasan, draf, atau instruksi kompleks Anda. Penulis Cerdas akan mengorkestrasi agen ahli untuk menghasilkan karya berkualitas tinggi..."
+            className="relative w-full h-80 p-10 bg-slate-50/50 rounded-[2.5rem] border-2 border-transparent focus:border-blue-500/20 focus:ring-0 text-slate-800 placeholder-slate-400 font-medium leading-relaxed resize-none text-lg shadow-inner transition-all"
+          />
+          <div className="absolute bottom-6 right-8 flex items-center gap-4 text-slate-300">
+             <div className="flex -space-x-2">
+                {[1,2,3].map(i => <div key={i} className="w-6 h-6 rounded-full bg-slate-200 border-2 border-white"></div>)}
+             </div>
+             <span className="text-[10px] font-bold uppercase tracking-widest">Agen Aktif</span>
+          </div>
+        </div>
+        
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+          <div className="flex flex-wrap justify-center gap-6">
+            <div className="flex items-center gap-3 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] bg-white border border-slate-100 px-4 py-2 rounded-xl shadow-sm">
+              <Cpu className="w-4 h-4 text-blue-600" /> Kluster {activeCluster}
+            </div>
+            <div className="flex items-center gap-3 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] bg-white border border-slate-100 px-4 py-2 rounded-xl shadow-sm">
+              <Shield className="w-4 h-4 text-indigo-600" /> Enkripsi Sesi
+            </div>
+            <div className="flex items-center gap-3 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] bg-white border border-slate-100 px-4 py-2 rounded-xl shadow-sm">
+              <Layers className="w-4 h-4 text-purple-600" /> Multi-Agent
+            </div>
+          </div>
+          
+          <button className="w-full lg:w-auto bg-blue-600 text-white px-16 py-6 rounded-2xl font-black text-sm uppercase tracking-[0.3em] flex items-center justify-center gap-4 hover:bg-slate-900 transition-all shadow-2xl shadow-blue-100 active:scale-95 group">
+            Proses Karya 
+            <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Komponen 2: Monitor Kluster Real-time ---
+const KlusterMonitor = () => {
+  const stats = [
+    { icon: Activity, label: "Respon Jaringan", value: "0.02ms", badge: "STABIL", color: "blue" },
+    { icon: Cpu, label: "Alokasi GPU", value: "AKTIF", badge: "OPTIMIZED", color: "indigo" },
+    { icon: Shield, label: "Lisensi User", value: "VALID", badge: "1 AKUN", color: "purple" }
+  ];
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+      {stats.map((item, i) => (
+        <div key={i} className="bg-white p-10 rounded-[2.5rem] border-2 border-slate-50 flex items-center gap-8 shadow-sm hover:shadow-xl transition-all">
+          <div className={`p-5 bg-${item.color}-50 rounded-2xl text-${item.color}-600 shadow-inner`}>
+            <item.icon className="w-8 h-8" />
+          </div>
+          <div>
+            <p className="text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-2">{item.label}</p>
+            <p className="text-2xl font-black text-slate-900 leading-none">
+              {item.value} 
+              <span className={`text-${item.color}-500 text-[10px] font-black ml-2 tracking-widest border border-${item.color}-100 px-2 py-0.5 rounded`}>
+                {item.badge}
+              </span>
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// --- Komponen 3: Pilihan Paket Upgrade ---
+const ModulHarga = ({ plans }) => (
+  <div className="mb-24" id="pakej">
+    <div className="flex flex-col items-center mb-16">
+      <div className="bg-blue-600/10 text-blue-600 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-4">
+        Pemutakhiran Kapasitas
+      </div>
+      <h2 className="text-4xl font-black text-slate-900 tracking-tighter italic">Pilih Kekuatan Kluster</h2>
+    </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {plans.map((item, idx) => (
+        <div key={idx} className={`relative bg-white p-10 rounded-[3rem] border-2 flex flex-col transition-all hover:-translate-y-3 ${item.isPopular ? 'border-blue-600 shadow-2xl shadow-blue-100 ring-8 ring-blue-600/5' : 'border-slate-100 shadow-sm hover:shadow-xl'}`}>
+          {item.isPopular && (
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-6 py-2 rounded-full text-[10px] font-black tracking-[0.2em] uppercase shadow-lg">
+              Pilihan Utama
+            </div>
+          )}
+          <div className="flex items-center gap-5 mb-10">
+            <div className={`p-4 rounded-2xl shadow-xl ${item.color}`}>
+              <item.icon className="w-7 h-7 text-white" />
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900 tracking-tight leading-none">{item.title}</h3>
+              <p className="text-[10px] font-bold text-slate-400 uppercase mt-1 tracking-widest">Plan</p>
+            </div>
+          </div>
+          <div className="mb-10">
+            <div className="flex items-baseline gap-1">
+              <span className="text-5xl font-black text-slate-900 tracking-tighter">Rp {item.price}</span>
+              <span className="text-sm font-bold text-slate-400">/{item.duration}</span>
+            </div>
+            <p className="text-[10px] text-slate-400 mt-3 font-bold uppercase italic tracking-widest">Final Price via Mayar.id</p>
+          </div>
+          <ul className="space-y-6 mb-12 flex-grow">
+            {item.features.map((f, i) => (
+              <li key={i} className="flex items-start gap-4 text-xs text-slate-600 font-bold leading-tight">
+                <Check className="w-4 h-4 text-green-500 shrink-0" /> {f}
+              </li>
+            ))}
+          </ul>
+          <button className={`w-full py-6 rounded-2xl text-[11px] font-black uppercase tracking-[0.3em] transition-all active:scale-95 flex items-center justify-center gap-3 ${item.isPopular ? 'bg-blue-600 text-white shadow-2xl shadow-blue-200' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}`}>
+            Upgrade Sekarang <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+// --- Komponen 4: Panduan Aktivasi ---
+const PanduanAktivasi = () => {
+  const steps = [
+    { icon: ShoppingCart, t: "Pilih Pakej", d: "Tentukan kapasitas kluster yang sesuai untuk kebutuhan karya Anda." },
+    { icon: CreditCard, t: "Pembayaran", d: "Selesaikan transaksi aman menggunakan QRIS, VA, atau Dompet Digital." },
+    { icon: CheckCircle, t: "Verifikasi", d: "Sistem otomatis memverifikasi pembayaran Anda dalam masa nyata." },
+    { icon: Rocket, t: "Mula Akses", d: "Lesen akaun tunggal Anda aktif dan workspace siap digunakan." }
+  ];
+
+  return (
+    <div className="bg-slate-900 rounded-[4rem] p-16 md:p-24 text-white relative overflow-hidden shadow-2xl">
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/10 blur-[150px] rounded-full"></div>
+      <div className="relative z-10">
+        <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-24 border-b border-white/5 pb-16">
+          <div className="max-w-2xl">
+            <h3 className="text-5xl font-black mb-6 tracking-tighter italic leading-none">Prosedur Aktivasi Kluster</h3>
+            <p className="text-slate-400 text-sm font-black uppercase tracking-[0.3em]">Integrasi Pembayaran Aman via Mayar.id</p>
+          </div>
+          <div className="flex gap-6">
+             <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-2xl">
+                <Shield className="w-7 h-7 text-blue-500" />
+             </div>
+             <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-2xl">
+                <Globe className="w-7 h-7 text-indigo-500" />
+             </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
+          {steps.map((s, i) => (
+            <div key={i} className="flex flex-col gap-8 group">
+              <div className="w-20 h-20 bg-white/5 rounded-[2rem] flex items-center justify-center border border-white/10 group-hover:bg-blue-600 transition-all group-hover:scale-110 duration-700 group-hover:rotate-6 shadow-2xl">
+                <s.icon className="w-9 h-9 text-blue-400 group-hover:text-white" />
+              </div>
+              <div>
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-xs font-black text-blue-500 opacity-50 tracking-widest uppercase">Langkah 0{i+1}</span>
+                </div>
+                <h4 className="text-2xl font-black tracking-tight mb-2">{s.t}</h4>
+                <p className="text-sm text-slate-500 font-bold leading-relaxed">{s.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Komponen Utama Aplikasi (App) ---
+const App = () => {
+  const plans = [
+    { title: "Basic", price: "199rb", duration: "1 bln", icon: Zap, color: "bg-amber-400", features: ["Akses 1 Kluster", "Sokongan Komuniti", "Output Prompt Standard", "1 Akun Pengguna"] },
+    { title: "Pro", price: "299rb", duration: "3 bln", isPopular: true, icon: Star, color: "bg-blue-600", features: ["Akses 2 Kluster", "Keutamaan 24/7", "Output Prompt Pantas", "1 Akun Pengguna"] },
+    { title: "Premium", price: "499rb", duration: "6 bln", icon: Shield, color: "bg-indigo-600", features: ["Akses 5 Kluster", "Sekuriti Lanjutan", "Output Prompt Utama", "1 Akun Pengguna"] },
+    { title: "Ultimate", price: "899rb", duration: "tahun", icon: Crown, color: "bg-purple-600", features: ["Akses Semua Kluster", "Pengurus VIP Peribadi", "Prompt Tanpa Had", "1 Akun Pengguna"] }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans p-8 md:p-16 lg:p-24 selection:bg-blue-100 selection:text-blue-900">
+      <div className="max-w-[1400px] mx-auto">
+        
+        {/* Pengepala Utama Julycia */}
+        <header className="flex flex-col lg:flex-row items-center justify-between mb-20 gap-12">
+          <div className="flex items-center gap-6">
+            <div className="bg-slate-900 p-5 rounded-[2rem] shadow-2xl transform -rotate-3 hover:rotate-0 transition-all cursor-pointer">
+              <Sparkles className="text-white w-10 h-10" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-5xl font-black text-slate-900 italic leading-none tracking-tighter uppercase">Julycia<span className="text-blue-600">AI</span></span>
+              <span className="text-[11px] font-black text-slate-400 uppercase tracking-[0.5em] mt-3 border-l-4 border-blue-600 pl-4">Platform Bersepadu v2.5.5</span>
+            </div>
+          </div>
+          
+          <div className="flex flex-wrap justify-center items-center gap-8">
+             <div className="flex items-center gap-6 bg-white px-8 py-4 rounded-[2.5rem] border-2 border-slate-50 shadow-xl shadow-slate-200/50 hover:border-blue-200 transition-all cursor-default group">
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white font-black text-xs shadow-2xl group-hover:scale-110 transition-transform">U</div>
+                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-4 border-white"></div>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-sm font-black text-slate-900 uppercase tracking-tight">Pengguna #001</span>
+                  <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">Lesen Kluster Premium</span>
+                </div>
+             </div>
+             <button className="p-5 bg-slate-900 rounded-3xl text-white hover:bg-blue-600 transition-all shadow-2xl active:scale-95 group">
+                <Menu className="w-6 h-6 group-hover:rotate-180 transition-transform duration-500" />
+             </button>
+          </div>
+        </header>
+
+        {/* Notifikasi Sistem Aktif */}
+        <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-8 md:p-12 rounded-[4rem] mb-20 flex flex-col lg:flex-row items-center justify-between gap-12 shadow-[0_30px_60px_-15px_rgba(37,99,235,0.3)] relative overflow-hidden group">
+          <div className="absolute inset-0 bg-white/10 -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-[3000ms] ease-in-out pointer-events-none"></div>
+          <div className="flex items-center gap-8 z-10">
+            <div className="bg-white/20 p-5 rounded-3xl backdrop-blur-2xl border border-white/20 shadow-2xl">
+              <Info className="w-10 h-10" />
+            </div>
+            <div className="flex flex-col">
+              <p className="text-xl font-black tracking-tight uppercase mb-2">Status Operasi: Aktif</p>
+              <p className="text-sm font-bold text-white/80 leading-relaxed max-w-xl italic">
+                Sistem orkestrasi Agentic AI siap memproses draf karya Anda menggunakan infrastruktur kluster GPU performa tinggi.
+              </p>
+            </div>
+          </div>
+          <div className="z-10 flex items-center gap-4 bg-slate-900/40 px-8 py-4 rounded-full text-[12px] font-black uppercase tracking-[0.3em] backdrop-blur-3xl border border-white/10 shadow-2xl">
+            <span className="w-3 h-3 bg-green-400 rounded-full animate-pulse shadow-[0_0_15px_rgba(74,222,128,1)]"></span>
+            Sistem Aktif
+          </div>
+        </div>
+
+        {/* --- KAWASAN KERJA UTAMA --- */}
+        <div className="mb-24">
+          <div className="flex items-center gap-8 mb-12">
+             <h2 className="text-3xl font-black text-slate-900 tracking-tighter italic whitespace-nowrap">Ruang Kerja Utama</h2>
+             <div className="h-1 flex-1 bg-slate-200/50 rounded-full"></div>
+             <div className="flex gap-3">
+                <div className="w-3 h-3 rounded-full bg-blue-600 shadow-lg shadow-blue-200"></div>
+                <div className="w-3 h-3 rounded-full bg-slate-200"></div>
+                <div className="w-3 h-3 rounded-full bg-slate-200"></div>
+             </div>
+          </div>
+          
+          <PenulisCerdasWorkspace activeCluster="1 (Standard)" />
+          <KlusterMonitor />
+        </div>
+
+        {/* --- BAHAGIAN HARGA --- */}
+        <ModulHarga plans={plans} />
+
+        {/* --- PANDUAN AKTIVASI --- */}
+        <PanduanAktivasi />
+
+        {/* Kaki Aplikasi Julycia AI */}
+        <footer className="mt-40 pt-20 border-t-4 border-slate-100 pb-20">
+          <div className="flex flex-col lg:flex-row justify-between items-center gap-20 text-center lg:text-left">
+            <div className="max-w-md">
+              <div className="flex items-center gap-4 mb-8 justify-center lg:justify-start">
+                <div className="p-3 bg-blue-600 rounded-2xl shadow-xl">
+                  <Brain className="text-white w-8 h-8" />
+                </div>
+                <span className="text-3xl font-black text-slate-900 italic tracking-tighter leading-none uppercase">Julycia<span className="text-blue-600">AI</span></span>
+              </div>
+              <p className="text-[12px] font-black text-slate-400 uppercase tracking-[0.4em] mb-10 leading-relaxed">
+                Platform orkestrasi Penulis Cerdas™ melalui infrastruktur komputasi kluster GPU performa tinggi.
+              </p>
+              <div className="flex justify-center lg:justify-start gap-12 opacity-40 transition-all hover:opacity-100 duration-700 group">
+                <Twitter className="w-6 h-6 cursor-pointer hover:text-blue-400 hover:scale-125 transition-all" />
+                <Github className="w-6 h-6 cursor-pointer hover:text-slate-900 hover:scale-125 transition-all" />
+                <MoreHorizontal className="w-6 h-6 cursor-pointer hover:text-blue-600 hover:scale-125 transition-all" />
+              </div>
+            </div>
+            
+            <div className="flex flex-col items-center lg:items-end">
+              <div className="bg-slate-900 text-white px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.4em] mb-8 shadow-2xl">
+                Powered by Mayar.id &copy; 2024
+              </div>
+              <div className="flex flex-wrap justify-center gap-10 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] italic">
+                <span className="hover:text-blue-600 cursor-pointer transition-colors">Syarat Penggunaan</span>
+                <span className="hover:text-blue-600 cursor-pointer transition-colors">Protokol Sekuriti</span>
+                <span className="hover:text-blue-600 cursor-pointer transition-colors">Status Kluster</span>
+              </div>
+              <p className="mt-10 text-[9px] font-bold text-slate-300 uppercase tracking-widest leading-loose">
+                Julycia AI adalah merek dagang terdaftar. Seluruh hak cipta dilindungi.
+              </p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default App;

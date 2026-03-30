@@ -6,7 +6,7 @@ import {
   Zap, BookOpen, Brain, Target, CheckCircle2, Star, ArrowRight, Users,
   FileText, Sparkles, Shield, Clock, TrendingUp, Award, ChevronRight,
   Microscope, Pen, GraduationCap, Lightbulb, BarChart3, MessageSquare,
-  X, Check, ChevronDown, Copy, ExternalLink, Mail, Crown, Rocket,
+  X, Check, ChevronDown, Copy, ExternalLink, Mail, Crown, Rocket, CreditCard,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -444,7 +444,7 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
               >
                 Daftar Early Access — Gratis
               </button>
-              <p className="text-center text-xs text-gray-400">Tidak ada spam. Bisa unsubscribe kapan saja.</p>
+              <p className="text-center text-xs text-gray-400">Tidak ada spam. Pembayaran nanti via Mayar.id (QRIS/VA/e-wallet).</p>
             </form>
           </>
         )}
@@ -1173,8 +1173,87 @@ export function LandingPage() {
             </table>
           </motion.div>
           <p className="text-center text-xs text-gray-400 mt-4">
-            * Harga dalam Rupiah. Integrasi pembayaran segera hadir — daftar sekarang untuk harga early-bird.
+            * Harga dalam Rupiah. Pembayaran via <strong>Mayar.id</strong> (QRIS, VA, Dompet Digital) — segera hadir. Daftar sekarang untuk harga early-bird.
           </p>
+        </div>
+      </section>
+
+      {/* ── CARA UPGRADE ─────────────────────────────────────────────────── */}
+      <section className="py-14 px-4 bg-gray-900">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}
+            className="text-center mb-12">
+            <motion.p variants={fadeUp} className="text-xs font-bold text-teal-400 uppercase tracking-widest mb-2">Cara Upgrade</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-white mb-3">
+              Aktivasi Paket dalam 4 Langkah
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-gray-400 text-sm">
+              Pembayaran aman via <span className="text-teal-400 font-semibold">Mayar.id</span> — QRIS, Virtual Account, atau Dompet Digital
+            </motion.p>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                step: "01", icon: Crown,
+                title: "Pilih Paket",
+                desc: "Tentukan paket yang sesuai — Mahasiswa, Pro, Advance, atau Corporate. Daftar early access gratis untuk harga terkunci.",
+                color: "text-teal-400", bg: "bg-teal-500/10 border-teal-500/20",
+              },
+              {
+                step: "02", icon: CreditCard,
+                title: "Pembayaran",
+                desc: "Selesaikan transaksi aman lewat Mayar.id menggunakan QRIS, Virtual Account, atau e-wallet favorit kamu.",
+                color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20",
+              },
+              {
+                step: "03", icon: CheckCircle2,
+                title: "Verifikasi Otomatis",
+                desc: "Sistem otomatis memverifikasi pembayaranmu secara real-time. Tidak perlu konfirmasi manual atau tunggu lama.",
+                color: "text-blue-400", bg: "bg-blue-500/10 border-blue-500/20",
+              },
+              {
+                step: "04", icon: Rocket,
+                title: "Akses Langsung",
+                desc: "Studio langsung aktif dengan semua fitur paketmu. Model premium, proyek tambahan, dan semua tools terbuka penuh.",
+                color: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20",
+              },
+            ].map((item) => (
+              <motion.div key={item.step} variants={fadeUp}
+                className={cn("rounded-2xl border p-6 flex flex-col gap-4 group hover:-translate-y-1 transition-transform duration-300", item.bg)}>
+                <div className="flex items-center justify-between">
+                  <div className={cn("w-11 h-11 rounded-xl border flex items-center justify-center", item.bg)}>
+                    <item.icon className={cn("w-5 h-5", item.color)} />
+                  </div>
+                  <span className={cn("text-3xl font-black opacity-20", item.color)}>{item.step}</span>
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-base mb-1.5">{item.title}</h4>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-gray-500">
+            <div className="flex items-center gap-2">
+              <Shield className="w-4 h-4 text-teal-500" />
+              <span>Transaksi dienkripsi & diamankan Mayar.id</span>
+            </div>
+            <span className="hidden sm:block text-gray-700">·</span>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-teal-500" />
+              <span>Garansi 7 hari uang kembali untuk semua paket berbayar</span>
+            </div>
+            <span className="hidden sm:block text-gray-700">·</span>
+            <div className="flex items-center gap-2">
+              <Zap className="w-4 h-4 text-teal-500" />
+              <span>Aktivasi instan setelah pembayaran terverifikasi</span>
+            </div>
+          </motion.div>
         </div>
       </section>
 
