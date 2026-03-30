@@ -115,7 +115,7 @@ const FEATURES = [
     color: "text-teal-500", bg: "bg-teal-50",
     title: "Chaesa AI — Multi-Model",
     desc: "Asisten AI yang tahu konteks proyekmu.",
-    subs: ["6 model AI gratis (Llama, Gemini, Qwen, DeepSeek, Mistral)", "Claude & Gemini Pro untuk analisis mendalam", "Tetap ingat topik, gap, dan keputusan aktifmu"],
+    subs: ["6 model AI tersedia (Llama, Gemini, Qwen, DeepSeek, Mistral) — inklusif dalam semua paket", "Claude & Gemini Pro untuk analisis mendalam (paket Pro ke atas)", "Tetap ingat topik, gap, dan keputusan aktifmu"],
   },
   {
     icon: <FileText className="w-6 h-6" />,
@@ -186,7 +186,7 @@ const STEPS = [
 const ALL_FEATURES_PRICING: { label: string; gratis: string | boolean; mhs: string | boolean; pro: string | boolean; advance: string | boolean; corp: string | boolean }[] = [
   { label: "Masa akses",                              gratis: "7 hari trial", mhs: "Per bulan",      pro: "Per bulan",      advance: "Per bulan",    corp: "Per bulan" },
   { label: "Semua 4 track (Akademik, Dosen, Fiksi, Kreator)", gratis: true,  mhs: true,             pro: true,             advance: true,           corp: true },
-  { label: "Chaesa AI — 6 model gratis",              gratis: true,           mhs: true,             pro: true,             advance: true,           corp: true },
+  { label: "Chaesa AI — 6 model AI (kuota terbatas di trial)", gratis: true,  mhs: true,             pro: true,             advance: true,           corp: true },
   { label: "Bank Prompt 474+",                        gratis: "Baca saja",    mhs: "Full + Favorit", pro: "Full + Favorit", advance: "Full + Favorit", corp: "Full + Favorit" },
   { label: "Keputusan terkunci per proyek",           gratis: true,           mhs: true,             pro: true,             advance: true,           corp: true },
   { label: "Chaesa AI model premium (Claude/Gemini Pro)", gratis: false,      mhs: false,            pro: true,             advance: true,           corp: true },
@@ -202,9 +202,9 @@ const ALL_FEATURES_PRICING: { label: string; gratis: string | boolean; mhs: stri
 
 const PLANS = [
   {
-    name: "Gratis", price: "Rp 0", period: "7 hari trial", highlight: false, badge: null,
-    desc: "Coba semua fitur tanpa kartu kredit",
-    cta: "Mulai Trial Gratis", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
+    name: "Trial", price: "Rp 0", period: "7 hari", highlight: false, badge: null,
+    desc: "Coba Studio 7 hari, tanpa kartu kredit. Kuota AI terbatas.",
+    cta: "Mulai Trial 7 Hari", ctaStyle: "border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-600",
   },
   {
     name: "Mahasiswa", price: "Rp 49.000", period: "per bulan", highlight: false, badge: "Khusus Pelajar",
@@ -280,11 +280,11 @@ const FAQS = [
   },
   {
     q: "Apa itu Chaesa AI dan apa bedanya dengan menggunakan ChatGPT biasa?",
-    a: "Chaesa AI adalah asisten AI multi-model yang sudah terintegrasi langsung di dalam Studio. Tersedia 6 model gratis — termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral — tanpa perlu berlangganan ChatGPT Plus. Bedanya dengan ChatGPT biasa: Chaesa sudah 'tahu' konteks proyekmu (topik, metodologi, dll.) karena terintegrasi dengan Project Settings. Paket Pro membuka model premium seperti Claude Sonnet dan Gemini Pro.",
+    a: "Chaesa AI adalah asisten AI multi-model yang sudah terintegrasi langsung di dalam Studio. Tersedia 6 model AI — termasuk Llama 3.3 70B, DeepSeek V3, Qwen 3, dan Mistral — sudah inklusif dalam semua paket berlangganan tanpa perlu membeli langganan ChatGPT Plus terpisah. Bedanya dengan ChatGPT biasa: Chaesa sudah 'tahu' konteks proyekmu (topik, metodologi, dll.) karena terintegrasi dengan Project Settings. Paket Pro ke atas membuka model premium seperti Claude Sonnet dan Gemini Pro.",
   },
   {
     q: "Apakah saya perlu berlangganan ChatGPT Plus atau Gemini Pro untuk menggunakan Studio?",
-    a: "Tidak perlu! Kamu bisa pakai Chaesa AI bawaan Studio dengan 6 model gratis tanpa biaya tambahan. Atau kamu tetap bisa paste prompt ke versi gratis ChatGPT (GPT-4o mini) atau Gemini gratis. Model premium seperti Claude Sonnet dan Gemini Pro tersedia di dalam Chaesa mulai paket Pro.",
+    a: "Tidak perlu! Chaesa AI bawaan Studio sudah inklusif dalam setiap paket berlangganan — 6 model AI sudah tersedia tanpa biaya tambahan di luar paketmu. Atau kamu tetap bisa paste prompt ke ChatGPT (GPT-4o mini) atau Gemini secara mandiri. Model premium seperti Claude Sonnet dan Gemini Pro tersedia di dalam Chaesa mulai paket Pro.",
   },
   {
     q: "Apakah output dari Studio bisa lolos deteksi AI (Turnitin, iThenticate)?",
@@ -304,11 +304,11 @@ const FAQS = [
   },
   {
     q: "Bagaimana cara mulai menggunakan Studio?",
-    a: "Klik 'Mulai Trial Gratis' — tidak perlu kartu kredit. Pilih track (Akademik/Dosen/Fiksi/Kreator), isi Project Settings dengan konteks proyekmu, lalu mulai jalankan tool dari mode pertama. Chaesa AI siap memandu kapan saja. Trial 7 hari memberikan akses penuh ke semua fitur.",
+    a: "Klik 'Mulai Trial 7 Hari' — tidak perlu kartu kredit. Pilih track (Akademik/Dosen/Fiksi/Kreator), isi Project Settings dengan konteks proyekmu, lalu mulai jalankan tool dari mode pertama. Chaesa AI siap memandu kapan saja. Trial 7 hari membuka akses ke semua track dengan kuota AI terbatas.",
   },
   {
     q: "Apakah ada garansi jika tidak puas?",
-    a: "Trial 7 hari sepenuhnya gratis tanpa kartu kredit — tidak ada risiko sama sekali. Untuk paket berbayar, kami menyediakan garansi 7 hari uang kembali penuh jika kamu tidak puas. Tidak ada pertanyaan, tidak ada syarat rumit.",
+    a: "Trial 7 hari tersedia tanpa kartu kredit — tidak ada risiko sama sekali. Untuk paket berbayar, kami menyediakan garansi 7 hari uang kembali penuh jika kamu tidak puas. Tidak ada pertanyaan, tidak ada syarat rumit.",
   },
 ];
 
@@ -410,7 +410,7 @@ function UpgradeModal({ plan, onClose }: { plan: UpgradePlan; onClose: () => voi
               onClick={onClose}
               className="px-6 py-2.5 bg-teal-500 text-white rounded-xl text-sm font-semibold hover:bg-teal-600 transition-colors"
             >
-              Lanjut Pakai Studio Gratis
+              Lanjut ke Studio
             </button>
           </div>
         ) : (
@@ -578,7 +578,7 @@ export function LandingPage() {
               ) : (
                 <>
                   <button onClick={login} className="flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-xl font-semibold text-lg hover:from-teal-600 hover:to-emerald-600 transition-all shadow-lg shadow-teal-200 hover:shadow-xl hover:-translate-y-0.5">
-                    Mulai Gratis Sekarang <ArrowRight className="w-5 h-5" />
+                    Mulai Trial Sekarang <ArrowRight className="w-5 h-5" />
                   </button>
                   <Link href="/studio">
                     <button className="flex items-center gap-2 px-8 py-3.5 border-2 border-gray-200 text-gray-700 rounded-xl font-semibold text-lg hover:border-teal-300 hover:text-teal-600 transition-all">
@@ -843,7 +843,7 @@ export function LandingPage() {
             <h3 className="text-2xl font-bold mb-2">Cocok untuk Skripsi, Jurnal, Proposal & Novel</h3>
             <p className="text-teal-100 mb-5">Preset yang disesuaikan — akademik maupun fiksi, semuanya ada.</p>
             <button onClick={login} className="px-8 py-3 bg-white text-teal-600 rounded-xl font-semibold hover:bg-teal-50 transition-colors shadow-lg">
-              Coba Gratis Sekarang
+              Coba Trial 7 Hari
             </button>
           </motion.div>
         </div>
@@ -896,7 +896,7 @@ export function LandingPage() {
                   { icon: <Shield className="w-4 h-4 text-teal-500" />, title: "Standar Akademik Indonesia", text: "Prompt dioptimasi untuk standar Dikti, APA 7, IEEE, dan Chicago — bukan template barat yang perlu banyak disesuaikan" },
                   { icon: <Lightbulb className="w-4 h-4 text-amber-500" />, title: "AI yang Tahu Konteks Proyekmu", text: "Chaesa AI mengingat topik, gap, metode, dan keputusan aktifmu — bukan AI generik yang lupa konteks setiap sesi" },
                   { icon: <Clock className="w-4 h-4 text-violet-500" />, title: "Konsistensi Otomatis", text: "Sistem keputusan terkunci menjamin bab 3 konsisten dengan bab 1 — tidak perlu ingat-ingat atau cek ulang" },
-                  { icon: <Award className="w-4 h-4 text-emerald-500" />, title: "6 Model AI Gratis", text: "Llama 3.3 70B, DeepSeek V3, Qwen 3, Gemini Flash, Mistral Small — tidak perlu bayar langganan AI lain" },
+                  { icon: <Award className="w-4 h-4 text-emerald-500" />, title: "6 Model AI Inklusif", text: "Llama 3.3 70B, DeepSeek V3, Qwen 3, Gemini Flash, Mistral Small — sudah termasuk dalam paket, tanpa langganan AI lain" },
                   { icon: <TrendingUp className="w-4 h-4 text-blue-500" />, title: "Progress Transparan", text: "Tahu persis sudah sampai mana dan apa yang tersisa — tidak lagi kerja tanpa arah yang jelas" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
@@ -918,7 +918,7 @@ export function LandingPage() {
                   <Microscope className="w-3.5 h-3.5 text-teal-400" />
                 </div>
                 <span className="text-sm font-semibold text-teal-300">Chaesa AI</span>
-                <span className="text-xs text-gray-500 ml-1">· Llama 3.3 70B (Gratis)</span>
+                <span className="text-xs text-gray-500 ml-1">· Llama 3.3 70B</span>
                 <span className="ml-auto text-xs text-green-400 bg-green-900/40 px-2 py-0.5 rounded-full">● Online</span>
               </div>
               {/* Context chip */}
@@ -1021,7 +1021,7 @@ export function LandingPage() {
                     },
                     {
                       aspek: "Harga",
-                      kami: { icon: "✅", text: "Gratis tersedia. Pro terjangkau — jauh lebih murah dari ChatGPT Plus" },
+                      kami: { icon: "✅", text: "Trial 7 hari tersedia. Pro terjangkau — jauh lebih murah dari ChatGPT Plus" },
                       gpt: { icon: "❌", text: "ChatGPT Plus ~Rp 300rb/bln. Gemini Advanced ~Rp 320rb/bln" },
                       lain: { icon: "⚠️", text: "Bervariasi, tapi biasanya berbayar penuh dari awal" },
                     },
@@ -1110,7 +1110,7 @@ export function LandingPage() {
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-sm font-semibold text-emerald-600 uppercase tracking-wide mb-2">Harga Transparan</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Pilih paket yang sesuai</motion.h2>
-            <motion.p variants={fadeUp} className="text-gray-500">Mulai gratis, upgrade kapan saja. Tidak ada biaya tersembunyi.</motion.p>
+            <motion.p variants={fadeUp} className="text-gray-500">Mulai dengan trial 7 hari, upgrade kapan saja. Tidak ada biaya tersembunyi.</motion.p>
           </motion.div>
 
           {/* Plan cards */}
@@ -1141,7 +1141,7 @@ export function LandingPage() {
                 </div>
                 <button
                   onClick={
-                    plan.name === "Gratis" ? login
+                    plan.name === "Trial" ? login
                     : plan.name === "Mahasiswa" ? () => setUpgradeModal("Mahasiswa")
                     : plan.name === "Pro" ? () => setUpgradeModal("Pro")
                     : plan.name === "Advance" ? () => setUpgradeModal("Advance")
@@ -1161,7 +1161,7 @@ export function LandingPage() {
               <thead>
                 <tr className="border-b border-gray-100">
                   <th className="text-left px-4 py-3 font-semibold text-gray-700 w-[32%]">Fitur</th>
-                  <th className="text-center px-2 py-3 font-semibold text-gray-400 text-xs">Gratis<br/><span className="font-normal text-gray-300 text-[10px]">7 hari</span></th>
+                  <th className="text-center px-2 py-3 font-semibold text-gray-400 text-xs">Trial<br/><span className="font-normal text-gray-300 text-[10px]">7 hari</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-blue-600 text-xs">Mahasiswa<br/><span className="font-normal text-blue-400 text-[10px]">Rp 49k/bln</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-teal-600 text-xs bg-teal-50">Pro ⚡<br/><span className="font-normal text-teal-400 text-[10px]">Rp 99k/bln</span></th>
                   <th className="text-center px-2 py-3 font-semibold text-violet-600 text-xs">Advance<br/><span className="font-normal text-violet-400 text-[10px]">Rp 199k/bln</span></th>
@@ -1351,7 +1351,7 @@ export function LandingPage() {
             <div>
               <div className="font-semibold text-white text-sm mb-3">Harga</div>
               <div className="space-y-2 text-sm">
-                <a href="#harga" className="block hover:text-white transition-colors">Paket Gratis (Trial)</a>
+                <a href="#harga" className="block hover:text-white transition-colors">Paket Trial (7 Hari)</a>
                 <button onClick={() => setUpgradeModal("Mahasiswa")} className="block text-left hover:text-white transition-colors w-full">Paket Mahasiswa</button>
                 <button onClick={() => setUpgradeModal("Pro")} className="block text-left hover:text-white transition-colors w-full">Paket Pro</button>
                 <button onClick={() => setUpgradeModal("Advance")} className="block text-left hover:text-white transition-colors w-full">Paket Advance</button>
