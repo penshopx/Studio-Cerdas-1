@@ -7485,6 +7485,97 @@ Lakukan evaluasi menyeluruh:
 6. REKOMENDASI FINAL`)}
       />;
 
+    case 'humanisasi-naskah-buku':
+      return <GenericGenerator
+        toolId={toolId}
+        title="Humanisasi & Originalitas Naskah Buku"
+        description="Identifikasi pola teks yang terasa 'robot' dan ubah menjadi tulisan natural, berkarakter, dan orisinal — tanpa mengubah makna."
+        badge="Anti-AI Detection"
+        tips={[
+          "Tanda tulisan AI: kalimat terlalu rapi dan simetris, transisi terlalu halus, tidak ada 'suara' penulis, minim anekdot/pengalaman personal.",
+          "Kunci humanisasi: variasi panjang kalimat, pertanyaan retoris, anekdot singkat, frasa khas penulis, dan sesekali kalimat pendek yang 'menohok'.",
+          "Untuk buku ajar: pertahankan keakuratan konten — humanisasi pada cara penyampaian, bukan pada fakta."
+        ]}
+        fields={[
+          {
+            id: 'teks', label: 'Teks / Paragraf yang Ingin Dihumanisasi',
+            placeholder: 'Paste teks dari buku Anda di sini. Bisa 1 paragraf hingga 1 subbab penuh.',
+            isTextarea: true,
+            hint: 'Semakin panjang teks, semakin detail analisis dan hasilnya.'
+          },
+          {
+            id: 'jenis_buku', label: 'Jenis Buku',
+            type: 'select',
+            placeholder: '',
+            options: [
+              { value: 'Buku Populer / Self-help', label: 'Buku Populer / Self-help' },
+              { value: 'Buku Ajar / Akademik', label: 'Buku Ajar / Akademik' },
+              { value: 'Buku Bisnis / Profesional', label: 'Buku Bisnis / Profesional' },
+              { value: 'Buku Motivasi / Pengembangan Diri', label: 'Buku Motivasi / Pengembangan Diri' },
+              { value: 'Memoar / Biografi', label: 'Memoar / Biografi' },
+            ]
+          },
+          {
+            id: 'gaya_penulis', label: 'Karakter / Gaya Penulis (opsional)',
+            placeholder: 'Contoh: hangat dan mengalir seperti bicara ke teman; atau tegas dan to-the-point; atau humoris dengan analogi sehari-hari',
+            isTextarea: false,
+            hint: 'Deskripsi singkat "suara" penulis yang ingin dipertahankan.'
+          },
+          {
+            id: 'target_pembaca', label: 'Target Pembaca (opsional)',
+            placeholder: 'Contoh: dosen muda yang baru mulai menulis buku; atau pengusaha UMKM; atau mahasiswa S1',
+            isTextarea: false
+          }
+        ]}
+        taskTemplate={i => t(`Bantu saya mendeteksi dan menghilangkan pola tulisan AI dalam naskah buku berikut, lalu hasilkan versi yang lebih natural dan berkarakter.
+
+JENIS BUKU: ${i.jenis_buku || 'Buku Populer'}
+GAYA PENULIS: ${i.gaya_penulis || 'belum ditentukan — gunakan gaya yang natural dan mengalir'}
+TARGET PEMBACA: ${i.target_pembaca || 'umum'}
+
+TEKS ASLI:
+${i.teks || '—'}
+
+Kerjakan dalam 3 tahap:
+
+---
+TAHAP 1 — ANALISIS POLA AI
+Identifikasi elemen-elemen berikut dalam teks asli:
+• Kalimat yang terlalu "sempurna" dan simetris
+• Transisi yang terlalu halus dan formulatif (Furthermore, Moreover, In addition)
+• Repetisi pola kalimat (subjek + kata kerja + objek yang terlalu seragam)
+• Kurangnya "suara" penulis — tidak ada anekdot, opini personal, atau humor
+• Kosakata yang terlalu formal / "textbook-ish" untuk konteks buku ini
+• Struktur paragraf yang terlalu rapi (mirip outline)
+Sajikan temuan dalam bentuk poin-poin singkat.
+
+---
+TAHAP 2 — VERSI HUMANISASI
+Tulis ulang teks dengan teknik berikut:
+✦ Variasi panjang kalimat — campur kalimat panjang dan pendek secara strategis
+✦ Tambahkan 1–2 kalimat pendek yang langsung "menghantam" setelah penjelasan panjang
+✦ Sisipkan 1 pertanyaan retoris atau ajakan berpikir
+✦ Ganti transisi generik dengan transisi yang lebih conversational
+✦ Tambahkan 1 analogi atau contoh konkret dari kehidupan sehari-hari
+✦ Sesekali gunakan kalimat "terpotong" yang terasa seperti penulis sedang berpikir keras
+✦ Pastikan "suara" penulis terasa konsisten sesuai karakter yang dideskripsikan
+✦ Pertahankan 100% akurasi fakta dan informasi — hanya cara penyampaian yang diubah
+
+---
+TAHAP 3 — PERBANDINGAN & TIPS
+Buat tabel perbandingan singkat:
+| Aspek | Teks Asli | Versi Humanisasi |
+| Panjang rata-rata kalimat | ... | ... |
+| Transisi yang digunakan | ... | ... |
+| Tingkat conversational | ... | ... |
+| "Suara" penulis | ... | ... |
+
+Berikan 3 tips spesifik untuk paragraf berikutnya agar penulis bisa menerapkan humanisasi secara mandiri.`)}
+        outputFormat={t(`TAHAP 1 — ANALISIS POLA AI (deteksi kelemahan)
+TAHAP 2 — VERSI HUMANISASI (teks hasil olahan)
+TAHAP 3 — TABEL PERBANDINGAN + 3 TIPS MANDIRI`)}
+      />;
+
     case 'pitch-penerbit':
       return <GenericGenerator
         toolId={toolId}

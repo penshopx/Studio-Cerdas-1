@@ -547,6 +547,7 @@ export const bukuModes: ModeDef[] = [
     tools: [
       { id: "audit-keterbacaan", title: "Audit Keterbacaan & Konsistensi", description: "Audit seluruh naskah — skor Flesch-Kincaid, konsistensi terminologi, keseimbangan antar bab, dan rekomendasi perbaikan spesifik.", type: "standard", badge: "Canggih" },
       { id: "koherensi-buku", title: "Koherensi & Kelengkapan Buku", description: "Evaluasi apakah setiap bab memenuhi janjinya di outline — cek gap konten, redundansi, dan keselarasan dengan tujuan buku.", type: "standard" },
+      { id: "humanisasi-naskah-buku", title: "Humanisasi & Originalitas Naskah Buku", description: "Identifikasi pola teks yang terasa 'robot' dan ubah menjadi tulisan yang natural, berkarakter, dan orisinal — tanpa mengubah makna. Lolos AI detector, cocok untuk buku populer dan buku ajar.", type: "standard", badge: "Anti-AI Detection" },
       { id: "pitch-penerbit", title: "Pitch & Proposal ke Penerbit", description: "Susun proposal lengkap untuk penerbit — sinopsis, target pasar, analisis kompetitor, profil penulis, dan jadwal penyelesaian naskah.", type: "standard", badge: "Eksklusif" },
     ]
   },
