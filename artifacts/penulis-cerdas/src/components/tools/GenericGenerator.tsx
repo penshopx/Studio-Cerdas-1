@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Wand2, Info, ChevronDown, ChevronUp, UserCircle2, Sliders, X, Clock } from "lucide-react";
+import { Wand2, Info, ChevronDown, ChevronUp, UserCircle2, Sliders, X, Clock, HelpCircle, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -12,6 +12,7 @@ import {
   PERSONA_GROUPS, DEPTH_LABELS, DEPTH_PRESETS,
   PERSONA_TAGLINE_MAP, COMPLEXITY_DESCS, PRAGMATISM_DESCS, INTUITION_DESCS,
 } from "@/lib/personas";
+import { lookupFieldGuide, type FieldGuide } from "@/lib/field-guides";
 
 interface FieldDef {
   id: string;
@@ -38,6 +39,46 @@ interface GenericGeneratorProps {
 }
 
 const DEPTH_DOT_COLORS = ['bg-blue-500', 'bg-indigo-500', 'bg-violet-500', 'bg-purple-500', 'bg-fuchsia-500'];
+
+function FieldGuidePanel({ guide }: { guide: FieldGuide }) {
+  return (
+    <div className="mt-2 mb-3 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/30 overflow-hidden">
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-amber-200 dark:border-amber-800/40">
+        <Lightbulb className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+        <span className="text-xs font-semibold text-amber-800 dark:text-amber-300">{guide.title}</span>
+      </div>
+      <div className="px-3 py-2.5 space-y-2.5">
+        <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">{guide.content}</p>
+        {guide.tips.length > 0 && (
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">Tips:</p>
+            <ul className="space-y-0.5">
+              {guide.tips.map((tip, i) => (
+                <li key={i} className="text-xs text-amber-800 dark:text-amber-200 flex gap-1.5">
+                  <span className="text-amber-500 shrink-0 mt-0.5">→</span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {guide.examples.length > 0 && (
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">Contoh:</p>
+            {guide.examples.map((ex, i) => (
+              <div key={i} className="text-xs text-amber-700 dark:text-amber-300 bg-amber-100/60 dark:bg-amber-900/30 rounded-lg px-2.5 py-2 leading-relaxed whitespace-pre-line border border-amber-200/60 dark:border-amber-800/40">
+                {ex}
+              </div>
+            ))}
+          </div>
+        )}
+        {guide.warning && (
+          <p className="text-xs text-red-600 dark:text-red-400 font-medium">⚠️ {guide.warning}</p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const GROUP_COLORS: Record<string, string> = {
   akademik:   'text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/60',
@@ -103,6 +144,9 @@ export function GenericGenerator({
   const [depthOpen, setDepthOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const [personaSearch, setPersonaSearch] = useState('');
+  const [openGuides, setOpenGuides] = useState<Record<string, boolean>>({});
+
+  const toggleGuide = (id: string) => setOpenGuides(prev => ({ ...prev, [id]: !prev[id] }));
 
   const toggleToolCompletion = useStudioStore(s => s.toggleToolCompletion);
   const activePersona    = useStudioStore(s => s.activePersona);
@@ -329,10 +373,32 @@ export function GenericGenerator({
 
         {/* Fields */}
         <div className="space-y-5">
-          {fields.map(field => (
+          {fields.map(field => {
+            const guide = lookupFieldGuide(field.label);
+            const guideOpen = !!openGuides[field.id];
+            return (
             <div key={field.id} className="space-y-2">
-              <Label className="text-sm font-semibold text-foreground">{field.label}</Label>
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-semibold text-foreground">{field.label}</Label>
+                {guide && (
+                  <button
+                    type="button"
+                    onClick={() => toggleGuide(field.id)}
+                    title="Lihat panduan pengisian"
+                    className={cn(
+                      "flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-medium border transition-all",
+                      guideOpen
+                        ? "bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700"
+                        : "bg-muted/40 text-muted-foreground border-border hover:border-amber-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30"
+                    )}
+                  >
+                    <HelpCircle className="w-3 h-3" />
+                    <span>{guideOpen ? 'Tutup' : 'Panduan'}</span>
+                  </button>
+                )}
+              </div>
               {field.hint && <p className="text-xs text-muted-foreground">{field.hint}</p>}
+              {guide && guideOpen && <FieldGuidePanel guide={guide} />}
 
               {field.type === 'radio' && field.options && (
                 <div className="flex flex-wrap gap-2 mt-1">
@@ -368,7 +434,8 @@ export function GenericGenerator({
                   className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" />
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* ── Depth Sliders ─────────────────────────────────────────────────── */}

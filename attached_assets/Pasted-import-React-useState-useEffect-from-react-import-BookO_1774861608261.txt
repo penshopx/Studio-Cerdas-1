@@ -1,0 +1,678 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  BookOpen, 
+  User, 
+  FileText, 
+  Presentation, 
+  MessageSquare, 
+  CheckCircle, 
+  Award, 
+  Cpu, 
+  ChevronRight, 
+  Copy, 
+  RefreshCw,
+  GraduationCap,
+  BarChart,
+  Edit3,
+  Book
+} from 'lucide-react';
+
+// --- TIPE DATA ---
+interface StudentData {
+  nama: string;
+  nim: string;
+  prodi: string;
+  judul: string;
+  objek: string;
+  pendekatan: string;
+  kataKunci: string;
+  draftText: string; // Untuk fitur reviewer
+}
+
+interface EbookData {
+  topic: string;
+  target: string;
+  goal: string;
+  tone: string;
+  painPoint: string;
+  product: string;
+  language: string;
+}
+
+// --- KOMPONEN UTAMA ---
+
+export default function SkripsiSupervisorApp() {
+  const [activeTab, setActiveTab] = useState('dashboard');
+  
+  // State Data Skripsi
+  const [data, setData] = useState<StudentData>({
+    nama: '',
+    nim: '',
+    prodi: '',
+    judul: '',
+    objek: '',
+    pendekatan: 'Kuantitatif',
+    kataKunci: '',
+    draftText: ''
+  });
+
+  // State Data Ebook
+  const [ebookData, setEbookData] = useState<EbookData>({
+    topic: '',
+    target: '',
+    goal: '',
+    tone: 'Inspiratif & Edukatif',
+    painPoint: '',
+    product: '',
+    language: 'Indonesia'
+  });
+
+  // State untuk Simulasi Skor
+  const [simScore, setSimScore] = useState({
+    materi: 0,
+    emosi: 0,
+    fluency: 0,
+    qa: 0
+  });
+
+  const calculateTotalScore = () => {
+    return (simScore.materi + simScore.emosi + simScore.fluency + simScore.qa) / 4;
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleEbookChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setEbookData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const copyToClipboard = (text: string) => {
+    // Menggunakan fallback method karena navigator.clipboard sering diblokir di iframe
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    
+    // Pastikan elemen tidak terlihat mengganggu layout
+    textArea.style.position = "fixed";
+    textArea.style.left = "-9999px";
+    textArea.style.top = "0";
+    
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    try {
+      const successful = document.execCommand('copy');
+      if (successful) {
+        alert("Prompt berhasil disalin! Silakan paste ke chat AI.");
+      } else {
+        alert("Gagal menyalin. Silakan seleksi teks dan salin manual.");
+      }
+    } catch (err) {
+      console.error('Fallback: Oops, unable to copy', err);
+      alert("Gagal menyalin otomatis. Silakan salin manual.");
+    }
+    
+    document.body.removeChild(textArea);
+  };
+
+  // --- GENERATOR PROMPT (LOGIC INTI) ---
+
+  const generateProposalPrompt = () => {
+    return `Anda adalah seorang Dosen Pembimbing Skripsi senior berpengalaman 25 tahun. 
+Tugas Anda adalah menyusun materi Seminar Proposal berdasarkan data berikut:
+
+Data Mahasiswa:
+- Nama: ${data.nama}
+- NIM: ${data.nim}
+- Prodi: ${data.prodi}
+- Judul: ${data.judul}
+- Objek: ${data.objek}
+- Pendekatan: ${data.pendekatan}
+- Kata Kunci: ${data.kataKunci}
+
+Struktur yang WAJIB Anda hasilkan:
+1. Judul Penelitian
+2. Latar Belakang (5–8 paragraf, alur: kondisi ideal -> fakta -> kesenjangan -> urgensi)
+3. Rumusan Masalah
+4. Tujuan Penelitian (Umum & Khusus)
+5. Manfaat Penelitian (Teoritis & Praktis)
+6. Batasan Masalah
+7. Tinjauan Pustaka Awal (minimal 7 literatur)
+8. Kerangka Berpikir atau Model Konseptual
+9. Hipotesis (jika kuantitatif)
+10. Metodologi Penelitian (Jenis, Populasi/Sampel, Teknik Pengumpulan, Instrumen, Analisis)
+11. Jadwal Penelitian (tabel)
+12. Daftar Referensi (APA 7th)
+
+Pastikan isi: Akademis, Original, Lengkap, Bahasa Indonesia formal.`;
+  };
+
+  const generateChapterPrompt = (chapter: number) => {
+    const basePrompt = `Data Skripsi Saya: Judul "${data.judul}", Objek "${data.objek}", Pendekatan "${data.pendekatan}".\n\n`;
+    
+    if (chapter === 1) {
+      return basePrompt + `Anda adalah akademisi profesional. Tulis BAB 1 – PENDAHULUAN lengkap sesuai standar akademik. Struktur: Latar Belakang (8-12 paragraf), Rumusan Masalah, Tujuan, Manfaat, Batasan, Sistematika Penulisan. Gunakan gaya ilmiah dan referensi teori.`;
+    }
+    if (chapter === 2) {
+      return basePrompt + `Anda adalah Peneliti Senior. Tulis BAB 2 – TINJAUAN PUSTAKA. Struktur: Landasan Teori (Konsep utama, definisi ahli), Penelitian Terdahulu (min 10 relevan), Kerangka Berpikir, Hipotesis (jika ada). Wajib gunakan referensi 5 tahun terakhir.`;
+    }
+    if (chapter === 3) {
+      return basePrompt + `Anda adalah Ahli Metodologi. Tulis BAB 3 – METODOLOGI PENELITIAN. Struktur: Desain, Lokasi & Waktu, Populasi & Sampel, Variabel & Definisi Operasional, Teknik Pengumpulan Data, Instrumen (Validitas/Reliabilitas), Teknik Analisis Data (${data.pendekatan}).`;
+    }
+    if (chapter === 4) {
+      return basePrompt + `Bertindak sebagai Analis Data. Tulis BAB 4 – HASIL DAN PEMBAHASAN. (Saya akan memberikan data mentah setelah ini, tapi buatkan kerangkanya dulu). Struktur: Deskripsi Data, Analisis Data, Penyajian Temuan, Pembahasan (hubungkan dengan teori Bab 2).`;
+    }
+    if (chapter === 5) {
+      return basePrompt + `Buatkan BAB 5 – KESIMPULAN DAN SARAN. Kesimpulan harus menjawab rumusan masalah. Saran untuk peneliti lanjut, praktisi, dan pengembangan teori.`;
+    }
+    return "";
+  };
+
+  const generatePresentationPrompt = (type: 'sempro' | 'sidang') => {
+    const context = type === 'sempro' ? 'SEMINAR PROPOSAL' : 'SIDANG SKRIPSI (UJI SKRIPSI)';
+    const slideCount = type === 'sempro' ? '10-15' : '12-18';
+    
+    return `Bertindaklah sebagai Ahli Presentasi Akademik. Buatkan materi PRESENTASI ${context} untuk judul: "${data.judul}".
+    
+Output:
+1. Judul Slide
+2. Isi Slide (poin-poin ringkas)
+3. Catatan Presenter (Script narasi agar saya lancar berbicara)
+4. Visual/Grafik yang direkomendasikan
+
+Jumlah Slide: ${slideCount}.
+Pastikan alur logis dari Pendahuluan hingga Metodologi (untuk Sempro) atau Hasil & Kesimpulan (untuk Sidang). Gaya bahasa profesional dan meyakinkan.`;
+  };
+
+  const generateReviewerPrompt = () => {
+    return `Berikut adalah draft tulisan skripsi saya:
+---
+${data.draftText}
+---
+
+Tolong bertindak sebagai Dosen Pembimbing Senior yang Perfeksionis.
+1. Review tulisan di atas.
+2. Tunjukkan bagian yang lemah, tidak logis, atau kurang referensi.
+3. Berikan saran perbaikan konkret.
+4. Tulis ulang bagian yang krusial agar lebih akademis dan 'mengalir'.
+Konteks: Judul Skripsi "${data.judul}".`;
+  };
+
+  const generateEbookPrompt = () => {
+    return `TUGASMU: Menjadi BIG IDEA GENERATOR untuk Ebook.
+
+INPUT:
+- Judul/topik: ${ebookData.topic}
+- Target pembaca: ${ebookData.target}
+- Tujuan ebook: ${ebookData.goal}
+- Gaya bahasa: ${ebookData.tone}
+- Pain point utama (jika ada): ${ebookData.painPoint}
+- Produk/jasa (jika ada): ${ebookData.product}
+
+LANGKAH:
+1. Rumuskan 1–3 BIG IDEA utama dalam bentuk paragraf singkat.
+2. Buat 3 opsi judul ebook yang kuat dan menarik.
+3. Untuk setiap judul, buat:
+   - 1 subjudul
+   - 1 tagline (maks 15 kata)
+4. Jelaskan secara singkat value proposition ebook ini bagi target pembaca:
+   - Apa masalah yang diselesaikan?
+   - Manfaat konkret bagi pembaca?
+
+FORMAT OUTPUT (wajib JSON valid):
+{
+  "big_idea": "...",
+  "judul_opsi": ["...", "...", "..."],
+  "subjudul_opsi": ["...", "...", "..."],
+  "tagline_opsi": ["...", "...", "..."],
+  "value_proposition": "..."
+}
+Gunakan Bahasa ${ebookData.language}.`;
+  };
+
+  // --- RENDER HELPERS ---
+
+  const renderCard = (title: string, icon: any, description: string, onClick: () => void, isActive: boolean) => (
+    <div 
+      onClick={onClick}
+      className={`p-6 rounded-xl border transition-all cursor-pointer hover:shadow-lg flex flex-col items-center text-center gap-3
+        ${isActive ? 'bg-blue-50 border-blue-500 shadow-md' : 'bg-white border-gray-200 hover:border-blue-300'}
+      `}
+    >
+      <div className={`p-3 rounded-full ${isActive ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-600'}`}>
+        {React.createElement(icon, { size: 24 })}
+      </div>
+      <h3 className="font-bold text-gray-800">{title}</h3>
+      <p className="text-xs text-gray-500">{description}</p>
+    </div>
+  );
+
+  const PromptBox = ({ title, promptText }: { title: string, promptText: string }) => (
+    <div className="bg-gray-50 rounded-lg border border-gray-200 p-4 mt-4">
+      <div className="flex justify-between items-center mb-2">
+        <h4 className="font-semibold text-sm text-gray-700 uppercase tracking-wider flex items-center gap-2">
+          <Cpu size={16} /> {title}
+        </h4>
+        <button 
+          onClick={() => copyToClipboard(promptText)}
+          className="text-blue-600 hover:text-blue-800 text-xs font-bold flex items-center gap-1 bg-blue-100 px-3 py-1 rounded-full transition-colors"
+        >
+          <Copy size={12} /> SALIN PROMPT
+        </button>
+      </div>
+      <div className="bg-white p-3 rounded border border-gray-300 text-gray-600 text-xs font-mono whitespace-pre-wrap max-h-60 overflow-y-auto">
+        {promptText}
+      </div>
+      <p className="text-xs text-gray-400 mt-2 italic">
+        *Salin prompt ini dan tempelkan ke kolom chat AI (sebelah kiri) untuk mendapatkan hasil.
+      </p>
+    </div>
+  );
+
+  // --- MAIN CONTENT RENDERER ---
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'dashboard':
+        return (
+          <div className="space-y-6 animate-fade-in">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 rounded-2xl shadow-xl">
+              <h1 className="text-3xl font-bold mb-2">Halo, Pejuang Skripsi!</h1>
+              <p className="opacity-90">Selamat datang di AI Skripsi Supervisor. Saya siap membimbing Anda dari judul hingga wisuda.</p>
+              
+              <div className="mt-6 flex gap-3">
+                <button onClick={() => setActiveTab('data')} className="bg-white text-blue-700 px-4 py-2 rounded-lg font-bold hover:bg-blue-50 transition">
+                  Mulai: Isi Data Diri
+                </button>
+                <button onClick={() => setActiveTab('proposal')} className="bg-blue-800 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-900 transition">
+                  Buat Proposal
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="p-4 bg-white border rounded-xl shadow-sm">
+                <div className="flex items-center gap-3 mb-2">
+                   <div className="bg-green-100 p-2 rounded-lg text-green-600"><CheckCircle size={20}/></div>
+                   <h3 className="font-bold">Langkah 1: Data</h3>
+                </div>
+                <p className="text-sm text-gray-500">Lengkapi identitas dan variabel penelitian Anda sebagai dasar prompt.</p>
+              </div>
+              <div className="p-4 bg-white border rounded-xl shadow-sm">
+                 <div className="flex items-center gap-3 mb-2">
+                   <div className="bg-purple-100 p-2 rounded-lg text-purple-600"><Cpu size={20}/></div>
+                   <h3 className="font-bold">Langkah 2: Generate</h3>
+                </div>
+                <p className="text-sm text-gray-500">Gunakan prompt otomatis untuk membuat Bab 1-5 dan materi presentasi.</p>
+              </div>
+              <div className="p-4 bg-white border rounded-xl shadow-sm">
+                 <div className="flex items-center gap-3 mb-2">
+                   <div className="bg-orange-100 p-2 rounded-lg text-orange-600"><Award size={20}/></div>
+                   <h3 className="font-bold">Langkah 3: Simulasi</h3>
+                </div>
+                <p className="text-sm text-gray-500">Lakukan penilaian mandiri sebelum maju sidang sesungguhnya.</p>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'data':
+        return (
+          <div className="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-sm border space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <User className="text-blue-600" /> Identitas Penelitian
+            </h2>
+            <p className="text-gray-500 text-sm">Data ini akan digunakan untuk merakit semua prompt AI secara otomatis.</p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Nama Mahasiswa</label>
+                <input type="text" name="nama" value={data.nama} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Contoh: Budi Santoso" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">NIM</label>
+                <input type="text" name="nim" value={data.nim} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="12345678" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1">Program Studi</label>
+                <input type="text" name="prodi" value={data.prodi} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Teknik Informatika" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1">Judul Skripsi</label>
+                <input type="text" name="judul" value={data.judul} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Pengaruh X terhadap Y..." />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Objek/Instansi</label>
+                <input type="text" name="objek" value={data.objek} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="PT. Maju Mundur / Sekolah X" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Pendekatan</label>
+                <select name="pendekatan" value={data.pendekatan} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                  <option value="Kuantitatif">Kuantitatif</option>
+                  <option value="Kualitatif">Kualitatif</option>
+                  <option value="Mix Method">Mix Method (R&D)</option>
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1">Kata Kunci (Min. 3)</label>
+                <input type="text" name="kataKunci" value={data.kataKunci} onChange={handleInputChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Deep Learning, Service Level Agreement, PP 28/2025" />
+              </div>
+            </div>
+            
+            <div className="flex justify-end pt-4">
+              <button onClick={() => setActiveTab('proposal')} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                Simpan & Lanjut ke Proposal <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
+        );
+
+      case 'proposal':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <FileText className="text-green-600" /> Pembuatan Proposal
+            </h2>
+            <div className="bg-white p-6 rounded-xl border shadow-sm">
+              <p className="mb-4 text-gray-600">Gunakan prompt di bawah ini untuk menghasilkan draft lengkap Seminar Proposal Anda. Pastikan data diri sudah diisi dengan benar.</p>
+              
+              {!data.judul ? (
+                <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+                  ⚠️ Judul Skripsi belum diisi. Silakan kembali ke menu "Data Diri".
+                </div>
+              ) : (
+                <PromptBox 
+                  title="Prompt Penyusunan Proposal Lengkap" 
+                  promptText={generateProposalPrompt()} 
+                />
+              )}
+            </div>
+          </div>
+        );
+
+      case 'chapters':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <BookOpen className="text-purple-600" /> Penulisan Bab 1 - 5
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
+              {[1,2,3,4,5].map(num => (
+                <button 
+                  key={num}
+                  className="p-3 bg-white border hover:bg-purple-50 hover:border-purple-300 rounded-lg text-center font-semibold text-gray-700 transition"
+                  onClick={() => copyToClipboard(generateChapterPrompt(num))}
+                >
+                  BAB {num}
+                </button>
+              ))}
+            </div>
+            <div className="bg-white p-6 rounded-xl border shadow-sm">
+              <h3 className="font-bold text-lg mb-2">Instruksi:</h3>
+              <ul className="list-disc pl-5 text-gray-600 space-y-1 mb-4">
+                <li>Klik tombol BAB di atas untuk menyalin prompt spesifik per bab.</li>
+                <li>Setiap prompt sudah disesuaikan dengan metodologi dan judul Anda.</li>
+                <li>Untuk Bab 4, pastikan Anda nanti melampirkan data hasil olahan (SPSS/Transkrip) saat chatting dengan AI.</li>
+              </ul>
+              <div className="p-4 bg-gray-50 border rounded-lg">
+                <p className="text-xs font-mono text-gray-500">Contoh Prompt Bab 1 yang akan disalin:</p>
+                <p className="text-sm text-gray-800 mt-1 italic">"{generateChapterPrompt(1).substring(0, 150)}..."</p>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'presentation':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <Presentation className="text-orange-600" /> Materi Presentasi & PPT
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Card Sempro */}
+              <div className="bg-white p-6 rounded-xl border shadow-sm hover:shadow-md transition">
+                <h3 className="font-bold text-lg text-blue-800 mb-2">Seminar Proposal</h3>
+                <p className="text-sm text-gray-500 mb-4">Prompt untuk slide outline, script presentasi, dan visualisasi data Sempro.</p>
+                <PromptBox title="Prompt Slide Sempro" promptText={generatePresentationPrompt('sempro')} />
+              </div>
+
+              {/* Card Sidang */}
+              <div className="bg-white p-6 rounded-xl border shadow-sm hover:shadow-md transition">
+                <h3 className="font-bold text-lg text-red-800 mb-2">Sidang Skripsi Akhir</h3>
+                <p className="text-sm text-gray-500 mb-4">Prompt untuk slide pertanggungjawaban hasil, pembahasan, dan kesimpulan.</p>
+                <PromptBox title="Prompt Slide Sidang" promptText={generatePresentationPrompt('sidang')} />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'reviewer':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <Edit3 className="text-pink-600" /> Reviewer Dosen AI
+            </h2>
+            <div className="bg-white p-6 rounded-xl border shadow-sm">
+              <div className="mb-4">
+                <label className="block text-sm font-bold text-gray-700 mb-2">
+                  Tempelkan Draft Tulisan Anda di sini:
+                </label>
+                <textarea 
+                  name="draftText"
+                  value={data.draftText}
+                  onChange={handleInputChange}
+                  className="w-full h-40 p-3 border rounded-lg focus:ring-2 focus:ring-pink-500 outline-none text-sm font-mono"
+                  placeholder="Paste paragraf latar belakang, atau pembahasan yang ingin direview..."
+                ></textarea>
+              </div>
+              
+              <div className="bg-pink-50 p-4 rounded-lg border border-pink-100">
+                <h4 className="font-bold text-pink-800 text-sm mb-2">Output Prompt Review:</h4>
+                <p className="text-xs text-gray-600 mb-3">Klik tombol salin, lalu kirim ke AI untuk mendapatkan kritik pedas namun membangun layaknya dosen senior.</p>
+                <button 
+                  onClick={() => copyToClipboard(generateReviewerPrompt())}
+                  className="w-full bg-pink-600 text-white py-2 rounded-lg font-bold hover:bg-pink-700 transition flex justify-center items-center gap-2"
+                >
+                  <Copy size={16} /> Salin Prompt Reviewer
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'ebook':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <Book className="text-indigo-600" /> Ebook Idea Generator
+            </h2>
+            <div className="bg-white p-6 rounded-xl border shadow-sm">
+              <p className="text-sm text-gray-600 mb-6">Ubah ide skripsi atau topik keahlian Anda menjadi konsep Ebook yang menarik dan menjual.</p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Judul / Topik Utama</label>
+                  <input type="text" name="topic" value={ebookData.topic} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Misal: Penerapan AI untuk UMKM" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Target Pembaca</label>
+                  <input type="text" name="target" value={ebookData.target} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Mahasiswa / Pemilik Bisnis" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tujuan Ebook</label>
+                  <input type="text" name="goal" value={ebookData.goal} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Edukasi / Branding / Lead Magnet" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Gaya Bahasa</label>
+                  <input type="text" name="tone" value={ebookData.tone} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Santai / Formal / Motivasi" />
+                </div>
+                <div>
+                   <label className="block text-sm font-medium text-gray-700 mb-1">Bahasa Output</label>
+                   <select name="language" value={ebookData.language} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                     <option value="Indonesia">Indonesia</option>
+                     <option value="Inggris">Inggris</option>
+                   </select>
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Pain Point Pembaca (Opsional)</label>
+                  <input type="text" name="painPoint" value={ebookData.painPoint} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Susah paham teknologi..." />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Produk/Jasa Terkait (Opsional)</label>
+                  <input type="text" name="product" value={ebookData.product} onChange={handleEbookChange} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Jasa Konsultasi / Course Online" />
+                </div>
+              </div>
+
+              {!ebookData.topic ? (
+                <div className="bg-indigo-50 text-indigo-800 p-3 rounded-lg text-sm mb-4">
+                  💡 Silakan isi Judul/Topik terlebih dahulu untuk menghasilkan prompt.
+                </div>
+              ) : (
+                <PromptBox 
+                  title="Prompt Big Idea Generator" 
+                  promptText={generateEbookPrompt()} 
+                />
+              )}
+            </div>
+          </div>
+        );
+
+      case 'simulation':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <MessageSquare className="text-teal-600" /> Simulasi & Self Assessment
+            </h2>
+
+            {/* Bagian 1: Prompt Simulasi */}
+            <div className="bg-white p-6 rounded-xl border shadow-sm">
+              <h3 className="font-bold text-lg mb-2">Mode Simulasi Penguji</h3>
+              <p className="text-sm text-gray-600 mb-4">Gunakan prompt ini agar AI bertindak sebagai "Dosen Penguji Killer" yang akan mencecar Anda dengan pertanyaan kritis.</p>
+              <PromptBox 
+                title="Prompt Simulasi Sidang" 
+                promptText={`Bertindaklah sebagai Dosen Penguji Skripsi yang kritis dan detail. 
+Saya akan memaparkan judul skripsi saya: "${data.judul}".
+Tugas Anda:
+1. Ajukan 1 pertanyaan tajam tentang metodologi atau urgensi penelitian.
+2. Tunggu jawaban saya.
+3. Berikan nilai (0-100) atas jawaban saya dan kritik logikanya.
+4. Lanjut ke pertanyaan berikutnya (Total 5 pertanyaan).
+Mulai dengan pertanyaan pertama sekarang.`} 
+              />
+            </div>
+
+            {/* Bagian 2: Kalkulator Skor */}
+            <div className="bg-teal-50 p-6 rounded-xl border border-teal-200">
+              <h3 className="font-bold text-lg text-teal-900 mb-4">Self Assessment Score Calculator</h3>
+              <p className="text-xs text-teal-700 mb-4">Lakukan simulasi mandiri (misal: rekam video presentasi Anda), lalu nilai diri Anda secara jujur.</p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-semibold mb-1">Penguasaan Materi (0-100)</label>
+                  <input type="range" min="0" max="100" value={simScore.materi} onChange={(e) => setSimScore({...simScore, materi: parseInt(e.target.value)})} className="w-full" />
+                  <div className="text-right text-sm font-bold">{simScore.materi}</div>
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-1">Kestabilan Emosi (0-100)</label>
+                  <input type="range" min="0" max="100" value={simScore.emosi} onChange={(e) => setSimScore({...simScore, emosi: parseInt(e.target.value)})} className="w-full" />
+                  <div className="text-right text-sm font-bold">{simScore.emosi}</div>
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-1">Kelancaran Bicara (0-100)</label>
+                  <input type="range" min="0" max="100" value={simScore.fluency} onChange={(e) => setSimScore({...simScore, fluency: parseInt(e.target.value)})} className="w-full" />
+                  <div className="text-right text-sm font-bold">{simScore.fluency}</div>
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-1">Kemampuan Menjawab (Q&A) (0-100)</label>
+                  <input type="range" min="0" max="100" value={simScore.qa} onChange={(e) => setSimScore({...simScore, qa: parseInt(e.target.value)})} className="w-full" />
+                  <div className="text-right text-sm font-bold">{simScore.qa}</div>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-teal-200 pt-4 text-center">
+                <span className="text-sm text-gray-500 uppercase tracking-wider">Skor Akhir Anda</span>
+                <div className={`text-5xl font-bold my-2 ${calculateTotalScore() >= 70 ? 'text-green-600' : 'text-red-600'}`}>
+                  {calculateTotalScore().toFixed(1)}
+                </div>
+                <div className="text-sm font-medium">
+                  {calculateTotalScore() >= 70 ? (
+                    <span className="bg-green-200 text-green-800 px-3 py-1 rounded-full">LULUS SIMULASI (SIAP MAJU)</span>
+                  ) : (
+                    <span className="bg-red-200 text-red-800 px-3 py-1 rounded-full">BELUM SIAP (LATIHAN LAGI)</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      default:
+        return <div>Pilih menu di sebelah kiri.</div>;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans flex text-gray-800">
+      {/* SIDEBAR */}
+      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full z-10 hidden md:flex">
+        <div className="p-6 border-b border-gray-100">
+          <h1 className="text-xl font-extrabold text-blue-800 flex items-center gap-2">
+            <GraduationCap /> AI Skripsi
+          </h1>
+          <p className="text-xs text-gray-400 mt-1">Virtual Supervisor Toolkit</p>
+        </div>
+        
+        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+          <button onClick={() => setActiveTab('dashboard')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'dashboard' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'}`}>
+            <BarChart size={18} /> Dashboard
+          </button>
+          <button onClick={() => setActiveTab('data')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'data' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'}`}>
+            <User size={18} /> Data Diri
+          </button>
+          <div className="pt-4 pb-2 text-xs font-bold text-gray-400 uppercase px-4">Tahap Penulisan</div>
+          <button onClick={() => setActiveTab('proposal')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'proposal' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'}`}>
+            <FileText size={18} /> Proposal
+          </button>
+          <button onClick={() => setActiveTab('chapters')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'chapters' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'}`}>
+            <BookOpen size={18} /> Bab 1 - 5
+          </button>
+           <button onClick={() => setActiveTab('reviewer')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'reviewer' ? 'bg-pink-50 text-pink-700' : 'text-gray-600 hover:bg-pink-50'}`}>
+            <Edit3 size={18} /> Reviewer Dosen
+          </button>
+
+          <div className="pt-4 pb-2 text-xs font-bold text-gray-400 uppercase px-4">Persiapan Sidang</div>
+          <button onClick={() => setActiveTab('presentation')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'presentation' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'}`}>
+            <Presentation size={18} /> Slide & Naskah
+          </button>
+          <button onClick={() => setActiveTab('simulation')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'simulation' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'}`}>
+            <MessageSquare size={18} /> Simulasi & Skor
+          </button>
+          
+          <div className="pt-4 pb-2 text-xs font-bold text-gray-400 uppercase px-4">Tools Tambahan</div>
+           <button onClick={() => setActiveTab('ebook')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${activeTab === 'ebook' ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:bg-indigo-50'}`}>
+            <Book size={18} /> Ebook Builder
+          </button>
+        </nav>
+
+        <div className="p-4 border-t border-gray-100 text-xs text-center text-gray-400">
+          v1.1.0 • AI Supervisor
+        </div>
+      </aside>
+
+      {/* MOBILE NAV TOGGLE (Simplified) */}
+      <div className="md:hidden fixed top-0 left-0 w-full bg-white border-b z-20 p-4 flex justify-between items-center">
+        <h1 className="font-bold text-blue-800 flex items-center gap-2"><GraduationCap /> AI Skripsi</h1>
+        {/* Mobile menu logic would go here, omitting for brevity in single file */}
+      </div>
+
+      {/* MAIN CONTENT AREA */}
+      <main className="flex-1 md:ml-64 p-4 md:p-8 mt-16 md:mt-0 transition-all">
+        {renderContent()}
+      </main>
+    </div>
+  );
+}

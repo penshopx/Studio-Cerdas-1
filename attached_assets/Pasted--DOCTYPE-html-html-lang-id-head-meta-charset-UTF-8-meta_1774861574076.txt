@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skripsi Builder - Intelligent Suite</title>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .serif { font-family: 'Merriweather', serif; }
+        
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Ensure text selection is always possible */
+        * { user-select: text; }
+        button, nav, .no-select { user-select: none; }
+    </style>
+</head>
+<body class="h-screen overflow-hidden text-slate-800">
+    <div id="root" class="h-full"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // --- UTILS: ROBUST COPY FUNCTION ---
+        const copyToClipboard = (text, onSuccess) => {
+            // Coba API modern
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => onSuccess && onSuccess())
+                    .catch((err) => {
+                        console.error('Async: Could not copy text: ', err);
+                        fallbackCopy(text, onSuccess);
+                    });
+            } else {
+                // Fallback untuk browser lama atau restricted iframe
+                fallbackCopy(text, onSuccess);
+            }
+        };
+
+        const fallbackCopy = (text, onSuccess) => {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            
+            // Hindari scrolling saat elemen dibuat
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful && onSuccess) onSuccess();
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                alert('Gagal menyalin otomatis. Silakan seleksi teks manual dan tekan Ctrl+C.');
+            }
+
+            document.body.removeChild(textArea);
+        };
+
+        // --- ICONS (SVG) ---
+        const Icon = ({ path, size = 20, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                {path}
+            </svg>
+        );
+
+        const paths = {
+            chat: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
+            tools: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />,
+            map: <path d="M9 18l6-6-6-6" />,
+            dashboard: <><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></>,
+            send: <><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></>,
+            bot: <><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></>,
+            user: <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>,
+            check: <polyline points="20 6 9 17 4 12"/>,
+            copy: <><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></>,
+            alert: <><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></>,
+            refresh: <><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></>
+        };
+
+        // --- COMPONENTS ---
+
+        // 1. CHAT COMPONENT (Updated with Copy Button)
+        const SmartConsultant = ({ studentData, setStudentData }) => {
+            const [messages, setMessages] = useState([
+                { id: 1, role: 'ai', text: `👋 Halo, saya **Prof. AI**, pembimbing virtual Anda.\n\nSaya bekerja berdasarkan kode etik akademik: tidak menjoki, tapi membimbing. Mari kita mulai diagnosa awal.\n\n**Apa jenjang studi Anda (S1/S2) dan topik apa yang ingin Anda teliti?**` }
+            ]);
+            const [input, setInput] = useState('');
+            const [isTyping, setIsTyping] = useState(false);
+            const scrollRef = useRef(null);
+            
+            // State untuk indikator copy di chat
+            const [copyFeedbackId, setCopyFeedbackId] = useState(null);
+
+            useEffect(() => {
+                if(scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+            }, [messages, isTyping]);
+
+            const handleCopyMsg = (id, text) => {
+                copyToClipboard(text, () => {
+                    setCopyFeedbackId(id);
+                    setTimeout(() => setCopyFeedbackId(null), 2000);
+                });
+            };
+
+            const handleSend = async () => {
+                if(!input.trim()) return;
+                
+                const userMsg = { id: Date.now(), role: 'user', text: input };
+                setMessages(prev => [...prev, userMsg]);
+                setInput('');
+                setIsTyping(true);
+
+                setTimeout(() => {
+                    let responseText = "";
+                    const lower = input.toLowerCase();
+
+                    // Logic Chat (Sama seperti sebelumnya)
+                    if((lower.includes('s1') || lower.includes('s2')) && !studentData.jenjang) {
+                        setStudentData(prev => ({...prev, jenjang: lower.includes('s2') ? 'S2' : 'S1'}));
+                    }
+                    if(lower.length > 10 && !studentData.judul) {
+                         // Simple heuristic to catch topic
+                    }
+
+                    if(lower.includes('buatkan skripsi') || lower.includes('joki') || lower.includes('kerjakan semua')) {
+                        responseText = "⚠️ **Peringatan Etika:** Saya tidak dapat membuatkan skripsi utuh untuk Anda karena itu melanggar integritas akademik. \n\nNamun, saya bisa membantu:\n1. Membuat outline rinci.\n2. Mengoreksi alur logika.\n3. Memberikan contoh paragraf pembuka.\n\nBagian mana yang ingin kita kerjakan bersama?";
+                    } 
+                    else if(lower.includes('judul') || lower.includes('ide')) {
+                        responseText = `Untuk jenjang **${studentData.jenjang || 'S1'}**, judul yang baik harus memuat variabel (X & Y), metode, dan objek. \n\nCoba format ini:\n*"Pengaruh [Variabel X] terhadap [Variabel Y] melalui [Variabel Z] di [Objek Penelitian]."* \n\nCoba berikan saya variabel yang Anda minati, saya akan racikkan judulnya.`;
+                    }
+                    else if(lower.includes('latar belakang') || lower.includes('bab 1')) {
+                        responseText = "Bab 1 adalah tentang **Gap Analysis**. \n\nJangan ceritakan sejarah perusahaan! Mulailah dari:\n1. **Das Sollen:** Apa yang seharusnya terjadi (Ideal).\n2. **Das Sein:** Apa masalah/fakta data yang terjadi (Realita).\n3. **Solusi:** Kenapa variabel Anda adalah solusinya.\n\nAnda punya data masalah apa?";
+                    }
+                    else if(lower.includes('metode') || lower.includes('kualitatif') || lower.includes('kuantitatif')) {
+                        responseText = `Pemilihan metode tergantung rumusan masalah. \n\n- Gunakan **Kuantitatif** jika ingin menguji pengaruh/hubungan (Hipotesis).\n- Gunakan **Kualitatif** jika ingin mengeksplorasi "Bagaimana" atau "Mengapa" (Fenomena).\n\nMana yang lebih cocok dengan data Anda?`;
+                    }
+                    else {
+                        responseText = `Menarik. Terkait hal itu, sebagai pembimbing saya sarankan Anda mencari referensi jurnal 5 tahun terakhir (State of the Art) untuk memperkuat argumen.\n\nApakah Anda ingin saya buatkan template prompt untuk mencari jurnal tersebut?`;
+                    }
+
+                    setMessages(prev => [...prev, { id: Date.now()+1, role: 'ai', text: responseText }]);
+                    setIsTyping(false);
+                }, 1500);
+            };
+
+            return (
+                <div className="flex flex-col h-full bg-slate-50 relative">
+                    <div className="p-4 border-b bg-white flex justify-between items-center shadow-sm z-10">
+                        <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 border border-indigo-200">
+                                <Icon path={paths.bot} />
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-sm">Prof. AI (Metodologi)</h3>
+                                <p className="text-[10px] text-green-600 flex items-center gap-1"><span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Online • Academic Mode</p>
+                            </div>
+                        </div>
+                        <button onClick={() => setMessages([])} className="text-xs text-slate-400 hover:text-red-500 transition-colors" title="Reset Chat"><Icon path={paths.refresh} size={16}/></button>
+                    </div>
+
+                    <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
+                        {messages.map(m => (
+                            <div key={m.id} className={`flex gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''} animate-fade-in group`}>
+                                <div className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${m.role === 'ai' ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                                    <Icon path={m.role === 'ai' ? paths.bot : paths.user} size={14} />
+                                </div>
+                                <div className={`relative max-w-[80%] p-3.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap shadow-sm ${m.role === 'ai' ? 'bg-white border border-slate-200 text-slate-700 rounded-tl-none' : 'bg-indigo-600 text-white rounded-tr-none'}`}>
+                                    {m.text}
+                                    
+                                    {/* Tombol Copy Khusus Pesan AI */}
+                                    {m.role === 'ai' && (
+                                        <button 
+                                            onClick={() => handleCopyMsg(m.id, m.text)}
+                                            className="absolute -bottom-5 right-0 text-[10px] text-slate-400 hover:text-indigo-600 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-50 px-2 py-0.5 rounded-full border border-slate-100"
+                                            title="Salin Pesan"
+                                        >
+                                            {copyFeedbackId === m.id ? (
+                                                <><Icon path={paths.check} size={10} className="text-green-500"/> Disalin</>
+                                            ) : (
+                                                <><Icon path={paths.copy} size={10}/> Salin</>
+                                            )}
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                        {isTyping && (
+                            <div className="flex gap-3 animate-fade-in">
+                                <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center"><Icon path={paths.bot} size={14} /></div>
+                                <div className="bg-white border border-slate-200 p-4 rounded-2xl rounded-tl-none flex gap-1 items-center h-10">
+                                    <div className="w-1.5 h-1.5 bg-slate-400 rounded-full typing-dot"></div>
+                                    <div className="w-1.5 h-1.5 bg-slate-400 rounded-full typing-dot"></div>
+                                    <div className="w-1.5 h-1.5 bg-slate-400 rounded-full typing-dot"></div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="p-4 bg-white border-t">
+                        <div className="relative">
+                            <input 
+                                value={input}
+                                onChange={e => setInput(e.target.value)}
+                                onKeyDown={e => e.key === 'Enter' && handleSend()}
+                                placeholder="Konsultasikan masalah skripsi Anda..."
+                                className="w-full pl-4 pr-12 py-3 bg-slate-100 border-none rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                            />
+                            <button onClick={handleSend} className="absolute right-2 top-2 p-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-md">
+                                <Icon path={paths.send} size={16} />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // 2. TOOLS GENERATOR (Updated with Robust Copy)
+        const CopyBox = ({ title, text }) => {
+            const [copied, setCopied] = useState(false);
+            
+            const handleCopy = () => {
+                copyToClipboard(text, () => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                });
+            };
+
+            return (
+                <div className="mt-4 bg-slate-900 rounded-xl overflow-hidden shadow-lg border border-slate-700 animate-fade-in group">
+                    <div className="bg-slate-800 px-4 py-2 flex justify-between items-center border-b border-slate-700">
+                        <span className="text-slate-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-green-400"></span> {title}
+                        </span>
+                        <button onClick={handleCopy} className="text-xs flex items-center gap-1 text-cyan-400 hover:text-cyan-200 transition-colors font-medium bg-slate-700/50 px-2 py-1 rounded">
+                            {copied ? <><Icon path={paths.check} size={12}/> Disalin</> : <><Icon path={paths.copy} size={12}/> Salin</>}
+                        </button>
+                    </div>
+                    <div className="p-4 bg-slate-900 overflow-x-auto">
+                        <pre className="text-slate-300 text-xs whitespace-pre-wrap font-mono leading-relaxed">{text}</pre>
+                    </div>
+                </div>
+            );
+        };
+
+        const GeneratorTools = ({ studentData, setStudentData }) => {
+            const [activeModule, setActiveModule] = useState('ideasi');
+            const [inputs, setInputs] = useState({});
+            const [resultPrompt, setResultPrompt] = useState('');
+
+            // Templates Prompt (Sama seperti sebelumnya)
+            const templates = {
+                ideasi: {
+                    title: "Ideasi Judul Novelty",
+                    desc: "Hasilkan judul yang memiliki kebaruan dan gap riset.",
+                    fields: ['Topik_Minat', 'Objek_Penelitian'],
+                    template: "Bertindak sebagai Profesor Metodologi. Saya mahasiswa ${Jenjang} prodi ${Prodi}. Topik minat saya: '${Topik_Minat}' pada objek '${Objek_Penelitian}'. Berikan 5 opsi judul skripsi yang memiliki 'novelty' tinggi, jelaskan Research Gap untuk masing-masing judul, dan rekomendasi metode penelitiannya."
+                },
+                outline: {
+                    title: "Outline Skripsi Logis",
+                    desc: "Buat kerangka skripsi yang runtut dari Bab 1-5.",
+                    fields: ['Judul_Skripsi', 'Metode_Penelitian'],
+                    template: "Buatkan Outline Skripsi lengkap (Bab 1 sampai Bab 5) untuk judul: '${Judul_Skripsi}' dengan metode '${Metode_Penelitian}'. Pastikan alur antar bab logis (benang merah). Sertakan poin-poin penting yang harus ada di Latar Belakang dan Kesimpulan."
+                },
+                rumusan: {
+                    title: "Rumusan Masalah Tajam",
+                    desc: "Formulasikan pertanyaan penelitian yang spesifik.",
+                    fields: ['Latar_Belakang_Masalah', 'Variabel_Utama'],
+                    template: "Bantu saya merumuskan masalah penelitian. Konteks masalah: '${Latar_Belakang_Masalah}'. Variabel utama: '${Variabel_Utama}'. Buatkan 3 Rumusan Masalah yang interogatif, spesifik, dan dapat diukur. Sertakan juga Tujuan Penelitian yang relevan."
+                },
+                sempro: {
+                    title: "Simulasi Tanya Jawab",
+                    desc: "Prediksi pertanyaan dosen penguji saat sidang.",
+                    fields: ['Judul_Skripsi', 'Poin_Lemah_Penelitian'],
+                    template: "Bertindak sebagai Dosen Penguji yang kritis. Saya akan sidang proposal dengan judul '${Judul_Skripsi}'. Kelemahan penelitian saya ada di '${Poin_Lemah_Penelitian}'. Berikan 5 pertanyaan sulit yang mungkin Anda ajukan untuk menguji validitas penelitian saya, dan berikan saran cara menjawabnya secara diplomatis dan ilmiah."
+                }
+            };
+
+            const handleGenerate = () => {
+                const tmpl = templates[activeModule];
+                let p = tmpl.template;
+                p = p.replace('${Jenjang}', studentData.jenjang || '[Jenjang]');
+                p = p.replace('${Prodi}', studentData.prodi || '[Prodi]');
+                tmpl.fields.forEach(f => {
+                    p = p.replace(`\$\{${f}\}`, inputs[f] || `[${f}]`);
+                });
+                setResultPrompt(p);
+            };
+
+            return (
+                <div className="flex flex-col h-full bg-slate-50">
+                    <div className="flex overflow-x-auto p-2 bg-white border-b gap-2 scrollbar-hide">
+                        {Object.entries(templates).map(([key, val]) => (
+                            <button 
+                                key={key}
+                                onClick={() => {setActiveModule(key); setInputs({}); setResultPrompt('');}}
+                                className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex flex-col items-start min-w-[140px] border ${activeModule === key ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                            >
+                                <span>{val.title}</span>
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="flex-1 overflow-y-auto p-6">
+                        <div className="max-w-2xl mx-auto">
+                            <div className="mb-6">
+                                <h2 className="text-2xl font-bold text-slate-800">{templates[activeModule].title}</h2>
+                                <p className="text-slate-500 text-sm">{templates[activeModule].desc}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+                                {templates[activeModule].fields.map(field => (
+                                    <div key={field}>
+                                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">{field.replace(/_/g, ' ')}</label>
+                                        <textarea 
+                                            value={inputs[field] || ''}
+                                            onChange={e => setInputs({...inputs, [field]: e.target.value})}
+                                            className="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all min-h-[80px]"
+                                            placeholder={`Masukkan data ${field}...`}
+                                        />
+                                    </div>
+                                ))}
+                                <button onClick={handleGenerate} className="w-full py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-transform active:scale-95 flex items-center justify-center gap-2">
+                                    <Icon path={paths.bot} size={18}/> Generate Prompt Cerdas
+                                </button>
+                            </div>
+
+                            {resultPrompt && <CopyBox title="Prompt Siap Pakai" text={resultPrompt} />}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // 3. ROADMAP & DASHBOARD (Unchanged)
+        const Roadmap = ({ studentData }) => {
+            const steps = [
+                { title: "Konseptualisasi", items: ["Brainstorming Masalah", "Cek Penelitian Terdahulu", "ACC Judul"] },
+                { title: "Proposal (Bab 1-3)", items: ["Latar Belakang (Gap)", "Kajian Teori", "Metodologi", "Seminar Proposal"] },
+                { title: "Penelitian", items: ["Pengumpulan Data", "Olah Data", "Analisis & Pembahasan"] },
+                { title: "Finalisasi", items: ["Bab 5 (Kesimpulan)", "Cek Plagiasi", "Sidang Akhir"] }
+            ];
+
+            return (
+                <div className="h-full overflow-y-auto p-6 bg-slate-50">
+                    <div className="max-w-3xl mx-auto">
+                        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-6 text-white mb-8 shadow-xl">
+                            <h2 className="text-2xl font-bold font-serif mb-2">Peta Jalan Skripsi</h2>
+                            <p className="opacity-90 text-sm">Progres: {studentData.nama ? `${studentData.nama} • ` : ''} {studentData.jenjang} {studentData.prodi}</p>
+                            <div className="mt-4 flex gap-2">
+                                <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm">Target: Lulus Tepat Waktu</span>
+                                <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm">Metode: {studentData.metode || 'Belum set'}</span>
+                            </div>
+                        </div>
+
+                        <div className="space-y-6">
+                            {steps.map((step, idx) => (
+                                <div key={idx} className="relative pl-8 border-l-2 border-slate-200 pb-2 last:pb-0">
+                                    <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-2 border-indigo-500"></div>
+                                    <h3 className="font-bold text-slate-800 mb-3 text-lg">{step.title}</h3>
+                                    <div className="grid gap-3">
+                                        {step.items.map((item, i) => (
+                                            <label key={i} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200 shadow-sm hover:border-indigo-300 transition-all cursor-pointer group">
+                                                <input type="checkbox" className="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-300" />
+                                                <span className="text-slate-600 text-sm group-hover:text-slate-900">{item}</span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- MAIN APP SHELL ---
+        const App = () => {
+            const [view, setView] = useState('chat'); // chat | tools | roadmap
+            const [studentData, setStudentData] = useState({
+                nama: '', jenjang: 'S1', prodi: '', judul: '', metode: ''
+            });
+            const [showProfile, setShowProfile] = useState(false);
+
+            return (
+                <div className="flex h-full font-sans">
+                    {/* Sidebar */}
+                    <aside className="w-20 lg:w-64 bg-slate-900 text-slate-300 flex flex-col border-r border-slate-800 transition-all duration-300 shrink-0">
+                        <div className="p-4 lg:p-6 flex items-center justify-center lg:justify-start gap-3 border-b border-slate-800 h-20">
+                            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            </div>
+                            <div className="hidden lg:block">
+                                <h1 className="font-bold text-white leading-tight">AI Skripsi<br/><span className="text-indigo-400 font-light">Builder</span></h1>
+                            </div>
+                        </div>
+
+                        <nav className="flex-1 p-2 lg:p-4 space-y-2 overflow-y-auto">
+                            <button onClick={() => setView('chat')} className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all ${view === 'chat' ? 'bg-indigo-600 text-white shadow-lg' : 'hover:bg-slate-800'}`}>
+                                <Icon path={paths.chat} /> <span className="hidden lg:inline font-medium">Smart Consultant</span>
+                            </button>
+                            <button onClick={() => setView('tools')} className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all ${view === 'tools' ? 'bg-indigo-600 text-white shadow-lg' : 'hover:bg-slate-800'}`}>
+                                <Icon path={paths.tools} /> <span className="hidden lg:inline font-medium">Generator Tools</span>
+                            </button>
+                            <button onClick={() => setView('roadmap')} className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all ${view === 'roadmap' ? 'bg-indigo-600 text-white shadow-lg' : 'hover:bg-slate-800'}`}>
+                                <Icon path={paths.dashboard} /> <span className="hidden lg:inline font-medium">Roadmap Progress</span>
+                            </button>
+                        </nav>
+
+                        <div className="p-4 border-t border-slate-800">
+                            <button onClick={() => setShowProfile(!showProfile)} className="flex items-center gap-3 w-full hover:bg-slate-800 p-2 rounded-lg transition-colors">
+                                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white text-xs font-bold">
+                                    {studentData.jenjang}
+                                </div>
+                                <div className="hidden lg:block text-left overflow-hidden">
+                                    <p className="text-sm font-bold text-white truncate">{studentData.prodi || 'Mahasiswa'}</p>
+                                    <p className="text-[10px] text-slate-500 truncate">Klik untuk Edit Profil</p>
+                                </div>
+                            </button>
+                        </div>
+                    </aside>
+
+                    {/* Main Content */}
+                    <main className="flex-1 h-full relative overflow-hidden">
+                        {/* Profile Modal Overlay */}
+                        {showProfile && (
+                            <div className="absolute inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+                                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+                                    <div className="flex justify-between items-center mb-4">
+                                        <h2 className="text-xl font-bold">Setup Profil Skripsi</h2>
+                                        <button onClick={() => setShowProfile(false)} className="text-slate-400 hover:text-slate-800"><Icon path={<path d="M18 6L6 18M6 6l12 12"/>} /></button>
+                                    </div>
+                                    <div className="space-y-3">
+                                        <div>
+                                            <label className="text-xs font-bold text-slate-500 uppercase">Jenjang</label>
+                                            <select value={studentData.jenjang} onChange={e => setStudentData({...studentData, jenjang: e.target.value})} className="w-full p-2 border rounded-lg mt-1">
+                                                <option value="S1">S1 (Sarjana)</option>
+                                                <option value="S2">S2 (Magister)</option>
+                                                <option value="S3">S3 (Doktor)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="text-xs font-bold text-slate-500 uppercase">Program Studi</label>
+                                            <input value={studentData.prodi} onChange={e => setStudentData({...studentData, prodi: e.target.value})} className="w-full p-2 border rounded-lg mt-1" placeholder="Contoh: Manajemen..." />
+                                        </div>
+                                        <div>
+                                            <label className="text-xs font-bold text-slate-500 uppercase">Judul Tentatif</label>
+                                            <textarea value={studentData.judul} onChange={e => setStudentData({...studentData, judul: e.target.value})} className="w-full p-2 border rounded-lg mt-1" placeholder="Judul sementara..." />
+                                        </div>
+                                        <button onClick={() => setShowProfile(false)} className="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold mt-2">Simpan Profil</button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {view === 'chat' && <SmartConsultant studentData={studentData} setStudentData={setStudentData} />}
+                        {view === 'tools' && <GeneratorTools studentData={studentData} setStudentData={setStudentData} />}
+                        {view === 'roadmap' && <Roadmap studentData={studentData} />}
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

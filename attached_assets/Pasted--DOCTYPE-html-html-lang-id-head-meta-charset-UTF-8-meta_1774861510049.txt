@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkripsiPRO - Integrated Thesis Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* App Navigation Styles */
+        .nav-item { border-left: 3px solid transparent; transition: all 0.2s; }
+        .nav-item:hover { background-color: #1e293b; }
+        .nav-item.active { background-color: #1e293b; border-left-color: #3b82f6; color: white; }
+        .nav-item.active i { color: #60a5fa; }
+
+        /* Chat Bubbles */
+        .chat-bubble-system { background-color: white; border: 1px solid #e2e8f0; color: #334155; border-radius: 4px 16px 16px 16px; font-size: 0.95rem; line-height: 1.6; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .chat-bubble-user { background-color: #2563eb; color: white; border-radius: 16px 4px 16px 16px; font-size: 0.95rem; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+        
+        /* Specific App Themes */
+        .theme-incubator .accent-bg { background-color: #eff6ff; } /* Blue */
+        .theme-incubator .accent-text { color: #2563eb; }
+        .theme-lab .accent-bg { background-color: #ecfdf5; } /* Emerald */
+        .theme-lab .accent-text { color: #059669; }
+        .theme-studio .accent-bg { background-color: #fdf4ff; } /* Fuchsia */
+        .theme-studio .accent-text { color: #c026d3; }
+        .theme-arena .accent-bg { background-color: #fff1f2; } /* Rose */
+        .theme-arena .accent-text { color: #e11d48; }
+
+        .meta-input { background: transparent; border: 1px solid transparent; border-bottom: 1px solid #cbd5e1; padding: 2px 4px; width: 100%; font-size: 0.85rem; transition: all 0.2s; }
+        .meta-input:focus { outline: none; border-bottom: 1px solid #3b82f6; background: rgba(255,255,255,0.8); }
+        .glass-panel { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden text-sm text-gray-800">
+
+    <!-- ONBOARDING MODAL -->
+    <div id="onboarding-modal" class="absolute inset-0 z-50 flex items-center justify-center bg-slate-900/80 fade-in hidden">
+        <div class="glass-panel w-full max-w-xl p-8 rounded-2xl relative">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Setup Proyek Skripsi</h2>
+                <p class="text-gray-500 text-sm">Data ini akan menjadi dasar logika AI di semua aplikasi.</p>
+            </div>
+            <form onsubmit="saveOnboarding(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="text-xs font-bold text-gray-500">Nama</label><input type="text" id="ob-name" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required></div>
+                    <div><label class="text-xs font-bold text-gray-500">Jurusan</label><input type="text" id="ob-major" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required></div>
+                </div>
+                <div><label class="text-xs font-bold text-gray-500">Topik Minat</label><input type="text" id="ob-topic" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Misal: AI di Pendidikan / Hukum Perdata"></div>
+                <div><label class="text-xs font-bold text-gray-500">Judul Tentatif (Bisa diubah)</label><input type="text" id="ob-title" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Belum ada judul? Kosongkan saja."></div>
+                <button type="submit" class="w-full py-3 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition">Mulai Projek</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-[#0f172a] text-slate-300 flex flex-col flex-shrink-0 z-20 shadow-xl">
+        <div class="p-5 flex items-center gap-3 border-b border-slate-800">
+            <div class="bg-blue-600 p-2 rounded-lg text-white"><i class="fa-solid fa-layer-group"></i></div>
+            <div>
+                <h1 class="font-bold text-white tracking-tight leading-none">SkripsiPRO</h1>
+                <span class="text-[10px] text-slate-500">Integrated Ecosystem</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 py-6 px-3 space-y-2">
+            <div class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tahap 1: Konsep</div>
+            <a href="#" onclick="navigateTo('incubator')" id="nav-incubator" class="nav-item flex items-center gap-3 px-3 py-3 rounded-lg hover:text-white group">
+                <i class="fa-regular fa-lightbulb w-5 text-center transition-colors"></i>
+                <div>
+                    <span class="font-medium block text-sm">Inkubator Ide</span>
+                    <span class="text-[10px] text-slate-500 group-hover:text-slate-400">Validasi Masalah & Judul</span>
+                </div>
+            </a>
+
+            <div class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 mt-4">Tahap 2: Riset</div>
+            <a href="#" onclick="navigateTo('research-lab')" id="nav-research-lab" class="nav-item flex items-center gap-3 px-3 py-3 rounded-lg hover:text-white group">
+                <i class="fa-solid fa-flask w-5 text-center transition-colors"></i>
+                <div>
+                    <span class="font-medium block text-sm">Laboratorium Riset</span>
+                    <span class="text-[10px] text-slate-500 group-hover:text-slate-400">Metode & Olah Data</span>
+                </div>
+            </a>
+
+            <div class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 mt-4">Tahap 3: Naskah</div>
+            <a href="#" onclick="navigateTo('writing-studio')" id="nav-writing-studio" class="nav-item flex items-center gap-3 px-3 py-3 rounded-lg hover:text-white group">
+                <i class="fa-solid fa-pen-nib w-5 text-center transition-colors"></i>
+                <div>
+                    <span class="font-medium block text-sm">Studio Penulisan</span>
+                    <span class="text-[10px] text-slate-500 group-hover:text-slate-400">Drafting Bab 1-5</span>
+                </div>
+            </a>
+
+            <div class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 mt-4">Tahap 4: Ujian</div>
+            <a href="#" onclick="navigateTo('arena-sidang')" id="nav-arena-sidang" class="nav-item flex items-center gap-3 px-3 py-3 rounded-lg hover:text-white group">
+                <i class="fa-solid fa-gavel w-5 text-center transition-colors"></i>
+                <div>
+                    <span class="font-medium block text-sm">Arena Sidang</span>
+                    <span class="text-[10px] text-slate-500 group-hover:text-slate-400">Simulasi & Presentasi</span>
+                </div>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800">
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">AI Engine (Direct Link)</p>
+            <div class="space-y-1 max-h-48 overflow-y-auto scrollbar-hide pr-1" id="sidebar-engine-list">
+                <!-- Sidebar AI links populated by JS -->
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN INTERFACE -->
+    <main class="flex-1 flex flex-col min-w-0 bg-white md:bg-[#f3f4f6]">
+        
+        <!-- Mobile Header -->
+        <header class="md:hidden bg-[#0f172a] text-white p-4 flex justify-between items-center">
+            <span class="font-bold">SkripsiPRO</span>
+            <button class="text-slate-400"><i class="fa-solid fa-bars"></i></button>
+        </header>
+
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- MIDDLE COLUMN: INTERACTION & TOOLS -->
+            <div class="flex-1 flex flex-col overflow-y-auto bg-[#f3f4f6] relative border-r border-gray-200">
+                
+                <!-- Dynamic Header -->
+                <div class="sticky top-0 z-10 p-4 pb-2 border-b border-gray-200/50 backdrop-blur-sm bg-[#f3f4f6]/90">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="goBack()" id="btn-back" class="w-8 h-8 flex items-center justify-center bg-white border border-gray-200 rounded-full text-gray-400 hover:text-blue-600 disabled:opacity-50 transition shadow-sm" disabled><i class="fa-solid fa-arrow-left"></i></button>
+                        </div>
+                        <div class="text-right">
+                            <h2 id="app-title" class="text-xl font-bold text-gray-800 tracking-tight">Inkubator Ide</h2>
+                            <p id="app-subtitle" class="text-xs text-gray-500 font-medium">Validasi ide sebelum mulai meneliti</p>
+                        </div>
+                    </div>
+                    <!-- App Specific Filters/Tabs -->
+                    <div id="app-tabs" class="flex gap-2 overflow-x-auto scrollbar-hide pb-1"></div>
+                </div>
+
+                <!-- CONTENT AREA -->
+                <div id="main-content-area" class="p-4 md:p-6 pt-2 gap-6 flex flex-col h-full fade-in pb-20">
+                    <!-- Cards will be injected here -->
+                </div>
+
+                <!-- CHAT OVERLAY -->
+                <div id="interaction-overlay" class="hidden absolute inset-0 bg-white z-20 flex flex-col fade-in">
+                    <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-slate-50">
+                        <div class="flex items-center gap-3">
+                            <div id="interaction-icon" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-robot"></i></div>
+                            <div>
+                                <h3 id="interaction-title" class="font-bold text-gray-800">Asisten Cerdas</h3>
+                                <p class="text-xs text-slate-500">Mode Konsultasi Aktif</p>
+                            </div>
+                        </div>
+                        <button onclick="closeInteraction()" class="w-8 h-8 rounded-full hover:bg-gray-200 flex items-center justify-center text-gray-400 transition"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                    <div class="flex-1 p-6 overflow-y-auto flex flex-col gap-4 bg-white" id="interaction-messages"></div>
+                    <div class="p-4 border-t border-gray-100 bg-slate-50">
+                        <div class="relative">
+                            <textarea id="user-input" rows="2" class="w-full pl-4 pr-12 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 outline-none transition resize-none bg-white text-sm" placeholder="Ketik respon Anda..." onkeypress="handleEnter(event)"></textarea>
+                            <button onclick="submitResponse()" class="absolute right-3 top-3 p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-md"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: EDITOR & OUTPUT -->
+            <div class="w-full md:w-[480px] bg-white border-l border-gray-200 flex flex-col h-full shadow-xl z-10 hidden md:flex">
+                
+                <!-- Editor Toolbar -->
+                <div class="p-4 border-b border-gray-200 bg-white sticky top-0 z-20">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="p-1.5 bg-slate-100 rounded text-slate-600"><i class="fa-solid fa-file-lines"></i></div>
+                            <div>
+                                <h2 class="font-bold text-gray-800 text-sm">Lembar Kerja</h2>
+                                <span class="text-[10px] text-green-600 font-medium flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> 
+                                    <span id="editor-mode-badge">Target: Gemini 1.5 Pro</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button id="copy-btn" onclick="copyContent()" class="text-xs bg-white border border-gray-200 hover:border-blue-400 hover:text-blue-600 text-gray-600 px-3 py-1.5 rounded-md font-medium transition flex items-center gap-2"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+
+                    <!-- Live Context (Editable) -->
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-2">
+                        <div class="flex justify-between items-center text-slate-400 uppercase font-bold tracking-wider text-[10px]">
+                            <span>Konteks Proyek</span>
+                            <i class="fa-solid fa-pen-to-square cursor-pointer hover:text-blue-500" onclick="document.getElementById('meta-title').focus()"></i>
+                        </div>
+                        <div>
+                            <input type="text" id="meta-name-major" class="meta-input font-semibold text-slate-700 mb-1" readonly>
+                            <input type="text" id="meta-title" class="meta-input font-bold text-gray-900 text-sm" placeholder="[Judul Skripsi Belum Ditetapkan]" onchange="updateContextFromUI()">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label class="text-[10px] text-slate-400 block">Metode</label>
+                                <input type="text" id="meta-method" class="meta-input text-slate-600" onchange="updateContextFromUI()">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 block">Topik</label>
+                                <input type="text" id="meta-topic" class="meta-input text-slate-600" onchange="updateContextFromUI()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engine Selector -->
+                <div class="px-4 py-2 bg-white border-b border-gray-100 overflow-x-auto scrollbar-hide flex gap-2" id="engine-tabs">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Content Area -->
+                <div id="editor-content" class="flex-1 p-8 overflow-y-auto font-mono text-sm text-gray-700 leading-relaxed outline-none bg-white" contenteditable="true">
+                    <div class="h-full flex flex-col items-center justify-center text-slate-300">
+                        <i class="fa-regular fa-file-code text-4xl mb-4"></i>
+                        <p>Output dari modul akan muncul di sini.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- 0. CORE DATA & STATE ---
+        let userContext = { name: "", university: "", major: "", topic: "", title: "", method: "" };
+        let historyStack = [];
+        let currentIndex = -1;
+        let currentModel = 'Gemini 1.5 Pro';
+        
+        // Multi-turn Dialog State
+        let currentDialogFlow = [];
+        let currentStepIndex = 0;
+        let collectedInputs = [];
+        let finalPromptTemplate = "";
+        let currentLabMethod = "Kuantitatif";
+
+        const aiModels = [
+            { name: 'Gemini 1.5 Pro', url: 'https://gemini.google.com/' }, { name: 'GPT-4o', url: 'https://chatgpt.com/' }, { name: 'Claude 3.5', url: 'https://claude.ai/' },
+            { name: 'Perplexity', url: 'https://www.perplexity.ai/' }, { name: 'Manus AI', url: 'https://manus.ai/' }, { name: 'Scholar', url: 'https://scholar.google.com/' }
+        ];
+
+        // --- 1. THE 4 APPS DATASETS (LOGIC SEPARATED) ---
+
+        // APP 1: INKUBATOR IDE
+        const incubatorData = {
+            id: 'incubator',
+            title: 'Inkubator Ide',
+            desc: 'Eksplorasi & Validasi Awal',
+            theme: 'theme-incubator',
+            tools: [
+                {
+                    title: "Problem Scouter", icon: "fa-binoculars", desc: "Cari masalah dari fenomena lapangan.",
+                    flow: [
+                        { q: "Apa fenomena menarik/masalah yang Anda lihat di lokasi magang atau lingkungan sekitar?", exp: "Contoh: Penjualan turun, siswa bosan, antrian lama.", deep: "Ceritakan gap antara harapan dan kenyataan." },
+                        { q: "Apakah Anda punya akses data/orang dalam di sana?", exp: "Penting untuk kelayakan (feasibility).", deep: "Penelitian butuh data. Pastikan Anda bisa mendapatkannya." }
+                    ],
+                    prompt: "ACT AS: Academic Advisor. TASK: Berikan 3 Ide Judul Skripsi Berbasis Masalah (Problem-Based) untuk mahasiswa [JURUSAN]. MASALAH: '[INPUT_1]'. AKSES DATA: '[INPUT_2]'. Output harus menyertakan Rumusan Masalah."
+                },
+                {
+                    title: "Research Gap Finder", icon: "fa-magnifying-glass-chart", desc: "Cari kebaruan dari riset terdahulu.",
+                    flow: [
+                        { q: "Apa topik spesifik yang ingin diteliti?", exp: "Misal: Pengaruh Influencer terhadap Minat Beli.", deep: "Fokus pada variabel utama." },
+                        { q: "Apa hasil penelitian terdahulu yang sudah Anda baca?", exp: "Sebutkan 1-2 temuan utama orang lain.", deep: "Kita perlu tahu apa yang 'sudah' diketahui untuk mencari yang 'belum'." }
+                    ],
+                    prompt: "ACT AS: Researcher. TOPIC: '[INPUT_1]'. EXISTING STUDIES: '[INPUT_2]'. TASK: Identifikasi Research Gap. Mengapa penelitian ini perlu dilakukan lagi? Apa bedanya (Novelty)?"
+                },
+                {
+                    title: "Judul Generator", icon: "fa-heading", desc: "Meracik judul akademis.",
+                    flow: [{ q: "Sebutkan variabel-variabel atau konsep utama Anda.", exp: "Variabel X, Y, atau Fokus Studi.", deep: "Sebutkan saja kata kuncinya." }],
+                    prompt: "Buatkan 5 variasi judul skripsi untuk jurusan [JURUSAN] dengan variabel: '[INPUT_1]'. Berikan variasi Kuantitatif dan Kualitatif."
+                }
+            ]
+        };
+
+        // APP 2: LABORATORIUM RISET (The Engine)
+        const researchLabData = {
+            id: 'research-lab',
+            title: 'Laboratorium Riset',
+            desc: 'Metodologi & Pengolahan Data',
+            theme: 'theme-lab',
+            tabs: ["Kuantitatif", "Kualitatif", "R&D"],
+            tools: {
+                "Kuantitatif": [
+                    {
+                        title: "Operasionalisasi Variabel", icon: "fa-ruler-combined", desc: "Menurunkan teori jadi indikator.",
+                        flow: [
+                            { q: "Apa Variabel X dan Y Anda?", exp: "Konsep yang akan diukur.", deep: "Lihat judul Anda." },
+                            { q: "Teori siapa yang dipakai?", exp: "Grand Theory untuk definisi.", deep: "Indikator harus berdasar teori ahli." }
+                        ],
+                        prompt: "ACT AS: Methodologist. TASK: Buat Tabel Operasionalisasi Variabel. Variabel: '[INPUT_1]'. Teori: '[INPUT_2]'. Kolom: Variabel | Dimensi | Indikator | Skala."
+                    },
+                    {
+                        title: "Kalkulator Sampel", icon: "fa-users-viewfinder", desc: "Hitung jumlah sampel.",
+                        flow: [{ q: "Berapa populasi (N)?", exp: "Jika tak tahu, tulis Infinite.", deep: "Jumlah total subjek." }, { q: "Margin error (1/5/10%)?", exp: "Toleransi kesalahan.", deep: "Standar S1 biasanya 5% atau 10%." }],
+                        prompt: "Hitung sampel dengan Rumus Slovin/Lemeshow. N='[INPUT_1]', e='[INPUT_2]'. Tampilkan perhitungannya."
+                    },
+                    {
+                        title: "Analisis Statistik", icon: "fa-chart-simple", desc: "Interpretasi output SPSS.",
+                        flow: [{ q: "Paste tabel output SPSS/Excel di sini.", exp: "Tabel t-test, f-test, atau korelasi.", deep: "Copy angka-angkanya saja." }],
+                        prompt: "Interpretasikan hasil statistik ini: '[INPUT_1]'. Apakah hipotesis diterima? Apa maknanya bagi [JUDUL]?"
+                    }
+                ],
+                "Kualitatif": [
+                    {
+                        title: "Pedoman Wawancara", icon: "fa-microphone-lines", desc: "Pertanyaan mendalam.",
+                        flow: [{ q: "Siapa informan kuncinya?", exp: "Orang yang paling tahu.", deep: "Subjek penelitian Anda." }, { q: "Apa fokus pertanyaan?", exp: "Rumusan masalah.", deep: "Apa yang ingin digali?" }],
+                        prompt: "Buat Pedoman Wawancara Mendalam (In-depth). Informan: '[INPUT_1]'. Fokus: '[INPUT_2]'. Buat pertanyaan Grand Tour dan Probing."
+                    },
+                    {
+                        title: "Coding Analisis", icon: "fa-tags", desc: "Reduksi & Tema data.",
+                        flow: [{ q: "Paste transkrip wawancara mentah.", exp: "Teks verbatim.", deep: "Salin percakapan di sini." }],
+                        prompt: "Lakukan Open Coding pada teks ini: '[INPUT_1]'. Temukan kata kunci dan kelompokkan menjadi Tema Utama (Axial Coding)."
+                    }
+                ],
+                "R&D": [
+                    {
+                        title: "Analisis Kebutuhan", icon: "fa-clipboard-list", desc: "Dasar pengembangan produk.",
+                        flow: [{ q: "Apa masalah yang ingin dipecahkan?", exp: "Gap.", deep: "Alasan membuat produk." }, { q: "Siapa target penggunanya?", exp: "Siswa/Guru/Masyarakat.", deep: "User produk." }],
+                        prompt: "Buatkan instrumen Analisis Kebutuhan (Need Assessment) untuk pengembangan produk solusi '[INPUT_1]' bagi target '[INPUT_2]'."
+                    }
+                ]
+            }
+        };
+
+        // APP 3: STUDIO PENULISAN (The Publisher)
+        const writingStudioData = {
+            id: 'writing-studio',
+            title: 'Studio Penulisan',
+            desc: 'Penyusunan Naskah Bab 1-5',
+            theme: 'theme-studio',
+            tools: [
+                {
+                    title: "Bab 1: Pendahuluan", icon: "fa-file-lines", desc: "Latar belakang piramida terbalik.",
+                    flow: [
+                        { q: "Apa masalah utamanya (Das Sein vs Das Sollen)?", exp: "Kesenjangan fakta dan harapan.", deep: "Masalah adalah alasan kenapa diteliti." },
+                        { q: "Apa urgensi penelitian ini?", exp: "Kenapa harus sekarang?", deep: "Dampak jika tidak diteliti." }
+                    ],
+                    prompt: "ACT AS: Supervisor. TASK: Tulis Bab 1 untuk '[JUDUL]'. Masalah: '[INPUT_1]'. Urgensi: '[INPUT_2]'. Struktur Piramida Terbalik."
+                },
+                {
+                    title: "Bab 2: Tinjauan Pustaka", icon: "fa-book-open", desc: "Kerangka teori.",
+                    flow: [{ q: "Sebutkan variabel/konsep utama.", exp: "Fokus teori.", deep: "Apa yang perlu didefinisikan?" }],
+                    prompt: "Buatkan struktur Bab 2 untuk '[JUDUL]'. Variabel: '[INPUT_1]'. Sertakan saran Grand Theory dan Penelitian Terdahulu."
+                },
+                {
+                    title: "Bab 4: Pembahasan", icon: "fa-magnifying-glass", desc: "Sintesis data & teori.",
+                    flow: [{ q: "Paste hasil dari Lab Riset (Data Olahan).", exp: "Output statistik/tema.", deep: "Data matang dari App Lab Riset." }, { q: "Kaitkan dengan teori apa?", exp: "Teori Bab 2.", deep: "Gunakan teori untuk membedah data." }],
+                    prompt: "Tulis Pembahasan Bab 4. Data: '[INPUT_1]'. Analisis dengan Teori: '[INPUT_2]'. Lakukan sintesis mendalam (Deep Analysis)."
+                },
+                {
+                    title: "Citation Manager", icon: "fa-quote-right", desc: "Format daftar pustaka.",
+                    flow: [{ q: "Paste daftar sumber/link.", exp: "Judul buku/jurnal.", deep: "Sumber referensi." }],
+                    prompt: "Format menjadi Daftar Pustaka APA Style edisi terbaru: '[INPUT_1]'."
+                }
+            ]
+        };
+
+        // APP 4: ARENA SIDANG (The Defense)
+        const arenaSidangData = {
+            id: 'arena-sidang',
+            title: 'Arena Sidang',
+            desc: 'Simulasi & Presentasi',
+            theme: 'theme-arena',
+            tools: [
+                {
+                    title: "Slide Generator", icon: "fa-file-powerpoint", desc: "Konsep PPT sidang.",
+                    flow: [{ q: "Paste ringkasan/abstrak skripsi.", exp: "Inti sari penelitian.", deep: "Bab 1 sampai 5 ringkas." }],
+                    prompt: "Buatkan Outline PPT Sidang Skripsi 10 Slide yang menarik dan padat untuk isi: '[INPUT_1]'."
+                },
+                {
+                    title: "Simulasi Dosen Killer", icon: "fa-user-ninja", desc: "Latihan mental.",
+                    flow: [{ q: "Apa kelemahan terbesar skripsi Anda?", exp: "Jujur saja.", deep: "Bagian mana yang Anda ragu?" }],
+                    prompt: "ACT AS: Critical Examiner. Skripsi saya punya kelemahan di '[INPUT_1]'. Serang saya dengan pertanyaan sulit tentang itu dan ajarkan cara menjawabnya secara diplomatis."
+                },
+                {
+                    title: "Naskah Pidato", icon: "fa-microphone", desc: "Pembukaan & Penutupan.",
+                    flow: [{ q: "Nama dosen penguji & pembimbing?", exp: "Untuk sapaan.", deep: "Formalitas sidang." }],
+                    prompt: "Buatkan naskah pidato pembukaan sidang skripsi yang sopan, percaya diri, dan menghormati dosen: '[INPUT_1]'."
+                }
+            ]
+        };
+
+        // --- 2. LOGIC CONTROLLER ---
+
+        window.onload = () => { 
+            loadOnboarding(); 
+            selectModel('Gemini 1.5 Pro', '');
+            navigateTo('incubator'); 
+        };
+
+        function navigateTo(appId) {
+            // Update UI
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + appId).classList.add('active');
+            
+            // Set App Context
+            let appData;
+            if (appId === 'incubator') appData = incubatorData;
+            else if (appId === 'research-lab') appData = researchLabData;
+            else if (appId === 'writing-studio') appData = writingStudioData;
+            else if (appId === 'arena-sidang') appData = arenaSidangData;
+
+            renderApp(appData);
+        }
+
+        function renderApp(appData) {
+            const container = document.getElementById('main-content-area');
+            document.getElementById('app-title').innerText = appData.title;
+            document.getElementById('app-subtitle').innerText = appData.desc;
+            
+            // Render Tabs if Lab
+            const tabsContainer = document.getElementById('app-tabs');
+            tabsContainer.innerHTML = '';
+            
+            if (appData.tabs) {
+                appData.tabs.forEach(tab => {
+                    const btn = document.createElement('button');
+                    btn.className = `px-3 py-1 rounded-full text-xs font-bold border transition whitespace-nowrap ${currentLabMethod === tab ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-500 border-slate-200'}`;
+                    btn.innerText = tab;
+                    btn.onclick = () => { currentLabMethod = tab; renderApp(appData); };
+                    tabsContainer.appendChild(btn);
+                });
+            }
+
+            // Render Tools
+            let toolsToRender = appData.tools;
+            if (appData.id === 'research-lab') {
+                // Filter by active method tab
+                toolsToRender = appData.tools[currentLabMethod] || [];
+            }
+
+            container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 ${appData.theme}">
+                ${toolsToRender.map(tool => `
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-lg cursor-pointer transition group relative overflow-hidden" onclick="initDialog('${tool.title}', '${escape(JSON.stringify(tool.flow))}', '${escape(tool.prompt)}')">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition transform group-hover:scale-110">
+                            <i class="fa-solid ${tool.icon} text-4xl"></i>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg accent-bg flex items-center justify-center text-lg accent-text">
+                                <i class="fa-solid ${tool.icon}"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-700">${tool.title}</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">${tool.desc}</p>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        // --- 3. SMART DIALOG ENGINE (The Brain) ---
+
+        function initDialog(title, flowStr, promptStr) {
+            currentDialogFlow = JSON.parse(unescape(flowStr));
+            finalPromptTemplate = unescape(promptStr);
+            currentStepIndex = 0;
+            collectedInputs = [];
+            
+            // Show Overlay
+            const overlay = document.getElementById('interaction-overlay');
+            overlay.classList.remove('hidden');
+            
+            // UI Setup
+            document.getElementById('interaction-title').innerText = title;
+            document.getElementById('interaction-messages').innerHTML = '';
+            
+            // Start Flow
+            askNextQuestion();
+        }
+
+        function askNextQuestion() {
+            const step = currentDialogFlow[currentStepIndex];
+            const html = `
+                <div class="font-bold text-gray-800 mb-1">${replacePlaceholders(step.q)}</div>
+                <div class="concept-box"><i class="fa-solid fa-circle-info mr-1"></i> ${step.exp}</div>
+                <div class="example-text">${step.ex}</div>
+            `;
+            addMessage('system', html);
+        }
+
+        function submitResponse() {
+            const inputEl = document.getElementById('user-input');
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            addMessage('user', text);
+            inputEl.value = '';
+
+            // Intent Detection (Edu-Logic)
+            if (text.endsWith('?') || text.toLowerCase().includes('bingung') || text.toLowerCase().includes('contoh')) {
+                const helpText = currentDialogFlow[currentStepIndex].deep || "Silakan berikan detail sesuai pemahaman Anda.";
+                setTimeout(() => addMessage('system', `<div class="bg-yellow-50 p-2 rounded text-yellow-800 text-xs border border-yellow-200">💡 <b>Bantuan:</b> ${helpText}</div>`), 500);
+                return;
+            }
+
+            collectedInputs.push(text);
+            currentStepIndex++;
+
+            if (currentStepIndex < currentDialogFlow.length) {
+                setTimeout(askNextQuestion, 600);
+            } else {
+                generateOutput();
+            }
+        }
+
+        function generateOutput() {
+            setTimeout(() => addMessage('system', "Sedang menyusun hasil profesional untuk Anda..."), 400);
+            
+            let final = finalPromptTemplate;
+            collectedInputs.forEach((val, idx) => {
+                final = final.replace(`[INPUT_${idx+1}]`, val);
+            });
+            final = replacePlaceholders(final);
+
+            updateEditor(final);
+            setTimeout(() => addMessage('system', "Selesai! Hasil ada di panel kanan. Silakan Copy."), 1000);
+        }
+
+        // --- 4. UTILITIES ---
+
+        function addMessage(sender, html) {
+            const div = document.createElement('div');
+            div.className = `flex gap-3 ${sender === 'system' ? 'pr-8' : 'pl-8 justify-end'} fade-in`;
+            div.innerHTML = sender === 'system' ? 
+                `<div class="w-8 h-8 rounded-full bg-blue-100 flex-shrink-0 flex items-center justify-center text-blue-600"><i class="fa-solid fa-robot"></i></div><div class="chat-bubble-system p-3 shadow-sm w-full">${html}</div>` :
+                `<div class="chat-bubble-user p-3 shadow-sm">${html}</div>`;
+            const container = document.getElementById('interaction-messages');
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function updateEditor(content) {
+            const editor = document.getElementById('editor-content');
+            editor.innerHTML = `
+                <div class="font-mono text-sm space-y-4">
+                    <div class="border-b border-gray-100 pb-2 mb-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">Target: ${currentModel}</span>
+                        <span class="text-[10px] text-gray-400">Generated Now</span>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">// SYSTEM PROMPT</p>
+                        <div class="text-gray-700 whitespace-pre-wrap leading-relaxed bg-slate-50 border-l-4 border-blue-500 pl-4 py-3 text-sm">${content}</div>
+                    </div>
+                </div>`;
+        }
+
+        function replacePlaceholders(str) {
+            return str.replace(/\[NAMA\]/g, userContext.name).replace(/\[JURUSAN\]/g, userContext.major).replace(/\[JUDUL\]/g, userContext.title).replace(/\[JURUSAN\]/g, userContext.major);
+        }
+
+        function saveOnboarding(e) {
+            e.preventDefault();
+            userContext.name = document.getElementById('ob-name').value;
+            userContext.major = document.getElementById('ob-major').value;
+            userContext.title = document.getElementById('ob-title').value || "Belum ditentukan";
+            document.getElementById('onboarding-modal').classList.add('hidden');
+            syncMeta();
+        }
+        function loadOnboarding() { document.getElementById('onboarding-modal').classList.remove('hidden'); }
+        function toggleOnboarding() { document.getElementById('onboarding-modal').classList.remove('hidden'); }
+        
+        function syncMeta() {
+            document.getElementById('meta-name-major').value = `${userContext.name} (${userContext.major})`;
+            document.getElementById('meta-title').value = userContext.title;
+        }
+        function updateContextFromUI() {
+            userContext.title = document.getElementById('meta-title').value;
+        }
+
+        function closeInteraction() { document.getElementById('interaction-overlay').classList.add('hidden'); }
+        function goBack() { /* Simplified History for 4-App nav */ }
+        
+        function renderEngineUI() {
+            const sidebarEngineList = document.getElementById('sidebar-engine-list');
+            if(sidebarEngineList) {
+                sidebarEngineList.innerHTML = aiModels.map(m => `<button onclick="selectModel('${m.name}', '${m.url}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-gray-800 text-gray-400 text-xs font-medium transition text-left group"><span>${m.name}</span><i class="fa-solid fa-arrow-up-right-from-square opacity-0 group-hover:opacity-100"></i></button>`).join('');
+            }
+            
+            const engineTabs = document.getElementById('engine-tabs');
+            if(engineTabs) {
+                engineTabs.innerHTML = aiModels.map(m => `<button onclick="selectModel('${m.name}', '${m.url}')" class="px-3 py-1 rounded border text-xs whitespace-nowrap ${m.name===currentModel?'border-blue-500 text-blue-600 bg-blue-50':'border-gray-200 text-gray-500'}">${m.name}</button>`).join('');
+            }
+        }
+        
+        function selectModel(n, u) { currentModel = n; renderEngineUI(); if(u) window.open(u, '_blank'); }
+        function handleEnter(e) { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); submitResponse(); }}
+        function copyContent() { navigator.clipboard.writeText(document.getElementById('editor-content').innerText).then(()=>alert("Copied!")); }
+
+    </script>
+</body>
+</html>
