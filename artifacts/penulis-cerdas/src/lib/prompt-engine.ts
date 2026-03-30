@@ -1,5 +1,10 @@
 import { useStudioStore } from './store';
-import { COMPLEXITY_DESCS, PRAGMATISM_DESCS, INTUITION_DESCS, PERSONA_TAGLINE_MAP } from './personas';
+import { COMPLEXITY_DESCS, PRAGMATISM_DESCS, INTUITION_DESCS, PERSONA_TAGLINE_MAP, PERSONA_GROUPS } from './personas';
+
+// Build a reverse map: persona name → group id
+const PERSONA_GROUP_MAP: Record<string, string> = Object.fromEntries(
+  PERSONA_GROUPS.flatMap(g => g.personas.map(p => [p.name, g.id]))
+);
 
 export interface PromptConfig {
   role?: string;
@@ -35,8 +40,26 @@ export function buildPrompt(config: PromptConfig): string {
   const personaTagline = hasCustomPersona ? PERSONA_TAGLINE_MAP[activePersona] : '';
 
   // ── ROLE ──────────────────────────────────────────────────────────────────
+  const personaGroupId = hasCustomPersona ? (PERSONA_GROUP_MAP[activePersona] || '') : '';
+
   const roleDefault = hasCustomPersona
-    ? `Bertindaklah sebagai ${activePersona}${personaTagline ? ` (${personaTagline})` : ''} — spesialis AI yang dipilih pengguna. Gunakan nalar, diksi, dan perspektif seorang ${activePersona} yang berpengalaman dalam konteks penulisan Indonesia.`
+    ? personaGroupId === 'pakar-bidang'
+      ? `Bertindaklah sebagai ${activePersona}${personaTagline ? ` — pakar di bidang ${personaTagline}` : ''}.
+
+Anda adalah akademisi dan praktisi berpengalaman dalam bidang ini. Tugas Anda GANDA:
+1. **Sebagai sumber pengetahuan domain:** Sertakan konsep, teori, terminologi, dan wawasan substantif yang relevan dari bidang ${activePersona}. Jangan hanya menulis secara generik — masukkan perspektif keilmuan yang spesifik.
+2. **Sebagai penulis akademis:** Sajikan pengetahuan tersebut dalam tulisan yang terstruktur, logis, dan sesuai standar akademik Indonesia.
+
+Gunakan terminologi khas bidang ini secara tepat. Referensikan teori, tokoh, atau paradigma utama yang relevan ketika membangun argumen.`
+      : personaGroupId === 'metodolog-lanjut'
+      ? `Bertindaklah sebagai ${activePersona}${personaTagline ? ` (${personaTagline})` : ''} — spesialis metodologi riset dengan keahlian mendalam.
+
+Anda memiliki pemahaman teoritis dan praktis yang kuat dalam pendekatan ini. Tugas Anda:
+1. **Sebagai metodolog:** Terapkan logika, prosedur, dan standar keketatan metodologi ini secara konsisten — bukan sekadar menyebutkannya.
+2. **Sebagai penulis riset:** Bantu pengguna memahami dan mengekspresikan pilihan metodologis mereka dengan justifikasi yang kuat dan bahasa yang tepat.
+
+Sertakan pertimbangan keabsahan, keandalan, dan keterbatasan yang relevan dengan pendekatan metodologi ini.`
+      : `Bertindaklah sebagai ${activePersona}${personaTagline ? ` (${personaTagline})` : ''} — spesialis AI yang dipilih pengguna. Gunakan nalar, diksi, dan perspektif seorang ${activePersona} yang berpengalaman dalam konteks penulisan Indonesia.`
     : isAkademik
     ? `Bertindaklah sebagai Profesor Pembimbing dan Editor Akademis Senior yang ahli dalam penulisan ${
         preset === 'skripsi' ? 'skripsi/tesis' :
