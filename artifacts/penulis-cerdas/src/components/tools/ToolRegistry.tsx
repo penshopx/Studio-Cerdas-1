@@ -7,7 +7,7 @@ import { JulyciaOrkestrasi } from "./JulyciaOrkestrasi";
 import { AuditNaskahFiksi } from "./AuditNaskahFiksi";
 import { AuditNaskahAkademik } from "./AuditNaskahAkademik";
 import { StudioProfesional } from "./StudioProfesional";
-import { Sparkles, BookOpen, Scissors } from "lucide-react";
+import { Sparkles, BookOpen, Scissors, Layers } from "lucide-react";
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 function t(s: string) { return s.trim(); }
@@ -6173,6 +6173,371 @@ Hormat kami,
 | Pembuatan tabel & gambar | 2–3 jam | Sedang |
 | Review akhir & packaging submission | 1–2 jam | Kritis |
 | **Total estimasi** | **11–21 jam** | |`}
+      />;
+    }
+
+    case 'generator-slide-presentasi': {
+      return <GenericGenerator
+        toolId="generator-slide-presentasi"
+        title="Generator Slide Presentasi Sempro/Sidang"
+        description="Generate isi slide presentasi akademik otomatis — struktur slide, poin per slide, speaker notes, timing, dan tips visual. Siap tampil percaya diri di depan dewan penguji."
+        icon={<Layers className="w-5 h-5" />}
+        fields={[
+          {
+            id: 'judul', label: 'Judul Penelitian', type: 'text', required: true,
+            placeholder: 'Contoh: Pengaruh Gaya Kepemimpinan Transformasional terhadap Kinerja Karyawan PT XYZ'
+          },
+          {
+            id: 'jenis_presentasi', label: 'Jenis Presentasi', type: 'select', required: true,
+            options: [
+              { value: 'Seminar Proposal (Sempro)', label: 'Seminar Proposal (Sempro) — presentasikan Bab 1–3' },
+              { value: 'Sidang Skripsi S1', label: 'Sidang Skripsi S1 — presentasikan Bab 1–5' },
+              { value: 'Sidang Tesis S2', label: 'Sidang Tesis S2 — presentasikan tesis lengkap' },
+              { value: 'Sidang Disertasi S3', label: 'Sidang Disertasi S3 — presentasikan disertasi' },
+              { value: 'Presentasi Jurnal/Konferensi', label: 'Presentasi Paper di Seminar/Konferensi' }
+            ]
+          },
+          {
+            id: 'durasi', label: 'Durasi Presentasi', type: 'select', required: true,
+            options: [
+              { value: '10 menit', label: '10 menit (singkat — konferensi/seminar)' },
+              { value: '15 menit', label: '15 menit (standar Sempro banyak kampus)' },
+              { value: '20 menit', label: '20 menit (standar Sidang Skripsi)' },
+              { value: '30 menit', label: '30 menit (Sidang Tesis/Disertasi)' },
+              { value: '45 menit', label: '45 menit (Sidang Doktor penuh)' }
+            ]
+          },
+          {
+            id: 'ringkasan_penelitian', label: 'Ringkasan / Poin Utama Penelitian', type: 'textarea', required: true, rows: 8,
+            placeholder: `Isi ringkasan penelitian Anda — semakin detail semakin baik slidenya:\n\nLATAR BELAKANG: ...\nRUMUSAN MASALAH: ...\nTUJUAN: ...\nKERANGKA TEORI: ...\nMETODE: ...\nHASIL/TEMUAN: ...\nKESIMPULAN: ...`
+          },
+          {
+            id: 'metode', label: 'Metode Penelitian', type: 'select', required: true,
+            options: [
+              { value: 'Kuantitatif', label: 'Kuantitatif (survei, kuesioner, statistik)' },
+              { value: 'Kualitatif', label: 'Kualitatif (wawancara, studi kasus, fenomenologi)' },
+              { value: 'Mixed Methods', label: 'Mixed Methods' },
+              { value: 'R&D', label: 'R&D / Pengembangan' },
+              { value: 'Library Research', label: 'Kajian Pustaka / Konseptual' }
+            ]
+          },
+          {
+            id: 'tool_slide', label: 'Tools yang Akan Digunakan untuk Slide', type: 'select', required: false,
+            options: [
+              { value: 'PowerPoint / Google Slides', label: 'PowerPoint / Google Slides (paling umum)' },
+              { value: 'Canva', label: 'Canva (desain visual)' },
+              { value: 'Prezi', label: 'Prezi (presentasi non-linear)' },
+              { value: 'LaTeX Beamer', label: 'LaTeX Beamer (akademik formal)' },
+              { value: 'Tidak tahu / bebas', label: 'Belum ditentukan' }
+            ]
+          },
+          {
+            id: 'catatan_khusus', label: 'Catatan Khusus / Poin yang Harus Ada di Slide (opsional)', type: 'textarea', required: false, rows: 2,
+            placeholder: 'Contoh: Harus ada slide kontribusi penelitian, slide model konseptual, sertakan saran untuk visual/gambar tiap slide...'
+          }
+        ]}
+        taskTemplate={({ judul, jenis_presentasi, durasi, ringkasan_penelitian, metode, tool_slide, catatan_khusus }) =>
+          `Anda adalah konsultan presentasi akademik berpengalaman yang membantu mahasiswa dan peneliti membuat slide presentasi yang efektif, terstruktur, dan meyakinkan. Buat RANCANGAN SLIDE PRESENTASI lengkap untuk:
+
+JUDUL PENELITIAN: ${judul}
+JENIS PRESENTASI: ${jenis_presentasi}
+DURASI: ${durasi}
+METODE: ${metode}
+TOOL SLIDE: ${tool_slide || 'PowerPoint/Google Slides'}
+
+RINGKASAN PENELITIAN:
+${ringkasan_penelitian}
+
+CATATAN KHUSUS:
+${catatan_khusus || 'Tidak ada catatan khusus.'}
+
+Buat rancangan slide lengkap dengan format berikut:`
+        }
+        outputFormat={`**RANCANGAN SLIDE PRESENTASI AKADEMIK**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**📊 RINGKASAN DECK**
+- Total slide: [n] slide
+- Durasi per slide rata-rata: [x] menit
+- Gaya yang disarankan: [Minimalis Profesional / Akademik Formal / Modern Clean]
+- Warna dominan yang disarankan: [palet warna + alasan psikologi warna]
+
+---
+
+## SLIDE-BY-SLIDE BREAKDOWN
+
+---
+
+### 🖼️ SLIDE 1 — JUDUL & IDENTITAS
+**Waktu:** 0–1 menit | [Tipe: Title Slide]
+
+**Judul Slide:**
+> [Judul penelitian — bisa disingkat jika terlalu panjang]
+
+**Konten:**
+- Sub-judul: [Jenis penelitian / program studi]
+- Nama peneliti: [Nama]
+- NIM: [NIM]
+- Program Studi & Institusi
+- Dosen Pembimbing: [Nama Pembimbing 1 & 2]
+- Tanggal presentasi
+
+**Speaker Notes:**
+> "Selamat pagi/siang, Bapak/Ibu. Perkenalkan, saya [nama], mahasiswa [prodi]. Hari ini saya akan mempresentasikan penelitian berjudul [judul]. Saya mohon kesempatan dan bimbingannya selama presentasi."
+
+**Tips Visual:** Logo universitas di pojok kanan atas. Background: [warna solid atau subtle gradient]. Foto mahasiswa opsional tapi menambah kesan personal.
+
+---
+
+### 🖼️ SLIDE 2 — DAFTAR ISI / AGENDA
+**Waktu:** 1–2 menit | [Tipe: Overview]
+
+**Judul Slide:** Agenda Presentasi
+
+**Konten (poin-poin):**
+1. Latar Belakang & Urgensi
+2. Rumusan Masalah & Tujuan
+3. Landasan Teori & Kerangka Konseptual
+4. Metodologi Penelitian
+5. [Hasil & Pembahasan — jika Sidang]
+6. Kesimpulan & Saran
+7. Sesi Diskusi
+
+**Speaker Notes:**
+> "Presentasi hari ini akan saya bagi menjadi [n] bagian. Saya akan mulai dari latar belakang, kemudian metodologi, [hasil,] dan diakhiri dengan kesimpulan. Di akhir akan ada sesi diskusi."
+
+**Tips Visual:** Gunakan nomor besar atau icon per poin. Highlight poin yang sedang dipresentasikan (bisa animasi muncul satu per satu).
+
+---
+
+### 🖼️ SLIDE 3 — LATAR BELAKANG & URGENSI MASALAH
+**Waktu:** 2–4 menit | [Tipe: Context/Hook]
+
+**Judul Slide:** Mengapa Penelitian Ini Penting?
+
+**Konten:**
+- Fakta/data pendukung: [statistik atau fenomena yang mendukung urgensi — 1–2 poin kuat]
+- Gap yang ditemukan: [masalah yang belum terjawab di penelitian terdahulu]
+- Relevansi kontekstual: [kenapa penting di konteks lokal/saat ini]
+
+**Speaker Notes:**
+> "Fenomena yang melatarbelakangi penelitian ini adalah [fakta kunci]. Berdasarkan penelitian terdahulu, diketahui bahwa [simpulan literatur]. Namun demikian, masih terdapat gap yaitu [gap]. Inilah yang mendorong penelitian ini."
+
+**Tips Visual:** Gunakan infografik atau angka besar (statistik) untuk dampak visual. Hindari teks padat — maks 3 poin per slide. Ilustrasi/foto kontekstual sangat membantu.
+
+---
+
+### 🖼️ SLIDE 4 — RUMUSAN MASALAH & TUJUAN
+**Waktu:** 4–5 menit | [Tipe: Problem Statement]
+
+**Judul Slide:** Pertanyaan & Tujuan Penelitian
+
+**Konten:**
+*Rumusan Masalah:*
+1. [Pertanyaan penelitian 1]
+2. [Pertanyaan penelitian 2]
+
+*Tujuan Penelitian:*
+1. [Tujuan 1 — sesuai rumusan masalah 1]
+2. [Tujuan 2]
+
+*Kontribusi / Manfaat:*
+- Teoritis: [kontribusi ke ilmu]
+- Praktis: [manfaat untuk siapa]
+
+**Speaker Notes:**
+> "Berdasarkan latar belakang tersebut, penelitian ini mencoba menjawab pertanyaan: [rumusan masalah]. Tujuan yang ingin dicapai adalah [tujuan]. Penelitian ini diharapkan berkontribusi [kontribusi]."
+
+**Tips Visual:** Tata letak dua kolom (Rumusan | Tujuan) untuk efisiensi ruang. Gunakan ikon pertanyaan/target.
+
+---
+
+### 🖼️ SLIDE 5 — LANDASAN TEORI & KERANGKA KONSEPTUAL
+**Waktu:** 5–7 menit | [Tipe: Theory/Framework]
+
+**Judul Slide:** Kerangka Teoritis & Model Konseptual
+
+**Konten:**
+- Teori/konsep utama: [variabel/konstruk + definisi singkat]
+- Hubungan antar variabel: [hipotesis atau proposisi]
+- Model konseptual: [deskripsikan — akan divisualisasikan sebagai diagram panah]
+
+**Speaker Notes:**
+> "Penelitian ini dilandasi teori [nama teori] yang dikemukakan oleh [tokoh, tahun]. Berdasarkan kajian literatur, dikembangkan model konseptual berikut: [jelaskan diagram]. Hipotesis yang diuji adalah [sebutkan hipotesis]."
+
+**Tips Visual:** Buat diagram kotak-panah untuk model konseptual — ini WAJIB ada. Jangan terlalu banyak teks teori di slide, cukup highlight poin kunci.
+
+---
+
+### 🖼️ SLIDE 6 — METODOLOGI PENELITIAN
+**Waktu:** 7–9 menit | [Tipe: Methodology]
+
+**Judul Slide:** Desain & Prosedur Penelitian
+
+**Konten:**
+| Aspek | Detail |
+|-------|--------|
+| Pendekatan | [Kuantitatif/Kualitatif/Mixed] |
+| Desain | [Survei/Studi Kasus/Eksperimen/dsb] |
+| Populasi | [Siapa subjek penelitian] |
+| Sampel | [n = ? | Teknik: ?] |
+| Instrumen | [Kuesioner/wawancara/observasi] |
+| Analisis | [SPSS/SmartPLS/NVivo/dsb] |
+
+**Speaker Notes:**
+> "Penelitian ini menggunakan pendekatan [jenis] dengan desain [desain]. Populasi penelitian adalah [populasi]. Sampel diambil sebanyak [n] menggunakan teknik [teknik]. Data dikumpulkan menggunakan [instrumen] dan dianalisis dengan [software/teknik]."
+
+**Tips Visual:** Tabel ringkas lebih baik dari paragraf. Tambahkan alur penelitian (flow chart) jika ada ruang.
+
+---
+
+[SLIDE 7-8 hanya muncul untuk Sidang Skripsi/Tesis — jika Sempro, lanjut ke Slide Penutup]
+
+### 🖼️ SLIDE 7 — HASIL PENELITIAN (Sidang Skripsi/Tesis)
+**Waktu:** 9–12 menit | [Tipe: Results]
+
+**Judul Slide:** Temuan Utama Penelitian
+
+**Konten:**
+- Deskripsi statistik / tema kualitatif utama: [poin temuan 1]
+- Hasil uji hipotesis / koding: [poin temuan 2]
+- Visualisasi: [tabel/grafik yang disiapkan terpisah]
+
+**Speaker Notes:**
+> "Berdasarkan analisis data, diperoleh temuan sebagai berikut: Pertama, [temuan 1]. Kedua, [temuan 2]. Dari [n] hipotesis yang diuji, [x] hipotesis diterima dan [y] ditolak."
+
+**Tips Visual:** Tampilkan tabel atau grafik ringkas — jangan full output SPSS. Highlight angka signifikan. Warna merah/hijau untuk signifikan/tidak signifikan.
+
+---
+
+### 🖼️ SLIDE 8 — PEMBAHASAN & IMPLIKASI (Sidang Skripsi/Tesis)
+**Waktu:** 12–14 menit | [Tipe: Discussion]
+
+**Judul Slide:** Interpretasi & Implikasi Temuan
+
+**Konten:**
+- Interpretasi temuan dikaitkan teori: [apa artinya temuan ini?]
+- Perbandingan dengan penelitian terdahulu: [konsisten/kontradiktif]
+- Implikasi teoritis: [kontribusi ke ilmu]
+- Implikasi praktis: [rekomendasi konkret]
+
+**Speaker Notes:**
+> "Temuan ini mendukung / bertentangan dengan [penelitian/teori]. Artinya, [interpretasi]. Secara teoritis, penelitian ini berkontribusi dengan [kontribusi]. Secara praktis, disarankan kepada [pihak] untuk [tindakan konkret]."
+
+---
+
+### 🖼️ SLIDE [N-1] — KESIMPULAN & SARAN
+**Waktu:** [Menit ke 14–16] | [Tipe: Conclusion]
+
+**Judul Slide:** Kesimpulan & Rekomendasi
+
+**Konten:**
+*Kesimpulan:*
+1. [Jawaban atas rumusan masalah 1]
+2. [Jawaban atas rumusan masalah 2]
+
+*Saran:*
+- Praktis: [saran untuk praktisi/instansi]
+- Akademis: [agenda riset selanjutnya]
+
+*Keterbatasan:*
+- [Keterbatasan 1 — jujur dan singkat]
+
+**Speaker Notes:**
+> "Dari penelitian ini dapat disimpulkan bahwa: Pertama, [simpulan 1]. Kedua, [simpulan 2]. Saya merekomendasikan [saran praktis]. Untuk peneliti selanjutnya, disarankan untuk [agenda riset]."
+
+**Tips Visual:** Gunakan checklist atau numbered list. Pisahkan Kesimpulan dan Saran dengan visual yang berbeda.
+
+---
+
+### 🖼️ SLIDE [N] — PENUTUP & TERIMA KASIH
+**Waktu:** [Slide terakhir] | [Tipe: Closing]
+
+**Judul Slide:** Terima Kasih
+
+**Konten:**
+- "Terima kasih atas perhatian dan bimbingan Bapak/Ibu"
+- Nama & kontak (email akademik)
+- "Saya siap menerima pertanyaan dan masukan"
+
+**Speaker Notes:**
+> "Demikian presentasi yang dapat saya sampaikan. Saya sangat mengharapkan masukan dan pertanyaan dari Bapak/Ibu dewan penguji untuk penyempurnaan penelitian ini. Terima kasih."
+
+**Tips Visual:** Slide bersih, nama besar, logo universitas. Bisa tambahkan QR code ke paper/repository.
+
+---
+
+## ⏱️ RENCANA WAKTU PRESENTASI
+
+| Bagian | Slide | Durasi | Kumulatif |
+|--------|-------|--------|-----------|
+| Pembukaan & Judul | 1–2 | 2 menit | 2' |
+| Latar Belakang | 3–4 | 3 menit | 5' |
+| Landasan Teori | 5 | 2 menit | 7' |
+| Metodologi | 6 | 2 menit | 9' |
+| Hasil & Pembahasan | 7–8 | 4 menit | 13' |
+| Kesimpulan | N-1 | 2 menit | 15' |
+| Penutup | N | 1 menit | 16' |
+| **Buffer / Transisi** | - | 2 menit | 18' |
+
+*Sesuaikan timing dengan durasi presentasi yang ditetapkan oleh institusi.*
+
+---
+
+## 🎨 TIPS DESAIN SLIDE PROFESIONAL
+
+**Prinsip "Lessness" (Less is More):**
+- Maks 6 poin per slide / maks 30 kata per slide
+- Font size minimal 24pt untuk body, 36pt+ untuk judul
+- Satu ide utama per slide — jangan "dump" semua informasi
+
+**Palet Warna yang Disarankan:**
+- Formal/konservatif: Navy Blue + Gold (UGM, UI style)
+- Modern/clean: Teal + White + Gray
+- Bold/impactful: Dark Charcoal + Orange Accent
+- Hindari: merah terang, warna neon, terlalu banyak warna
+
+**Visualisasi yang Wajib Ada:**
+- ✅ Diagram model konseptual (kotak-panah variabel)
+- ✅ Tabel ringkas metodologi
+- ✅ Grafik/chart temuan (untuk sidang)
+- ✅ Timeline penelitian (opsional tapi impresif)
+
+---
+
+## 🎤 TIPS MENJAWAB PERTANYAAN PENGUJI
+
+**Teknik STAR untuk Menjawab:**
+- **S**ituation: Ulangi pertanyaan dengan kata-kata sendiri ("Baik, Bapak/Ibu menanyakan tentang...")
+- **T**ask: Jelaskan konteks ("Dalam penelitian ini, yang saya lakukan adalah...")
+- **A**ction: Jawab dengan bukti data ("Berdasarkan hasil analisis, ditemukan bahwa...")
+- **R**esult: Simpulkan ("Sehingga dapat disimpulkan bahwa...")
+
+**Kalimat Pembuka Sempurna:**
+> "Terima kasih atas pertanyaannya, Bapak/Ibu [nama penguji]. Pertanyaan yang sangat baik. Berdasarkan [sumber/data], [jawaban]. Apakah ada yang perlu saya jelaskan lebih lanjut?"
+
+**Jika Tidak Tahu Jawabannya:**
+> "Terima kasih, Bapak/Ibu. Pertanyaan ini sangat mendalam. Jujur, pada penelitian ini saya belum mengkaji aspek tersebut secara mendalam, namun berdasarkan [yang saya ketahui], saya memperkirakan [jawaban tentatif]. Ini menjadi catatan berharga untuk pengembangan penelitian selanjutnya."
+
+---
+
+## 📋 CHECKLIST PERSIAPAN HARI H
+
+**H-3 (3 Hari Sebelum):**
+- [ ] Slide selesai dan diperiksa oleh pembimbing
+- [ ] Latihan presentasi penuh minimal 2× dengan timer
+- [ ] Siapkan jawaban untuk 10 pertanyaan yang mungkin muncul (gunakan tool Simulasi Sidang)
+
+**H-1 (Sehari Sebelum):**
+- [ ] Simpan slide dalam 3 format: .pptx, .pdf, dan di Google Drive
+- [ ] Test tampilkan di proyektor/monitor yang akan digunakan
+- [ ] Konfirmasi outfit formal akademis
+
+**Hari H:**
+- [ ] Datang 30 menit lebih awal
+- [ ] Buka file slide sebelum penguji masuk
+- [ ] Bawa printout slide sebagai backup
+- [ ] Minum air sebelum mulai — mengurangi gugup`}
       />;
     }
 

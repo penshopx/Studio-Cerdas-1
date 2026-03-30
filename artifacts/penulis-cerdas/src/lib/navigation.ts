@@ -112,6 +112,7 @@ export const akademikSkripsiModes: ModeDef[] = [
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah bab skripsi jadi ringkasan terstruktur + flashcard Q&A + simulasi pertanyaan penguji — persiapan sidang terbaik.", type: "standard", badge: "Baru" },
       { id: "jelaskan-konsep", title: "Jelaskan Konsep & Teori Ini", description: "Review kilat teori sebelum sidang — dari ELI5 sampai level penguji. Siap jawab apapun yang ditanyakan.", type: "standard", badge: "Baru" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Sempro", description: "Gabungkan Bab 1–3 ke dalam proposal yang siap dipresentasikan.", type: "standard" },
+      { id: "generator-slide-presentasi", title: "Generator Slide Presentasi Sempro/Sidang", description: "Generate isi slide presentasi akademik otomatis dari naskah — struktur slide, poin utama per slide, speaker notes, timing, dan tips visual. Siap Sempro & Sidang Skripsi.", type: "standard", badge: "vs Skripsita" },
       { id: "simulasi-sempro", title: "Simulasi Sempro", description: "Prediksi 10 pertanyaan penguji seminar proposal.", type: "standard", badge: "Populer" },
       { id: "simulasi-sidang", title: "Simulasi Sidang Akhir", description: "Persiapan mental & materi untuk sidang komprehensif.", type: "standard" },
       { id: "panduan-docx", title: "Panduan Format DOCX", description: "Prompt untuk format A4, TNR12, margin 4/3/3/3.", type: "standard" }
@@ -250,6 +251,7 @@ export const akademikProposalModes: ModeDef[] = [
       { id: "cek-referensi", title: "Cek & Format Referensi / Daftar Pustaka", description: "Validasi kelengkapan elemen sitasi, deteksi kesalahan format, dan hasilkan versi benar — APA, IEEE, Chicago, Vancouver, Harvard.", type: "standard", badge: "Baru" },
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah proposal jadi ringkasan terstruktur + flashcard Q&A + simulasi pertanyaan penguji sempro.", type: "standard", badge: "Baru" },
       { id: "akademisasi-kehidupan", title: "Akademisasi Kehidupan", description: "Hiburan di tengah stres proposal — ubah curahan hati jadi abstrak jurnal yang berbobot.", type: "standard", badge: "Viral 🔥" },
+      { id: "generator-slide-presentasi", title: "Generator Slide Presentasi Sempro", description: "Generate isi slide presentasi proposal otomatis — judul slide, poin per slide, speaker notes, timing, dan tips visual. Siap tampil di depan dewan penguji!", type: "standard", badge: "vs Skripsita" },
       { id: "proposal-lengkap", title: "Kompilasi Proposal Lengkap", description: "Ringkasan eksekutif proposal siap submit.", type: "standard" },
       { id: "evaluasi-rubrik", title: "Review Proposal", description: "Evaluasi kekuatan dan kelemahan proposal.", type: "rubric" }
     ]
@@ -475,6 +477,7 @@ export const akademikTesisModes: ModeDef[] = [
     icon: Star,
     tools: [
       { id: "simulasi-sidang", title: "Simulasi Ujian Tesis", description: "Prediksi pertanyaan penguji dan promotor — siap jawab dari metodologi, kontribusi, hingga implikasi penelitian.", type: "standard" },
+      { id: "generator-slide-presentasi", title: "Generator Slide Presentasi Ujian Tesis", description: "Generate isi slide presentasi tesis/disertasi otomatis — struktur slide, poin per slide, speaker notes, argumen novelty, dan tips menjawab penguji.", type: "standard", badge: "vs Skripsita" },
       { id: "ringkasan-flashcard", title: "Ringkasan & Flashcard Akademik", description: "Ubah tesis jadi ringkasan eksekutif + flashcard Q&A — review kilat sebelum ujian.", type: "standard", badge: "Baru" },
       { id: "konverter-skripsi-artikel", title: "Konverter Tesis → Artikel Jurnal", description: "Transform bab-bab tesis menjadi artikel jurnal siap submit — IMRAD structure, abstract bilingual, keywords, dan cover letter. Target: SINTA 1–2, Scopus, WoS.", type: "standard", badge: "Eksklusif" },
       { id: "journal-finder", title: "Journal Finder — Rekomendasi Jurnal Target", description: "Input abstrak riset → AI rekomendasikan jurnal Scopus/WoS/Sinta paling cocok + Impact Factor + APC + strategi submit.", type: "standard", badge: "Baru" },
