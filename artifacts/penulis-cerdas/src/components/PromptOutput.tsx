@@ -1,12 +1,17 @@
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
-import { Copy, Check, ExternalLink, Bookmark, Clock, ChevronDown, Trash2, Lock, LockOpen, Sparkles, ArrowRight } from "lucide-react";
+import {
+  Copy, Check, ExternalLink, Bookmark, Clock, ChevronDown, Trash2,
+  Lock, LockOpen, Sparkles, ArrowRight, Zap, FileText
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStudioStore, TOOL_LOCK_MAP } from "@/lib/store";
 import { PROMPT_BANK_DATA, COLOR_MAP, TOOL_PROMPT_MAP } from "@/lib/prompt-bank-data";
 import { cn } from "@/lib/utils";
+import { useAIStream } from "@/hooks/use-ai-stream";
+import { AIResultPanel } from "./AIResultPanel";
 
 interface PromptOutputProps {
   prompt: string;
@@ -14,6 +19,10 @@ interface PromptOutputProps {
   toolId?: string;
   toolTitle?: string;
   nextStep?: { title: string; href: string };
+}
+
+function wordCount(text: string) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
 export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }: PromptOutputProps) {
@@ -26,7 +35,8 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
   const { toast } = useToast();
   const { savedOutputs, addSavedOutput, clearSavedOutputs, lockDecision, unlockDecision, lockedDecisions } = useStudioStore();
 
-  // Related Bank Prompt suggestions for this tool
+  const { result, phase, error, agentLabel, run, reset } = useAIStream();
+
   const relatedPrompts = useMemo(() => {
     if (!toolId) return [];
     const categoryIds = TOOL_PROMPT_MAP[toolId] || [];
@@ -92,12 +102,22 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
     }
   };
 
+  const handleRunWithAI = () => {
+    if (onComplete) onComplete();
+    run(prompt);
+  };
+
   const formatTime = (ts: number) => {
     const d = new Date(ts);
     return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
   };
 
+  const words = wordCount(prompt);
+
   if (!prompt) return null;
+
+  const isAIRunning = phase === 'creating' || phase === 'streaming';
+  const aiHasStarted = phase !== 'idle';
 
   return (
     <motion.div
@@ -106,9 +126,15 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
       className="space-y-4"
     >
       {/* Header row */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-foreground">Prompt Siap Pakai</h3>
-        <div className="flex gap-2">
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <div className="flex items-center gap-2">
+          <h3 className="text-lg font-bold text-foreground">Prompt Siap Pakai</h3>
+          <span className="text-xs text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-md flex items-center gap-1">
+            <FileText className="w-3 h-3" />
+            {words.toLocaleString('id-ID')} kata
+          </span>
+        </div>
+        <div className="flex gap-2 flex-wrap">
           <Button
             variant="outline" size="sm"
             className="text-xs gap-1.5 h-8"
@@ -140,16 +166,13 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
           <textarea
             readOnly
             value={prompt}
-            className="w-full h-64 bg-transparent resize-none focus:outline-none text-[13px] text-foreground/80 leading-relaxed custom-scrollbar font-mono"
+            className="w-full h-64 bg-transparent resize-y focus:outline-none text-[13px] text-foreground/80 leading-relaxed custom-scrollbar font-mono"
             spellCheck={false}
           />
 
           {/* Actions */}
-          <div className="flex items-center justify-between pt-3 border-t border-border/40 mt-2">
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-muted-foreground bg-muted/60 px-2 py-1 rounded-md">
-                {prompt.length.toLocaleString()} karakter
-              </span>
+          <div className="flex items-center justify-between pt-3 border-t border-border/40 mt-2 flex-wrap gap-2">
+            <div className="flex items-center gap-2">
               {toolId && (
                 <Button
                   variant="ghost"
@@ -165,21 +188,44 @@ export function PromptOutput({ prompt, onComplete, toolId, toolTitle, nextStep }
                 </Button>
               )}
             </div>
-            <Button
-              onClick={() => handleCopy()}
-              className={cn(
-                "gap-2 h-9 font-semibold transition-all duration-300 shadow-md",
-                copied
-                  ? "bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20"
-                  : "bg-primary hover:bg-primary/90 shadow-primary/20"
-              )}
-            >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copied ? "Tersalin!" : "Copy Prompt"}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                onClick={() => handleCopy()}
+                variant="outline"
+                className="gap-2 h-9 font-semibold transition-all duration-300"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copied ? "Tersalin!" : "Copy Prompt"}
+              </Button>
+              <Button
+                onClick={handleRunWithAI}
+                disabled={isAIRunning}
+                className={cn(
+                  "gap-2 h-9 font-semibold transition-all duration-300 shadow-md",
+                  isAIRunning
+                    ? "bg-primary/60 cursor-not-allowed"
+                    : "bg-primary hover:bg-primary/90 shadow-primary/20 hover:-translate-y-0.5"
+                )}
+              >
+                <Zap className="w-4 h-4" />
+                {isAIRunning ? "Sedang Berjalan…" : "Jalankan dengan AI"}
+              </Button>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* ── AI RESULT PANEL ────────────────────────────────────────────────── */}
+      {aiHasStarted && (
+        <AIResultPanel
+          result={result}
+          phase={phase}
+          error={error}
+          agentLabel={agentLabel}
+          onReset={reset}
+          toolTitle={toolTitle}
+        />
+      )}
 
       {/* ── LOCK DECISION BANNER ──────────────────────────────────────────── */}
       {lockOptions.length > 0 && (

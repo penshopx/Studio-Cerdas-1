@@ -7,6 +7,8 @@ import {
 import { cn } from "@/lib/utils";
 import { julyciaPersonas, julyciaIndustries, julyciaPersonaGroups } from "@/lib/julycia-personas";
 import { useStudioStore } from "@/lib/store";
+import { useAIStream } from "@/hooks/use-ai-stream";
+import { AIResultPanel } from "@/components/AIResultPanel";
 
 // ─── Tag colors cycling ───────────────────────────────────────────────────────
 const TAG_COLORS = [
@@ -302,6 +304,7 @@ export function JulyciaOrkestrasi({ nextStep }: { nextStep?: { title: string; hr
   const [personaOpen, setPersonaOpen] = useState(true);
   const [industryOpen, setIndustryOpen] = useState(false);
   const [showRaw, setShowRaw] = useState(false);
+  const { result: aiResult, phase: aiPhase, error: aiError, agentLabel, run: runAI, reset: resetAI } = useAIStream();
 
   const setSavedOutputs = useStudioStore(s => s.setSavedOutputs);
   const savedOutputs = useStudioStore(s => s.savedOutputs);
@@ -716,9 +719,17 @@ export function JulyciaOrkestrasi({ nextStep }: { nextStep?: { title: string; hr
               ))}
             </div>
 
-            {/* AI links */}
+            {/* AI links + Run button */}
             <div className="px-5 py-3 bg-muted/30 border-t border-border/60 flex items-center gap-2 flex-wrap">
-              <span className="text-xs text-muted-foreground font-medium">Tempel di:</span>
+              <button
+                onClick={() => prompt && runAI(prompt)}
+                disabled={aiPhase === 'creating' || aiPhase === 'streaming'}
+                className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
+              >
+                <Zap className="w-3 h-3" />
+                {aiPhase === 'creating' || aiPhase === 'streaming' ? 'Berjalan…' : 'Jalankan dengan AI'}
+              </button>
+              <span className="text-xs text-muted-foreground">atau tempel di:</span>
               {[
                 { label: "ChatGPT", url: "https://chatgpt.com/" },
                 { label: "Gemini", url: "https://gemini.google.com/" },
@@ -746,6 +757,18 @@ export function JulyciaOrkestrasi({ nextStep }: { nextStep?: { title: string; hr
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* AI Result Panel */}
+      {aiPhase !== 'idle' && (
+        <AIResultPanel
+          result={aiResult}
+          phase={aiPhase}
+          error={aiError}
+          agentLabel={agentLabel}
+          onReset={resetAI}
+          toolTitle="Julycia Orkestrasi"
+        />
+      )}
 
       {/* ── Empty state ── */}
       {!persona && (

@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useStudioStore } from "@/lib/store";
+import { useAIStream } from "@/hooks/use-ai-stream";
+import { AIResultPanel } from "@/components/AIResultPanel";
 
 // ─── Audit Dimensions + Sub-Criteria ─────────────────────────────────────────
 const AUDIT_DIMENSIONS = [
@@ -170,6 +172,7 @@ export function AuditNaskahFiksi({ nextStep }: { nextStep?: { title: string; hre
   const [formOpen, setFormOpen] = useState(true);
   const [selfOpen, setSelfOpen] = useState(false);
   const [rubrikOpen, setRubrikOpen] = useState(true);
+  const { result: aiResult, phase: aiPhase, error: aiError, agentLabel, run: runAI, reset: resetAI } = useAIStream();
 
   const setSavedOutputs = useStudioStore(s => s.setSavedOutputs);
   const savedOutputs    = useStudioStore(s => s.savedOutputs);
@@ -737,13 +740,35 @@ Rekomendasi development path:`;
                 </span>
               ))}
             </div>
-            <div className="px-5 py-4 bg-slate-900/60 border-t border-slate-800 flex items-center gap-3">
-              <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-              <p className="text-xs text-slate-400">Salin prompt → paste ke <strong className="text-slate-200">ChatGPT / Gemini / Claude</strong> → dapatkan laporan audit lengkap dengan weighted scorecard, analisis 40 sub-kriteria, dan roadmap revisi.</p>
+            <div className="px-5 py-4 bg-slate-900/60 border-t border-slate-800 flex items-center gap-3 flex-wrap">
+              <div className="flex items-center gap-2 flex-1 min-w-0">
+                <Zap className="w-4 h-4 text-amber-400 shrink-0" />
+                <p className="text-xs text-slate-400 truncate">Jalankan langsung di sini atau salin ke ChatGPT / Claude</p>
+              </div>
+              <button
+                onClick={() => prompt && runAI(prompt)}
+                disabled={aiPhase === 'creating' || aiPhase === 'streaming'}
+                className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all shrink-0"
+              >
+                <Zap className="w-3 h-3" />
+                {aiPhase === 'creating' || aiPhase === 'streaming' ? 'Berjalan…' : 'Jalankan dengan AI'}
+              </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* AI Result Panel */}
+      {aiPhase !== 'idle' && (
+        <AIResultPanel
+          result={aiResult}
+          phase={aiPhase}
+          error={aiError}
+          agentLabel={agentLabel}
+          onReset={resetAI}
+          toolTitle="Audit Naskah Fiksi"
+        />
+      )}
     </div>
   );
 }
